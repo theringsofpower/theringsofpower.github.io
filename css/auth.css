@@ -1,0 +1,35 @@
+/* auth.css · estilos SOLO de las ventanas de cuenta. No toca ningún estilo del juego. */
+#ropOverlay{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,7,6,.82);backdrop-filter:blur(2px)}
+#ropOverlay[hidden]{display:none}
+#ropOverlay .rop-box{box-sizing:border-box;width:min(430px,94vw);max-height:92vh;overflow:auto;padding:26px 24px 22px;border:2px solid var(--gold,#a98550);border-radius:18px;background:linear-gradient(#2b2118,#14100c);box-shadow:0 0 60px rgba(0,0,0,.8);color:var(--ink,#ead9b5);font-family:Georgia,serif;text-align:left}
+#ropOverlay h2{margin:0 0 14px;font-weight:normal;font-size:26px;letter-spacing:.03em;color:#f1dfba;text-align:center}
+#ropOverlay .rop-text{margin:0 0 16px;color:var(--dim,#c8b99c);font-size:15px;line-height:1.5}
+#ropOverlay .rop-form label{display:block;margin:0 0 12px;font-size:13px;letter-spacing:.04em;color:var(--dim,#c8b99c)}
+#ropOverlay .rop-form input{box-sizing:border-box;display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid #6d5636;border-radius:10px;background:#0f0c09;color:#f1dfba;font:16px Georgia,serif}
+#ropOverlay .rop-form input:focus{outline:2px solid #f1dfba;outline-offset:1px}
+#ropOverlay .rop-err{margin:0 0 12px;padding:9px 12px;border:1px solid #a8483f;border-radius:10px;background:rgba(120,30,25,.35);color:#ffd0c9;font-size:14px;line-height:1.4}
+#ropOverlay .rop-err[hidden]{display:none}
+#ropOverlay .rop-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+#ropOverlay .rop-actions button{font-size:16px;padding:10px 20px}
+#ropOverlay .rop-primary{border-color:#e5c783;background:linear-gradient(#7a5a2c,#3b2a14)}
+#ropOverlay button:disabled{opacity:.5;cursor:wait}
+#ropOverlay .rop-links{margin:14px 0 0;text-align:center;font-size:14px;color:var(--dim,#c8b99c)}
+#ropOverlay .rop-link{all:unset;cursor:pointer;color:#e5c783;text-decoration:underline;font:inherit}
+#ropOverlay .rop-link:focus-visible{outline:2px solid #f1dfba}
+#ropOverlay .rop-spin{width:38px;height:38px;margin:8px auto 4px;border:3px solid #4b3a22;border-top-color:#e5c783;border-radius:50%;animation:ropSpin .9s linear infinite}
+@keyframes ropSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#ropOverlay .rop-spin{animation-duration:3s}}
+
+/* Insignia discreta en la esquina superior derecha del menú de la forja */
+#ropBadge{position:absolute;top:10px;right:12px;z-index:60;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;border:1px solid rgba(169,133,80,.55);border-radius:999px;background:rgba(14,10,7,.62);color:#f1dfba;font:12px Georgia,serif;letter-spacing:.03em}
+#ropBadge[hidden]{display:none}
+#ropBadge .rop-nick{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ropBadge .rop-mini{padding:3px 9px;font-size:11px;border-radius:999px;line-height:1.2}
+#ropBadge .rop-dot{width:8px;height:8px;border-radius:50%;background:#6fbf73;box-shadow:0 0 5px rgba(111,191,115,.8)}
+#ropBadge .rop-dot[data-state="saving"],#ropBadge .rop-dot[data-state="pending"]{background:#e0b04a;box-shadow:0 0 5px rgba(224,176,74,.8)}
+#ropBadge .rop-dot[data-state="error"]{background:#d9534f;box-shadow:0 0 6px rgba(217,83,79,.9)}
+#menu:has(#forgeNav.leaving) #ropBadge{opacity:0;pointer-events:none}
+#ropBadge{transition:opacity .4s ease}
+
+#ropToast{position:fixed;left:50%;bottom:22px;z-index:450;max-width:min(520px,92vw);transform:translate(-50%,20px);padding:10px 16px;border:1px solid var(--gold,#a98550);border-radius:12px;background:rgba(20,14,9,.95);color:#f1dfba;font:14px Georgia,serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+#ropToast.show{opacity:1;transform:translate(-50%,0)}
