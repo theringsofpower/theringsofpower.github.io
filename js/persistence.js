@@ -27,6 +27,7 @@ export function createPersistence(supabase, bridge) {
   const setStatus = (s, detail) => statusListeners.forEach(fn => { try { fn(s, detail); } catch (e) {} });
 
   /* ---------- SAVE  <->  foto comparable ---------- */
+  let codesSupported = false;   // true si la tabla tiene la columna redeemed_codes (migration_003.sql)
   function snapshotOf(save, stats) {
     const inv = {};
     Object.entries(save.inv || {}).forEach(([id, q]) => { if (bridge.isValidCard(id) && +q > 0) inv[String(id)] = +q; });
@@ -34,7 +35,7 @@ export function createPersistence(supabase, bridge) {
     (save.decks || []).forEach(d => {
       decks[d.id] = { nombre: String(d.nombre || '').slice(0, 40), faccion: d.faccion || null, cartas: (d.cartas || []).map(([id, q]) => [String(id), +q]).sort((a, b) => a[0] < b[0] ? -1 : 1) };
     });
-    return { points: Math.max(0, Math.floor(+save.pts || 0)), sel: String(save.sel || 'elfos'), wins: stats.wins | 0, losses: stats.losses | 0, inv, decks };
+    return { points: Math.max(0, Math.floor(+save.pts || 0)), sel: String(save.sel || 'elfos'), wins: stats.wins | 0, losses: stats.losses | 0, codes: [...new Set((save.codes || []).map(String))].sort(), inv, decks };
   }
 
   /* Garantiza que todo mazo tenga id uuid (los mazos creados en modo prueba usaban 'u123…'). */
@@ -48,7 +49,7 @@ export function createPersistence(supabase, bridge) {
   /* ---------- Carga ---------- */
   async function loadAll(userId) {
     const [pr, cr, dr, dcr] = await Promise.all([
-      supabase.from('player_progress').select('points,selected_deck,wins,losses').eq('user_id', userId).maybeSingle(),
+      supabase.from('player_progress').select('*').eq('user_id', userId).maybeSingle(),
       supabase.from('player_cards').select('card_code,quantity').eq('user_id', userId),
       supabase.from('player_decks').select('id,deck_name,faction').eq('user_id', userId),
       supabase.from('player_deck_cards').select('deck_id,card_code,quantity').eq('user_id', userId)
@@ -57,6 +58,7 @@ export function createPersistence(supabase, bridge) {
     if (!pr.data) throw new Error('Tu cuenta no tiene fila de progreso. Ejecuta supabase/migration_001.sql (incluye el relleno) y vuelve a entrar.');
     if (typeof pr.data.points !== 'number') throw new Error('Falta la columna player_progress.points. Ejecuta supabase/migration_001.sql en el SQL Editor de Supabase.');
 
+    codesSupported = Array.isArray(pr.data.redeemed_codes);
     const inv = {};
     cr.data.forEach(r => { if (bridge.isValidCard(r.card_code) && r.quantity > 0) inv[+r.card_code] = r.quantity; });
 
@@ -73,7 +75,7 @@ export function createPersistence(supabase, bridge) {
     let sel = pr.data.selected_deck || 'elfos';
     if (sel !== 'elfos' && !decks.some(d => d.id === sel)) sel = 'elfos';
 
-    const save = { pts: pr.data.points, inv, decks, sel, starterGrantV1: true };
+    const save = { pts: pr.data.points, inv, decks, sel, codes: codesSupported ? pr.data.redeemed_codes.slice() : [], starterGrantV1: true };
     const stats = { wins: pr.data.wins || 0, losses: pr.data.losses || 0 };
     const isEmpty = !Object.keys(inv).length && !decks.length && pr.data.points === 2200 && !stats.wins && !stats.losses;
     return { save, stats, isEmpty };
@@ -83,8 +85,11 @@ export function createPersistence(supabase, bridge) {
   async function writeDiff(userId, next, prev) {
     const fail = (what, r) => { if (r && r.error) { const e = r.error; e.message = what + ': ' + e.message; throw e; } };
 
-    if (!prev || prev.points !== next.points || prev.sel !== next.sel || prev.wins !== next.wins || prev.losses !== next.losses) {
-      fail('progreso', await supabase.from('player_progress').update({ points: next.points, selected_deck: next.sel, wins: next.wins, losses: next.losses }).eq('user_id', userId));
+    const codesChanged = codesSupported && (!prev || JSON.stringify(prev.codes) !== JSON.stringify(next.codes));
+    if (!prev || prev.points !== next.points || prev.sel !== next.sel || prev.wins !== next.wins || prev.losses !== next.losses || codesChanged) {
+      const upd = { points: next.points, selected_deck: next.sel, wins: next.wins, losses: next.losses };
+      if (codesSupported) upd.redeemed_codes = next.codes;
+      fail('progreso', await supabase.from('player_progress').update(upd).eq('user_id', userId));
     }
     // Cartas: solo se suben las nuevas o modificadas. Nunca se borran (ver INTEGRACION.md).
     const rows = Object.entries(next.inv).filter(([c, q]) => !prev || prev.inv[c] !== q).map(([c, q]) => ({ user_id: userId, card_code: c, quantity: q }));

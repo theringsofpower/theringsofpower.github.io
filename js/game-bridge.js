@@ -28,7 +28,7 @@
 
     /* ---- Estado del juego ---- */
     getSave() { return SAVE; },
-    defaultSave() { return { pts: PUNTOS_INICIO, inv: {}, decks: [], sel: 'elfos', starterGrantV1: true }; },
+    defaultSave() { return { pts: PUNTOS_INICIO, inv: {}, decks: [], sel: 'elfos', codes: [], starterGrantV1: true }; },
     applySave(next) { SAVE = next; this.refreshUI(); },
     refreshUI() { try { updateBal(); } catch (e) { console.warn('[GameBridge] updateBal', e); } },
     isValidCard(id) { return !!byIdSafe(id); },
