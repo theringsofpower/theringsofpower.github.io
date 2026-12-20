@@ -121,7 +121,7 @@ if (!bridge) {
     const b = openModal(`
       <h2 id="ropTitle">Crear cuenta</h2>
       <form class="rop-form" novalidate>
-        <label>Código de invitación<input name="invite" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+        <label class="rop-invite">Código de invitación<input name="invite" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
         <label>Nickname<input name="nickname" type="text" maxlength="20" autocomplete="nickname" required placeholder="3-20 caracteres"></label>
         <label>Correo<input name="email" type="email" autocomplete="email" required></label>
         <label>Contraseña<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo 8 caracteres"></label>
@@ -297,7 +297,7 @@ if (!bridge) {
 
   /* ======================= Arranque ======================= */
   const hasSupabase = () => !!(auth && persistence);
-  async function needReady(fn) { if (!hasSupabase()) { bridge.setNote('El sistema de cuentas no está disponible ahora mismo. Puedes jugar en modo prueba.'); return; } fn(); }
+  async function needReady(fn) { if (!hasSupabase()) { return; } fn(); }
   $('btnLogin').onclick = () => needReady(() => loginModal());
   $('btnRegister').onclick = () => needReady(registerModal);
   $('ropLogout').onclick = doLogout;
