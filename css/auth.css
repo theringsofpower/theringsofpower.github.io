@@ -1,24 +1,44 @@
 /* auth.css · estilos SOLO de las ventanas de cuenta. No toca ningún estilo del juego. */
-#ropOverlay{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,7,6,.82);backdrop-filter:blur(2px)}
+#ropOverlay{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:radial-gradient(ellipse at 50% 42%,rgba(60,34,12,.50),rgba(6,5,4,.90) 72%);backdrop-filter:blur(7px) saturate(.85);-webkit-backdrop-filter:blur(7px) saturate(.85);animation:ropFade .3s ease-out}
 #ropOverlay[hidden]{display:none}
-#ropOverlay .rop-box{box-sizing:border-box;width:min(430px,94vw);max-height:92vh;overflow:auto;padding:26px 24px 22px;border:2px solid var(--gold,#a98550);border-radius:18px;background:linear-gradient(#2b2118,#14100c);box-shadow:0 0 60px rgba(0,0,0,.8);color:var(--ink,#ead9b5);font-family:Georgia,serif;text-align:left}
-#ropOverlay h2{margin:0 0 14px;font-weight:normal;font-size:26px;letter-spacing:.03em;color:#f1dfba;text-align:center}
-#ropOverlay .rop-text{margin:0 0 16px;color:var(--dim,#c8b99c);font-size:15px;line-height:1.5}
-#ropOverlay .rop-form label{display:block;margin:0 0 12px;font-size:13px;letter-spacing:.04em;color:var(--dim,#c8b99c)}
-#ropOverlay .rop-form input{box-sizing:border-box;display:block;width:100%;margin-top:5px;padding:10px 12px;border:1px solid #6d5636;border-radius:10px;background:#0f0c09;color:#f1dfba;font:16px Georgia,serif}
-#ropOverlay .rop-form input:focus{outline:2px solid #f1dfba;outline-offset:1px}
-#ropOverlay .rop-err{margin:0 0 12px;padding:9px 12px;border:1px solid #a8483f;border-radius:10px;background:rgba(120,30,25,.35);color:#ffd0c9;font-size:14px;line-height:1.4}
+@keyframes ropFade{from{opacity:0}to{opacity:1}}
+@keyframes ropIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+/* Placa forjada: marco dorado doble, interior oscuro con viñeta y un anillo grabado sobre el título */
+#ropOverlay .rop-box{position:relative;box-sizing:border-box;width:min(440px,94vw);max-height:92vh;overflow:auto;padding:30px 30px 24px;border:1px solid #9a7740;border-radius:20px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(120,80,30,.22),transparent 60%),linear-gradient(#2a2017,#130e0a);
+  box-shadow:0 0 0 1px #000,0 0 0 5px #1b140d,0 0 0 6px rgba(201,162,77,.6),0 34px 90px rgba(0,0,0,.9),inset 0 0 70px rgba(0,0,0,.6);
+  color:var(--ink,#ead9b5);font-family:Georgia,serif;text-align:left;animation:ropIn .38s cubic-bezier(.2,.8,.25,1)}
+#ropOverlay h2{margin:0 0 18px;font-weight:normal;font-size:23px;letter-spacing:.16em;text-transform:uppercase;color:#f3e2b8;text-align:center;text-shadow:0 2px 12px #000,0 0 18px rgba(201,162,77,.25)}
+#ropOverlay h2::before{content:"";display:block;width:46px;height:46px;margin:0 auto 12px;border-radius:50%;
+  background:conic-gradient(from 25deg,#f7e3a6,#a9803f,#f7e3a6,#7d5a1f,#f7e3a6);-webkit-mask:radial-gradient(circle,transparent 54%,#000 57%);mask:radial-gradient(circle,transparent 54%,#000 57%);
+  filter:drop-shadow(0 0 9px rgba(255,150,40,.65))}
+#ropOverlay h2::after{content:"";display:block;width:62%;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#b08a47,transparent)}
+#ropOverlay .rop-text{margin:0 0 16px;color:var(--dim,#c8b99c);font-size:15px;line-height:1.5;text-align:center}
+#ropOverlay .rop-form label{display:block;margin:0 0 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#bda779}
+#ropOverlay .rop-form input{box-sizing:border-box;display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #66502f;border-radius:9px;background:#0b0806;color:#f3e2b8;font:16px Georgia,serif;letter-spacing:.02em;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.8);transition:border-color .2s,box-shadow .2s}
+#ropOverlay .rop-form input::placeholder{color:#6f6048;font-style:italic}
+#ropOverlay .rop-form input:focus{outline:none;border-color:#e5c783;box-shadow:inset 0 2px 8px rgba(0,0,0,.8),0 0 0 3px rgba(229,199,131,.16),0 0 20px rgba(255,170,60,.22)}
+#ropOverlay .rop-err{margin:0 0 14px;padding:9px 12px;border:1px solid #a8483f;border-left-width:4px;border-radius:9px;background:rgba(120,30,25,.35);color:#ffd0c9;font-size:14px;line-height:1.4}
 #ropOverlay .rop-err[hidden]{display:none}
-#ropOverlay .rop-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
-#ropOverlay .rop-actions button{font-size:16px;padding:10px 20px}
-#ropOverlay .rop-primary{border-color:#e5c783;background:linear-gradient(#7a5a2c,#3b2a14)}
+#ropOverlay .rop-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:10px}
+/* Botón principal: la misma placa de piedra que los botones de la portada; secundario: discreto */
+#ropOverlay .rop-actions button{box-sizing:border-box;font:bold 15px Georgia,serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .15s,filter .15s}
+#ropOverlay .rop-primary,#ropOverlay .rop-primary:hover,#ropOverlay .rop-primary:focus{width:176px;height:56px;padding:0 10px;border:0;border-radius:0;color:#f5e7c6;text-shadow:0 2px 5px #160d06;
+  background:url("https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/button.png") center/100% 100% no-repeat;filter:drop-shadow(0 5px 8px rgba(0,0,0,.6))}
+#ropOverlay .rop-primary:hover{transform:translateY(-2px);filter:brightness(1.18) drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+#ropOverlay .rop-actions button:not(.rop-primary){padding:9px 18px;border:1px solid #6d5636;border-radius:999px;background:transparent;color:#cdb98c;font-size:13px;font-weight:normal}
+#ropOverlay .rop-actions button:not(.rop-primary):hover{background:rgba(201,162,77,.12);border-color:#b08a47;color:#f1dfba}
 #ropOverlay button:disabled{opacity:.5;cursor:wait}
-#ropOverlay .rop-links{margin:14px 0 0;text-align:center;font-size:14px;color:var(--dim,#c8b99c)}
-#ropOverlay .rop-link{all:unset;cursor:pointer;color:#e5c783;text-decoration:underline;font:inherit}
+#ropOverlay .rop-links{margin:18px 0 0;text-align:center;font-size:14px;color:var(--dim,#c8b99c)}
+#ropOverlay .rop-link{all:unset;cursor:pointer;color:#e5c783;text-decoration:underline;text-underline-offset:3px;font:inherit}
+#ropOverlay .rop-link:hover{color:#ffe9b0}
 #ropOverlay .rop-link:focus-visible{outline:2px solid #f1dfba}
-#ropOverlay .rop-spin{width:38px;height:38px;margin:8px auto 4px;border:3px solid #4b3a22;border-top-color:#e5c783;border-radius:50%;animation:ropSpin .9s linear infinite}
+#ropOverlay .rop-spin{width:42px;height:42px;margin:10px auto 6px;border:3px solid #4b3a22;border-top-color:#f0cf86;border-radius:50%;box-shadow:0 0 14px rgba(255,150,40,.25);animation:ropSpin .9s linear infinite}
 @keyframes ropSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#ropOverlay .rop-spin{animation-duration:3s}}
+@media(prefers-reduced-motion:reduce){#ropOverlay .rop-spin{animation-duration:3s}#ropOverlay,#ropOverlay .rop-box{animation:none}}
+@media(max-height:520px){#ropOverlay .rop-box{padding:16px 22px 14px}#ropOverlay h2{font-size:18px;margin-bottom:10px}#ropOverlay h2::before{width:28px;height:28px;margin-bottom:6px}#ropOverlay h2::after{margin-top:7px}#ropOverlay .rop-form label{margin-bottom:8px}#ropOverlay .rop-form input{padding:7px 11px}}
 
 /* Insignia discreta en la esquina superior derecha del menú de la forja */
 #ropBadge{position:absolute;top:10px;right:12px;z-index:60;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;border:1px solid rgba(169,133,80,.55);border-radius:999px;background:rgba(14,10,7,.62);color:#f1dfba;font:12px Georgia,serif;letter-spacing:.03em}
