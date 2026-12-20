@@ -5262,3 +5262,54 @@ body:has(#game.show){overflow:hidden!important}
   }, true);
 })();
 </script>
+<style id="movil2">
+/* La apertura de sobres se puede desplazar sin que se corte la parte de arriba */
+#opening{align-items:flex-start!important}#opening .ob{margin:auto 0}
+/* ===== MÓVIL EN VERTICAL: menú de la forja ===== */
+@media (orientation:portrait) and (max-width:700px){
+  #menu #logoWrap{--L:min(94vw,520px);top:max(16px,3.5vh)}
+  #menu #logoShade{height:min(30vh,200px)}
+  #menu #forgeNav{inset:auto;left:0;right:0;top:auto;bottom:calc(max(env(safe-area-inset-bottom),0px) + 46px);width:auto;height:auto;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:0 6vw;box-sizing:border-box}
+  #menu #forgeNav .forge-nav-btn{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+    width:100%;height:auto;min-height:48px;aspect-ratio:3.2/1;padding:0 6px;font-size:clamp(11px,3.4vw,15px);letter-spacing:.05em}
+  #menu #hint{bottom:max(14px,env(safe-area-inset-bottom));font-size:11px;letter-spacing:.18em}
+}
+/* ===== MÓVIL EN VERTICAL: sobres y apertura ===== */
+@media (orientation:portrait) and (max-width:700px){
+  .opcard{width:27vw}
+  #opCards{gap:10px 8px}
+  #opCards.batch .opcard{width:17vw}
+  #opCards .opc{width:29vw;gap:6px}
+  .oprar{font-size:9.5px;letter-spacing:0;padding:2px 5px;max-width:100%;box-sizing:border-box;text-align:center;white-space:normal;line-height:1.2}
+  #opCards.batch .opc{width:17.5vw}
+  #opCards.batch .oprar{font-size:7px;padding:1px 2px}
+  #opening .ob{gap:14px}
+}
+/* ===== MÓVIL APAISADO (poca altura): tienda compacta y cartas de sobre que caben sin bajar ===== */
+@media (max-height:520px){
+  #shop .shopnote{display:none}
+  #shop .packs{gap:8px;margin-bottom:8px}
+  #shop .packChoice{padding:6px 6px 7px;gap:4px;border-radius:12px}
+  #shop .packChoice img{height:clamp(64px,22vh,110px)}
+  #shop .packChoice b{font-size:14px}
+  #shop .packChoice small{display:none}
+  #shop .packQtys button{padding:6px 4px;font-size:13px;min-width:34px}
+  #btnBuy{font-size:16px;padding:9px 24px}
+  #shopMsg{font-size:13px;min-height:16px}
+  #shop .odds{margin-top:8px;font-size:12px}
+  #shop .shopbuy{margin-top:0}
+  #opening{padding:8px}
+  #opening .ob{gap:8px}
+  #opStage{width:min(34vh,220px)}
+  .opcard{width:min(30vh,22vw)}
+  #opCards{gap:10px}
+  #opCards.batch{gap:6px 8px}
+  #opCards.batch .opcard{width:min(12vh,8vw)}
+  #opCards.batch .opc{width:calc(min(12vh,8vw) + 8px);gap:3px}
+  #opCards.batch .oprar{font-size:7px;letter-spacing:0;padding:1px 2px;max-width:100%;box-sizing:border-box;text-align:center;white-space:normal;line-height:1.15}
+  .oprar{font-size:11px;padding:1px 8px}
+  #opCards .opsold{font-size:13px;margin-top:2px}
+  #opBtns{gap:8px}#opBtns button{padding:7px 14px;font-size:14px}
+}
+</style>
