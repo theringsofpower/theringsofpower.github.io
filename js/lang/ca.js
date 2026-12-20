@@ -1802,6 +1802,22 @@ window.ROP_LANG.ca = [
 "Mariner"
 ],
 [
+"Barco Explorador",
+"Vaixell Explorador"
+],
+[
+"busca un barco en tu mazo y añádelo a tu mano.",
+"busca un vaixell a la teva baralla i afegeix-lo a la teva mà."
+],
+[
+"Barco Explorador encuentra {x} en el mazo de {x}",
+"Vaixell Explorador troba {1} a la baralla de {2}"
+],
+[
+"Barco Explorador: no quedan barcos en el mazo",
+"Vaixell Explorador: no queden vaixells a la baralla"
+],
+[
 "Ar-Pharazôn",
 "Ar-Pharazôn"
 ],

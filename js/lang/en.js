@@ -1802,6 +1802,22 @@ window.ROP_LANG.en = [
 "Sailor"
 ],
 [
+"Barco Explorador",
+"Scout Ship"
+],
+[
+"busca un barco en tu mazo y añádelo a tu mano.",
+"search your deck for a ship and add it to your hand."
+],
+[
+"Barco Explorador encuentra {x} en el mazo de {x}",
+"Scout Ship finds {1} in {2}'s deck"
+],
+[
+"Barco Explorador: no quedan barcos en el mazo",
+"Scout Ship: no ships left in the deck"
+],
+[
 "Ar-Pharazôn",
 "Ar-Pharazôn"
 ],
