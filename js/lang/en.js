@@ -1074,6 +1074,22 @@ window.ROP_LANG.en = [
 "All factions"
 ],
 [
+"Elige la facción de tu mazo",
+"Choose your deck's faction"
+],
+[
+"Facción:",
+"Faction:"
+],
+[
+"Facciones: todas",
+"Factions: all"
+],
+[
+"Filtrar por facción",
+"Filter by faction"
+],
+[
 "Necesitas al menos {n} cartas para guardarlo. Te faltan {n}.",
 "You need at least {1} cards to save it. You are missing {2}."
 ],

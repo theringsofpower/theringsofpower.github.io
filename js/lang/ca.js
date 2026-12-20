@@ -1074,6 +1074,22 @@ window.ROP_LANG.ca = [
 "Totes les faccions"
 ],
 [
+"Elige la facción de tu mazo",
+"Tria la facció de la teva baralla"
+],
+[
+"Facción:",
+"Facció:"
+],
+[
+"Facciones: todas",
+"Faccions: totes"
+],
+[
+"Filtrar por facción",
+"Filtrar per facció"
+],
+[
 "Necesitas al menos {n} cartas para guardarlo. Te faltan {n}.",
 "Necessites almenys {1} cartes per desar-lo. Et'n falten {2}."
 ],
