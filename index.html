@@ -2157,6 +2157,8 @@ const IA_ELFOS = [[1,3],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,3],[12,2]
 const IA_OSCURO = [[14,3],[15,3],[16,3],[17,2],[18,2],[19,3],[20,3],[21,1],[22,1],[23,1],[24,1],[25,1],[26,1]];
 const IA_NUMENOR = [[40,1],[41,1],[42,1],[43,3],[44,3],[45,1],[46,4],[47,2],[48,1],[49,2],[50,1],[51,3],[52,1],[53,1]];
 const IA_ENANOS = [[27,3],[28,2],[29,2],[30,3],[31,2],[32,2],[33,2],[34,2],[35,2],[36,2],[37,1],[38,1],[39,1]];
+/* Los sonidos nunca deben romper la partida: si el sonido falla o js/sound.js es una versión antigua, el juego sigue igual. */
+function snd(k){ try { window.GameSound && GameSound.play && GameSound.play(k); } catch (e) {} }
 const MARINERO = {id:'marinero', nombre:'Marinero', bando:N, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:2, tags:[], detalle:'Invocado por la Galera Númenóreana o la Gran Expedición.'};
 let G = null, sel = null, pend = null, note = '', gid = 0, uid = 0, lpDone = false, selectedOpponent = 'sauron';
 const rnd = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2252,7 +2254,7 @@ function startTurn(k){
     const hechas = s.olas.filter(o => o.n <= 0); s.olas = s.olas.filter(o => o.n > 0);
     hechas.forEach(() => {
       const f = G[foe(k)];
-      showPlayed(byId(53)); window.GameSound && GameSound.play('waveHit');
+      showPlayed(byId(53)); snd('waveHit');
       lg(`¡La Gran Ola de ${s.n} arrasa el campo! Todos los barcos resisten con 1 VIDA`);
       // Destruye TODAS las unidades del campo; con la Sinergia, todos los barcos (aliados y enemigos) sobreviven con 1 de vida.
       [s, f].forEach(side => side.board.forEach(u => { u.dmg = SHIPS.has(u.c.id) ? maxhp(u, side) - 1 : maxhp(u, side); fx(u, '🌊', 'dmg'); }));
@@ -2266,7 +2268,7 @@ function check(){
     const s = G[k], dead = s.board.filter(u => hp(u, s) <= 0);
     s.board = s.board.filter(u => hp(u, s) > 0);
     for (const u of dead) {
-      lg(`${u.c.nombre} (${s.n}) muere`); window.GameSound && GameSound.play('death');
+      lg(`${u.c.nombre} (${s.n}) muere`); snd('death');
       if (u.c.id === 12 && !u.c._galadrielReturned) {
         s.hand.push({...u.c, _galadrielReturned:true});
         lg('Último aliento de Galadriel: vuelve a la mano (una vez por partida)');
@@ -2278,7 +2280,7 @@ function check(){
       }
       if (u.c.id === 26 && s.board.length < MAXB) {
         s.board.push({c:ORCO, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true});
-        lg('Último aliento de Sauron: invoca un Orco de Mordor 2/2'); window.GameSound && GameSound.play('summon');
+        lg('Último aliento de Sauron: invoca un Orco de Mordor 2/2'); snd('summon');
       }
     }
   }
@@ -2338,7 +2340,7 @@ function play(k, i, tgt){
     if (c.id === 52) {
       const n = s.board.some(x => SHIPS.has(x.c.id)) ? 3 : 2; let m = 0;
       while (m < n && s.board.length < MAXB){ s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); m++; }
-      lg(`Gran Expedición: invoca ${m} Marinero(s) 1/2`); window.GameSound && GameSound.play('summon');
+      lg(`Gran Expedición: invoca ${m} Marinero(s) 1/2`); snd('summon');
     }
     if (c.id === 53) { s.olas.push({n:5}); lg(`${s.n} desata La Gran Ola: llegará en 5 turnos`); }
   } else if (c.tipo === 'Mejora' || c.tipo === 'Equipamiento'){
@@ -2379,19 +2381,19 @@ function play(k, i, tgt){
       let n = 0; while (n < 2 && s.board.length < MAXB) {
         s.board.push({c:ORCO, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); n++;
       }
-      lg(`Adar invoca ${n} Orco(s) de Mordor 2/2`); window.GameSound && GameSound.play('summon');
+      lg(`Adar invoca ${n} Orco(s) de Mordor 2/2`); snd('summon');
     }
     if (c.id === 25) applyMageExhaustion(k);
     if (c.id === 27) s.board.filter(x => x !== u && x.c.bando === D).forEach(x => { x.vid++; fx(x, '+0/+1', 'buf'); });
     if (c.id === 29) s.board.filter(x => x !== u && x.c.bando === D).forEach(x => { x.atk++; x.vid++; fx(x, '+1/+1', 'buf'); });
     if (c.id === 31) { const ally = s.board.find(x => x !== u && x.c.bando === D && x.dmg > 0); if (ally) { const heal = Math.min(2, ally.dmg); ally.dmg -= heal; fx(ally, '+'+heal, 'buf'); } }
     if (c.id === 34) drawC(s);
-    if (c.id === 36) { let n=0; while(n<2 && s.board.length<MAXB){ s.board.push({c:DWARF_TOKEN,atk:1,vid:1,dmg:0,rdy:false,mej:[],id:++uid,nw:true}); n++; } lg(`Guerreras enanas invoca ${n} Guerrera(s) 1/1`); window.GameSound && GameSound.play('summon'); }
+    if (c.id === 36) { let n=0; while(n<2 && s.board.length<MAXB){ s.board.push({c:DWARF_TOKEN,atk:1,vid:1,dmg:0,rdy:false,mej:[],id:++uid,nw:true}); n++; } lg(`Guerreras enanas invoca ${n} Guerrera(s) 1/1`); snd('summon'); }
     if (SHIPS.has(c.id)) s.board.filter(x => x.c.id === 41).forEach(x => { x.tmp = (x.tmp || 0) + 1; fx(x, '+1 ATQ', 'buf'); lg('Pharazôn: +1 ATQ hasta el final del turno'); });
     if (c.id === 40) { let n = 0; s.board.forEach(x => { if (x.dmg > 0){ x.dmg = Math.max(0, x.dmg - 2); fx(x, '+2', 'buf'); n++; } }); lg(`Míriel cura 2 VIDA a tus unidades (${n} herida(s))`); }
     if (c.id === 43 && s.board.some(x => SHIPS.has(x.c.id))) { const antes = s.hand.length; drawC(s); lg(s.hand.length > antes ? 'Anárion: controlas un barco, robas 1 carta' : 'Anárion: no quedan cartas para robar'); }
     if (c.id === 44) { if (k === 'p'){ if (G.e.board.length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Barcos de Combate: no hay unidades enemigas'); } else golpeU(k, 2, false); }
-    if (c.id === 45 && s.board.length < MAXB) { s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); lg('Galera Númenóreana invoca un Marinero 1/2'); window.GameSound && GameSound.play('summon'); }
+    if (c.id === 45 && s.board.length < MAXB) { s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); lg('Galera Númenóreana invoca un Marinero 1/2'); snd('summon'); }
     if (c.id === 47) { const o = G[foe(k)]; if (k === 'p'){ if (o.board.length){ G.pendG = 2; G.pendMode = o.board.some(x => SHIPS.has(x.c.id)) ? 'ship' : 'unit'; G.pendSrc = u; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, true); }
     if (c.id === 38) { const ally = s.board.find(x => x !== u && x.c.bando === D); if (ally) { ally.atk++; ally.vid++; fx(ally,'+1/+1','buf'); } }
   }
@@ -2448,7 +2450,7 @@ function attack(k, u, t){
   if (t === 'L'){ o.hp -= tot; pops(foe(k)); lg(`${u.c.nombre} ataca al líder${hits > 1 ? ' dos veces' : ''}: -${tot}`); }
   else {
     const h = hp(t, o), idx = o.board.indexOf(t), ta = curAtk(t, o);
-    if (has(t, 'GUARDIA')) window.GameSound && GameSound.play('shield');
+    if (has(t, 'GUARDIA')) snd('shield');
     t.dmg += tot; u.dmg += ta; pops(t); if (ta) fx(u, '-' + ta, 'dmg');
     if (has(t, 'REPRESALIA') && hp(t, o) > 0) { u.dmg += 1; fx(u, '-1', 'dmg'); lg(`${t.c.nombre} activa Represalia: 1 de daño a ${u.c.nombre}`); }
     lg(`${u.c.nombre} ataca a ${t.c.nombre}${hits > 1 ? ' dos veces' : ''}`);
@@ -2602,7 +2604,7 @@ function ui(){
   const rs = $('result'); rs.className = (R && !G.resHide) ? 'show ' + R[2] : '';
   if (R){ $('rTitle').textContent = R[0]; $('rSub').textContent = R[1]; $('rGain').textContent = `+${G.gain} puntos · Total: 🪙 ${SAVE.pts}`; }
   // Bucle de La Gran Ola: suena mientras haya una cuenta atrás en marcha, en cualquiera de los dos bandos
-  window.GameSound && GameSound.waveLoop && GameSound.waveLoop(!G.over && !!$('game').classList.contains('show') && (G.p.olas.length + G.e.olas.length > 0));
+  try { window.GameSound && GameSound.waveLoop && GameSound.waveLoop(!G.over && !!$('game').classList.contains('show') && (G.p.olas.length + G.e.olas.length > 0)); } catch (e) {}
   $('gEnd').disabled = !my || G.busy || G.mull || !!G.pendG || !!G.pendP || !!G.pendM;
   const stuck = my && !G.busy && !G.mull && !G.pendG && pend === null && !p.board.some(u => u.rdy) && !p.hand.some(c => canPlay(p, c));
   $('endpop').classList.toggle('show', !!stuck && G.nag !== G.tn);
@@ -2823,7 +2825,7 @@ function buyPack(){
     }
   }
   saveGame(); updateBal();
-  window.GameSound && GameSound.play('buy'); if (monedasGanadas > 0) setTimeout(() => window.GameSound && GameSound.play('sell'), 700);
+  snd('buy'); if (monedasGanadas > 0) setTimeout(() => snd('sell'), 700);
   openPack(cards, news, monedasGanadas);
 }
 let cardsForZoom = [];
@@ -2849,13 +2851,13 @@ function openPack(cards, news, monedasGanadas = 0){
   const packOpened = packSel?.faccion === O ? IMG.sobreAbiertoOscuro : packSel?.faccion === D ? IMG.sobreAbiertoEnanos : packSel?.faccion === N ? IMG.sobreAbiertoNumenor : IMG.sobreAbierto;
   $('opStage').style.display = 'flex';
   $('opStage').innerHTML = `<img class="opk shake" draggable="false" src="${packClosed}" alt="" onerror="${fb}">`;
-  setTimeout(() => { if (ok()) window.GameSound && GameSound.play('packOpen'); if (ok()) $('opStage').innerHTML = `<img class="opk openp" draggable="false" src="${packOpened}" alt="" onerror="${fb}">`; }, 900);
+  setTimeout(() => { if (ok()) snd('packOpen'); if (ok()) $('opStage').innerHTML = `<img class="opk openp" draggable="false" src="${packOpened}" alt="" onerror="${fb}">`; }, 900);
   setTimeout(() => {
     if (!ok()) return;
     $('opStage').style.display = 'none';
     $('opCards').innerHTML = cards.map((c, i) => { const n = news[i] || {}; const clase = RAREZA[c.rareza]; const estado = n.vendida ? ` · VENDIDA +${n.valor} 🪙` : n.nueva ? ' · ¡NUEVA!' : ''; return `<div class="opc reveal-${clase}" data-pack-index="${i}" data-rarity="${clase}" role="button" tabindex="0" aria-label="Ampliar ${esc(c.nombre)}"><div class="opcard">${cardHTML(c).replace('class="flip"', 'class="flip is-back"')}</div><div class="oprar r-${clase}">${esc(c.rareza.toUpperCase())}${estado}</div></div>`; }).join('') + (monedasGanadas ? `<div class="opsold">♻️ Duplicadas vendidas automáticamente: +${monedasGanadas} monedas</div>` : '');
     const fl = [...document.querySelectorAll('#opCards .flip')];
-    fl.forEach((f, i) => setTimeout(() => { if (ok()) { f.classList.remove('is-back'); if (window.GameSound){ GameSound.play('flip'); if (cards[i] && cards[i].rareza === 'Legendaria') setTimeout(() => GameSound.play('legendReveal'), 250); } const item = f.closest('.opc'); if (item && !item.classList.contains('reveal-comun')) item.classList.add('rarity-hit'); } }, 500 + i * 800));
+    fl.forEach((f, i) => setTimeout(() => { if (ok()) { f.classList.remove('is-back'); snd('flip'); if (cards[i] && cards[i].rareza === 'Legendaria') setTimeout(() => snd('legendReveal'), 250); const item = f.closest('.opc'); if (item && !item.classList.contains('reveal-comun')) item.classList.add('rarity-hit'); } }, 500 + i * 800));
     setTimeout(() => { if (!ok()) return; $('opSkip').hidden = true; const cost = (packSel?.qty || 1) * PACK_COST; $('opAgain').disabled = SAVE.pts < cost; $('opAgain').textContent = `Abrir otros ${packSel?.qty || 1}`; $('opBtns').style.visibility = 'visible'; }, 500 + fl.length * 800 + 400);
   }, 1800);
 }
@@ -2932,6 +2934,8 @@ Promise.all([...RAREZAS.map(r => loadImg(IMG.marco(r))), loadImg(IMG.marcoCarta(
     });
   });
   RAREZAS.forEach(r => loadImg(IMG.dorso(r)));
+  // Las invocaciones (Marinero, Orco, Guerrera enana) no están en el álbum: se precargan para que salgan al instante al ser invocadas.
+  ['marinero', 'orco', 'dwarf-token'].forEach(t => { if (RETRATOS[t]) loadImg(IMG.retrato(t)); });
   loadImg(IMG.dorsoCarta({especial:true}));
 });
 
