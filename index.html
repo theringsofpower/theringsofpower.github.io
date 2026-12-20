@@ -1378,7 +1378,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 <script src="js/sound.js?v=20261220h" defer></script><!-- [SOUND-HOOK 1] -->
 <script src="js/codes.js?v=20261220c" defer></script><!-- [CODES-HOOK 1] -->
 <script src="js/orientation.js?v=20261220c" defer></script><!-- [ORIENT-HOOK 1] -->
-<script src="js/i18n.js?v=20261220g" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
+<script src="js/i18n.js?v=20261220i" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
 <style>
 /* ===== Botones de la forja: tamaño y posición ligados a la forja (no a la ventana), con halo suave ===== */
 #menu #forgeNav{inset:auto;width:var(--W);height:var(--H);left:calc(50vw - var(--W) * .5025);top:calc(var(--vh) / 2 - var(--H) * .5031)}
@@ -1780,7 +1780,8 @@ const RETRATOS = {
  50:'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/mazo_numenor/Narsil_1.png?raw=true',
  51:'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/mazo_numenor/favor_earendil.png?raw=true',
  52:'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/mazo_numenor/gran_expedicion.png?raw=true',
- 53:'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/mazo_numenor/gran_ola_lenticular_1.png?raw=true'
+ 53:'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/mazo_numenor/gran_ola_lenticular_1.png?raw=true',
+ 54:'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/mazo_numenor/barco_explorador.png?raw=true'
 };
 // Marcos (carpeta frames del repositorio): uno por rareza, delante y detrás
 const B_NUM = 'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/';
@@ -1811,7 +1812,7 @@ const IMG = {
 
 /* id, nombre, bando, tipo, rareza, coste, atk, vid, etiquetas, detalle */
 const E = 'Elfos', O = 'Fuerzas Oscuras', D = 'Enanos', N = 'Númenor';
-const SHIPS = new Set([44, 45]);   // Barcos: Barcos de Combate y Galera Númenóreana
+const SHIPS = new Set([44, 45, 54]);   // Barcos: Barcos de Combate, Galera Númenóreana y Barco Explorador
 const CARDS = [
 [1,'Mirdania',E,'Unidad','Común',1,1,2,['ENTRADA'],'[Entrada: tus Guardias aliados obtienen +2 ATQ (+2/0).'],
 [2,'Los Tres Anillos Élficos',E,'Mejora','Élite',3,'','',['SINERGIA'],'[Sinergia: si los lleva Galadriel, Gil-galad o Círdan, +2/+2. Si los lleva otro Elfo, +0/+1.]'],
@@ -1865,6 +1866,7 @@ const CARDS = [
 [50,'Narsil',N,'Equipamiento','Legendaria',3,'','',[],'Equipa a Isildur: +3 ATQ y +1 VIDA.'],
 [51,'Favor de Eärendil',N,'Hechizo','Rara',2,'','',[],'Cura 3 VIDA a una unidad aliada, o 5 si es un barco.'],
 [52,'Gran Expedición',N,'Hechizo','Legendaria',5,'','',[],'Invoca 2 Marineros 1/2, o 3 si controlas un barco.'],
+[54,'Barco Explorador',N,'Unidad','Común',2,1,3,['ENTRADA'],'[Entrada: busca un barco en tu mazo y añádelo a tu mano.]'],
 [53,'La Gran Ola',N,'Cataclismo','Legendaria',6,'','',['SINERGIA'],'[Sinergia: cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.]']
 ].map(([id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle]) => ({id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle}));
 CARDS.find(c => c.id === 53).especial = true;   // La Gran Ola: marco delantero/posterior especial de Númenor y retrato lenticular
@@ -2155,7 +2157,7 @@ const DWARF_TOKEN = {id:'dwarf-token', nombre:'Guerrera enana', bando:D, tipo:'U
 // Mazo de la IA: TODAS las cartas oscuras (comunes/raras x2-3, élites/legendarias x1 = 25 cartas)
 const IA_ELFOS = [[1,3],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,3],[12,2],[13,2]];
 const IA_OSCURO = [[14,3],[15,3],[16,3],[17,2],[18,2],[19,3],[20,3],[21,1],[22,1],[23,1],[24,1],[25,1],[26,1]];
-const IA_NUMENOR = [[40,1],[41,1],[42,1],[43,3],[44,3],[45,1],[46,4],[47,2],[48,1],[49,2],[50,1],[51,3],[52,1],[53,1]];
+const IA_NUMENOR = [[40,1],[41,1],[42,1],[43,2],[44,3],[45,1],[46,3],[54,2],[47,2],[48,1],[49,2],[50,1],[51,3],[52,1],[53,1]];
 const IA_ENANOS = [[27,3],[28,2],[29,2],[30,3],[31,2],[32,2],[33,2],[34,2],[35,2],[36,2],[37,1],[38,1],[39,1]];
 /* Los sonidos nunca deben romper la partida: si el sonido falla o js/sound.js es una versión antigua, el juego sigue igual. */
 function snd(k){ try { window.GameSound && GameSound.play && GameSound.play(k); } catch (e) {} }
@@ -2390,6 +2392,11 @@ function play(k, i, tgt){
     if (c.id === 34) drawC(s);
     if (c.id === 36) { let n=0; while(n<2 && s.board.length<MAXB){ s.board.push({c:DWARF_TOKEN,atk:1,vid:1,dmg:0,rdy:false,mej:[],id:++uid,nw:true}); n++; } lg(`Guerreras enanas invoca ${n} Guerrera(s) 1/1`); snd('summon'); }
     if (SHIPS.has(c.id)) s.board.filter(x => x.c.id === 41).forEach(x => { x.tmp = (x.tmp || 0) + 1; fx(x, '+1 ATQ', 'buf'); lg('Pharazôn: +1 ATQ hasta el final del turno'); });
+    if (c.id === 54) {   // Barco Explorador: busca un barco (al azar) en el mazo
+      const ships = s.deck.map((x, n) => SHIPS.has(x.id) ? n : -1).filter(n => n >= 0);
+      if (ships.length){ const [sh] = s.deck.splice(ships[Math.floor(Math.random() * ships.length)], 1); s.hand.push(sh); lg(`Barco Explorador encuentra ${sh.nombre} en el mazo de ${s.n}`); if (k === 'p') showPlayed(sh); }
+      else lg('Barco Explorador: no quedan barcos en el mazo');
+    }
     if (c.id === 40) { let n = 0; s.board.forEach(x => { if (x.dmg > 0){ x.dmg = Math.max(0, x.dmg - 2); fx(x, '+2', 'buf'); n++; } }); lg(`Míriel cura 2 VIDA a tus unidades (${n} herida(s))`); }
     if (c.id === 43 && s.board.some(x => SHIPS.has(x.c.id))) { const antes = s.hand.length; drawC(s); lg(s.hand.length > antes ? 'Anárion: controlas un barco, robas 1 carta' : 'Anárion: no quedan cartas para robar'); }
     if (c.id === 44) { if (k === 'p'){ if (G.e.board.length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Barcos de Combate: no hay unidades enemigas'); } else golpeU(k, 2, false); }
