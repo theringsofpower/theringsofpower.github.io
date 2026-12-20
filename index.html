@@ -1578,11 +1578,14 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
     <button data-sort="atkBajo">Ataque bajo</button>
   </div>
   <div class="album">
-    <div class="page" id="page"></div>
-    <div class="pager">
-      <button class="nav" id="pPrev" aria-label="Página anterior">&#8249;</button>
-      <span id="pInfo"></span>
-      <button class="nav" id="pNext" aria-label="Página siguiente">&#8250;</button>
+    <div class="book" id="book">
+      <i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i><i class="ribbon"></i>
+      <div class="spread" id="spread"><div class="page" id="page"></div></div>
+      <div class="pager">
+        <button class="nav" id="pPrev" aria-label="Página anterior">&#8249;</button>
+        <span id="pInfo"></span>
+        <button class="nav" id="pNext" aria-label="Página siguiente">&#8250;</button>
+      </div>
     </div>
   </div>
 </section>
@@ -3003,7 +3006,7 @@ $('rShop').onclick = () => { gid++; $('result').className = ''; show('shop'); re
 updateBal();
 
 /* ---------- Álbum ---------- */
-const PER_PAGE = 9;
+const PER_LEAF = 6, PER_PAGE = 12;   // álbum en forma de libro: 6 cartas por página, 12 por doble página
 let factionSel = '';   // filtro de facción del álbum ('' = todas)
 const filtered = () => CARDS.filter(c => !factionSel || c.bando === factionSel);
 const pagesN = () => Math.max(1, Math.ceil(filtered().length / PER_PAGE));
@@ -3046,7 +3049,7 @@ Promise.all([...RAREZAS.map(r => loadImg(IMG.marco(r))), loadImg(IMG.marcoCarta(
     loadImg(IMG.retrato(c.id)).then(ok => {
       if (!ok) return;
       owned.add(c.id);
-      if ($('coll').classList.contains('show')) render();
+      if ($('coll').classList.contains('show')) queueRender();   // se agrupan: 54 retratos que cargan no son 54 redibujados
     });
   });
   RAREZAS.forEach(r => loadImg(IMG.dorso(r)));
@@ -3055,7 +3058,9 @@ Promise.all([...RAREZAS.map(r => loadImg(IMG.marco(r))), loadImg(IMG.marcoCarta(
   loadImg(IMG.dorsoCarta({especial:true}));
 });
 
-function render(){
+let bookTurning = false, lastBook = '', rq = 0;
+const queueRender = () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; if (bookTurning) return setTimeout(queueRender, 300); render(); }); };
+function render(dir){
   const view = filtered().sort(SORTS[sortKey]);
   if (pg > pagesN() - 1) pg = pagesN() - 1;
   list = view.filter(c => owned.has(c.id));
@@ -3064,13 +3069,32 @@ function render(){
     b.setAttribute('aria-pressed', b.dataset.sort === sortKey);
   });
   $('count').textContent = `${view.filter(c => owned.has(c.id)).length} / ${view.length} cartas`;
-  const slice = view.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
-  $('page').innerHTML = slice.map(c => owned.has(c.id)
+  const cardSlot = c => owned.has(c.id)
     ? `<button class="thumb${SAVE.inv[c.id] ? ' hasq' : ''}${(SAVE.inv[c.id] || (legacyBase() && ACTIVAS.has(c.id))) ? '' : ' inactive'}" data-id="${c.id}" aria-label="${esc(c.nombre)}">${cardHTML(c)}${SAVE.inv[c.id] ? `<span class="cqty">×${SAVE.inv[c.id]}</span>` : ''}</button>`
-    : `<div class="slot"><b>${c.id}</b><span>${esc(c.nombre)}</span><small>${c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : 'FUERZAS OSCURAS'}</small></div>`).join('');
+    : `<div class="slot"><b>${c.id}</b><span>${esc(c.nombre)}</span><small>${c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : 'FUERZAS OSCURAS'}</small></div>`;
+  const leaf = (side, n) => {                       // una página del libro: sus 6 cartas, adornos de esquina y número
+    const cs = view.slice(pg * PER_PAGE + (side === 'r' ? PER_LEAF : 0), pg * PER_PAGE + (side === 'r' ? 2 * PER_LEAF : PER_LEAF));
+    return `<div class="leaf ${side}"><i class="cr tl"></i><i class="cr tr"></i><i class="cr bl"></i><i class="cr br"></i><div class="lg">${cs.map(cardSlot).join('')}</div><div class="pn">${n}</div></div>`;
+  };
+  const nL = leaf('l', pg * 2 + 1), nR = leaf('r', pg * 2 + 2);
+  const page = $('page');
+  if (dir && page.children.length === 2 && !bookTurning && !matchMedia('(prefers-reduced-motion:reduce)').matches) turnPage(dir, nL, nR);
+  else if (nL + nR !== lastBook || page.children.length !== 2) page.innerHTML = nL + nR;   // si no ha cambiado nada, no se toca el DOM
+  lastBook = nL + nR;
   $('pInfo').textContent = `Página ${pg + 1} de ${pagesN()}`;
   $('pPrev').disabled = pg === 0;
   $('pNext').disabled = pg >= pagesN() - 1;
+}
+/* Giro de página en 3D: la hoja se levanta por el lomo y deja ver la doble página siguiente */
+function turnPage(dir, nL, nR){
+  const page = $('page'), spread = $('spread'), oldL = page.children[0].outerHTML, oldR = page.children[1].outerHTML;
+  const next = dir > 0, t = document.createElement('div');
+  t.className = 'bk-turn ' + (next ? 'next' : 'prev');
+  t.innerHTML = `<div class="bk-face front">${next ? oldR : oldL}</div><div class="bk-face back">${next ? nL : nR}</div>`;
+  page.innerHTML = next ? oldL + nR : nL + oldR;      // debajo de la hoja que gira: la página que se descubre
+  spread.appendChild(t); bookTurning = true; snd('flip');
+  void t.offsetWidth; t.classList.add('go');
+  setTimeout(() => { page.innerHTML = nL + nR; t.remove(); bookTurning = false; }, 980);
 }
 let collectionLongPress = false;
 $('page').addEventListener('pointerdown', ev => {
@@ -3112,8 +3136,17 @@ $('sorts').onclick = e => {
   sortKey = (sortKey === b.dataset.sort) ? 'num' : b.dataset.sort; pg = 0; render();   // pulsar otra vez el orden activo vuelve al orden por número
 };
 $('factionFilter').onchange = e => { factionSel = e.target.value; pg = 0; render(); };
-$('pPrev').onclick = () => { pg--; render(); };
-$('pNext').onclick = () => { pg++; render(); };
+const turnBook = d => { if (bookTurning) return; const n = pg + d; if (n < 0 || n > pagesN() - 1) return; pg = n; render(d); };
+$('pPrev').onclick = () => turnBook(-1);
+$('pNext').onclick = () => turnBook(1);
+document.addEventListener('keydown', e => {                      // ← → pasan página con el álbum abierto
+  if (!$('coll').classList.contains('show') || $('lb').classList.contains('show') || e.target.closest('select,input')) return;
+  if (e.key === 'ArrowRight') turnBook(1); else if (e.key === 'ArrowLeft') turnBook(-1);
+});
+(() => { let x0 = null, y0 = 0; const bk = $('book');          // en pantalla táctil: deslizar para pasar página
+  bk.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  bk.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) turnBook(dx < 0 ? 1 : -1); }, {passive:true}); })();
 
 /* ---------- Dificultar guardar las imágenes ---------- */
 document.addEventListener('contextmenu', e => { if (e.target.closest('.card, .thumb, #lb')) e.preventDefault(); });
@@ -5132,3 +5165,65 @@ body:has(#game.show){overflow:hidden!important}
   }
 })();
 </script>
+
+<style id="libro">
+/* ÁLBUM EN FORMA DE LIBRO · cubierta verde élfica con filigrana dorada, páginas de pergamino y giro de página en 3D */
+#coll.screen.wing-screen{display:flex!important;flex-direction:column;overflow:hidden!important;padding-top:clamp(14px,2.6vh,34px)!important;padding-bottom:clamp(22px,5vh,52px)!important}
+#coll .bar,#coll .sorts{flex:none;align-self:center;max-width:100%}
+#coll .sorts{margin-bottom:clamp(6px,1.2vh,14px)}
+#coll .album{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;max-width:none;width:100%;padding:0;border:0;background:none;box-shadow:none}
+#coll .book{position:relative;container-type:inline-size;width:min(100cqw,calc(100cqh * 1.82));aspect-ratio:1.82;box-sizing:border-box;padding:2.2cqw 2.2cqw 3.3cqw;border-radius:1.3cqw;
+  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 55%),linear-gradient(135deg,#25472f,#122a1c 55%,#1c3a28);
+  box-shadow:0 2.4cqw 6cqw rgba(0,0,0,.85),0 0 0 .18cqw #07120b,inset 0 0 0 .22cqw rgba(214,182,100,.75),inset 0 0 0 .8cqw rgba(8,20,12,.9),inset 0 0 0 .95cqw rgba(214,182,100,.38)}
+#coll .book .cc{position:absolute;width:6.6cqw;height:6.6cqw;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23d9bb6b%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M3%2057%20C3%2028%2012%2012%2030%208%20C40%206%2050%205%2057%203%27/%3E%3Cpath%20d%3D%27M3%2057%20C14%2054%2022%2048%2026%2040%27/%3E%3Cpath%20d%3D%27M3%2040%20C6%2030%2010%2024%2016%2020%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23e6cd85%27%3E%3Cpath%20d%3D%27M30%208%20c-2%20-6%202%20-9%207%20-8%20c0%205%20-2%208%20-7%208z%27/%3E%3Cpath%20d%3D%27M12%2022%20c-6%20-1%20-8%20-6%20-6%20-10%20c5%201%208%204%206%2010z%27/%3E%3Cpath%20d%3D%27M22%2040%20c-5%203%20-10%201%20-11%20-4%20c5%20-2%209%200%2011%204z%27/%3E%3Cpath%20d%3D%27M44%206%20c-1%20-4%202%20-6%205%20-5%20c0%203%20-1%205%20-5%205z%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%2757%27%20r%3D%272.6%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.95;pointer-events:none;z-index:2}
+#coll .book .cc.tl{left:.6cqw;top:.6cqw}#coll .book .cc.tr{right:.6cqw;top:.6cqw;transform:scaleX(-1)}
+#coll .book .cc.bl{left:.6cqw;bottom:.6cqw;transform:scaleY(-1)}#coll .book .cc.br{right:.6cqw;bottom:.6cqw;transform:scale(-1,-1)}
+#coll .book .ribbon{position:absolute;left:50%;margin-left:-1.15cqw;top:.9cqw;width:2.3cqw;height:6.4cqw;z-index:7;pointer-events:none;background:linear-gradient(90deg,#1d5a3b,#2f8a5a 50%,#1d5a3b);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);filter:drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.6))}
+#coll .spread{position:relative;height:100%;perspective:210cqw}
+#coll .page{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;height:100%;max-width:none;width:100%}
+/* hoja */
+#coll .leaf{position:relative;height:100%;box-sizing:border-box;contain:layout style;background:radial-gradient(ellipse at 50% 38%,#f8f1dc,#eadebe 68%,#d8c89c)}
+#coll .leaf.l{border-radius:.7cqw 0 0 .7cqw;background-image:linear-gradient(to left,rgba(70,45,12,.42),rgba(70,45,12,.1) 9%,transparent 18%),radial-gradient(ellipse at 50% 38%,#f8f1dc,#eadebe 68%,#d8c89c);box-shadow:-.28cqw .15cqw 0 #ddd2b4,-.56cqw .3cqw 0 #c6b993,-.84cqw .45cqw 0 #ddd2b4}
+#coll .leaf.r{border-radius:0 .7cqw .7cqw 0;background-image:linear-gradient(to right,rgba(70,45,12,.42),rgba(70,45,12,.1) 9%,transparent 18%),radial-gradient(ellipse at 50% 38%,#f8f1dc,#eadebe 68%,#d8c89c);box-shadow:.28cqw .15cqw 0 #ddd2b4,.56cqw .3cqw 0 #c6b993,.84cqw .45cqw 0 #ddd2b4}
+#coll .leaf::before{content:"";position:absolute;inset:1.3cqw;border:.14cqw solid rgba(150,115,55,.75);border-radius:.4cqw;box-shadow:inset 0 0 0 .3cqw rgba(248,241,220,.0),inset 0 0 0 .42cqw rgba(150,115,55,.28);pointer-events:none}
+#coll .leaf .cr{position:absolute;width:4.4cqw;height:4.4cqw;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2060%2060%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%239a7a3c%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M3%2057%20C3%2028%2012%2012%2030%208%20C40%206%2050%205%2057%203%27/%3E%3Cpath%20d%3D%27M3%2057%20C14%2054%2022%2048%2026%2040%27/%3E%3Cpath%20d%3D%27M3%2040%20C6%2030%2010%2024%2016%2020%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23b8963f%27%3E%3Cpath%20d%3D%27M30%208%20c-2%20-6%202%20-9%207%20-8%20c0%205%20-2%208%20-7%208z%27/%3E%3Cpath%20d%3D%27M12%2022%20c-6%20-1%20-8%20-6%20-6%20-10%20c5%201%208%204%206%2010z%27/%3E%3Cpath%20d%3D%27M22%2040%20c-5%203%20-10%201%20-11%20-4%20c5%20-2%209%200%2011%204z%27/%3E%3Cpath%20d%3D%27M44%206%20c-1%20-4%202%20-6%205%20-5%20c0%203%20-1%205%20-5%205z%27/%3E%3Ccircle%20cx%3D%273%27%20cy%3D%2757%27%20r%3D%272.4%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.9;pointer-events:none;z-index:1}
+#coll .leaf .cr.tl{left:1.1cqw;top:1.1cqw}#coll .leaf .cr.tr{right:1.1cqw;top:1.1cqw;transform:scaleX(-1)}
+#coll .leaf .cr.bl{left:1.1cqw;bottom:1.1cqw;transform:scaleY(-1)}#coll .leaf .cr.br{right:1.1cqw;bottom:1.1cqw;transform:scale(-1,-1)}
+#coll .leaf .lg{position:absolute;inset:3.3cqw 3.4cqw 4.4cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1.3cqw;align-items:center;z-index:2}
+#coll .leaf .pn{position:absolute;left:0;right:0;bottom:1.45cqw;text-align:center;font:italic 1.35cqw Georgia,serif;color:#7a6236;z-index:2}
+#coll .leaf .pn::before,#coll .leaf .pn::after{content:"";display:inline-block;width:4.5cqw;height:.14cqw;margin:0 1cqw;vertical-align:middle;background:linear-gradient(90deg,transparent,#a9905c)}
+#coll .leaf .pn::after{transform:scaleX(-1)}
+/* cartas sobre el pergamino */
+#coll .leaf .thumb{position:relative;display:block;width:100%;aspect-ratio:808/1116;border-radius:4.6%;box-shadow:0 .5cqw .8cqw rgba(60,35,10,.5);transition:transform .22s cubic-bezier(.2,.8,.25,1);-webkit-tap-highlight-color:transparent}
+#coll .leaf .thumb:hover,#coll .leaf .thumb:focus-visible{transform:translateY(-.7cqw) scale(1.06);z-index:5;box-shadow:0 1cqw 1.3cqw rgba(60,35,10,.6),0 0 1.2cqw rgba(255,214,120,.6);outline:none}
+#coll .leaf .cqty{right:-.5cqw;top:-.7cqw;min-width:2.5cqw;height:2.5cqw;padding:0 .7cqw;border-radius:1.3cqw;font-size:1.25cqw;border-width:.18cqw}
+#coll .leaf .thumb.inactive::after{font-size:1.1cqw;padding:.3cqw .9cqw;border-radius:.6cqw}
+#coll .leaf .slot{width:100%;border:.16cqw dashed rgba(122,98,54,.7);background:rgba(122,98,54,.07);color:#7a6236;border-radius:.7cqw}
+#coll .leaf .slot b{color:rgba(122,98,54,.75)}
+/* lomo */
+#coll .spread::after{content:"";position:absolute;left:50%;top:-.6cqw;bottom:-.6cqw;width:2.4cqw;translate:-50% 0;pointer-events:none;z-index:4;
+  background:linear-gradient(90deg,transparent,rgba(30,18,6,.45) 38%,rgba(20,10,2,.78) 50%,rgba(30,18,6,.45) 62%,transparent)}
+/* hoja que gira */
+#coll .bk-turn{position:absolute;top:0;bottom:0;width:50%;z-index:5;pointer-events:none;transform-style:preserve-3d;will-change:transform;transition:transform .95s cubic-bezier(.5,.05,.25,1)}
+#coll .bk-turn.next{right:0;transform-origin:left center}#coll .bk-turn.prev{left:0;transform-origin:right center}
+#coll .bk-turn.next.go{transform:rotateY(-180deg)}#coll .bk-turn.prev.go{transform:rotateY(180deg)}
+#coll .bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:visible}
+#coll .bk-face.back{transform:rotateY(180deg)}
+#coll .bk-face .leaf{position:absolute;inset:0;height:100%;width:100%}
+#coll .bk-face::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:.7cqw;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(20,10,2,.55));opacity:0}
+#coll .bk-turn.go .bk-face.front::after{animation:bkShadeA .95s ease-in-out both}
+#coll .bk-turn.go .bk-face.back::after{animation:bkShadeB .95s ease-in-out both}
+@keyframes bkShadeA{0%{opacity:0}60%{opacity:.7}100%{opacity:.7}}
+@keyframes bkShadeB{0%{opacity:.7}40%{opacity:.7}100%{opacity:0}}
+/* flechas sobre la cubierta y número de página */
+#coll .pager{position:absolute;inset:0;margin:0;pointer-events:none;display:block;z-index:8}
+#coll .pager .nav{position:absolute;top:50%;translate:0 -50%;width:3.3cqw;height:3.3cqw;min-height:0;padding:0;border-radius:50%;pointer-events:auto;font-size:2.4cqw;line-height:1;display:flex;align-items:center;justify-content:center;
+  border:.16cqw solid #d6b664;background:radial-gradient(circle at 35% 30%,#3d7a55,#16341f);color:#f4e2a6;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.6)}
+#coll .pager #pPrev{left:-1.3cqw}#coll .pager #pNext{right:-1.3cqw}
+#coll .pager .nav:disabled{opacity:.25;filter:grayscale(.6)}
+#coll .pager .nav:not(:disabled):hover{filter:brightness(1.25)}
+#coll .pager #pInfo{position:absolute;left:50%;bottom:.5cqw;translate:-50% 0;font:1.3cqw Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#d9c183;white-space:nowrap}
+#coll .leaf .len,#coll .leaf .len *{animation-play-state:paused!important}   /* la carta lenticular solo se anima en el visor, no en el libro */
+@media(max-height:520px){#coll.screen.wing-screen{padding-top:8px!important}#coll .bar{padding-block:4px}#coll .sorts{padding-block:4px;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){#coll .bk-turn{transition:none}}
+</style>
