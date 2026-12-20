@@ -1870,12 +1870,16 @@ window.ROP_LANG.en = [
 "gains +1 ATK if you control a ship."
 ],
 [
-"inflige 2 de daño a un barco enemigo o, si no hay barcos, a una unidad enemiga.",
-"deal 2 damage to an enemy ship or, if there are none, to an enemy unit."
+"puede atacar al entrar. Inflige doble daño a los barcos.",
+"can attack when it enters. Deals double damage to ships."
 ],
 [
-"tus barcos cuestan 1 menos mientras esté activo.",
-"your ships cost 1 less while it is active."
+"{x} ataca a {x}: ¡doble daño a un barco!",
+"{1} attacks {2}: double damage to a ship!"
+],
+[
+"tus barcos cuestan 1 menos durante 4 turnos.",
+"your ships cost 1 less for 4 turns."
 ],
 [
 "Mira las 3 primeras cartas de tu mazo, elige una y coloca las otras dos al fondo.",
@@ -1978,12 +1982,16 @@ window.ROP_LANG.en = [
 "The Great Wave arrives in {1} turn(s) and destroys all units on the field (all ships are left with 1 HP)"
 ],
 [
-"{x}: tus barcos cuestan 1 menos",
-"{1}: your ships cost 1 less"
+"{x}: tus barcos cuestan 1 menos durante {n} turno(s)",
+"{1}: your ships cost 1 less for {2} turn(s)"
 ],
 [
-"{x} activa {x}: sus barcos cuestan 1 menos",
-"{1} activates {2}: its ships cost 1 less"
+"{x} activa {x}: sus barcos cuestan 1 menos durante 4 turnos",
+"{1} activates {2}: its ships cost 1 less for 4 turns"
+],
+[
+"{x} de {x} desaparece",
+"{1} of {2} disappears"
 ],
 [
 "{x} desata La Gran Ola: llegará en 5 turnos",

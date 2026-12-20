@@ -1870,12 +1870,16 @@ window.ROP_LANG.ca = [
 "guanya +1 ATC si controles un vaixell."
 ],
 [
-"inflige 2 de daño a un barco enemigo o, si no hay barcos, a una unidad enemiga.",
-"inflingeix 2 de dany a un vaixell enemic o, si no hi ha vaixells, a una unitat enemiga."
+"puede atacar al entrar. Inflige doble daño a los barcos.",
+"pot atacar en entrar. Infligeix doble de dany als vaixells."
 ],
 [
-"tus barcos cuestan 1 menos mientras esté activo.",
-"els teus vaixells costen 1 menys mentre estigui actiu."
+"{x} ataca a {x}: ¡doble daño a un barco!",
+"{1} ataca {2}: doble de dany a un vaixell!"
+],
+[
+"tus barcos cuestan 1 menos durante 4 turnos.",
+"els teus vaixells costen 1 menys durant 4 torns."
 ],
 [
 "Mira las 3 primeras cartas de tu mazo, elige una y coloca las otras dos al fondo.",
@@ -1978,12 +1982,16 @@ window.ROP_LANG.ca = [
 "La Gran Onada arriba en {1} torn(s) i destrueix totes les unitats del camp (tots els vaixells es queden amb 1 VIDA)"
 ],
 [
-"{x}: tus barcos cuestan 1 menos",
-"{1}: els teus vaixells costen 1 menys"
+"{x}: tus barcos cuestan 1 menos durante {n} turno(s)",
+"{1}: els teus vaixells costen 1 menys durant {2} torn(s)"
 ],
 [
-"{x} activa {x}: sus barcos cuestan 1 menos",
-"{1} activa {2}: els seus vaixells costen 1 menys"
+"{x} activa {x}: sus barcos cuestan 1 menos durante 4 turnos",
+"{1} activa {2}: els seus vaixells costen 1 menys durant 4 torns"
+],
+[
+"{x} de {x} desaparece",
+"{1} de {2} desapareix"
 ],
 [
 "{x} desata La Gran Ola: llegará en 5 turnos",
