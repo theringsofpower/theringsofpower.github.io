@@ -7,7 +7,33 @@ function d(){try{var q=new URLSearchParams(location.search).get('lang');if(L[q])
 window.ROP_LOGO=B+L[d()];})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Forja De Los Anillos | FAN TCG</title>
+<title>TCG The Forge of the Rings | Free Fan Game</title>
+<meta name="description" content="Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.">
+<meta name="keywords" content="trading card game, TCG, free card game, fan game, The Rings of Power, Lord of the Rings, Tolkien, Middle-earth, browser game, deck builder, La Forja de los Anillos">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="The Forge of the Rings">
+<meta name="theme-color" content="#100f0d">
+<link rel="canonical" href="https://theringsofpower.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Forge of the Rings">
+<meta property="og:title" content="TCG The Forge of the Rings | Free Fan Game">
+<meta property="og:description" content="Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.">
+<meta property="og:url" content="https://theringsofpower.github.io/">
+<meta property="og:image" content="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png">
+<meta property="og:image:secure_url" content="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="TCG The Forge of the Rings: free fan card game">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TCG The Forge of the Rings | Free Fan Game">
+<meta name="twitter:description" content="Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png">
+<meta name="twitter:image:alt" content="TCG The Forge of the Rings: free fan card game">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"TCG The Forge of the Rings","alternateName":["La Forja de los Anillos","The Forge of the Rings"],"url":"https://theringsofpower.github.io/","image":"https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png","description":"Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.","genre":["Trading card game","Fantasy","Strategy"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["es","ca","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <style>
 :root{--bg:#100f0d;--bg2:#29251f;--gold:#a98550;--ink:#ead9b5;--dim:#c8b99c}
 *{box-sizing:border-box}
@@ -3072,6 +3098,17 @@ function render(dir){
   const cardSlot = c => owned.has(c.id)
     ? `<button class="thumb${SAVE.inv[c.id] ? ' hasq' : ''}${(SAVE.inv[c.id] || (legacyBase() && ACTIVAS.has(c.id))) ? '' : ' inactive'}" data-id="${c.id}" aria-label="${esc(c.nombre)}">${cardHTML(c)}${SAVE.inv[c.id] ? `<span class="cqty">×${SAVE.inv[c.id]}</span>` : ''}</button>`
     : `<div class="slot"><b>${c.id}</b><span>${esc(c.nombre)}</span><small>${c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : 'FUERZAS OSCURAS'}</small></div>`;
+  /* Móvil apaisado: en vez del libro, una tira de cartas que se desliza de lado */
+  const phoneList = matchMedia('(max-height:520px)').matches;
+  $('coll').classList.toggle('phone-list', phoneList);
+  if (phoneList){
+    let st = $('strip');
+    if (!st){ st = document.createElement('div'); st.id = 'strip'; $('book').after(st);
+      st.onclick = e => { const t = e.target.closest('.thumb'); if (!t) return; list = filtered().sort(SORTS[sortKey]).filter(c => owned.has(c.id)); open(list.findIndex(c => c.id === +t.dataset.id)); }; }
+    const html = view.map(cardSlot).join('');
+    if (st.dataset.h !== String(html.length) + sortKey + factionSel){ st.innerHTML = html; st.dataset.h = String(html.length) + sortKey + factionSel; st.scrollLeft = 0; }
+    return;
+  }
   const leaf = (side, n) => {                       // una página del libro: sus 6 cartas, adornos de esquina y número
     const cs = view.slice(pg * PER_PAGE + (side === 'r' ? PER_LEAF : 0), pg * PER_PAGE + (side === 'r' ? 2 * PER_LEAF : PER_LEAF));
     return `<div class="leaf ${side}"><i class="cr tl"></i><i class="cr tr"></i><i class="cr bl"></i><i class="cr br"></i><div class="lg">${cs.map(cardSlot).join('')}</div><div class="pn">${n}</div></div>`;
@@ -3096,6 +3133,7 @@ function turnPage(dir, nL, nR){
   void t.offsetWidth; t.classList.add('go');
   setTimeout(() => { page.innerHTML = nL + nR; t.remove(); bookTurning = false; }, 980);
 }
+addEventListener('resize', () => { if ($('coll').classList.contains('show')) { const st = $('strip'); if (st) st.dataset.h = ''; queueRender(); } });
 let collectionLongPress = false;
 $('page').addEventListener('pointerdown', ev => {
   const thumb = ev.target.closest('.thumb');
@@ -5252,7 +5290,7 @@ body:has(#game.show){overflow:hidden!important}
   ui = function(){ const r = _ui.apply(this, arguments); if (peekI !== null && (!G || peekI >= G.p.hand.length || G.turn !== 'p')) peekI = null; apply(); return r; };
   const game = document.getElementById('game');
   game.addEventListener('click', ev => {
-    if (!touch.matches || typeof lpDone !== 'undefined' && lpDone) return;
+    if (!touch.matches || window.__handGo || typeof lpDone !== 'undefined' && lpDone) return;
     const b = ev.target.closest('#gH [data-z="h"]');
     if (!b){ if (peekI !== null){ peekI = null; apply(); } return; }
     if (!G || G.over || G.mull || G.turn !== 'p' || G.busy || G.pendG || G.pendP || G.pendM) return;
@@ -5313,3 +5351,83 @@ body:has(#game.show){overflow:hidden!important}
   #opBtns{gap:8px}#opBtns button{padding:7px 14px;font-size:14px}
 }
 </style>
+<style id="movil3">
+/* ===== MÓVIL APAISADO (poca altura) ===== */
+#handBtn,#handDrawer{display:none}
+@media (max-height:520px){
+  /* --- Colección: tira de cartas que se desliza, sin libro --- */
+  #coll.phone-list .book{display:none!important}
+  #coll.phone-list #strip{display:flex;flex:1 1 0;min-height:0;gap:14px;align-items:center;overflow-x:auto;overflow-y:hidden;padding:6px 18px 10px;margin:0 -4px;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  #coll.phone-list #strip>.thumb,#coll.phone-list #strip>.slot{flex:0 0 auto;height:min(100%,300px);aspect-ratio:808/1116;scroll-snap-align:center;box-sizing:border-box}
+  #coll.phone-list #strip>.thumb{position:relative;display:block}
+  #coll.phone-list #strip>.thumb img{width:100%;height:100%;object-fit:contain}
+  #coll.phone-list .album{display:flex;flex-direction:column;min-height:0}
+  #coll.phone-list #strip>.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:1px dashed #6a5636;border-radius:10px;background:rgba(0,0,0,.25);color:#a89572;padding:8px}
+
+  /* --- Partida: campo más pequeño, sin la mano en abanico, pasar turno fuera del tablero --- */
+  #game.show #gameLayer{--layer-w:min(calc(100vw - 100px),148vh,148dvh)!important;left:calc(50% - 40px)!important}
+  #game.show .game-layer #gH,#game.show .game-layer>.hand{display:none!important}
+  #game>.grow{position:fixed!important;right:max(8px,env(safe-area-inset-right))!important;top:50%!important;left:auto!important;bottom:auto!important;transform:translateY(-50%)!important;
+    width:auto!important;height:auto!important;margin:0!important;padding:0!important;z-index:60!important;display:block!important;pointer-events:auto!important;background:none!important}
+  #game.show>.grow #gEnd{width:96px!important;min-width:96px!important;max-width:96px!important;height:68px!important;min-height:68px!important;max-height:68px!important;padding:6px!important;margin:0!important;font-size:12px!important;line-height:1.15!important}
+
+  /* --- Botón MANO y cajón con las cartas grandes --- */
+  #game.show #handBtn{display:flex;position:fixed;left:max(8px,env(safe-area-inset-left));bottom:10px;z-index:60;align-items:center;gap:8px;min-width:84px;height:56px;padding:0 14px;
+    border:2px solid #e5c783;border-radius:16px;background:linear-gradient(#6b5034,#342519);color:#fff0ce;font:bold 15px Georgia,serif;letter-spacing:.04em;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+  #game.show #handBtn b{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:13px;background:#e5c783;color:#2a1b0c;font-size:14px}
+  #game.show #handBtn.hot{animation:handHot 1.4s ease-in-out infinite}
+  @keyframes handHot{0%,100%{box-shadow:0 4px 12px rgba(0,0,0,.6)}50%{box-shadow:0 0 0 3px rgba(255,215,120,.45),0 0 22px rgba(255,190,70,.7)}}
+  #game.show #handBtn:hover{background:linear-gradient(#6b5034,#342519)}
+  #game.show #handDrawer.open{display:flex}
+  #handDrawer{position:fixed;inset:0;z-index:120;flex-direction:row;align-items:stretch;background:rgba(8,6,4,.88);backdrop-filter:blur(3px);padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));box-sizing:border-box;gap:10px}
+  #hdList{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:16px;overflow-x:auto;overflow-y:hidden;padding:14px 18px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  #hdList>button{all:unset;flex:0 0 auto;height:min(100%,300px);aspect-ratio:808/1116;box-sizing:border-box;scroll-snap-align:center;transition:transform .15s,filter .15s;border-radius:10px;cursor:pointer}
+  #hdList>button img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+  #hdList>button.dim{filter:grayscale(.7) brightness(.6)}
+  #hdList>button.sel{transform:translateY(-8px) scale(1.06);filter:drop-shadow(0 0 14px rgba(255,205,100,.95));z-index:2}
+  #hdList>small{color:#c8b99c;font:16px Georgia,serif;align-self:center}
+  #hdSide{flex:0 0 132px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:10px;padding:6px 0}
+  #hdSide>button{all:unset;box-sizing:border-box;text-align:center;cursor:pointer;border-radius:14px;font:bold 17px Georgia,serif;letter-spacing:.04em}
+  #hdSide>#hdClose{padding:11px 8px;border:1px solid #8a6f40;color:#e8d6ac;background:rgba(0,0,0,.35)}
+  #hdSide>#hdPlay{padding:22px 8px;border:2px solid #e5c783;color:#fff0ce;background:linear-gradient(#b28b50,#5d4124);box-shadow:0 4px 14px rgba(0,0,0,.6)}
+  #hdSide>#hdPlay:disabled{opacity:.4;filter:grayscale(.6)}
+  #hdHint{color:#bda779;font:13px Georgia,serif;text-align:center;line-height:1.3}
+}
+</style>
+<script id="movil3-js">
+(function(){
+  const phone = () => matchMedia('(max-height:520px)').matches;
+  const game = document.getElementById('game'), grow = game.querySelector('.grow'), gst = game.querySelector('.gstat');
+  /* Pasar turno: en móvil vive fuera del tablero (a la derecha de la pantalla) */
+  const place = () => { if (phone()){ if (grow.parentElement !== game) game.appendChild(grow); } else if (grow.parentElement === game) gst.after(grow); drawerOff(); };
+  /* Botón MANO + cajón */
+  const btn = document.createElement('button'); btn.id = 'handBtn'; btn.type = 'button'; btn.innerHTML = 'Mano <b id="handN">0</b>';
+  const dr = document.createElement('div'); dr.id = 'handDrawer';
+  dr.innerHTML = '<div id="hdList"></div><div id="hdSide"><button id="hdClose" type="button">✕ Cerrar</button><div id="hdHint">Desliza y toca una carta</div><button id="hdPlay" type="button" disabled>Jugar</button></div>';
+  game.append(btn, dr);
+  const list = dr.querySelector('#hdList'), play = dr.querySelector('#hdPlay');
+  let sel = null;
+  const drawerOff = () => { if (!phone()) dr.classList.remove('open'); };
+  const fill = () => {
+    const src = document.getElementById('gH');
+    list.innerHTML = src.innerHTML.replace(/ gu(?=[ "])/g, '').replace(/\bpend\b/g, '');
+    if (sel !== null && !list.querySelector('[data-i="' + sel + '"]')) sel = null;
+    list.querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.i === sel));
+    play.disabled = sel === null;
+    document.getElementById('handN').textContent = (typeof G !== 'undefined' && G && G.p) ? G.p.hand.length : 0;
+  };
+  const open = () => { sel = null; fill(); dr.classList.add('open'); };
+  const close = () => { dr.classList.remove('open'); sel = null; };
+  btn.onclick = open; dr.querySelector('#hdClose').onclick = close;
+  list.onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; sel = +b.dataset.i; list.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); play.disabled = false; b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); };
+  play.onclick = () => {
+    if (sel === null) return;
+    const real = document.querySelector('#gH [data-z="h"][data-i="' + sel + '"]'); close();
+    if (real){ window.__handGo = true; real.click(); window.__handGo = false; }
+  };
+  const _ui2 = ui;
+  ui = function(){ const r = _ui2.apply(this, arguments); if (phone()){ const any = typeof G !== 'undefined' && G && G.p && G.turn === 'p' && document.querySelector('#gH .gu:not(.dim)'); btn.classList.toggle('hot', !!any); document.getElementById('handN').textContent = (typeof G !== 'undefined' && G && G.p) ? G.p.hand.length : 0; if (dr.classList.contains('open')) fill(); } return r; };
+  addEventListener('resize', place); addEventListener('orientationchange', place); place();
+})();
+</script>
