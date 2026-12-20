@@ -1382,7 +1382,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 <script src="js/sound.js?v=20261220h" defer></script><!-- [SOUND-HOOK 1] -->
 <script src="js/codes.js?v=20261220c" defer></script><!-- [CODES-HOOK 1] -->
 <script src="js/orientation.js?v=20261220c" defer></script><!-- [ORIENT-HOOK 1] -->
-<script src="js/i18n.js?v=20261220k" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
+<script src="js/i18n.js?v=20261220m" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
 <style>
 /* ===== Botones de la forja: tamaño y posición ligados a la forja (no a la ventana), con halo suave ===== */
 #menu #forgeNav{inset:auto;width:var(--W);height:var(--H);left:calc(50vw - var(--W) * .5025);top:calc(var(--vh) / 2 - var(--H) * .5031)}
@@ -1411,7 +1411,17 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 .placecard{position:relative;display:block;width:clamp(64px,6.2vw,96px);filter:drop-shadow(0 4px 10px rgba(0,0,0,.7)) drop-shadow(0 0 8px rgba(111,163,194,.7))}
 .placecard .card{pointer-events:none}
 .placecard b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:rgba(10,18,26,.92);border:1px solid #6fa3c2;color:#d7ecf8;border-radius:10px;padding:1px 8px;font:12px Georgia,serif;white-space:nowrap}
-/* ===== Númenor =====
+#factionFilter{padding:7px 14px;font:14px Georgia,serif;border:1px solid var(--gold);border-radius:24px;background:#241b14;color:#f1dfba}
+.wing-screen #factionFilter{background:rgba(25,19,13,.95)!important;border-color:#a98550}
+#deckPick.wing-screen{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important}
+#deckPick.wing-screen>.bar{width:min(100%,1180px)}
+.dpgrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:clamp(12px,2.2vw,28px);width:min(100%,1180px);margin:24px auto 0}
+.dpbox{flex:0 1 clamp(130px,17vw,200px);min-width:0;padding:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:10px;color:#f1dfba;font:18px Georgia,serif;cursor:pointer;transition:transform .22s,filter .22s}
+.dpbox img{width:100%;aspect-ratio:808/1116;object-fit:contain;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.65))}
+.dpbox span{text-shadow:0 2px 8px #000}
+.dpbox:hover,.dpbox:focus-visible{transform:translateY(-6px) scale(1.04);outline:none}
+.dpbox:hover img,.dpbox:focus-visible img{filter:drop-shadow(0 8px 16px rgba(0,0,0,.65)) drop-shadow(0 0 16px rgba(255,214,130,.7))}
+/* ===== Númenor ===== */
 .card.especial .stat.cost{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .numenor .front{background:linear-gradient(160deg,#2c5f80,#0f1e2c)}
 .deck.numenor{border-color:rgba(111,163,194,.75)}
@@ -1517,10 +1527,9 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
   </div>
   <div class="sorts" id="sorts" role="group" aria-label="Ordenar cartas">
     <span>Ordenar por:</span>
-    <button data-sort="num">Nº</button>
     <button data-sort="rareza">Rareza</button>
     <button data-sort="valor">Valor</button>
-    <button data-sort="faccion">Facciones</button>
+    <select id="factionFilter" aria-label="Filtrar por facción"><option value="">Facciones: todas</option><option value="Elfos">Elfos</option><option value="Fuerzas Oscuras">Fuerzas Oscuras</option><option value="Enanos">Enanos</option><option value="Númenor">Númenor</option></select>
     <button data-sort="atkAlto">Ataque alto</button>
     <button data-sort="atkBajo">Ataque bajo</button>
   </div>
@@ -1543,11 +1552,23 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
   <div class="poolbox"><div class="pooltit">Cartas que pueden salir · toca una para verla</div><div class="pool" id="pool"></div></div>
 </section>
 
+<section id="deckPick" class="screen">
+  <div class="bar"><button id="dpBack">Volver a mis mazos</button><h2>Elige la facción de tu mazo</h2></div>
+  <div class="dpgrid" id="dpGrid">
+    <button type="button" class="dpbox" data-faction="Elfos" aria-label="Elfos"><img draggable="false" src="https://github.com/theringsofpower/theringsofpower.github.io/blob/main/creamazo/mazo_elfos.png?raw=true" alt=""><span>Elfos</span></button>
+    <button type="button" class="dpbox" data-faction="Fuerzas Oscuras" aria-label="Fuerzas Oscuras"><img draggable="false" src="https://github.com/theringsofpower/theringsofpower.github.io/blob/main/creamazo/mazo_fuerzas_oscuras.png?raw=true" alt=""><span>Fuerzas Oscuras</span></button>
+    <button type="button" class="dpbox" data-faction="Enanos" aria-label="Enanos"><img draggable="false" src="https://github.com/theringsofpower/theringsofpower.github.io/blob/main/creamazo/mazo_enanos.png?raw=true" alt=""><span>Enanos</span></button>
+    <button type="button" class="dpbox" data-faction="Númenor" aria-label="Númenor"><img draggable="false" src="https://github.com/theringsofpower/theringsofpower.github.io/blob/main/creamazo/mazo_numenor.png?raw=true" alt=""><span>Númenor</span></button>
+    <button type="button" class="dpbox" data-faction="Mixto" aria-label="Mixto"><img draggable="false" src="https://github.com/theringsofpower/theringsofpower.github.io/blob/main/creamazo/mazo_mixto.png?raw=true" alt=""><span>Mixto</span></button>
+  </div>
+</section>
+
 <section id="builder" class="screen">
   <div class="bar"><button id="bdBack">Volver a mis mazos</button><h2 id="bdTitle">Crear mazo</h2></div>
   <div class="bdtop">
     <input id="bdName" type="text" maxlength="24" placeholder="Nombre del mazo" autocomplete="off" aria-label="Nombre del mazo">
-    <select id="bdFaction" aria-label="Facción del mazo" style="padding:11px 16px;border:1px solid var(--gold);border-radius:24px;background:#241b14;color:#f1dfba;font:16px Georgia,serif"><option value="Elfos">Elfos</option><option value="Fuerzas Oscuras">Fuerzas Oscuras</option><option value="Enanos">Enanos</option><option value="Númenor">Númenor</option><option value="Mixto">Mixto · todas las facciones</option></select>
+    <span class="bdcount">Facción:</span><span class="bdcount" id="bdFacTag" style="color:#f1dfba"></span>
+    <select id="bdFaction" hidden aria-label="Facción del mazo" style="padding:11px 16px;border:1px solid var(--gold);border-radius:24px;background:#241b14;color:#f1dfba;font:16px Georgia,serif"><option value="Elfos">Elfos</option><option value="Fuerzas Oscuras">Fuerzas Oscuras</option><option value="Enanos">Enanos</option><option value="Númenor">Númenor</option><option value="Mixto">Mixto · todas las facciones</option></select>
     <span class="bdcount" id="bdCount"></span>
     <span class="bdcount" id="bdBoxCount" title="Total de cartas que tienes en tu colección"></span>
     <button id="bdSave">Guardar mazo</button>
@@ -1939,13 +1960,13 @@ function cardHTML(c){
 
 /* ---------- Pantallas ---------- */
 const $ = id => document.getElementById(id);
-const WING_SIDE = {chars:'left',decks:'left',builder:'left',coll:'right',shop:'right'};
+const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',coll:'right',shop:'right'};
 let forgeReturnRunning = false;
 function returnToForge(){
   if(forgeReturnRunning) return;
   const active = [...document.querySelectorAll('.screen')].find(el => el.classList.contains('show') && WING_SIDE[el.id]);
   if(!active){ show('menu'); return; }
-  forgeReturnRunning = true;
+  forgeReturnRunning = true; snd('slide');   // sonido de la losa deslizándose (ida y vuelta)
   const side = WING_SIDE[active.id];
   active.classList.remove('wing-enter-left','wing-enter-right');
   active.classList.add(side === 'left' ? 'wing-leave-left' : 'wing-leave-right');
@@ -1962,12 +1983,14 @@ function returnToForge(){
       forgeReturnRunning = false;
     }));
   };
-  setTimeout(finish, reduced ? 0 : 420);
+  setTimeout(finish, reduced ? 0 : 600);
 }
 const show = id => {
+  const wasWing = document.body.classList.contains('wing-mode');
   if(id === 'menu'){ const fv = document.getElementById('forgeViewport'); if(fv) fv.classList.add('ready'); }
   if(id === 'menu' && typeof resetForgeMenu === 'function') resetForgeMenu();
   const side = WING_SIDE[id] || '';
+  if (side && !wasWing) snd('slide');
   document.body.classList.toggle('wing-mode', !!side);
   document.body.classList.toggle('wing-left', side === 'left');
   document.body.classList.toggle('wing-right', side === 'right');
@@ -2075,7 +2098,7 @@ $('decklist').onclick = e => {
   const a = e.target.closest('[data-act]');
   if (a){
     const id = a.dataset.deck, k = a.dataset.act;
-    if (k === 'new') return openBuilder(null);
+    if (k === 'new') return openDeckPick();
     if (k === 'edit') return openBuilder(id);
     if (k === 'use'){ SAVE.sel = id; saveGame(); updateBal(); return renderDecks(); }
     if (k === 'del'){
@@ -2089,7 +2112,7 @@ $('decklist').onclick = e => {
   list = m.cartas.map(([id]) => byId(id));
   open(list.findIndex(c => c.id === +b.dataset.id));
 };
-$('decklist').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.newdeck')){ e.preventDefault(); openBuilder(null); } };
+$('decklist').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.newdeck')){ e.preventDefault(); openDeckPick(); } };
 
 /* Constructor de mazos */
 let bd = null;
@@ -2097,16 +2120,21 @@ const bdTotal = () => Object.values(bd.q).reduce((n, x) => n + x, 0);
 const bdBoxTotal = () => CARDS
   .filter(c => bd.faccion === 'Mixto' || c.bando === bd.faccion)
   .reduce((n, c) => n + copiesOf(c.id), 0);
-function openBuilder(id){
+function openDeckPick(){
+  if (SAVE.decks.length >= MAX_USER_DECKS){ alert(`Ya has creado ${MAX_USER_DECKS} mazos. Borra uno para crear otro.`); return; }
+  show('deckPick'); window.scrollTo(0, 0);
+}
+function openBuilder(id, fac){
   if (!id && SAVE.decks.length >= MAX_USER_DECKS){
     alert(`Ya has creado ${MAX_USER_DECKS} mazos. Borra uno para crear otro.`);
     return;
   }
   const d = id ? SAVE.decks.find(x => x.id === id) : null;
-  bd = {id: d ? d.id : null, q: {}, faccion: d ? (d.faccion || E) : E};
+  bd = {id: d ? d.id : null, q: {}, faccion: d ? (d.faccion || E) : (fac || E)};
   if (d) d.cartas.forEach(([cid, n]) => { bd.q[cid] = n; });
   $('bdName').value = d ? d.nombre : '';
   $('bdFaction').value = bd.faccion;
+  $('bdFacTag').textContent = bd.faccion;
   $('bdTitle').textContent = d ? 'Editar mazo' : 'Crear mazo';
   renderBuilderPool();
   updateBd(); show('builder'); window.scrollTo(0, 0);
@@ -2154,6 +2182,8 @@ $('bdSave').onclick = () => {
   if (d){ d.nombre = nombre; d.cartas = cartas; d.faccion = bd.faccion; } else SAVE.decks.push({id: (window.GameBridge && GameBridge.newDeckId()) || 'u' + Date.now(), nombre, cartas, faccion:bd.faccion});   /* [SUPABASE-HOOK 4] uuid cuando hay cuenta */
   saveGame(); bd = null; updateBal(); show('decks'); renderDecks();
 };
+$('dpBack').onclick = () => { show('decks'); renderDecks(); };
+$('dpGrid').onclick = e => { const b = e.target.closest('.dpbox'); if (b) openBuilder(null, b.dataset.faction); };
 $('bdBack').onclick = () => { bd = null; show('decks'); renderDecks(); };
 
 /* ---------- Partida rápida: Elfos (tú) vs Fuerzas Oscuras (IA) ----------
@@ -2914,7 +2944,9 @@ updateBal();
 
 /* ---------- Álbum ---------- */
 const PER_PAGE = 9;
-const PAGES = Math.ceil(CARDS.length / PER_PAGE);
+let factionSel = '';   // filtro de facción del álbum ('' = todas)
+const filtered = () => CARDS.filter(c => !factionSel || c.bando === factionSel);
+const pagesN = () => Math.max(1, Math.ceil(filtered().length / PER_PAGE));
 const owned = new Set();      // ids con retrato ya colocado
 let pg = 0, list = [], cur = 0, sortKey = 'num';
 
@@ -2964,20 +2996,21 @@ Promise.all([...RAREZAS.map(r => loadImg(IMG.marco(r))), loadImg(IMG.marcoCarta(
 });
 
 function render(){
-  const view = [...CARDS].sort(SORTS[sortKey]);
+  const view = filtered().sort(SORTS[sortKey]);
+  if (pg > pagesN() - 1) pg = pagesN() - 1;
   list = view.filter(c => owned.has(c.id));
   document.querySelectorAll('#sorts button').forEach(b => {
     b.classList.toggle('on', b.dataset.sort === sortKey);
     b.setAttribute('aria-pressed', b.dataset.sort === sortKey);
   });
-  $('count').textContent = `${owned.size} / ${CARDS.length} cartas`;
+  $('count').textContent = `${view.filter(c => owned.has(c.id)).length} / ${view.length} cartas`;
   const slice = view.slice(pg * PER_PAGE, (pg + 1) * PER_PAGE);
   $('page').innerHTML = slice.map(c => owned.has(c.id)
     ? `<button class="thumb${SAVE.inv[c.id] ? ' hasq' : ''}${(SAVE.inv[c.id] || (legacyBase() && ACTIVAS.has(c.id))) ? '' : ' inactive'}" data-id="${c.id}" aria-label="${esc(c.nombre)}">${cardHTML(c)}${SAVE.inv[c.id] ? `<span class="cqty">×${SAVE.inv[c.id]}</span>` : ''}</button>`
     : `<div class="slot"><b>${c.id}</b><span>${esc(c.nombre)}</span><small>${c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : 'FUERZAS OSCURAS'}</small></div>`).join('');
-  $('pInfo').textContent = `Página ${pg + 1} de ${PAGES}`;
+  $('pInfo').textContent = `Página ${pg + 1} de ${pagesN()}`;
   $('pPrev').disabled = pg === 0;
-  $('pNext').disabled = pg === PAGES - 1;
+  $('pNext').disabled = pg >= pagesN() - 1;
 }
 let collectionLongPress = false;
 $('page').addEventListener('pointerdown', ev => {
@@ -2998,7 +3031,7 @@ $('page').addEventListener('pointerdown', ev => {
   const timer = setTimeout(() => {
     collectionLongPress = true;
     cleanup();
-    list = [...CARDS].sort(SORTS[sortKey]).filter(c => owned.has(c.id));
+    list = filtered().sort(SORTS[sortKey]).filter(c => owned.has(c.id));
     const index = list.findIndex(c => c.id === +thumb.dataset.id);
     if (index >= 0) open(index);
   }, 420);
@@ -3010,14 +3043,15 @@ $('page').onclick = e => {
   const t = e.target.closest('.thumb');
   if (!t) return;
   if (collectionLongPress) { collectionLongPress = false; e.preventDefault(); return; }
-  list = [...CARDS].sort(SORTS[sortKey]).filter(c => owned.has(c.id));
+  list = filtered().sort(SORTS[sortKey]).filter(c => owned.has(c.id));
   open(list.findIndex(c => c.id === +t.dataset.id));
 };
 $('sorts').onclick = e => {
   const b = e.target.closest('button[data-sort]');
   if (!b) return;
-  sortKey = b.dataset.sort; pg = 0; render();
+  sortKey = (sortKey === b.dataset.sort) ? 'num' : b.dataset.sort; pg = 0; render();   // pulsar otra vez el orden activo vuelve al orden por número
 };
+$('factionFilter').onchange = e => { factionSel = e.target.value; pg = 0; render(); };
 $('pPrev').onclick = () => { pg--; render(); };
 $('pNext').onclick = () => { pg++; render(); };
 
@@ -3114,66 +3148,95 @@ document.addEventListener('keydown', e => {
 </script>
 <style>
 
-/* Transiciones laterales simples: desplazamiento horizontal y regreso, sin cámara,
-   zoom, desenfoque, parallax ni rebotes. */
-body.wing-left::before,
-body.wing-right::before,
+/* Transiciones laterales: la sección se desliza como una losa de piedra sobre el suelo de la forja
+   (arranca con esfuerzo, se atasca y vuelve a avanzar, con un leve temblor). Dura lo mismo que el sonido (1,1 s). */
 body.wing-return::before {
   animation: none !important;
   transform: none !important;
   opacity: 1 !important;
   filter: none !important;
 }
+body.wing-left::before,
+body.wing-right::before {
+  animation: stoneBackdrop 1.1s ease-in-out both !important;
+  transform: none !important;
+  filter: none !important;
+}
+@keyframes stoneBackdrop { from { opacity: .25; } to { opacity: 1; } }
+body.wing-mode, body.wing-return { overflow-x: hidden; }
 .screen.wing-enter-left,
 .screen.wing-enter-right {
-  animation-duration: .48s !important;
-  animation-timing-function: ease-in-out !important;
-  animation-fill-mode: both !important;
-  will-change: transform;
+  animation-duration: 1.1s, 1.1s !important;
+  animation-timing-function: linear, linear !important;
+  animation-fill-mode: both, both !important;
+  will-change: transform, translate;
 }
-.screen.wing-enter-left {
-  animation-name: simpleSlideInLeft !important;
+.screen.wing-enter-left  { animation-name: stoneInLeft, stoneRumble !important; }
+.screen.wing-enter-right { animation-name: stoneInRight, stoneRumble !important; }
+@keyframes stoneInLeft {
+  0%   { transform: translateX(-24vw); opacity: .1; }
+  10%  { transform: translateX(-23.4vw); opacity: .3; }
+  28%  { transform: translateX(-15vw); opacity: .7; }
+  36%  { transform: translateX(-13.8vw); }
+  60%  { transform: translateX(-4.5vw); opacity: 1; }
+  68%  { transform: translateX(-3.8vw); }
+  88%  { transform: translateX(-.6vw); }
+  100% { transform: translateX(0); opacity: 1; }
 }
-.screen.wing-enter-right {
-  animation-name: simpleSlideInRight !important;
+@keyframes stoneInRight {
+  0%   { transform: translateX(24vw); opacity: .1; }
+  10%  { transform: translateX(23.4vw); opacity: .3; }
+  28%  { transform: translateX(15vw); opacity: .7; }
+  36%  { transform: translateX(13.8vw); }
+  60%  { transform: translateX(4.5vw); opacity: 1; }
+  68%  { transform: translateX(3.8vw); }
+  88%  { transform: translateX(.6vw); }
+  100% { transform: translateX(0); opacity: 1; }
 }
-@keyframes simpleSlideInLeft {
-  from { transform: translateX(-36px); }
-  to   { transform: translateX(0); }
-}
-@keyframes simpleSlideInRight {
-  from { transform: translateX(36px); }
-  to   { transform: translateX(0); }
-}
-.screen.wing-leave-left {
-  animation: simpleSlideOutLeft .42s ease-in-out both !important;
-  pointer-events: none !important;
-}
+@keyframes stoneRumble { 0.0%{translate:0 0px}6.6%{translate:0 0.9px}13.1%{translate:0 -0.7px}19.7%{translate:0 0.6px}26.3%{translate:0 -0.9px}32.9%{translate:0 0.5px}39.4%{translate:0 -0.4px}46.0%{translate:0 0.8px}52.6%{translate:0 -0.6px}59.1%{translate:0 0.4px}65.7%{translate:0 -0.5px}72.3%{translate:0 0.3px}78.9%{translate:0 -0.3px}85.4%{translate:0 0.2px}92.0%{translate:0 -0.1px}100%{translate:0 0} }
+.screen.wing-leave-left,
 .screen.wing-leave-right {
-  animation: simpleSlideOutRight .42s ease-in-out both !important;
+  animation-duration: .6s, .6s !important;
+  animation-timing-function: linear, linear !important;
+  animation-fill-mode: both, both !important;
   pointer-events: none !important;
+  will-change: transform, translate;
 }
-@keyframes simpleSlideOutLeft {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-36px); }
+.screen.wing-leave-left  { animation-name: stoneOutLeft, stoneRumble !important; }
+.screen.wing-leave-right { animation-name: stoneOutRight, stoneRumble !important; }
+@keyframes stoneOutLeft {
+  0%   { transform: translateX(0); opacity: 1; }
+  18%  { transform: translateX(-1.6vw); }
+  30%  { transform: translateX(-2.2vw); }
+  62%  { transform: translateX(-13vw); opacity: .6; }
+  74%  { transform: translateX(-14.2vw); }
+  100% { transform: translateX(-24vw); opacity: 0; }
 }
-@keyframes simpleSlideOutRight {
-  from { transform: translateX(0); }
-  to   { transform: translateX(36px); }
+@keyframes stoneOutRight {
+  0%   { transform: translateX(0); opacity: 1; }
+  18%  { transform: translateX(1.6vw); }
+  30%  { transform: translateX(2.2vw); }
+  62%  { transform: translateX(13vw); opacity: .6; }
+  74%  { transform: translateX(14.2vw); }
+  100% { transform: translateX(24vw); opacity: 0; }
 }
 #menu.forge-menu.returning-from-left #forgeViewport {
-  animation: simpleForgeRevealFromRight .42s ease-in-out both !important;
+  animation: stoneRevealFromRight .8s ease-in-out both !important;
 }
 #menu.forge-menu.returning-from-right #forgeViewport {
-  animation: simpleForgeRevealFromLeft .42s ease-in-out both !important;
+  animation: stoneRevealFromLeft .8s ease-in-out both !important;
 }
-@keyframes simpleForgeRevealFromRight {
-  from { transform: translateX(36px); }
-  to   { transform: translateX(0); }
+@keyframes stoneRevealFromRight {
+  0% { transform: translateX(5vw); opacity: .45; }
+  30% { transform: translateX(4.2vw); }
+  60% { transform: translateX(1.6vw); opacity: 1; }
+  100% { transform: translateX(0); }
 }
-@keyframes simpleForgeRevealFromLeft {
-  from { transform: translateX(-36px); }
-  to   { transform: translateX(0); }
+@keyframes stoneRevealFromLeft {
+  0% { transform: translateX(-5vw); opacity: .45; }
+  30% { transform: translateX(-4.2vw); }
+  60% { transform: translateX(-1.6vw); opacity: 1; }
+  100% { transform: translateX(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .screen.wing-enter-left,
