@@ -1397,6 +1397,12 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 #menu #logoShade{height:calc(var(--W) * .112)}
 </style>
 <style>
+
+.played-flash{position:fixed;left:50%;top:42%;width:clamp(150px,16vw,225px);transform:translate(-50%,-50%);z-index:95;pointer-events:none;animation:playedFlash 2.3s ease both;filter:drop-shadow(0 12px 30px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(255,220,140,.55))}
+.played-flash .card{pointer-events:none}
+@keyframes playedFlash{0%{opacity:0;transform:translate(-50%,-40%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}20%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(.96)}}
+#game .thumb.casting{filter:drop-shadow(0 0 14px rgba(255,200,90,.95));animation:castPulse 1s ease-in-out infinite}
+@keyframes castPulse{50%{filter:drop-shadow(0 0 24px rgba(255,230,140,1))}}
 /* ===== Númenor ===== */
 .card.especial .stat.cost{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .numenor .front{background:linear-gradient(160deg,#2c5f80,#0f1e2c)}
@@ -2246,6 +2252,7 @@ function startTurn(k){
     const hechas = s.olas.filter(o => o.n <= 0); s.olas = s.olas.filter(o => o.n > 0);
     hechas.forEach(() => {
       const f = G[foe(k)];
+      showPlayed(byId(53));
       lg(`¡La Gran Ola de ${s.n} arrasa el campo! Todos los barcos resisten con 1 VIDA`);
       // Destruye TODAS las unidades del campo; con la Sinergia, todos los barcos (aliados y enemigos) sobreviven con 1 de vida.
       [s, f].forEach(side => side.board.forEach(u => { u.dmg = SHIPS.has(u.c.id) ? maxhp(u, side) - 1 : maxhp(u, side); fx(u, '🌊', 'dmg'); }));
@@ -2366,8 +2373,8 @@ function play(k, i, tgt){
       if (mirdania) { u.atk += 2; u.vid += 2; fx(u, '+2/+2', 'buf'); lg('Sinergia de Celebrimbor: obtiene +2/+2 gracias a Mirdania'); }
     }
     if (c.id === 12) { s.board.filter(x => x !== u && x.c.bando === E).forEach(x => { x.atk++; x.vid++; fx(x, '+1/+1', 'buf'); }); lg('Galadriel inspira a los demás Elfos: +1/+1'); }
-    if (c.id === 14 || c.id === 16) { if (k === 'p') G.pendG = 1; else golpe(k, 1); }
-    if (c.id === 21) { if (k === 'p') G.pendG = 2; else golpe(k, 2); }
+    if (c.id === 14 || c.id === 16) { if (k === 'p'){ G.pendG = 1; G.pendSrc = u; } else golpe(k, 1); }
+    if (c.id === 21) { if (k === 'p'){ G.pendG = 2; G.pendSrc = u; } else golpe(k, 2); }
     if (c.id === 24) {
       let n = 0; while (n < 2 && s.board.length < MAXB) {
         s.board.push({c:ORCO, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); n++;
@@ -2383,12 +2390,20 @@ function play(k, i, tgt){
     if (SHIPS.has(c.id)) s.board.filter(x => x.c.id === 41).forEach(x => { x.tmp = (x.tmp || 0) + 1; fx(x, '+1 ATQ', 'buf'); lg('Pharazôn: +1 ATQ hasta el final del turno'); });
     if (c.id === 40) { let n = 0; s.board.forEach(x => { if (x.dmg > 0){ x.dmg = Math.max(0, x.dmg - 2); fx(x, '+2', 'buf'); n++; } }); lg(`Míriel cura 2 VIDA a tus unidades (${n} herida(s))`); }
     if (c.id === 43 && s.board.some(x => SHIPS.has(x.c.id))) { const antes = s.hand.length; drawC(s); lg(s.hand.length > antes ? 'Anárion: controlas un barco, robas 1 carta' : 'Anárion: no quedan cartas para robar'); }
-    if (c.id === 44) { if (k === 'p'){ if (G.e.board.length){ G.pendG = 2; G.pendMode = 'unit'; } else lg('Barcos de Combate: no hay unidades enemigas'); } else golpeU(k, 2, false); }
+    if (c.id === 44) { if (k === 'p'){ if (G.e.board.length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Barcos de Combate: no hay unidades enemigas'); } else golpeU(k, 2, false); }
     if (c.id === 45 && s.board.length < MAXB) { s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); lg('Galera Númenóreana invoca un Marinero 1/2'); }
-    if (c.id === 47) { const o = G[foe(k)]; if (k === 'p'){ if (o.board.length){ G.pendG = 2; G.pendMode = o.board.some(x => SHIPS.has(x.c.id)) ? 'ship' : 'unit'; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, true); }
+    if (c.id === 47) { const o = G[foe(k)]; if (k === 'p'){ if (o.board.length){ G.pendG = 2; G.pendMode = o.board.some(x => SHIPS.has(x.c.id)) ? 'ship' : 'unit'; G.pendSrc = u; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, true); }
     if (c.id === 38) { const ally = s.board.find(x => x !== u && x.c.bando === D); if (ally) { ally.atk++; ally.vid++; fx(ally,'+1/+1','buf'); } }
   }
+  if (c.tipo !== 'Unidad') showPlayed(c);
   check(); return true;
+}
+/* Las cartas que no son tropas (hechizos, mejoras, lugares…) se muestran unos segundos en el campo para que se vea qué se ha jugado. */
+function showPlayed(c){
+  document.querySelectorAll('.played-flash').forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'played-flash';
+  d.innerHTML = cardHTML(c); document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2300);
 }
 const pendOK = t => !G.pendMode || (t !== 'L' && (G.pendMode === 'unit' || SHIPS.has(t.c.id)));
 function palantirPick(k, top, idx){
@@ -2475,7 +2490,7 @@ function aiStep(){
 
 function unitBtn(u, s, z, i){
   const n = u.nw; u.nw = false;
-  return `<button class="thumb gu${z === 'pu' && u.rdy && G.turn === 'p' ? ' rdy' : ''}${z === 'pu' && !u.rdy && G.turn === 'p' && !G.over ? ' tired' : ''}${z === 'eu' && !G.over && ((G.pendG && pendOK(u)) || (!G.pendG && sel && G.turn === 'p' && canHit('p', sel, u))) ? ' gtgt' : ''}${sel === u ? ' sel' : ''}${has(u, 'GUARDIA') ? ' grd' : ''}${n ? ' ent' : ''}" data-z="${z}" data-i="${i}" data-uid="${u.id}">${cardHTML(view(u, s))}${z === 'pu' && !u.rdy && G.turn === 'p' && !G.over ? '<span class="zz">💤 Cansada</span>' : ''}${u.emb && u.rdy && !G.over ? `<img class="efx-emb" draggable="false" src="${IMG.embestida}" alt="" onerror="this.remove()">` : ''}${has(u, 'GUARDIA') ? `<img class="gfx" draggable="false" src="${IMG.efecto}" alt="" onerror="this.parentNode.classList.add('grd-fb');this.remove()">` : ''}</button>`;
+  return `<button class="thumb gu${z === 'pu' && u.rdy && G.turn === 'p' ? ' rdy' : ''}${z === 'pu' && !u.rdy && G.turn === 'p' && !G.over && G.pendSrc !== u ? ' tired' : ''}${G.pendSrc === u ? ' casting' : ''}${z === 'eu' && !G.over && ((G.pendG && pendOK(u)) || (!G.pendG && sel && G.turn === 'p' && canHit('p', sel, u))) ? ' gtgt' : ''}${sel === u ? ' sel' : ''}${has(u, 'GUARDIA') ? ' grd' : ''}${n ? ' ent' : ''}" data-z="${z}" data-i="${i}" data-uid="${u.id}">${cardHTML(view(u, s))}${z === 'pu' && !u.rdy && G.turn === 'p' && !G.over ? '<span class="zz">💤 Cansada</span>' : ''}${u.emb && u.rdy && !G.over ? `<img class="efx-emb" draggable="false" src="${IMG.embestida}" alt="" onerror="this.remove()">` : ''}${has(u, 'GUARDIA') ? `<img class="gfx" draggable="false" src="${IMG.efecto}" alt="" onerror="this.parentNode.classList.add('grd-fb');this.remove()">` : ''}</button>`;
 }
 const view = (u, s) => { const mh = maxhp(u, s), cur = hp(u, s);
   return {...u.c, atk:curAtk(u, s), vid:cur, _a: curAtk(u, s) > +u.c.atk ? 'buf' : '', _h: cur < mh ? 'hurt' : (mh > +u.c.vid ? 'buf' : '')}; };
@@ -2623,7 +2638,7 @@ $('game').onclick = ev => {
   if (!b || !G || G.over || G.mull || G.turn !== 'p' || G.busy || G.pendP || G.pendM) return;
   const z = b.dataset.z, i = +b.dataset.i; note = '';
   if (G.pendG){
-    if (z === 'eu' || z === 'eL'){ const t = z === 'eL' ? 'L' : G.e.board[i]; if (t && !pendOK(t)){ note = G.pendMode === 'ship' ? 'Debes elegir un barco enemigo' : 'Elige una unidad enemiga'; return ui(); } const d = G.pendG; G.pendG = 0; G.pendMode = null; if (t) golpeA('p', d, t); }
+    if (z === 'eu' || z === 'eL'){ const t = z === 'eL' ? 'L' : G.e.board[i]; if (t && !pendOK(t)){ note = G.pendMode === 'ship' ? 'Debes elegir un barco enemigo' : 'Elige una unidad enemiga'; return ui(); } const d = G.pendG; G.pendG = 0; G.pendMode = null; G.pendSrc = null; if (t) golpeA('p', d, t); }
     else note = 'Primero elige a quién infligir el daño del [Entrada]';
     return ui();
   }
