@@ -1453,6 +1453,8 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 /* Lugares activos y cuentas atrás (Puerto de Armenelos, La Gran Ola) */
 .sidechips{position:absolute;left:1%;top:0;display:flex;gap:6px;flex-wrap:wrap;z-index:70;pointer-events:none}
 #fE .sidechips{top:auto;bottom:0}
+.sidechips .chip,.sidechips .placecard{pointer-events:auto;cursor:pointer}
+.sidechips .chip:hover,.sidechips .placecard:hover{filter:brightness(1.25)}
 .sidechips .chip{background:rgba(10,18,26,.88);border:1px solid #6fa3c2;color:#d7ecf8;border-radius:12px;padding:2px 9px;font:12px Georgia,serif;white-space:nowrap}
 .sidechips .chip.ola{border-color:#58c4e0;color:#bff1ff}
 </style>
@@ -2125,6 +2127,14 @@ $('decklist').onclick = e => {
   list = m.cartas.map(([id]) => byId(id));
   open(list.findIndex(c => c.id === +b.dataset.id));
 };
+/* Pulsar «Gran Ola · n» o el Puerto de Armenelos en el campo: vista ampliada de la carta */
+function verCartaCampo(e){
+  const t = e.target.closest && e.target.closest('[data-prev]'); if (!t) return;
+  if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault(); e.stopPropagation();
+  list = [byId(+t.dataset.prev)]; open(0);
+}
+document.addEventListener('click', verCartaCampo, true); document.addEventListener('keydown', verCartaCampo, true);
 $('decklist').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.newdeck')){ e.preventDefault(); openDeckPick(); } };
 
 /* Constructor de mazos */
@@ -2544,7 +2554,6 @@ function endTurn(k){
 }
 function aiStep(){
   if (!G || G.over || G.turn !== 'e') return ui();
-  if (G.demo) return endTurn('e');   // demo de La Gran Ola: la IA solo pasa turno
   const s = G.e, o = G.p;
   const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0))).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));
   if (opts.length){
@@ -2665,7 +2674,7 @@ function ui(){
   enemyHand.innerHTML = e.hand.map(c => `<span class="enemy-back"><img draggable="false" src="${IMG.dorso(c.rareza)}" alt="Carta rival"></span>`).join('');
   const manaNow = p.mana, manaMax = p.max;
   $('manaHUD').innerHTML = ''; // El maná se muestra una sola vez en la gema de cada retrato.
-  const chips = s => `<div class="sidechips">${(s.lugares || []).map(x => `<span class="placecard" title="${esc(x.nombre)}: tus barcos cuestan 1 menos durante ${x.n} turno(s)">${cardHTML(x)}<b>⚓ ${x.n}</b></span>`).join('')}${(s.olas || []).map(o => `<span class="chip ola" title="La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)">🌊 Gran Ola · ${o.n}</span>`).join('')}</div>`;
+  const chips = s => `<div class="sidechips">${(s.lugares || []).map(x => `<span class="placecard" data-prev="${x.id}" role="button" tabindex="0" title="${esc(x.nombre)}: tus barcos cuestan 1 menos durante ${x.n} turno(s)">${cardHTML(x)}<b>⚓ ${x.n}</b></span>`).join('')}${(s.olas || []).map(o => `<span class="chip ola" data-prev="53" role="button" tabindex="0" title="La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)">🌊 Gran Ola · ${o.n}</span>`).join('')}</div>`;
   $('fE').innerHTML = `${chips(e)}<div class="rw">${row(e, 'eu')}${none(e)}</div>`;
   $('fP').innerHTML = `${chips(p)}<div class="rw">${row(p, 'pu')}${none(p)}</div>`;
   $('gH').innerHTML = p.hand.map((c, i) => `<button class="thumb gu${costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : ''}${pend === i ? ' pend' : ''}" data-z="h" data-i="${i}" style="--i:${i}">${cardHTML(costView(p, c))}</button>`).join('') || '<small>(mano vacía)</small>';
@@ -5029,56 +5038,3 @@ body:has(#game.show){overflow:hidden!important}
 #result h2{font-size:min(92px,11.5cqw)!important;letter-spacing:.04em!important;white-space:nowrap;max-width:100%}
 #result p{font-size:min(22px,4.2cqw)!important}
 </style>
-<script id="demo-ola">
-/* Demo de La Gran Ola: abre  …/index.html?demo=ola  → entra como invitado, con un campo ya montado, y botones para
-   lanzar la carta y pasar turnos y ver cómo sube el agua. No guarda nada (modo invitado) y la IA solo pasa turno. */
-(function(){
-  if (!/[?&]demo=ola\b/.test(location.search)) return;
-  const U = id => { const c = byId(id); return {c, atk:c.atk, vid:c.vid, dmg:0, rdy:true, mej:[], id:++uid}; };
-  let run = 0;
-  function setup(){
-    run++; selectedOpponent = 'pharazon'; show('game'); newGame('pharazon'); try { closeMull(); } catch (e) {}
-    G.demo = true;
-    G.p.hp = G.e.hp = 30; G.p.max = 10; G.p.mana = 10;
-    G.p.board = [U(42), U(44), U(46), U(40)];
-    G.e.board = [U(45), U(46), U(43), U(41)];
-    G.p.hand = [byId(53), byId(45), byId(44), byId(43), byId(41), byId(46)];
-    ui(); status();
-  }
-  function status(){
-    const el = document.getElementById('demoState'); if (!el || !G) return;
-    const ns = [...G.p.olas, ...G.e.olas].map(o => o.n);
-    el.dataset.t = G.over ? 'Fin de la partida' : ns.length ? '🌊 La Gran Ola llega en ' + Math.min(...ns) + ' turno(s)' : 'Sin ola en marcha';
-  }
-  function cast(){
-    if (!G || G.turn !== 'p' || G.busy || G.over) return;
-    let i = G.p.hand.findIndex(c => c.id === 53); if (i < 0){ G.p.hand.unshift(byId(53)); i = 0; }
-    G.p.mana = G.p.max; play('p', i, null); ui(); status();
-  }
-  function pass(){ const b = document.getElementById('gEnd'); if (G && G.turn === 'p' && !G.busy && b && !b.disabled) b.click(); setTimeout(status, 1800); }
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  async function all(){
-    setup(); const my = run; await sleep(1500); if (my !== run) return;
-    cast(); await sleep(2600);
-    while (my === run && G && !G.over && (G.p.olas.length + G.e.olas.length) > 0){
-      if (G.turn === 'p') pass(); await sleep(2600); status();
-    }
-  }
-  function panel(){
-    const d = document.createElement('div');
-    d.style.cssText = 'position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;gap:8px;align-items:center;padding:7px 12px;background:#1a130dee;border:1px solid #c9a24d;border-radius:10px;font:14px Georgia,serif;color:#f1dfba;box-shadow:0 4px 18px #000a';
-    const b = (t, f) => { const x = document.createElement('button'); x.dataset.t = t; x.className = 'dm'; x.onclick = () => { run++; f(); }; x.style.cssText = 'padding:6px 12px;border-radius:8px;border:1px solid #c9a24d;background:#3b2a18;color:#f1dfba;font:14px Georgia,serif;cursor:pointer'; return x; };
-    d.append(b('🌊 Lanzar La Gran Ola', cast), b('⏭ Pasar turno', pass), b('▶ Ver todo solo', () => { run--; all(); }), b('↺ Reiniciar', setup));
-    const s = document.createElement('span'); s.id = 'demoState'; s.className = 'dm'; s.style.cssText = 'margin-left:6px;color:#8fd3cf;min-width:190px'; d.append(s);
-    const st = document.createElement('style'); st.textContent = '.dm::after{content:attr(data-t)}'; document.head.appendChild(st);   // texto por CSS: el traductor no lo toca
-    document.body.appendChild(d); setInterval(status, 700);
-  }
-  let tries = 0;
-  const t = setInterval(() => {
-    if (++tries > 80){ clearInterval(t); return; }
-    const g = document.getElementById('btnGuest');
-    if (document.getElementById('menu') && document.getElementById('menu').classList.contains('show')){ clearInterval(t); panel(); setup(); }
-    else if (g && g.offsetParent !== null) g.click();
-  }, 300);
-})();
-</script>
