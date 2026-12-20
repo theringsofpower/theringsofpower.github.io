@@ -1702,6 +1702,14 @@ window.ROP_LANG.ca = [
 "Retrat"
 ],
 [
+"Editar",
+"Editar"
+],
+[
+"Ver las cartas de {x}",
+"Veure les cartes de {1}"
+],
+[
 "Coste medio {x}",
 "Cost mitjà {1}"
 ],
@@ -2096,5 +2104,17 @@ window.ROP_LANG.ca = [
 [
 "carta",
 "carta"
+],
+[
+"Código de invitación",
+"Codi d'invitació"
+],
+[
+"Introduce tu código de invitación.",
+"Introdueix el teu codi d'invitació."
+],
+[
+"Ese código de invitación no es válido o ya se ha usado.",
+"Aquest codi d'invitació no és vàlid o ja s'ha fet servir."
 ]
 ];

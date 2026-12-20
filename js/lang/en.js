@@ -1702,6 +1702,14 @@ window.ROP_LANG.en = [
 "Portrait"
 ],
 [
+"Editar",
+"Edit"
+],
+[
+"Ver las cartas de {x}",
+"View the cards of {1}"
+],
+[
 "Coste medio {x}",
 "Average cost {1}"
 ],
@@ -2096,5 +2104,17 @@ window.ROP_LANG.en = [
 [
 "carta",
 "card"
+],
+[
+"Código de invitación",
+"Invitation code"
+],
+[
+"Introduce tu código de invitación.",
+"Enter your invitation code."
+],
+[
+"Ese código de invitación no es válido o ya se ha usado.",
+"That invitation code is not valid or has already been used."
 ]
 ];
