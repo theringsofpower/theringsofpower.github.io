@@ -5227,3 +5227,38 @@ body:has(#game.show){overflow:hidden!important}
 @media(max-height:520px){#coll.screen.wing-screen{padding-top:8px!important}#coll .bar{padding-block:4px}#coll .sorts{padding-block:4px;margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){#coll .bk-turn{transition:none}}
 </style>
+<style id="movil">
+/* En pantallas de ≤700 px de ancho (móviles apaisados pequeños) una regla de #game forzaba display:flex y el tablero se veía siempre, tapando portada y menús */
+#game:not(.show){display:none!important}
+/* Móvil apaisado: mano entera a la vista, avisos más pequeños y carta "preparada" al primer toque */
+@media (max-height:520px){
+  .pop{font-size:30px}
+  #game .zz{font-size:7px!important;padding:1px 4px!important;top:2%!important}
+  #game.show .game-layer>.hand{bottom:1.5%!important;max-height:none!important}
+  #game .hand>.gu.peek{transform:translateY(-34%) scale(1.5)!important;z-index:70!important;filter:drop-shadow(0 6px 10px #000)}
+}
+#game .hand>.gu.peek{transform:translateY(-34%) scale(1.5)!important;z-index:70!important;filter:drop-shadow(0 6px 10px #000)}
+</style>
+<script id="movil-js">
+/* Pantalla táctil: 1.er toque en una carta de la mano = la levanta y agranda; 2.º toque = jugarla. Tocar en otro sitio la baja.
+   Con ratón todo sigue igual (hover + un clic). Mantener pulsada = ver carta a pantalla completa (ya existía). */
+(function(){
+  const touch = matchMedia('(pointer:coarse)');
+  let peekI = null;
+  const apply = () => {
+    document.querySelectorAll('#gH .gu').forEach(b => b.classList.toggle('peek', peekI !== null && +b.dataset.i === peekI));
+  };
+  const _ui = ui;
+  ui = function(){ const r = _ui.apply(this, arguments); if (peekI !== null && (!G || peekI >= G.p.hand.length || G.turn !== 'p')) peekI = null; apply(); return r; };
+  const game = document.getElementById('game');
+  game.addEventListener('click', ev => {
+    if (!touch.matches || typeof lpDone !== 'undefined' && lpDone) return;
+    const b = ev.target.closest('#gH [data-z="h"]');
+    if (!b){ if (peekI !== null){ peekI = null; apply(); } return; }
+    if (!G || G.over || G.mull || G.turn !== 'p' || G.busy || G.pendG || G.pendP || G.pendM) return;
+    const i = +b.dataset.i;
+    if (peekI !== i){ peekI = i; apply(); ev.stopPropagation(); }   // primer toque: solo la levanta
+    else peekI = null;                                              // segundo toque: sigue al juego (la juega)
+  }, true);
+})();
+</script>
