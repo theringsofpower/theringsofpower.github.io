@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>/* Logo según idioma (misma detección que js/i18n.js: ?lang > rop_lang > idioma del navegador > castellano) */
+(function(){var B='https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/',L={es:'Logo_flame_es.png',ca:'Logo_flame_cat.png',en:'Logo_flame_en.png'};
+function d(){try{var q=new URLSearchParams(location.search).get('lang');if(L[q])return q}catch(e){}try{var s=localStorage.getItem('rop_lang');if(L[s])return s}catch(e){}var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'es'];for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);if(L[c])return c}return'es'}
+window.ROP_LOGO=B+L[d()];})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Forja De Los Anillos | FAN TCG</title>
@@ -1133,7 +1137,7 @@ body.wing-right::before{
 #lidBack{transform:rotateX(180deg);transform-style:preserve-3d}
 #lidBack .ring{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;background:radial-gradient(circle at 50% 100%,rgba(255,120,40,.22),transparent 55%),conic-gradient(from 200deg at 50% 50%,rgba(255,235,200,0) 0,rgba(255,235,200,.34) 9%,rgba(255,235,200,0) 22%,rgba(255,235,200,0) 52%,rgba(255,220,170,.26) 62%,rgba(255,220,170,0) 76%),radial-gradient(circle closest-side at 50% 50%,#1f150f 0%,#33251a 22%,#573f2b 45%,#80644a 66%,#ad8b62 80%,#d4b07c 86%,#654d35 91%,#291c11 97%,#0d0805 100%)}
 #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 42%,rgba(0,0,0,.5) 80%,rgba(0,0,0,.82) 100%)}
-#logoShade{position:absolute;z-index:4;left:0;right:0;top:0;height:calc(min(88vw,940px) / 6.72 + max(2.2vh,12px) + 3vh);pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.34) 55%,transparent)}
+#logoShade{position:absolute;z-index:4;left:0;right:0;top:0;height:calc(min(88vw,940px) / 6.4 + max(2.2vh,12px) + 3vh);pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.34) 55%,transparent)}
 #logoWrap{--L:min(88vw,940px);position:absolute;z-index:5;left:50%;top:max(2.2vh,12px);width:var(--L);transform:translateX(-50%);pointer-events:none;user-select:none}
 #logoWrap img{display:block;width:100%;height:auto}
 #logoWrap .sh{position:absolute;left:0;top:0;transform-origin:50% 50%;z-index:0}
@@ -1434,7 +1438,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 
 <section id="prehome" class="screen show" aria-label="Acceso al juego">
   <div class="prehome-content">
-    <img class="prehome-logo" src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/la_forja_de_los_anillos_logo.png" alt="Los Anillos de Poder">
+    <img class="prehome-logo" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Los Anillos de Poder"><script>document.querySelector(".prehome-logo").src=window.ROP_LOGO</script>
     <img class="prehome-subtitle" src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/trading-cards-ringsofpower.png" alt="Trading Cards · Rings of Power">
     <div class="prehome-actions">
       <button id="btnLogin" class="image-action" type="button" aria-label="Login"><img src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/button.png" alt=""><span>LOGIN</span></button>
@@ -1473,10 +1477,11 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
     </div>
     <div id="vignette"></div><div id="logoShade"></div>
     <div id="logoWrap">
-      <img class="sh halo" src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/la_forja_de_los_anillos_logo.png" alt="">
-      <img class="sh core" src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/la_forja_de_los_anillos_logo.png" alt="">
-      <img id="logo" src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/la_forja_de_los_anillos_logo.png" alt="La Forja de los Anillos">
+      <img class="sh halo" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+      <img class="sh core" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+      <img id="logo" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="La Forja de los Anillos">
     </div>
+    <script>document.querySelectorAll("img[data-logo]").forEach(function(i){i.src=window.ROP_LOGO})</script>
     <div id="forgeNav" aria-label="Opciones del menú">
       <button class="forge-nav-btn left top" id="forgeCharacter"><img src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/button.png" alt="">PERSONAJE</button>
       <button class="forge-nav-btn left bottom" id="forgeDecks"><img src="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/landing/button.png" alt="">MIS MAZOS</button>
