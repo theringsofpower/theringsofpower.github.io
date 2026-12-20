@@ -8,6 +8,7 @@
   const B3 = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/81a26595540bd4fe55c68aab57d4af7a02debda0/sounds/';
   const B4 = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/cc9fcf1ed64f5f22403d57f27a088ee03b3bb5f5/sounds/';
   const MUSIC_URL = B4 + 'Galad%20e-Valinor.mp3';
+  const B5 = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/49f4e640c9a009849a77c6189879d51ddcb4adb3/sounds/';
   const url = k => /^https?:/.test(SRC[k]) ? SRC[k] : BASE + SRC[k];
   const SRC = {
     welcome: 'welcome_to_the_game.mp3', forge: 'forge_sound.mp3', play: 'play.mp3', whispers: 'dark_whispers.mp3',
@@ -15,9 +16,12 @@
     cling1: 'hammer_cling_1.mp3', cling2: 'hammer_cling_2.mp3', final: 'oh_hammer.mp3', music: MUSIC_URL,
     attack1: B2 + 'attack_1.mp3', attack2: B2 + 'attack_2.mp3', attack3: B2 + 'attack_3.mp3', heal: B2 + 'heal.mp3',
     button: 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/acd7f0a5fb8d63a2b879ac2327e4147268492dd9/sounds/button_on.mp3',
-    click: B3 + 'click_card.mp3', swipe: B3 + 'swipe%20card.mp3', magic: B3 + 'effect_magic.mp3'
+    click: B3 + 'click_card.mp3', swipe: B3 + 'swipe%20card.mp3', magic: B3 + 'effect_magic.mp3',
+    waveCast: B5 + 'great_Wave_loop.mp3', waveHit: B5 + 'grat_wave_hit.mp3', sell: B5 + 'sell_duplicate_cards.mp3', buy: B5 + 'buy_with_coins.mp3',
+    shield: B5 + 'hit_shield.mp3', legend: B5 + 'legendary_Card_entrance.mp3', summon: B5 + 'fantasy_summon_spell.mp3', leader: B5 + 'hit_on_leader.mp3',
+    death: B5 + 'death_unit.mp3', flip: B5 + 'carp_flip_whoosh.mp3', legendReveal: B5 + 'legendary_card_reveal.mp3', packOpen: B5 + 'opening_trading_card.mp3'
   };
-  const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3 };
+  const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3, waveCast: .7, waveHit: .8, sell: .5, buy: .5, shield: .5, legend: .6, summon: .5, leader: .6, death: .5, flip: .4, legendReveal: .6, packOpen: .6 };
 
   let muted = false;
   const lv = { music: .13, fx: 1 };   // niveles que elige el jugador (0-1)
@@ -155,19 +159,46 @@
 
   /* ---- Combate y cartas: el juego avisa desde fx() y play() ([SOUND-HOOK 3] y [SOUND-HOOK 4]) ---- */
   let dmgMax = 0, dmgT = 0, healT = 0, lastSwipe = 0;
-  function onFx(txt, cls) {
+  function onFx(txt, cls, leader) {
     txt = String(txt);
     if (cls === 'dmg') {
+      if (leader) once('leader', 120);
       const n = parseInt(txt.replace(/\D/g, ''), 10) || 1; dmgMax = Math.max(dmgMax, n);
       if (!dmgT) dmgT = setTimeout(() => { const n2 = dmgMax; dmgMax = 0; dmgT = 0; playOnce(n2 >= 5 ? 'attack3' : n2 >= 3 ? 'attack2' : 'attack1', n2 >= 5 ? VOL.attack3 : n2 >= 3 ? VOL.attack2 : VOL.attack1); }, 70);
     } else if (cls === 'buf' && /^\+\d+$/.test(txt)) {          // "+N" a secas = curación (las mejoras salen como +A/+V)
       if (!healT) healT = setTimeout(() => { healT = 0; playOnce('heal', VOL.heal); }, 40);
     }
   }
-  function onCard(side, tipo) {
+  /* Sonidos sueltos con antirrebote (varias muertes/golpes a la vez suenan una sola vez) */
+  const lastAt = {};
+  function once(k, delay) { const now = Date.now(); if (now - (lastAt[k] || 0) < 180) return; lastAt[k] = now; setTimeout(() => playOnce(k, VOL[k]), delay || 0); }
+  function onCard(side, tipo, rareza) {
+    if (rareza === 'Legendaria' && tipo !== 'Cataclismo') once('legend', 200);
     if (side === 'p') playOnce('click', VOL.click);
     if (tipo === 'Hechizo' || tipo === 'Mejora') setTimeout(() => playOnce('magic', VOL.magic), side === 'p' ? 120 : 0);
   }
+  /* Bucle de La Gran Ola: suena mientras dura la cuenta atrás y se apaga (fundido) cuando llega la ola */
+  let waveNode = null, waveEl = null, waveWanted = false;
+  function waveLoop(on) {
+    on = !!on && !muted;
+    if (on === waveWanted && (on === !!(waveNode || (waveEl && !waveEl.paused)) || !on)) return;
+    waveWanted = on;
+    if (on) {
+      whenAllowed(() => {
+        if (!waveWanted || muted || waveNode || (waveEl && !waveEl.paused)) return;
+        const v = VOL.waveCast * lv.fx;
+        if (ready('waveCast')) { const t = ctx.currentTime, sr = ctx.createBufferSource(), g = ctx.createGain(); sr.buffer = bufs.waveCast; sr.loop = true; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .6); sr.connect(g); g.connect(ctx.destination); sr.start(); waveNode = { sr, g }; return; }
+        try { waveEl = waveEl || Object.assign(new Audio(url('waveCast')), { loop: true }); waveEl.volume = Math.min(1, v); waveEl.play().catch(() => {}); } catch (e) {}
+      });
+    } else {
+      if (waveNode) { const n = waveNode, t = ctx.currentTime; waveNode = null; n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + .5); try { n.sr.stop(t + .6); } catch (e) {} }
+      if (waveEl && !waveEl.paused) { const a = waveEl; a.pause(); a.currentTime = 0; }
+    }
+  }
+
+  const gameElW = document.getElementById('game');
+  if (gameElW) new MutationObserver(() => { if (!gameElW.classList.contains('show')) waveLoop(false); }).observe(gameElW, { attributes: true, attributeFilter: ['class'] });
+
   /* Pasar el cursor de una carta de la mano a otra */
   const hand = document.getElementById('gH');
   if (hand) hand.addEventListener('mouseover', e => {
@@ -277,14 +308,14 @@
   if (myField) myField.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.gu.rdy'); if (c && myField.contains(c)) playOnce('swipe', VOL.swipe); }, true);
 
   window.GameSound = {
-    fx: onFx, card: onCard,
+    fx: onFx, card: onCard, play(k) { if (SRC[k]) once(k, 0); }, waveLoop,
     hammer(kind) {
       if (kind === 'final') return playOnce('final', VOL.final);
       lastCling = lastCling === 1 ? 2 : lastCling === 2 ? 1 : (Math.random() < .5 ? 1 : 2);
       if (Math.random() < .35) lastCling = lastCling === 1 ? 2 : 1;
       playOnce('cling' + lastCling, VOL.cling);
     },
-    mute(m) { muted = !!m; if (muted) stopLoop(); else if (inForge()) startLoop(); syncMusic(); },
+    mute(m) { muted = !!m; if (muted) { stopLoop(); waveLoop(false); } else if (inForge()) startLoop(); syncMusic(); },
     isMuted: () => muted,
     _dbg: dbg, _music: () => !!(musicNode || (music && !music.paused)), _off: () => musicNode ? +musicNode.off.toFixed(2) : null
   };
