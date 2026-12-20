@@ -177,6 +177,28 @@
     if (side === 'p') playOnce('click', VOL.click);
     if (tipo === 'Hechizo' || tipo === 'Mejora') setTimeout(() => playOnce('magic', VOL.magic), side === 'p' ? 120 : 0);
   }
+  /* Bucle de La Gran Ola: suena mientras dura la cuenta atrás y se apaga (fundido) cuando llega la ola */
+  let waveNode = null, waveEl = null, waveWanted = false;
+  function waveLoop(on) {
+    on = !!on && !muted;
+    if (on === waveWanted && (on === !!(waveNode || (waveEl && !waveEl.paused)) || !on)) return;
+    waveWanted = on;
+    if (on) {
+      whenAllowed(() => {
+        if (!waveWanted || muted || waveNode || (waveEl && !waveEl.paused)) return;
+        const v = VOL.waveCast * lv.fx;
+        if (ready('waveCast')) { const t = ctx.currentTime, sr = ctx.createBufferSource(), g = ctx.createGain(); sr.buffer = bufs.waveCast; sr.loop = true; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .6); sr.connect(g); g.connect(ctx.destination); sr.start(); waveNode = { sr, g }; return; }
+        try { waveEl = waveEl || Object.assign(new Audio(url('waveCast')), { loop: true }); waveEl.volume = Math.min(1, v); waveEl.play().catch(() => {}); } catch (e) {}
+      });
+    } else {
+      if (waveNode) { const n = waveNode, t = ctx.currentTime; waveNode = null; n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + .5); try { n.sr.stop(t + .6); } catch (e) {} }
+      if (waveEl && !waveEl.paused) { const a = waveEl; a.pause(); a.currentTime = 0; }
+    }
+  }
+
+  const gameElW = document.getElementById('game');
+  if (gameElW) new MutationObserver(() => { if (!gameElW.classList.contains('show')) waveLoop(false); }).observe(gameElW, { attributes: true, attributeFilter: ['class'] });
+
   /* Pasar el cursor de una carta de la mano a otra */
   const hand = document.getElementById('gH');
   if (hand) hand.addEventListener('mouseover', e => {
@@ -286,14 +308,14 @@
   if (myField) myField.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.gu.rdy'); if (c && myField.contains(c)) playOnce('swipe', VOL.swipe); }, true);
 
   window.GameSound = {
-    fx: onFx, card: onCard, play(k) { if (SRC[k]) once(k, 0); },
+    fx: onFx, card: onCard, play(k) { if (SRC[k]) once(k, 0); }, waveLoop,
     hammer(kind) {
       if (kind === 'final') return playOnce('final', VOL.final);
       lastCling = lastCling === 1 ? 2 : lastCling === 2 ? 1 : (Math.random() < .5 ? 1 : 2);
       if (Math.random() < .35) lastCling = lastCling === 1 ? 2 : 1;
       playOnce('cling' + lastCling, VOL.cling);
     },
-    mute(m) { muted = !!m; if (muted) stopLoop(); else if (inForge()) startLoop(); syncMusic(); },
+    mute(m) { muted = !!m; if (muted) { stopLoop(); waveLoop(false); } else if (inForge()) startLoop(); syncMusic(); },
     isMuted: () => muted,
     _dbg: dbg, _music: () => !!(musicNode || (music && !music.paused)), _off: () => musicNode ? +musicNode.off.toFixed(2) : null
   };
