@@ -254,6 +254,16 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
 
 /* Mazos propios */
 .deckcur{color:var(--dim);font-size:15px;margin-top:-18px}
+.decklist:has(.dbox){grid-template-columns:repeat(auto-fill,minmax(190px,1fr));max-width:1200px}
+.deck.dbox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px}
+.deck.dbox h3{font-size:19px;margin:10px 0 4px}
+.deck.dbox .sub{justify-content:center;font-size:12px;margin-bottom:0}
+.deck.dbox .dfoot{justify-content:center;margin-top:12px}
+.deck.dbox .dfoot button{padding:6px 12px;font-size:14px}
+.dimg{padding:0;border:0;background:none;cursor:pointer;width:min(100%,170px);transition:transform .2s}
+.dimg img{width:100%;aspect-ratio:808/1116;object-fit:contain;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+.dimg:hover{transform:translateY(-4px)}
+.newdeck{min-height:240px}
 .dfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .dfoot button{padding:8px 16px;font-size:15px}
 .deck.use{border-color:#d9b877;box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 0 2px rgba(217,184,119,.45),inset 0 0 0 6px #1a130d}
@@ -1382,7 +1392,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 <script src="js/sound.js?v=20261220h" defer></script><!-- [SOUND-HOOK 1] -->
 <script src="js/codes.js?v=20261220c" defer></script><!-- [CODES-HOOK 1] -->
 <script src="js/orientation.js?v=20261220c" defer></script><!-- [ORIENT-HOOK 1] -->
-<script src="js/i18n.js?v=20261220m" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
+<script src="js/i18n.js?v=20261220n" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
 <style>
 /* ===== Botones de la forja: tamaño y posición ligados a la forja (no a la ventana), con halo suave ===== */
 #menu #forgeNav{inset:auto;width:var(--W);height:var(--H);left:calc(50vw - var(--W) * .5025);top:calc(var(--vh) / 2 - var(--H) * .5031)}
@@ -2075,6 +2085,7 @@ const LEGACY_TAG = 'legacy-base-v1';
 const legacyBase = () => Array.isArray(SAVE.codes) && SAVE.codes.includes(LEGACY_TAG);
 const copiesOf = id => { const c = byId(id); if (!c) return 0; const base = (legacyBase() && c.bando === E) ? MAZOS.find(m => m.id === 'elfos') : null; return (base?.cartas.find(([x]) => x === id)?.[1] || 0) + (SAVE.inv[id] || 0); };
 let delArm = null;
+const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',mixed:'mixto'}).map(([k,v]) => [k, `https://github.com/theringsofpower/theringsofpower.github.io/blob/main/creamazo/mazo_${v}.png?raw=true`]));
 function renderDecks(){
   const act = activeDeck().id;
   $('decklist').innerHTML = allDecks().map(m => {
@@ -2083,11 +2094,11 @@ function renderDecks(){
     const coste = (cartas.reduce((n, x) => n + x.c.coste * x.q, 0) / total).toFixed(1);
     const enUso = m.id === act;
     const foot = `<div class="dfoot"><button data-act="use" data-deck="${m.id}"${enUso ? ' class="on" aria-pressed="true"' : ''}>${enUso ? '&#10004; En uso' : 'Usar para jugar'}</button>${m.user ? `<button data-act="edit" data-deck="${m.id}">Editar</button><button data-act="del" data-deck="${m.id}">${delArm === m.id ? '¿Seguro? Borrar' : 'Borrar'}</button>` : ''}</div>`;
-    return `<div class="deck ${m.clase}${enUso ? ' use' : ''}">
+    const img = DECK_IMG[m.clase] || DECK_IMG.mixed;
+    return `<div class="deck dbox ${m.clase}${enUso ? ' use' : ''}">
+      <button class="dimg" data-act="view" data-deck="${m.id}" aria-label="Ver las cartas de ${esc(m.nombre)}"><img draggable="false" src="${img}" alt=""></button>
       <h3>${esc(m.nombre)}</h3>
-      <div class="sub"><span class="lock">${m.user ? 'MAZO PROPIO' : '&#128274; INICIAL · NO EDITABLE'}</span><span>${total} cartas</span><span>Coste medio ${coste}</span></div>
-      <div class="dgrid">${cartas.map(({c, q}) => `<button class="dcard" data-deck="${m.id}" data-id="${c.id}" aria-label="${esc(c.nombre)} x${q}">${cardHTML(c)}<span class="qty">&times;${q}</span></button>`).join('')}</div>
-      <div class="dsum">${cartas.map(({c, q}) => `${q}&times; ${esc(c.nombre)} (${c.coste})`).join(' · ')}</div>
+      <div class="sub"><span class="lock">${m.user ? 'MAZO PROPIO' : '&#128274; INICIAL'}</span><span>${total} cartas</span><span>Coste medio ${coste}</span></div>
       ${foot}
     </div>`;
   }).join('') + (SAVE.decks.length < MAX_USER_DECKS
@@ -2099,6 +2110,7 @@ $('decklist').onclick = e => {
   if (a){
     const id = a.dataset.deck, k = a.dataset.act;
     if (k === 'new') return openDeckPick();
+    if (k === 'view'){ const m = allDecks().find(x => x.id === id); list = m.cartas.map(([cid]) => byId(cid)); return open(0); }
     if (k === 'edit') return openBuilder(id);
     if (k === 'use'){ SAVE.sel = id; saveGame(); updateBal(); return renderDecks(); }
     if (k === 'del'){
