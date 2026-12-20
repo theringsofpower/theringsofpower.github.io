@@ -19,9 +19,10 @@
     click: B3 + 'click_card.mp3', swipe: B3 + 'swipe%20card.mp3', magic: B3 + 'effect_magic.mp3',
     waveCast: B5 + 'great_Wave_loop.mp3', waveHit: B5 + 'grat_wave_hit.mp3', sell: B5 + 'sell_duplicate_cards.mp3', buy: B5 + 'buy_with_coins.mp3',
     shield: B5 + 'hit_shield.mp3', legend: B5 + 'legendary_Card_entrance.mp3', summon: B5 + 'fantasy_summon_spell.mp3', leader: B5 + 'hit_on_leader.mp3',
-    death: B5 + 'death_unit.mp3', flip: B5 + 'carp_flip_whoosh.mp3', legendReveal: B5 + 'legendary_card_reveal.mp3', packOpen: B5 + 'opening_trading_card.mp3'
+    death: B5 + 'death_unit.mp3', flip: B5 + 'carp_flip_whoosh.mp3', legendReveal: B5 + 'legendary_card_reveal.mp3', packOpen: B5 + 'opening_trading_card.mp3',
+    slide: 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/2a1fcc8d07d2660df575a864abf315c29197a8ed/sounds/transicion_lateral_ida_vuelta.mp3'
   };
-  const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3, waveCast: .7, waveHit: .8, sell: .5, buy: .5, shield: .5, legend: .6, summon: .5, leader: .6, death: .5, flip: .4, legendReveal: .6, packOpen: .6 };
+  const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3, waveCast: .7, waveHit: .8, sell: .5, buy: .5, shield: .5, legend: .6, summon: .5, leader: .6, death: .5, flip: .4, legendReveal: .6, packOpen: .6, slide: .8 };
 
   let muted = false;
   const lv = { music: .13, fx: 1 };   // niveles que elige el jugador (0-1)

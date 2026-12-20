@@ -128,7 +128,7 @@
     if (loading[code]) { loading[code].push(cb); return; }
     loading[code] = [cb];
     var s = document.createElement('script');
-    s.src = 'js/lang/' + code + '.js?v=20261220k';
+    s.src = 'js/lang/' + code + '.js?v=20261220m';
     s.onload = s.onerror = function () {
       DICT[code] = (window.ROP_LANG && window.ROP_LANG[code]) || [];
       var l = loading[code]; delete loading[code]; l.forEach(function (f) { f(); });
