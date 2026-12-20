@@ -1382,7 +1382,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 <script src="js/sound.js?v=20261220h" defer></script><!-- [SOUND-HOOK 1] -->
 <script src="js/codes.js?v=20261220c" defer></script><!-- [CODES-HOOK 1] -->
 <script src="js/orientation.js?v=20261220c" defer></script><!-- [ORIENT-HOOK 1] -->
-<script src="js/i18n.js?v=20261220i" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
+<script src="js/i18n.js?v=20261220k" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
 <style>
 /* ===== Botones de la forja: tamaño y posición ligados a la forja (no a la ventana), con halo suave ===== */
 #menu #forgeNav{inset:auto;width:var(--W);height:var(--H);left:calc(50vw - var(--W) * .5025);top:calc(var(--vh) / 2 - var(--H) * .5031)}
@@ -1407,7 +1407,11 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 @keyframes playedFlash{0%{opacity:0;transform:translate(-50%,-40%) scale(.7)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}20%{transform:translate(-50%,-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-56%) scale(.96)}}
 #game .thumb.casting{filter:drop-shadow(0 0 14px rgba(255,200,90,.95));animation:castPulse 1s ease-in-out infinite}
 @keyframes castPulse{50%{filter:drop-shadow(0 0 24px rgba(255,230,140,1))}}
-/* ===== Númenor ===== */
+.sidechips{align-items:flex-end}
+.placecard{position:relative;display:block;width:clamp(64px,6.2vw,96px);filter:drop-shadow(0 4px 10px rgba(0,0,0,.7)) drop-shadow(0 0 8px rgba(111,163,194,.7))}
+.placecard .card{pointer-events:none}
+.placecard b{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:rgba(10,18,26,.92);border:1px solid #6fa3c2;color:#d7ecf8;border-radius:10px;padding:1px 8px;font:12px Georgia,serif;white-space:nowrap}
+/* ===== Númenor =====
 .card.especial .stat.cost{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .numenor .front{background:linear-gradient(160deg,#2c5f80,#0f1e2c)}
 .deck.numenor{border-color:rgba(111,163,194,.75)}
@@ -1865,8 +1869,8 @@ const CARDS = [
 [44,'Barcos de Combate',N,'Unidad','Élite',4,3,5,['ENTRADA'],'[Entrada: inflige 2 de daño a una unidad enemiga.]'],
 [45,'Galera Númenóreana',N,'Unidad','Legendaria',6,5,7,['ENTRADA'],'[Entrada: invoca un Marinero 1/2 si hay espacio.]'],
 [46,'Guardia Númenóreana',N,'Unidad','Común',2,2,4,['SINERGIA','GUARDIA'],'[Sinergia: gana +1 ATQ si controlas un barco.] [Guardia]'],
-[47,'Gusano Marino',N,'Unidad','Élite',5,5,4,['ENTRADA'],'[Entrada: inflige 2 de daño a un barco enemigo o, si no hay barcos, a una unidad enemiga.]'],
-[48,'Puerto de Armenelos',N,'Lugar','Élite',3,'','',['SINERGIA'],'[Sinergia: tus barcos cuestan 1 menos mientras esté activo.]'],
+[47,'Gusano Marino',N,'Unidad','Élite',5,5,4,['ENTRADA','EMBESTIR'],'[Entrada: inflige 2 de daño a una unidad enemiga.] [Embestir: puede atacar al entrar. Inflige doble daño a los barcos.]'],
+[48,'Puerto de Armenelos',N,'Lugar','Élite',3,'','',['SINERGIA'],'[Sinergia: tus barcos cuestan 1 menos durante 4 turnos.]'],
 [49,'Palantír',N,'Hechizo','Élite',2,'','',[],'Mira las 3 primeras cartas de tu mazo, elige una y coloca las otras dos al fondo.'],
 [50,'Narsil',N,'Equipamiento','Legendaria',3,'','',[],'Equipa a Isildur: +3 ATQ y +1 VIDA.'],
 [51,'Favor de Eärendil',N,'Hechizo','Rara',2,'','',[],'Cura 3 VIDA a una unidad aliada, o 5 si es un barco.'],
@@ -2207,7 +2211,7 @@ const costOf = (s, c) => !SHIPS.has(c.id) ? c.coste
 const isSpell = c => c.tipo === 'Hechizo' || c.tipo === 'Cataclismo';
 const canPlay = (s, c) => costOf(s, c) <= s.mana && !(c.lockedUntil && c.lockedUntil >= G.tn) && (
   c.tipo === 'Equipamiento' ? s.board.some(u => u.c.id === 42 && !u.mej.includes(50))
-  : c.tipo === 'Lugar' ? !(s.lugares || []).some(x => x.id === c.id)
+  : c.tipo === 'Lugar' ? true
   : c.id === 49 ? s.deck.length > 0
   : c.id === 51 ? s.board.length > 0
   : c.id === 52 ? s.board.length < MAXB
@@ -2255,6 +2259,12 @@ function drawC(s){
 function startTurn(k){
   const s = G[k]; G.turn = k; G.tn = (G.tn || 0) + 1; s.max = Math.min(10, s.max + 1); s.mana = s.max;
   s.board.forEach(u => { u.rdy = !(u.lockedUntil && u.lockedUntil >= G.tn); u.emb = false; }); drawC(s); lg(`— Turno de ${s.n} —`);
+  // Lugares (Puerto de Armenelos): duran 4 turnos de su dueño
+  if (s.lugares && s.lugares.length){
+    s.lugares.forEach(x => x.n--);
+    s.lugares.filter(x => x.n <= 0).forEach(x => lg(`${x.nombre} de ${s.n} desaparece`));
+    s.lugares = s.lugares.filter(x => x.n > 0);
+  }
   // La Gran Ola: cuenta atrás de 5 turnos de su dueño; al llegar a 0 destruye todas las unidades enemigas.
   if (s.olas && s.olas.length){
     s.olas.forEach(o => o.n--);
@@ -2325,7 +2335,9 @@ function play(k, i, tgt){
   if (c.id === 51 && (!tgt || !s.board.includes(tgt))) return false;
   if (c.tipo === 'Lugar'){
     s.mana -= cost; s.hand.splice(i, 1); window.GameSound && GameSound.card(k, 'Hechizo');
-    s.lugares.push(c); lg(`${s.n} activa ${c.nombre}: sus barcos cuestan 1 menos`);
+    const ya = s.lugares.find(x => x.id === c.id);   // si ya hay uno activo, se renueva la duración (no se acumulan)
+    if (ya) ya.n = 4; else s.lugares.push({...c, n:4});
+    lg(`${s.n} activa ${c.nombre}: sus barcos cuestan 1 menos durante 4 turnos`);
   } else if (isSpell(c)){
     s.mana -= cost; s.hand.splice(i, 1); window.GameSound && GameSound.card(k, c.tipo, c.rareza); /* [SOUND-HOOK 3] */
     if (c.id === 3) {
@@ -2406,7 +2418,7 @@ function play(k, i, tgt){
     if (c.id === 43 && s.board.some(x => SHIPS.has(x.c.id))) { const antes = s.hand.length; drawC(s); lg(s.hand.length > antes ? 'Anárion: controlas un barco, robas 1 carta' : 'Anárion: no quedan cartas para robar'); }
     if (c.id === 44) { if (k === 'p'){ if (G.e.board.length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Barcos de Combate: no hay unidades enemigas'); } else golpeU(k, 2, false); }
     if (c.id === 45 && s.board.length < MAXB) { s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); lg('Galera Númenóreana invoca un Marinero 1/2'); snd('summon'); }
-    if (c.id === 47) { const o = G[foe(k)]; if (k === 'p'){ if (o.board.length){ G.pendG = 2; G.pendMode = o.board.some(x => SHIPS.has(x.c.id)) ? 'ship' : 'unit'; G.pendSrc = u; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, true); }
+    if (c.id === 47) { if (k === 'p'){ if (G.e.board.length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, false); }
     if (c.id === 38) { const ally = s.board.find(x => x !== u && x.c.bando === D); if (ally) { ally.atk++; ally.vid++; fx(ally,'+1/+1','buf'); } }
   }
   if (c.tipo !== 'Unidad') showPlayed(c);
@@ -2457,15 +2469,16 @@ function attack(k, u, t){
   if (!u.rdy || !canHit(k, u, t)) return false;
   u.rdy = false; u.emb = false;
   const a = curAtk(u, s);
-  const hits = 1, tot = a;                     // Arquero: dos golpes al mismo objetivo
-  const pops = tg => { fx(tg, '-' + a, 'dmg'); if (hits > 1) setTimeout(() => fx(tg, '-' + a, 'dmg'), 300); };
+  const dobleBarco = t !== 'L' && u.c.id === 47 && SHIPS.has(t.c.id);   // Gusano Marino: doble daño a los barcos
+  const hits = 1, tot = dobleBarco ? a * 2 : a;                     // Arquero: dos golpes al mismo objetivo
+  const pops = tg => { fx(tg, '-' + tot, 'dmg'); if (hits > 1) setTimeout(() => fx(tg, '-' + tot, 'dmg'), 300); };
   if (t === 'L'){ o.hp -= tot; pops(foe(k)); lg(`${u.c.nombre} ataca al líder${hits > 1 ? ' dos veces' : ''}: -${tot}`); }
   else {
     const h = hp(t, o), idx = o.board.indexOf(t), ta = curAtk(t, o);
     if (has(t, 'GUARDIA')) snd('shield');
     t.dmg += tot; u.dmg += ta; pops(t); if (ta) fx(u, '-' + ta, 'dmg');
     if (has(t, 'REPRESALIA') && hp(t, o) > 0) { u.dmg += 1; fx(u, '-1', 'dmg'); lg(`${t.c.nombre} activa Represalia: 1 de daño a ${u.c.nombre}`); }
-    lg(`${u.c.nombre} ataca a ${t.c.nombre}${hits > 1 ? ' dos veces' : ''}`);
+    lg(`${u.c.nombre} ataca a ${t.c.nombre}${hits > 1 ? ' dos veces' : ''}${dobleBarco ? ': ¡doble daño a un barco!' : ''}`);
     if (u.mej.includes(20) && tot > h){ o.hp -= tot - h; fx(foe(k), '-' + (tot - h), 'dmg'); lg(`Hoja negra: ${tot - h} de daño sobrante al líder`); }
     if (u.c.id === 5) [o.board[idx - 1], o.board[idx + 1]].filter(Boolean).forEach(x => { x.dmg += 1; fx(x, '-1', 'dmg'); lg(`Disparo de cobertura: ${x.c.nombre} recibe 1 de daño`); });
     if (has(u, 'ARRASTRAR')) [o.board[idx - 1], o.board[idx + 1]].filter(Boolean).forEach(x => { x.dmg += 1; fx(x, '-1', 'dmg'); lg(`${u.c.nombre} arrastra: 1 de daño a ${x.c.nombre}`); });
@@ -2603,7 +2616,7 @@ function ui(){
   enemyHand.innerHTML = e.hand.map(c => `<span class="enemy-back"><img draggable="false" src="${IMG.dorso(c.rareza)}" alt="Carta rival"></span>`).join('');
   const manaNow = p.mana, manaMax = p.max;
   $('manaHUD').innerHTML = ''; // El maná se muestra una sola vez en la gema de cada retrato.
-  const chips = s => `<div class="sidechips">${(s.lugares || []).map(x => `<span class="chip port" title="${esc(x.nombre)}: tus barcos cuestan 1 menos">⚓ ${esc(x.nombre)}</span>`).join('')}${(s.olas || []).map(o => `<span class="chip ola" title="La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)">🌊 Gran Ola · ${o.n}</span>`).join('')}</div>`;
+  const chips = s => `<div class="sidechips">${(s.lugares || []).map(x => `<span class="placecard" title="${esc(x.nombre)}: tus barcos cuestan 1 menos durante ${x.n} turno(s)">${cardHTML(x)}<b>⚓ ${x.n}</b></span>`).join('')}${(s.olas || []).map(o => `<span class="chip ola" title="La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)">🌊 Gran Ola · ${o.n}</span>`).join('')}</div>`;
   $('fE').innerHTML = `${chips(e)}<div class="rw">${row(e, 'eu')}${none(e)}</div>`;
   $('fP').innerHTML = `${chips(p)}<div class="rw">${row(p, 'pu')}${none(p)}</div>`;
   $('gH').innerHTML = p.hand.map((c, i) => `<button class="thumb gu${costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : ''}${pend === i ? ' pend' : ''}" data-z="h" data-i="${i}" style="--i:${i}">${cardHTML(costView(p, c))}</button>`).join('') || '<small>(mano vacía)</small>';
@@ -2667,7 +2680,6 @@ $('game').onclick = ev => {
     else if (c.tipo === 'Equipamiento'){ if (G.p.board.some(u => u.c.id === 42 && !u.mej.includes(50))){ pend = i; note = 'Elige a Isildur para equiparle Narsil'; } else note = 'Narsil solo puede equiparse a Isildur'; }
     else if (c.id === 51){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para curarla'; } else note = 'Necesitas una unidad'; }
     else if (c.tipo === 'Mejora'){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para la mejora'; } else note = 'Necesitas una unidad'; }
-    else if (c.tipo === 'Lugar' && G.p.lugares.some(x => x.id === c.id)) note = 'Ese lugar ya está activo';
     else if (c.id === 49 && !G.p.deck.length) note = 'Tu mazo está vacío';
     else if (!play('p', i)) note = 'Tablero lleno';
   } else if (z === 'pu'){
