@@ -1878,8 +1878,8 @@ window.ROP_LANG.en = [
 "Summon 2 1/2 Sailors, or 3 if you control a ship."
 ],
 [
-"Cuenta atrás de 5 turnos. Después, destruye todas las unidades enemigas.",
-"5-turn countdown. Then destroy all enemy units."
+"cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.",
+"5-turn countdown. Then destroy all units on the field, but all ships are left with 1 HP."
 ],
 [
 "Invocado por la Galera Númenóreana o la Gran Expedición.",
@@ -1958,8 +1958,8 @@ window.ROP_LANG.en = [
 "🌊 Great Wave · {1}"
 ],
 [
-"La Gran Ola llega en {n} turno(s) y destruye todas las unidades enemigas",
-"The Great Wave arrives in {1} turn(s) and destroys all enemy units"
+"La Gran Ola llega en {n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)",
+"The Great Wave arrives in {1} turn(s) and destroys all units on the field (all ships are left with 1 HP)"
 ],
 [
 "{x}: tus barcos cuestan 1 menos",
@@ -1974,8 +1974,8 @@ window.ROP_LANG.en = [
 "{1} unleashes The Great Wave: it arrives in 5 turns"
 ],
 [
-"¡La Gran Ola de {x} arrasa el campo enemigo!",
-"{1}'s Great Wave sweeps the enemy field!"
+"¡La Gran Ola de {x} arrasa el campo! Todos los barcos resisten con 1 VIDA",
+"{1}'s Great Wave sweeps the field! All ships hold on with 1 HP"
 ],
 [
 "La Gran Ola de {x}: faltan {x} turno(s)",

@@ -1878,8 +1878,8 @@ window.ROP_LANG.ca = [
 "Invoca 2 Mariners 1/2, o 3 si controles un vaixell."
 ],
 [
-"Cuenta atrás de 5 turnos. Después, destruye todas las unidades enemigas.",
-"Compte enrere de 5 torns. Després, destrueix totes les unitats enemigues."
+"cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.",
+"compte enrere de 5 torns. Després, destrueix totes les unitats del camp, però tots els vaixells es queden amb 1 VIDA."
 ],
 [
 "Invocado por la Galera Númenóreana o la Gran Expedición.",
@@ -1958,8 +1958,8 @@ window.ROP_LANG.ca = [
 "🌊 Gran Onada · {1}"
 ],
 [
-"La Gran Ola llega en {n} turno(s) y destruye todas las unidades enemigas",
-"La Gran Onada arriba en {1} torn(s) i destrueix totes les unitats enemigues"
+"La Gran Ola llega en {n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)",
+"La Gran Onada arriba en {1} torn(s) i destrueix totes les unitats del camp (tots els vaixells es queden amb 1 VIDA)"
 ],
 [
 "{x}: tus barcos cuestan 1 menos",
@@ -1974,8 +1974,8 @@ window.ROP_LANG.ca = [
 "{1} desferma La Gran Onada: arribarà en 5 torns"
 ],
 [
-"¡La Gran Ola de {x} arrasa el campo enemigo!",
-"La Gran Onada de {1} arrasa el camp enemic!"
+"¡La Gran Ola de {x} arrasa el campo! Todos los barcos resisten con 1 VIDA",
+"La Gran Onada de {1} arrasa el camp! Tots els vaixells resisteixen amb 1 VIDA"
 ],
 [
 "La Gran Ola de {x}: faltan {x} turno(s)",
