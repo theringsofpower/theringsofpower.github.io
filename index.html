@@ -1378,7 +1378,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 <script src="js/sound.js?v=20261220c" defer></script><!-- [SOUND-HOOK 1] -->
 <script src="js/codes.js?v=20261220c" defer></script><!-- [CODES-HOOK 1] -->
 <script src="js/orientation.js?v=20261220c" defer></script><!-- [ORIENT-HOOK 1] -->
-<script src="js/i18n.js?v=20261220e" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
+<script src="js/i18n.js?v=20261220g" defer></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
 <style>
 /* ===== Botones de la forja: tamaño y posición ligados a la forja (no a la ventana), con halo suave ===== */
 #menu #forgeNav{inset:auto;width:var(--W);height:var(--H);left:calc(50vw - var(--W) * .5025);top:calc(var(--vh) / 2 - var(--H) * .5031)}
@@ -1398,6 +1398,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 </style>
 <style>
 /* ===== Númenor ===== */
+.card.especial .stat.cost{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .numenor .front{background:linear-gradient(160deg,#2c5f80,#0f1e2c)}
 .deck.numenor{border-color:rgba(111,163,194,.75)}
 .deck.numenor h3{color:#a9cde3}
@@ -1858,7 +1859,7 @@ const CARDS = [
 [50,'Narsil',N,'Equipamiento','Legendaria',3,'','',[],'Equipa a Isildur: +3 ATQ y +1 VIDA.'],
 [51,'Favor de Eärendil',N,'Hechizo','Rara',2,'','',[],'Cura 3 VIDA a una unidad aliada, o 5 si es un barco.'],
 [52,'Gran Expedición',N,'Hechizo','Legendaria',5,'','',[],'Invoca 2 Marineros 1/2, o 3 si controlas un barco.'],
-[53,'La Gran Ola',N,'Cataclismo','Legendaria',6,'','',[],'Cuenta atrás de 5 turnos. Después, destruye todas las unidades enemigas.']
+[53,'La Gran Ola',N,'Cataclismo','Legendaria',6,'','',['SINERGIA'],'[Sinergia: cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.]']
 ].map(([id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle]) => ({id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle}));
 CARDS.find(c => c.id === 53).especial = true;   // La Gran Ola: marco delantero/posterior especial de Númenor y retrato lenticular
 
@@ -1895,7 +1896,7 @@ function cardHTML(c){
   const abSize = sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
   const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : 'FUERZAS OSCURAS';
-  const cls = c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : 'dark';
+  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : 'dark') + (c.especial ? ' especial' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`
     : `<img class="portrait" draggable="false" src="${IMG.retrato(c.id)}" alt="" onerror="this.style.display='none';this.closest('.card').classList.add('noportrait')">`;
   return `<div class="card ${cls}"><div class="flip">
@@ -2245,8 +2246,9 @@ function startTurn(k){
     const hechas = s.olas.filter(o => o.n <= 0); s.olas = s.olas.filter(o => o.n > 0);
     hechas.forEach(() => {
       const f = G[foe(k)];
-      lg(`¡La Gran Ola de ${s.n} arrasa el campo enemigo!`);
-      f.board.forEach(u => { u.dmg = maxhp(u, f); fx(u, '🌊', 'dmg'); });
+      lg(`¡La Gran Ola de ${s.n} arrasa el campo! Todos los barcos resisten con 1 VIDA`);
+      // Destruye TODAS las unidades del campo; con la Sinergia, todos los barcos (aliados y enemigos) sobreviven con 1 de vida.
+      [s, f].forEach(side => side.board.forEach(u => { u.dmg = SHIPS.has(u.c.id) ? maxhp(u, side) - 1 : maxhp(u, side); fx(u, '🌊', 'dmg'); }));
     });
     if (s.olas.length) lg(`La Gran Ola de ${s.n}: faltan ${s.olas.map(o => o.n).join(', ')} turno(s)`);
   }
@@ -2571,7 +2573,7 @@ function ui(){
   enemyHand.innerHTML = e.hand.map(c => `<span class="enemy-back"><img draggable="false" src="${IMG.dorso(c.rareza)}" alt="Carta rival"></span>`).join('');
   const manaNow = p.mana, manaMax = p.max;
   $('manaHUD').innerHTML = ''; // El maná se muestra una sola vez en la gema de cada retrato.
-  const chips = s => `<div class="sidechips">${(s.lugares || []).map(x => `<span class="chip port" title="${esc(x.nombre)}: tus barcos cuestan 1 menos">⚓ ${esc(x.nombre)}</span>`).join('')}${(s.olas || []).map(o => `<span class="chip ola" title="La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades enemigas">🌊 Gran Ola · ${o.n}</span>`).join('')}</div>`;
+  const chips = s => `<div class="sidechips">${(s.lugares || []).map(x => `<span class="chip port" title="${esc(x.nombre)}: tus barcos cuestan 1 menos">⚓ ${esc(x.nombre)}</span>`).join('')}${(s.olas || []).map(o => `<span class="chip ola" title="La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)">🌊 Gran Ola · ${o.n}</span>`).join('')}</div>`;
   $('fE').innerHTML = `${chips(e)}<div class="rw">${row(e, 'eu')}${none(e)}</div>`;
   $('fP').innerHTML = `${chips(p)}<div class="rw">${row(p, 'pu')}${none(p)}</div>`;
   $('gH').innerHTML = p.hand.map((c, i) => `<button class="thumb gu${costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : ''}${pend === i ? ' pend' : ''}" data-z="h" data-i="${i}" style="--i:${i}">${cardHTML(costView(p, c))}</button>`).join('') || '<small>(mano vacía)</small>';
@@ -3023,7 +3025,7 @@ lbc.addEventListener('pointerdown', e => {
     st.setProperty('--my', py.toFixed(0) + '%');
     st.setProperty('--bx', px.toFixed(0) + '%');
     st.setProperty('--by', py.toFixed(0) + '%');
-    st.setProperty('--lp', (px / 100).toFixed(2));
+    st.setProperty('--lp', (1 - px / 100).toFixed(2));
     st.setProperty('--ho', '1');
   };
   const move = ev => {
