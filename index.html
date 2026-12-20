@@ -615,19 +615,50 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
 
 
 /* Selección de rival antes de iniciar la partida */
-#opponentPick{display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 16px;text-align:center;background:linear-gradient(rgba(8,9,8,.78),rgba(8,8,7,.9)),url("https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/fondos/fondo_valinor.jpg") center/cover no-repeat}
+#opponentPick{display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,22px);padding:clamp(16px,3vh,30px) 16px;text-align:center;min-height:100vh;box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 38%,rgba(70,48,22,.28),rgba(8,7,6,.0) 60%),linear-gradient(rgba(8,9,8,.80),rgba(6,6,5,.94)),url("https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/fondos/fondo_valinor.jpg") center/cover no-repeat}
 #opponentPick.show{display:flex}
-#opponentPick h2{font-weight:normal;font-size:clamp(28px,6vw,42px);margin:0;color:#f1dfba}
-#opponentPick .opponent-sub{margin:0;color:var(--dim)}
-.opponent-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:min(1100px,96vw)}
-.opponent-option.pharazon{border-color:#5b8fb0}
-.opponent-option{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 14px;border:1px solid #806640;border-radius:16px;background:rgba(15,13,11,.86);color:var(--ink)}
-.opponent-option img{width:clamp(90px,18vw,150px);height:clamp(90px,18vw,150px);object-fit:contain;filter:drop-shadow(0 5px 14px rgba(0,0,0,.65))}
-.opponent-option b{font-size:23px;font-weight:normal}
-.opponent-option small{color:var(--dim);line-height:1.4}
-.opponent-option.sauron{border-color:#87443d}
-.opponent-option.galadriel{border-color:#78956d}
-@media(max-width:600px){.opponent-options{grid-template-columns:1fr;max-width:320px;gap:9px}.opponent-option{padding:14px 8px}.opponent-option b{font-size:18px}.opponent-option small{font-size:11px}}
+#opponentPick h2{font-weight:normal;font-size:clamp(26px,5vw,44px);letter-spacing:.14em;text-transform:uppercase;margin:0;color:#f3e2b8;text-shadow:0 2px 14px #000,0 0 22px rgba(201,162,77,.35)}
+#opponentPick h2::after{content:"";display:block;width:min(340px,60vw);height:14px;margin:10px auto 0;background:
+  radial-gradient(circle at 50% 50%,#e5c783 0 3px,transparent 4px),linear-gradient(90deg,transparent,#a9803f 35%,#a9803f 65%,transparent) center/100% 1px no-repeat}
+#opponentPick .opponent-sub{margin:0;color:#c9b88f;font-style:italic;letter-spacing:.03em}
+#btnOpponentBack{align-self:flex-start;margin-bottom:-6px}
+.opponent-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);width:min(1180px,96vw)}
+/* Cada rival es una lámina: el escenario de su facción de fondo, su retrato en medallón y su nombre grabado */
+.opponent-option{--c:#c9a24d;--glow:rgba(201,162,77,.55);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;
+  height:clamp(230px,58vh,540px);padding:0 12px clamp(14px,2.4vh,26px);border:2px solid var(--c);border-radius:18px;color:#f3e2b8;cursor:pointer;
+  background:linear-gradient(to top,rgba(8,7,6,.97) 6%,rgba(8,7,6,.55) 42%,rgba(8,7,6,.08) 75%),var(--art) center/cover no-repeat;
+  box-shadow:0 14px 36px rgba(0,0,0,.65),inset 0 0 0 5px rgba(8,7,6,.6),inset 0 0 0 6px color-mix(in srgb,var(--c) 45%,transparent);
+  transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .28s,filter .28s;animation:oppIn .6s cubic-bezier(.2,.8,.25,1) both}
+.opponent-option:nth-child(2){animation-delay:.08s}.opponent-option:nth-child(3){animation-delay:.16s}.opponent-option:nth-child(4){animation-delay:.24s}
+@keyframes oppIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.opponent-option img{position:absolute;left:50%;top:clamp(14px,3.5vh,34px);translate:-50% 0;width:min(74%,clamp(110px,31vh,250px));aspect-ratio:1;height:auto;object-fit:contain;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.8)) drop-shadow(0 0 16px var(--glow));transition:transform .35s cubic-bezier(.2,.8,.25,1),filter .3s}
+.opponent-option b{position:relative;font-size:clamp(19px,2.3vw,27px);font-weight:normal;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 10px #000;margin-top:auto}
+.opponent-option b::after{content:"";display:block;width:56%;height:1px;margin:7px auto 0;background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.opponent-option small{position:relative;color:#d8c9a3;line-height:1.35;font-size:clamp(12px,1.1vw,15px);text-shadow:0 1px 6px #000;min-height:2.7em;display:flex;align-items:flex-start}
+.opponent-option:hover,.opponent-option:focus-visible,.opponent-option:active{background:linear-gradient(to top,rgba(8,7,6,.94) 6%,rgba(8,7,6,.42) 42%,rgba(8,7,6,0) 75%),var(--art) center/cover no-repeat;filter:brightness(1.1) saturate(1.08)}
+.opponent-option:hover,.opponent-option:focus-visible{transform:translateY(-10px) scale(1.025);outline:none;
+  box-shadow:0 22px 46px rgba(0,0,0,.75),0 0 34px var(--glow),inset 0 0 0 5px rgba(8,7,6,.5),inset 0 0 0 6px var(--c)}
+.opponent-option:hover img,.opponent-option:focus-visible img{transform:scale(1.07) translateY(-3px);filter:drop-shadow(0 10px 20px rgba(0,0,0,.85)) drop-shadow(0 0 26px var(--glow))}
+.opponent-option:active{transform:translateY(-3px) scale(.99)}
+.opponent-option.galadriel{--c:#8fb47f;--glow:rgba(143,180,127,.6);--art:url("https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/fondos/fondo_valinor.jpg")}
+.opponent-option.sauron{--c:#c4584c;--glow:rgba(235,100,70,.6);--art:url("https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/fondos/fondo_sauron.jpg")}
+.opponent-option.durin{--c:#d09a52;--glow:rgba(230,160,70,.6);--art:url("https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/fondos/fondo_khazad.jpg")}
+.opponent-option.pharazon{--c:#6fa8cf;--glow:rgba(100,170,220,.6);--art:url("https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/fondos/fondo_numenor.jpg")}
+@media(max-height:560px){
+  #opponentPick{gap:8px;padding:10px 12px;justify-content:flex-start}
+  #opponentPick h2{font-size:clamp(20px,3.6vw,28px);letter-spacing:.1em}#opponentPick h2::after{margin-top:6px}
+  #opponentPick .opponent-sub{display:none}
+  #btnOpponentBack{position:absolute;left:10px;top:8px;margin:0;z-index:3;padding:6px 14px;min-height:0}
+  .opponent-options{gap:10px}
+  .opponent-option{height:calc(100vh - 96px);min-height:170px;padding-bottom:8px}
+  .opponent-option img{width:min(62%,calc(100vh - 230px));top:10px}
+  .opponent-option b{font-size:clamp(13px,1.9vw,18px);letter-spacing:.05em;white-space:nowrap}
+  .opponent-option small{font-size:11px;min-height:0}
+}
+@media(max-width:700px) and (orientation:portrait){.opponent-options{grid-template-columns:1fr 1fr}.opponent-option{height:clamp(230px,34vh,320px)}}
+@media(prefers-reduced-motion:reduce){.opponent-option{animation:none}}
 
 /* Identidad visual y aviso de proyecto fan */
 #welcome .welcome-logo,#menu .menu-logo{
@@ -4893,7 +4924,7 @@ body:has(#game.show){overflow:hidden!important}
 (function(){
   const urls=new Set();
   const R='https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/';
-  [R+'paneljugar/tablero_imagenes.png',R+'paneljugar/fondo-tablero.jpg',R+'paneljugar/hammer.png',R+'fondos/fondo_valinor.jpg'].forEach(u=>urls.add(u));
+  [R+'paneljugar/tablero_imagenes.png',R+'paneljugar/fondo-tablero.jpg',R+'paneljugar/hammer.png',R+'fondos/fondo_valinor.jpg',R+'fondos/fondo_sauron.jpg',R+'fondos/fondo_khazad.jpg',R+'fondos/fondo_numenor.jpg'].forEach(u=>urls.add(u));
   try{['Común','Rara','Élite','Legendaria'].forEach(r=>{urls.add(IMG.dorso(r));urls.add(IMG.marco(r))})}catch(e){}
   ['opponentPick','game'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const bg=getComputedStyle(el).backgroundImage;(bg.match(/url\("?([^")]+)"?\)/g)||[]).forEach(x=>urls.add(x.replace(/url\("?|"?\)/g,'')))});
   document.querySelectorAll('#opponentPick img').forEach(i=>i.src&&urls.add(i.src));
