@@ -1418,7 +1418,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 
 </style>
 <!-- [SUPABASE-HOOK 0] Sistema de cuentas: estilos y puente con el juego (ver INTEGRACION.md) -->
-<link rel="stylesheet" href="css/auth.css?v=20261220c">
+<link rel="stylesheet" href="css/auth.css?v=20261220d">
 <script src="js/game-bridge.js?v=20261220c"></script>
 <script src="js/ola-water.js?v=20261220p" defer></script><!-- agua de La Gran Ola -->
 <script src="js/sound.js?v=20261220h" defer></script><!-- [SOUND-HOOK 1] -->
@@ -5069,3 +5069,66 @@ body:has(#game.show){overflow:hidden!important}
 #result h2{font-size:min(92px,11.5cqw)!important;letter-spacing:.04em!important;white-space:nowrap;max-width:100%}
 #result p{font-size:min(22px,4.2cqw)!important}
 </style>
+<style id="portada-v2">
+/* PORTADA V2 · entrada cinematográfica, brasas, resplandor del logo y botones con calor de forja */
+#prehome.show{box-shadow:inset 0 0 18vmin rgba(0,0,0,.78)}
+#prehome .prehome-content::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:-4%;height:48%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(255,120,32,.30),rgba(255,80,20,.10) 45%,transparent 70%);mix-blend-mode:screen;
+  translate:calc(var(--mx,0) * 10px) calc(var(--my,0) * 6px);animation:phHalo 4.8s ease-in-out infinite alternate}
+@keyframes phHalo{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+#prehome.show .prehome-logo{translate:calc(var(--mx,0) * -7px) calc(var(--my,0) * -4px);animation:phIn 1.7s cubic-bezier(.2,.7,.2,1) backwards,phGlow 4.8s ease-in-out 1.7s infinite alternate}
+@keyframes phGlow{from{filter:drop-shadow(0 5px 20px #000) drop-shadow(0 0 10px rgba(255,110,30,.12))}to{filter:drop-shadow(0 5px 20px #000) drop-shadow(0 0 26px rgba(255,120,35,.45))}}
+@keyframes phIn{0%{opacity:0;transform:scale(.93);filter:blur(8px) brightness(1.8)}60%{opacity:1}100%{transform:none;filter:blur(0) brightness(1)}}
+#prehome.show .prehome-subtitle{animation:phUp 1s cubic-bezier(.2,.7,.2,1) .7s backwards}
+#prehome.show .image-action{animation:phUp .8s cubic-bezier(.2,.7,.2,1) backwards}
+#prehome.show .image-action:nth-child(1){animation-delay:1.0s}#prehome.show .image-action:nth-child(2){animation-delay:1.12s}#prehome.show .image-action:nth-child(3){animation-delay:1.24s}
+#prehome.show .fan-disclaimer,#prehome.show .prehome-note{animation:phFade 1.2s ease 1.6s backwards}
+@keyframes phUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes phFade{from{opacity:0}to{opacity:1}}
+/* Botones: se calientan como metal en la fragua */
+.image-action{transition:transform .2s cubic-bezier(.2,.8,.25,1),filter .25s}
+.image-action:hover{transform:translateY(-4px) scale(1.03);filter:brightness(1.22) drop-shadow(0 0 16px rgba(255,140,40,.6))}
+.image-action:active{transform:translateY(0) scale(.98);filter:brightness(1.1) drop-shadow(0 0 8px rgba(255,140,40,.5))}
+.image-action span{transition:letter-spacing .25s,color .25s}
+.image-action:hover span{letter-spacing:.13em;color:#fff1cf}
+/* Aviso legal: más fino y elegante (el texto es el mismo) */
+#prehome .fan-disclaimer{border:0;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(190,150,85,.75),transparent) 1;border-radius:0;background:linear-gradient(rgba(10,8,6,0),rgba(10,8,6,.55) 30%);padding:10px 14px 6px}
+/* Brasas que suben */
+#prehome .embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#prehome .embers i{position:absolute;bottom:-14px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,#fff0b8 0,#ffb040 35%,rgba(255,90,20,.55) 62%,transparent 75%);box-shadow:0 0 calc(var(--s) * 2.2) rgba(255,120,30,.7);
+  animation:phEmber var(--d) linear var(--dl) infinite}
+@keyframes phEmber{0%{transform:translate(0,0) scale(.7);opacity:0}8%{opacity:1}55%{opacity:.75}100%{transform:translate(var(--dx),-108vh) scale(.25);opacity:0}}
+/* Brasas grandes de primer plano: desenfocadas y lentas, pasan por delante del logo para dar profundidad */
+#prehome .embers.near{z-index:3}
+#prehome .embers.near i{filter:blur(var(--b));background:radial-gradient(circle,rgba(255,236,170,.95) 0,rgba(255,150,50,.85) 30%,rgba(255,80,20,.5) 58%,transparent 74%);box-shadow:0 0 calc(var(--s) * 1.6) rgba(255,110,30,.55)}
+@keyframes phEmberNear{0%{transform:translate(0,0) scale(.8);opacity:0}12%{opacity:.85}50%{opacity:.6;transform:translate(calc(var(--dx) * .5),-55vh) scale(1.05)}100%{transform:translate(var(--dx),-112vh) scale(.5);opacity:0}}
+#prehome .embers.near i{animation-name:phEmberNear}
+@media(prefers-reduced-motion:reduce){#prehome .embers{display:none}#prehome.show .prehome-logo,#prehome.show .prehome-subtitle,#prehome.show .image-action,#prehome.show .fan-disclaimer,#prehome .prehome-content::before{animation:none}}
+@media(max-width:700px){#prehome .embers:not(.near) i:nth-child(n+16),#prehome .embers.near i:nth-child(n+5){display:none}}
+</style>
+<script id="portada-v2-js">
+/* Portada V2: genera las brasas y mueve ligeramente logo y resplandor con el ratón (solo decorativo). */
+(function(){
+  const ph = document.getElementById('prehome'); if (!ph) return;
+  const box = document.createElement('div'); box.className = 'embers'; box.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 26; i++){
+    const e = document.createElement('i'), r = Math.random;
+    e.style.cssText = `--x:${(r() * 100).toFixed(1)}%;--s:${(2 + r() * 4).toFixed(1)}px;--d:${(7 + r() * 9).toFixed(1)}s;--dl:${(-r() * 14).toFixed(1)}s;--dx:${((r() - .5) * 160).toFixed(0)}px`;
+    box.appendChild(e);
+  }
+  ph.insertBefore(box, ph.firstChild);
+  const near = document.createElement('div'); near.className = 'embers near'; near.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 9; i++){                                   // brasas grandes y desenfocadas, más lentas
+    const e = document.createElement('i'), r = Math.random;
+    e.style.cssText = `--x:${(r() * 100).toFixed(1)}%;--s:${(9 + r() * 14).toFixed(1)}px;--b:${(1.5 + r() * 2.5).toFixed(1)}px;--d:${(13 + r() * 12).toFixed(1)}s;--dl:${(-r() * 22).toFixed(1)}s;--dx:${((r() - .5) * 260).toFixed(0)}px`;
+    near.appendChild(e);
+  }
+  ph.appendChild(near);
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+    let raf = 0, mx = 0, my = 0;
+    ph.addEventListener('mousemove', ev => { mx = ev.clientX / innerWidth * 2 - 1; my = ev.clientY / innerHeight * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; ph.style.setProperty('--mx', mx.toFixed(3)); ph.style.setProperty('--my', my.toFixed(3)); }); });
+  }
+})();
+</script>
