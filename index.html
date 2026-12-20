@@ -2340,7 +2340,7 @@ function play(k, i, tgt){
       while (m < n && s.board.length < MAXB){ s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); m++; }
       lg(`Gran Expedición: invoca ${m} Marinero(s) 1/2`); window.GameSound && GameSound.play('summon');
     }
-    if (c.id === 53) { window.GameSound && GameSound.play('waveCast'); s.olas.push({n:5}); lg(`${s.n} desata La Gran Ola: llegará en 5 turnos`); }
+    if (c.id === 53) { s.olas.push({n:5}); lg(`${s.n} desata La Gran Ola: llegará en 5 turnos`); }
   } else if (c.tipo === 'Mejora' || c.tipo === 'Equipamiento'){
     if (!tgt) return false;
     if ((c.id === 2 || c.id === 6) && tgt.c.bando !== E) return false;
@@ -2601,6 +2601,8 @@ function ui(){
   const R = {p:['¡VICTORIA!','¡Felicidades, has ganado la partida!','win'], e:['DERROTA','Esta vez no ha podido ser. ¡Suerte en la próxima!','lose'], draw:['EMPATE','Los dos líderes caen a la vez.','draw']}[G.over];
   const rs = $('result'); rs.className = (R && !G.resHide) ? 'show ' + R[2] : '';
   if (R){ $('rTitle').textContent = R[0]; $('rSub').textContent = R[1]; $('rGain').textContent = `+${G.gain} puntos · Total: 🪙 ${SAVE.pts}`; }
+  // Bucle de La Gran Ola: suena mientras haya una cuenta atrás en marcha, en cualquiera de los dos bandos
+  window.GameSound && GameSound.waveLoop && GameSound.waveLoop(!G.over && !!$('game').classList.contains('show') && (G.p.olas.length + G.e.olas.length > 0));
   $('gEnd').disabled = !my || G.busy || G.mull || !!G.pendG || !!G.pendP || !!G.pendM;
   const stuck = my && !G.busy && !G.mull && !G.pendG && pend === null && !p.board.some(u => u.rdy) && !p.hand.some(c => canPlay(p, c));
   $('endpop').classList.toggle('show', !!stuck && G.nag !== G.tn);
