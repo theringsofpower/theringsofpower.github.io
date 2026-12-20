@@ -1389,7 +1389,7 @@ body.wing-return::before{animation:forgeCameraReturn 1s cubic-bezier(.22,.68,.18
 <!-- [SUPABASE-HOOK 0] Sistema de cuentas: estilos y puente con el juego (ver INTEGRACION.md) -->
 <link rel="stylesheet" href="css/auth.css?v=20261220c">
 <script src="js/game-bridge.js?v=20261220c"></script>
-<script src="js/ola-water.js?v=20261220o" defer></script><!-- agua de La Gran Ola -->
+<script src="js/ola-water.js?v=20261220p" defer></script><!-- agua de La Gran Ola -->
 <script src="js/sound.js?v=20261220h" defer></script><!-- [SOUND-HOOK 1] -->
 <script src="js/codes.js?v=20261220c" defer></script><!-- [CODES-HOOK 1] -->
 <script src="js/orientation.js?v=20261220c" defer></script><!-- [ORIENT-HOOK 1] -->
@@ -2320,9 +2320,9 @@ function startTurn(k){
       showPlayed(byId(53)); snd('waveHit'); ow('hit');
       lg(`¡La Gran Ola de ${s.n} arrasa el campo! Todos los barcos resisten con 1 VIDA`);
       // Destruye TODAS las unidades del campo; con la Sinergia, todos los barcos (aliados y enemigos) sobreviven con 1 de vida.
-      [s, f].forEach(side => side.board.forEach(u => { if (!SHIPS.has(u.c.id)){ u.dmg = maxhp(u, side); fx(u, '🌊', 'dmg'); } }));
+      [s, f].forEach(side => side.board.forEach(u => { if (!SHIPS.has(u.c.id)){ const v = hp(u, side); u.dmg = maxhp(u, side); fx(u, '-' + v, 'dmg'); } }));   // cada unidad muestra la vida que pierde
       check();   // caen primero todas las unidades que no son barcos (y su efecto de apoyo, p. ej. el +0/+1 de Míriel)…
-      [s, f].forEach(side => side.board.forEach(u => { if (SHIPS.has(u.c.id)){ u.dmg = maxhp(u, side) - 1; fx(u, '🌊', 'dmg'); } }));   // …y los barcos se quedan con 1 VIDA
+      [s, f].forEach(side => side.board.forEach(u => { if (SHIPS.has(u.c.id)){ const v = hp(u, side) - 1; u.dmg = maxhp(u, side) - 1; if (v > 0) fx(u, '-' + v, 'dmg'); } }));   // …y los barcos se quedan con 1 VIDA
     });
     if (s.olas.length) lg(`La Gran Ola de ${s.n}: faltan ${s.olas.map(o => o.n).join(', ')} turno(s)`);
   }
