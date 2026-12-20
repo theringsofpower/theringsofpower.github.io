@@ -54,6 +54,7 @@ if (!bridge) {
     if (/Invalid login credentials/i.test(m)) return { text: 'Correo o contraseña incorrectos.' };
     if (/Email not confirmed/i.test(m)) return { text: 'Tu correo aún no está verificado y, con la configuración actual de Supabase, no se puede entrar sin verificarlo.', resend: true };
     if (/already registered|already been registered/i.test(m)) return { text: 'Ese correo ya tiene una cuenta. Prueba a iniciar sesión.' };
+    if (/invite/i.test(m)) return { text: 'Ese código de invitación no es válido o ya se ha usado.' };
     if (/Database error saving new user/i.test(m) || /nickname/i.test(m) && /(duplicate|unique|exists)/i.test(m)) return { text: 'Ese nickname ya está en uso o no es válido. Elige otro (3-20 caracteres: letras, números, espacios, _ y -).' };
     if (/rate limit|too many|over_email_send_rate_limit|over_request_rate_limit/i.test(m + ' ' + code)) return { text: 'Demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo.' };
     if (/Password should be|weak_password/i.test(m + ' ' + code)) return { text: 'La contraseña es demasiado débil. Usa al menos 8 caracteres.' };
@@ -120,6 +121,7 @@ if (!bridge) {
     const b = openModal(`
       <h2 id="ropTitle">Crear cuenta</h2>
       <form class="rop-form" novalidate>
+        <label>Código de invitación<input name="invite" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
         <label>Nickname<input name="nickname" type="text" maxlength="20" autocomplete="nickname" required placeholder="3-20 caracteres"></label>
         <label>Correo<input name="email" type="email" autocomplete="email" required></label>
         <label>Contraseña<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo 8 caracteres"></label>
@@ -134,6 +136,8 @@ if (!bridge) {
     b.querySelector('form').onsubmit = async ev => {
       ev.preventDefault(); const f = ev.target;
       const nickname = f.nickname.value.trim(), email = f.email.value.trim(), password = f.password.value;
+      const invite = f.invite.value.trim();
+      if (!invite) return showErr('Introduce tu código de invitación.');
       if (!/^[A-Za-z0-9_ -]{3,20}$/.test(nickname)) return showErr('El nickname debe tener entre 3 y 20 caracteres: letras, números, espacios, _ y -.');
       if (!email.includes('@')) return showErr('Introduce un correo válido.');
       if (password.length < 8) return showErr('La contraseña debe tener al menos 8 caracteres.');
@@ -141,7 +145,8 @@ if (!bridge) {
       const btn = f.querySelector('.rop-primary'); btn.disabled = true;
       try {
         await ready;
-        const res = await auth.registerPlayer({ nickname, email, password });
+        if (!(await auth.checkInviteCode(invite))) { btn.disabled = false; return showErr('Ese código de invitación no es válido o ya se ha usado.'); }
+        const res = await auth.registerPlayer({ nickname, email, password, inviteCode: invite });
         if (res.user && Array.isArray(res.user.identities) && res.user.identities.length === 0) { btn.disabled = false; return showErr('Ese correo ya tiene una cuenta. Prueba a iniciar sesión.'); }
         if (res.session) {
           await startOnlineSession(res.user, { note: res.emailVerificationPending ? '¡Cuenta creada! Ya puedes jugar. Verifica tu correo cuando quieras (te hemos enviado un enlace).' : '¡Cuenta creada!' });

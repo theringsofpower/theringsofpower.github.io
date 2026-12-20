@@ -21,7 +21,14 @@ function normalizeNickname(value) {
   return String(value || "").trim();
 }
 
-export async function registerPlayer({ nickname, email, password }) {
+/* Comprueba (sin gastarlo) si un código de invitación vale. La comprobación que de verdad manda está en el servidor (migration_005.sql). */
+export async function checkInviteCode(code) {
+  const { data, error } = await supabase.rpc("check_invite_code", { p_code: String(code || "").trim() });
+  if (error) throw error;
+  return data === true;
+}
+
+export async function registerPlayer({ nickname, email, password, inviteCode }) {
   const cleanNickname = normalizeNickname(nickname);
   if (!/^[A-Za-z0-9_ -]{3,20}$/.test(cleanNickname)) {
     throw new Error("El nickname debe tener entre 3 y 20 caracteres. Puedes usar letras, números, espacios, _ y -.");
@@ -33,7 +40,7 @@ export async function registerPlayer({ nickname, email, password }) {
     email: String(email).trim().toLowerCase(),
     password,
     options: {
-      data: { nickname: cleanNickname },
+      data: { nickname: cleanNickname, invite_code: String(inviteCode || "").trim().toUpperCase() },
       emailRedirectTo: SITE_URL
     }
   });
