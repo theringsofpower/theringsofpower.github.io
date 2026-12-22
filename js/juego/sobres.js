@@ -45,10 +45,10 @@ function enterMenuCinematic(note){
 }
 function startGuestGame(){
   if (guestEntryRunning) return;
-  /* Invitado: regalo de todas las cartas de los Elfos (máximo de copias de cada una). */
-  const giftInv = {}; CARDS.filter(c => c.bando === E).forEach(c => { giftInv[c.id] = maxCopiesFor(c.id); });
-  SAVE = {pts: PUNTOS_INICIO, inv: giftInv, decks: [], sel: 'elfos', starterGrantV1: true};   // modo prueba: partida nueva, sin guardado
-  enterMenuCinematic('Modo prueba: tu progreso NO se guarda. Empiezas con 2.200 puntos y todas las cartas de los Elfos.');
+  /* Invitado: como no se guarda nada, prueba el juego entero. Todas las cartas de las cuatro facciones, al máximo de copias. */
+  const giftInv = {}; CARDS.forEach(c => { giftInv[c.id] = maxCopiesFor(c.id); });
+  SAVE = {pts: PUNTOS_INICIO, inv: giftInv, decks: [], sel: 'elfos', starterGrantV1: true, invitado: true};   // modo prueba: partida nueva, sin guardado
+  enterMenuCinematic('Modo prueba: tu progreso NO se guarda. Tienes todas las cartas y un mazo completo de cada facción.');
 }
 $('btnGuest').onclick = startGuestGame;
 /* [SUPABASE-HOOK 3] #btnLogin y #btnRegister los conecta js/auth-ui.js (no poner aquí otros onclick). */
@@ -95,6 +95,7 @@ function renderShop(){
   // Por ahora solo se muestran los tres sobres principales.
   $('packs').innerHTML = available;
   const faction = packSel?.faccion || E;
+  $('shopTodas').hidden = !SAVE.invitado;
   if (!$('pool').dataset.faction || $('pool').dataset.faction !== faction){ $('pool').dataset.faction = faction; $('pool').innerHTML = poolList(faction).map(c => `<button class="pthumb pr-${RAREZA[c.rareza]}" data-id="${c.id}" aria-label="${esc(c.nombre)} (${esc(c.rareza)})">${cardHTML(c)}</button>`).join(''); }
   $('odds').textContent = 'Probabilidad por carta: ' + PACK_ODDS.map(([n, p]) => `${n} ${p}%`).join(' · ') + (faction === N ? ' · La Gran Ola es muy difícil de conseguir (al comprar 10 sobres de Númenor, al menos 1 es segura)' : '');
   const qty = packSel?.qty || 1;

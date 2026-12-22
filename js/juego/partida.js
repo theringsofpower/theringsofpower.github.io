@@ -362,6 +362,7 @@ function endTurn(k){
 }
 function aiStep(){
   if (!G || G.over || G.turn !== 'e') return ui();
+  if (G.guion) return G.guion();   // tutorial: el rival sigue un guion
   if (G.dif){ if (!iaDificil()) endTurn('e'); return; }
   const s = G.e, o = G.p;
   const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && !(G.aiSkip && G.aiSkip.has(x.c)) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0))).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));

@@ -2764,5 +2764,169 @@ window.ROP_LANG.ca = [
 [
 "No tienes bastantes cartas de esta facción: faltan {n}. Abre sobres o prueba un mazo Mixto.",
 "No tens prou cartes d'aquesta facció: en falten {1}. Obre sobres o prova una baralla Mixta."
+],
+[
+"Aprende a jugar",
+"Aprèn a jugar"
+],
+[
+"Aprendiz de la Forja",
+"Aprenent de la Forja"
+],
+[
+"Completa el tutorial.",
+"Completa el tutorial."
+],
+[
+"¡Bienvenido a la Forja!",
+"Et donem la benvinguda a la Forja!"
+],
+[
+"Cada líder empieza con 20 de vida. Gana quien deje a 0 la del rival. A este uruk le quedan solo 8: vamos a por él.",
+"Cada líder comença amb 20 de vida. Guanya qui deixi a 0 la del rival. A aquest uruk només n'hi queden 8: som-hi."
+],
+[
+"Tu maná",
+"El teu mana"
+],
+[
+"La gema verde es tu maná: lo que gastas para jugar cartas. Cada turno tienes 1 más, hasta 10.",
+"La gemma verda és el teu mana: el que gastes per jugar cartes. Cada torn en tens 1 més, fins a 10."
+],
+[
+"Juega tu primera carta",
+"Juga la teva primera carta"
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Arrástrala al tablero o haz clic en ella.",
+"La Mirdania costa 1, just el que tens. Arrossega-la al tauler o fes-hi clic."
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Abre tu mano, tócala y pulsa Jugar.",
+"La Mirdania costa 1, just el que tens. Obre la mà, toca-la i prem Jugar."
+],
+[
+"Ataque y vida",
+"Atac i vida"
+],
+[
+"Abajo a la izquierda, su ataque. A la derecha, su vida. Las unidades llegan cansadas: podrá atacar el próximo turno.",
+"A baix a l'esquerra, l'atac. A la dreta, la vida. Les unitats arriben cansades: podrà atacar el torn vinent."
+],
+[
+"Pasa el turno",
+"Passa el torn"
+],
+[
+"Ya no te queda maná. Pulsa el botón para que juegue el rival.",
+"Ja no et queda mana. Prem el botó perquè jugui el rival."
+],
+[
+"¡A la carga!",
+"A la càrrega!"
+],
+[
+"El borde verde indica que Mirdania ya puede atacar. Arrástrala hasta el retrato del rival, o haz clic en ella y luego en él.",
+"La vora verda indica que la Mirdania ja pot atacar. Arrossega-la fins al retrat del rival, o fes clic en ella i després en ell."
+],
+[
+"Mejora a tus unidades",
+"Millora les teves unitats"
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Suéltala encima de Mirdania.",
+"La daga de Finrod és una millora: dona +0/+1 a un Elf. Deixa-la anar damunt la Mirdania."
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Juégala desde tu mano y luego toca a Mirdania.",
+"La daga de Finrod és una millora: dona +0/+1 a un Elf. Juga-la des de la mà i després toca la Mirdania."
+],
+[
+"Bien hecho. Veamos qué hace el rival.",
+"Ben fet. A veure què fa el rival."
+],
+[
+"Levanta un muro",
+"Aixeca un mur"
+],
+[
+"El uruk te ha golpeado. El Guardia de Lindon tiene Guardia: mientras viva, el rival tendrá que atacarlo a él primero.",
+"L'uruk t'ha colpejat. El Guàrdia de Lindon té Guàrdia: mentre visqui, el rival l'haurà d'atacar a ell primer."
+],
+[
+"Elige bien tus ataques",
+"Tria bé els teus atacs"
+],
+[
+"Si eliges una unidad, cada objetivo muestra lo que pasará antes de atacar. Haz que Mirdania ataque si quieres, y pasa el turno.",
+"Si tries una unitat, cada objectiu mostra què passarà abans d'atacar. Fes que la Mirdania ataqui si vols, i passa el torn."
+],
+[
+"Llega Arondir",
+"Arriba l'Arondir"
+],
+[
+"La Guardia ha cumplido. Arondir tiene Embestir: puede atacar el mismo turno en que entra. ¡Juégalo!",
+"La Guàrdia ha complert. L'Arondir té Envestir: pot atacar el mateix torn que entra. Juga'l!"
+],
+[
+"¡Remata!",
+"Remata!"
+],
+[
+"Ataca al líder rival con todas tus unidades y gana el duelo.",
+"Ataca el líder rival amb totes les teves unitats i guanya el duel."
+],
+[
+"Siguiente",
+"Següent"
+],
+[
+"Saltar tutorial",
+"Salta el tutorial"
+],
+[
+"¡Ya sabes jugar!",
+"Ja saps jugar!"
+],
+[
+"Mantén pulsada cualquier carta para leerla en grande. Cuando quieras más, prueba los poderes de líder, la Senda o crea tu propio mazo.",
+"Mantén premuda qualsevol carta per llegir-la en gran. Quan vulguis més, prova els poders de líder, la Senda o crea la teva pròpia baralla."
+],
+[
+"Elegir rival",
+"Tria rival"
+],
+[
+"Ir a la Senda",
+"Ves a la Senda"
+],
+[
+"Mazo completo: Fuerzas Oscuras",
+"Baralla completa: Forces Fosques"
+],
+[
+"Mazo completo: Enanos",
+"Baralla completa: Nans"
+],
+[
+"Mazo completo: Númenor",
+"Baralla completa: Númenor"
+],
+[
+"En modo prueba ya tienes todas las cartas: los sobres que abras se venderán como repetidas.",
+"En mode prova ja tens totes les cartes: les dels sobres que obris es vendran com a repetides."
+],
+[
+"Modo prueba: tu progreso NO se guarda. Tienes todas las cartas y un mazo completo de cada facción.",
+"Mode prova: el teu progrés NO es desa. Tens totes les cartes i una baralla completa de cada facció."
+],
+[
+"Desliza y toca una carta",
+"Llisca i toca una carta"
+],
+[
+"Mano",
+"Mà"
 ]
 ];

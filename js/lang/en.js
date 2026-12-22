@@ -2764,5 +2764,169 @@ window.ROP_LANG.en = [
 [
 "No tienes bastantes cartas de esta facción: faltan {n}. Abre sobres o prueba un mazo Mixto.",
 "You don't have enough cards of this faction: {1} missing. Open packs or try a Mixed deck."
+],
+[
+"Aprende a jugar",
+"Learn to play"
+],
+[
+"Aprendiz de la Forja",
+"Apprentice of the Forge"
+],
+[
+"Completa el tutorial.",
+"Complete the tutorial."
+],
+[
+"¡Bienvenido a la Forja!",
+"Welcome to the Forge!"
+],
+[
+"Cada líder empieza con 20 de vida. Gana quien deje a 0 la del rival. A este uruk le quedan solo 8: vamos a por él.",
+"Each leader starts with 20 health. Bring your opponent's to 0 to win. This uruk has only 8 left: let's get him."
+],
+[
+"Tu maná",
+"Your mana"
+],
+[
+"La gema verde es tu maná: lo que gastas para jugar cartas. Cada turno tienes 1 más, hasta 10.",
+"The green gem is your mana: what you spend to play cards. You get 1 more each turn, up to 10."
+],
+[
+"Juega tu primera carta",
+"Play your first card"
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Arrástrala al tablero o haz clic en ella.",
+"Mirdania costs 1, exactly what you have. Drag her onto the board or click her."
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Abre tu mano, tócala y pulsa Jugar.",
+"Mirdania costs 1, exactly what you have. Open your hand, tap her and press Play."
+],
+[
+"Ataque y vida",
+"Attack and health"
+],
+[
+"Abajo a la izquierda, su ataque. A la derecha, su vida. Las unidades llegan cansadas: podrá atacar el próximo turno.",
+"Bottom left is attack. Bottom right is health. Units arrive tired: she can attack next turn."
+],
+[
+"Pasa el turno",
+"End your turn"
+],
+[
+"Ya no te queda maná. Pulsa el botón para que juegue el rival.",
+"You are out of mana. Press the button to let your opponent play."
+],
+[
+"¡A la carga!",
+"Charge!"
+],
+[
+"El borde verde indica que Mirdania ya puede atacar. Arrástrala hasta el retrato del rival, o haz clic en ella y luego en él.",
+"The green border means Mirdania can attack. Drag her onto the opponent's portrait, or click her and then him."
+],
+[
+"Mejora a tus unidades",
+"Upgrade your units"
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Suéltala encima de Mirdania.",
+"Finrod's dagger is an upgrade: it gives an Elf +0/+1. Drop it on Mirdania."
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Juégala desde tu mano y luego toca a Mirdania.",
+"Finrod's dagger is an upgrade: it gives an Elf +0/+1. Play it from your hand, then tap Mirdania."
+],
+[
+"Bien hecho. Veamos qué hace el rival.",
+"Well done. Let's see what your opponent does."
+],
+[
+"Levanta un muro",
+"Raise a wall"
+],
+[
+"El uruk te ha golpeado. El Guardia de Lindon tiene Guardia: mientras viva, el rival tendrá que atacarlo a él primero.",
+"The uruk hit you. The Lindon Guard has Guard: while he lives, your opponent must attack him first."
+],
+[
+"Elige bien tus ataques",
+"Choose your attacks"
+],
+[
+"Si eliges una unidad, cada objetivo muestra lo que pasará antes de atacar. Haz que Mirdania ataque si quieres, y pasa el turno.",
+"When you pick a unit, each target shows what will happen before you attack. Attack with Mirdania if you like, then end your turn."
+],
+[
+"Llega Arondir",
+"Arondir arrives"
+],
+[
+"La Guardia ha cumplido. Arondir tiene Embestir: puede atacar el mismo turno en que entra. ¡Juégalo!",
+"The Guard did its job. Arondir has Charge: he can attack the turn he arrives. Play him!"
+],
+[
+"¡Remata!",
+"Finish it!"
+],
+[
+"Ataca al líder rival con todas tus unidades y gana el duelo.",
+"Attack the enemy leader with all your units and win the duel."
+],
+[
+"Siguiente",
+"Next"
+],
+[
+"Saltar tutorial",
+"Skip tutorial"
+],
+[
+"¡Ya sabes jugar!",
+"You know how to play!"
+],
+[
+"Mantén pulsada cualquier carta para leerla en grande. Cuando quieras más, prueba los poderes de líder, la Senda o crea tu propio mazo.",
+"Press and hold any card to read it full size. When you want more, try leader powers, the Path or build your own deck."
+],
+[
+"Elegir rival",
+"Choose opponent"
+],
+[
+"Ir a la Senda",
+"Go to the Path"
+],
+[
+"Mazo completo: Fuerzas Oscuras",
+"Full deck: Dark Forces"
+],
+[
+"Mazo completo: Enanos",
+"Full deck: Dwarves"
+],
+[
+"Mazo completo: Númenor",
+"Full deck: Númenor"
+],
+[
+"En modo prueba ya tienes todas las cartas: los sobres que abras se venderán como repetidas.",
+"In trial mode you already own every card: cards from packs will be sold as duplicates."
+],
+[
+"Modo prueba: tu progreso NO se guarda. Tienes todas las cartas y un mazo completo de cada facción.",
+"Trial mode: your progress is NOT saved. You have every card and a full deck of each faction."
+],
+[
+"Desliza y toca una carta",
+"Swipe and tap a card"
+],
+[
+"Mano",
+"Hand"
 ]
 ];

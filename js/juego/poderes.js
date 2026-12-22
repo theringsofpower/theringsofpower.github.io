@@ -56,7 +56,7 @@ try { Object.assign(MODO, JSON.parse(localStorage.getItem('rop_modo') || '{}'));
 oyentes.push(t => {
   if (t !== 'prepara') return;
   apuntando = false;
-  if (!reto){ G.dif = MODO.dif; G.bonus = MODO.dif ? BONUS_DIFICIL : 0; if (MODO.pod){ G.p.pw = heroId; G.e.pw = selectedOpponent; } }
+  if (!reto && !tuto){ G.dif = MODO.dif; G.bonus = MODO.dif ? BONUS_DIFICIL : 0; if (MODO.pod){ G.p.pw = heroId; G.e.pw = selectedOpponent; } }
 });
 
 /* ---- Orbes de poder en el tablero ---- */

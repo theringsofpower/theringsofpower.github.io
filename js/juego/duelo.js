@@ -9,7 +9,7 @@
     f1.setAttribute('d', `M${x0} ${y0}Q${cx} ${cy} ${p(q * .7, 0)}`); f2.setAttribute('d', `M${x} ${y}L${p(q, .5)}L${p(q * .65, 0)}L${p(q, -.5)}Z`);
     for (const [k, v] of [['x1', x0], ['y1', y0], ['x2', x], ['y2', y]]) gr.setAttribute(k, v);
   };
-  const libre = () => G && !G.over && !G.mull && G.turn === 'p' && !G.busy && !G.pendG && !G.pendP && !G.pendM && !apuntando;
+  const libre = () => !(tuto && tuto.fin) && G && !G.over && !G.mull && G.turn === 'p' && !G.busy && !G.pendG && !G.pendP && !G.pendM && !apuntando;
   const en = (x, y, q) => document.elementsFromPoint(x, y).map(e => e.closest(q)).find(Boolean);
   let tragar = false;
   addEventListener('click', e => { if (tragar && e.isTrusted){ tragar = false; e.stopPropagation(); e.preventDefault(); } }, true);

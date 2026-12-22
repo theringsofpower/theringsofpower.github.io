@@ -1,6 +1,7 @@
 /* ---------- Gestas (logros) y encargos del día ----------
    Se cumplen jugando y pagan puntos para sobres. Cada gesta se cobra una sola vez; los encargos cambian cada día. */
 const GESTAS = [
+  ['aprendiz', '🎓', 'Aprendiz de la Forja', 'Completa el tutorial.', 100],
   ['primera', '⚔️', 'Primera sangre', 'Gana tu primer duelo.', 100],
   ['diez', '🏅', 'Veterano de la Forja', 'Gana 10 duelos.', 300],
   ['gal', '✨', 'La Dama cede', 'Vence a Galadriel.', 100],
@@ -51,10 +52,13 @@ function logra(id){
   Medalla({tipo:'Gesta conseguida', n:GESTA[id].n, ico:GESTA[id].ico, pts:GESTA[id].pts}); saveGame(); updateBal();
 }
 const cartasDistintas = () => CARDS.filter(c => copiesOf(c.id) > 0).length;
-function revisaColeccion(){ const n = cartasDistintas(); if (n >= 27) logra('mitad'); if (n >= CARDS.length) logra('todas'); }
+function revisaColeccion(){
+  if (SAVE.invitado) return;   // el invitado ya tiene todas las cartas: no es mérito
+  const n = cartasDistintas(); if (n >= 27) logra('mitad'); if (n >= CARDS.length) logra('todas'); }
 
 let olaP = null;   // bajas de tu Gran Ola en el turno en que golpea
 oyentes.push((t, x) => {
+  if (tuto) return;   // el tutorial no cuenta para gestas ni encargos
   if (t === 'prepara'){ G.misT = 0; olaP = null; }
   else if (t === 'turno'){ if (x.k === 'p') G.misT++; olaP = null; }
   else if (t === 'juega' && x.k === 'p'){

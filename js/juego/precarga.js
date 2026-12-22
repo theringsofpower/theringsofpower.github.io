@@ -36,7 +36,7 @@ const Precarga = (() => {
       ...retratos(CARDS.map(c => c.id)), ...retratos(['marinero', 'orco', 'dwarf-token']), IMG.embestida, IMG.marcoCarta({especial:true}), IMG.dorsoCarta({especial:true}), ...Object.values(DECK_IMG)]);
   };
   /* Al empezar un duelo: primero las cartas de los dos mazos */
-  const duelo = () => { if (G) pedir([...(G.p.pw ? [T + 'poder.webp', T + 'poder_tapa.webp'] : []), ...retratos([...new Set([...G.p.hand, ...G.p.deck, ...G.e.deck, ...G.e.hand].map(c => c.id))]), IMG.efecto, IMG.embestida], true); };
+  const duelo = () => { if (G) pedir([...(tuto ? [PFP + 'uruk.webp'] : []), ...(G.p.pw ? [T + 'poder.webp', T + 'poder_tapa.webp'] : []), ...retratos([...new Set([...G.p.hand, ...G.p.deck, ...G.e.deck, ...G.e.hand].map(c => c.id))]), IMG.efecto, IMG.embestida], true); };
 
   let g = -1; uiHooks.push(() => { if (g !== gid){ g = gid; duelo(); } });
   const m = $('menu'); let hecho = false;

@@ -35,6 +35,7 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 | Gestas y encargos del día | `js/juego/gestas.js` |
 | Arrastrar, flecha, previsión y resumen | `js/juego/duelo.js` |
 | Curva de maná y completar mazo | `js/juego/taller.js` |
+| Tutorial (pasos y textos) | `js/juego/tutorial.js` |
 | Estilos | `css/expansion.css` |
 
 - Añadir un capítulo: copia una línea de la tabla `SENDA`, con un `id` nuevo.
