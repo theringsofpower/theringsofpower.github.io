@@ -68,7 +68,7 @@
       var h = this.host.getBoundingClientRect(), lw = h.width, lh = h.height;
       if (!lw || !lh) return;
       var vw = Math.max(window.innerWidth || 0, lw), vh = Math.max(window.innerHeight || 0, lh);
-      var ox = (vw - lw) / 2, oy = (vh - lh) / 2;                   // cuánto sobresale la ventana por cada lado del tablero
+      var ox = h.left, oy = h.top;                   // cuánto sobresale la ventana por cada lado del tablero
       var tw = lw / TILES, th = tw * R;
       this.geo = { vw: vw, vh: vh, tw: tw, th: th };
       var stripW = tw * (Math.ceil(vw / tw) + 2), stripH = vh * 1.3 + th, rows = Math.ceil(stripH / (th * STEP)) + 1;

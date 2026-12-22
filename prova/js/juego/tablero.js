@@ -107,12 +107,28 @@ function capa(n, k, on, crear){
   else if (!on && n[k]){ n[k].remove(); n[k] = null; }
 }
 
+/* Lugares y Grandes Olas en marcha: miniaturas al margen izquierdo de cada bando, fuera del carril de las unidades.
+   Se reutiliza cada miniatura y solo cambia su contador. Con tres o más, se solapan para no ocupar más sitio. */
+function pintarFichas(box, s){
+  const L = [...s.lugares.map(x => ({c:x, n:x.n, ico:'⚓', t:`${x.nombre}: tus barcos cuestan 1 menos durante ${x.n > 50 ? '∞' : x.n} turno(s)`})),
+    ...s.olas.map(o => ({c:byId(53), n:o.n, ico:'🌊', ola:true, t:`La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)`}))];
+  if (box._g !== gid){ box._g = gid; box._m = new Map(); box.innerHTML = ''; }
+  const vistos = new Set();
+  colocar(box, L.map((x, i) => {
+    const o = x.ola ? s.olas[i - s.lugares.length] : s.lugares[i];   // cada copia conserva la suya
+    let el = box._m.get(o);
+    if (!el){ el = elDe(`<span class="placecard${x.ola ? ' ola' : ''}" data-prev="${x.c.id}" role="button" tabindex="0">${cardHTML(x.c)}<b></b></span>`); box._m.set(o, el); }
+    vistos.add(o); setTxt(el.lastElementChild, `${x.ico} ${x.n > 50 ? '∞' : x.n}`); setAttr(el, 'title', x.t); el.classList.toggle('ya', !!x.ola && x.n <= 1);
+    return el;
+  }));
+  box._m.forEach((el, o) => { if (!vistos.has(o)) box._m.delete(o); });
+  box.style.setProperty('--k', L.length); box.classList.toggle('muchas', L.length > 2);
+}
+
 function pintarCampo(k, s, z){
   const f = $(k);
   if (!f._rw){ f.innerHTML = '<div class="sidechips"></div><div class="rw"></div>'; f._ch = f.firstChild; f._rw = f.lastChild; }
-  const chips = s.lugares.map(x => `<span class="placecard" data-prev="${x.id}" role="button" tabindex="0" title="${esc(x.nombre)}: tus barcos cuestan 1 menos durante ${x.n > 50 ? '∞' : x.n} turno(s)">${cardHTML(x)}<b>⚓ ${x.n > 50 ? '∞' : x.n}</b></span>`).join('')
-    + s.olas.map(o => `<span class="chip ola" data-prev="53" role="button" tabindex="0" title="La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)">🌊 Gran Ola · ${o.n}</span>`).join('');
-  if (f._chips !== chips){ f._chips = chips; f._ch.innerHTML = chips; }
+  pintarFichas(f._ch, s);
   const els = s.board.map((u, i) => unitNode(u, s, z, i));
   [...f._rw.children].forEach(el => { if (!els.includes(el)) caida(el); });
   colocar(f._rw, els);

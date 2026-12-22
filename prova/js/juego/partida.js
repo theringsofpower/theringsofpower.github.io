@@ -285,7 +285,7 @@ function play(k, i, tgt){
     if (c.id === 47) { if (k === 'p'){ if (G.e.board.length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, false); }
     if (c.id === 38) { const ally = s.board.find(x => x !== u && x.c.bando === D); if (ally) { ally.atk++; ally.vid++; fx(ally,'+1/+1','buf'); } }
   }
-  if (c.tipo !== 'Unidad') showPlayed(c);
+  if (c.tipo !== 'Unidad' && !(k === 'p' && G.pendP)) showPlayed(c);   // si hay que elegir carta (Palantír), nada tapa la ventana
   suceso('juega', {k, c, tgt});
   check(); return true;
 }

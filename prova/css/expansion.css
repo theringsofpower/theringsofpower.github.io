@@ -22,7 +22,7 @@
 /* ---- Orbes de poder ---- */
 .orbe{all:unset;position:absolute;z-index:44;width:6.6cqw;height:6.6cqw;translate:-50% -50%;cursor:pointer;border-radius:50%;filter:drop-shadow(0 .4cqw .7cqw rgba(0,0,0,.7));-webkit-tap-highlight-color:transparent}
 .orbe[hidden]{display:none}
-#pwE{left:7.14%;top:30%;cursor:help;scale:.86}#pwP{left:93.27%;top:69%}
+#pwE{left:7.14%;top:28%;cursor:help;scale:.86}#pwP{left:93.27%;top:69%}
 .orbe img,.orbe svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .orbe .tp{inset:8%;width:84%;height:84%;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s}
 .orbe svg{inset:27%;width:46%;height:46%;color:#fff;filter:drop-shadow(0 0 .3cqw #032c4a) drop-shadow(0 0 .7cqw #0af)}
@@ -38,6 +38,18 @@
 .otip strong,.otip em{display:block;font-style:normal;font-weight:normal}.otip strong{color:#8fd4ee;font-size:1.12em}
 .orbe:hover .otip,.orbe:focus .otip{opacity:1;visibility:visible}
 #game.show #gameLayer .field .gu.agtgt{box-shadow:0 0 0 .22cqw #8fe3ff,0 0 1.6cqw .4cqw rgba(60,180,255,.85)!important;cursor:pointer}
+
+/* ---- Lugares y Gran Ola: miniaturas en el margen ---- */
+#game.show #gameLayer .sidechips{--w:5.3cqw;--tot:13cqw;left:-7.1cqw;width:var(--tot);flex-wrap:nowrap;align-items:flex-start;gap:0;z-index:8}
+#game.show #gameLayer #fE .sidechips{top:auto;bottom:1.1cqw}#game.show #gameLayer #fP .sidechips{top:.4cqw}
+.sidechips .placecard{flex:none;width:var(--w);animation:ficha .45s cubic-bezier(.2,1.3,.4,1)}
+.sidechips .placecard:not(:first-child){margin-left:min(.5cqw,calc((var(--tot) - var(--w)) / max(var(--k,2) - 1,1) - var(--w)))}
+.sidechips .placecard:hover{z-index:5;scale:1.12}
+.sidechips .placecard b{bottom:-.8cqw;padding:.05cqw .6cqw;font-size:max(10px,.95cqw)}
+.sidechips.muchas .placecard b{left:-.2cqw;transform:none;padding-inline:.35cqw}   /* solapadas: el contador va en la franja que se ve */
+.sidechips .placecard.ola{filter:drop-shadow(0 4px 10px rgba(0,0,0,.7)) drop-shadow(0 0 9px rgba(88,196,224,.95))}.sidechips .placecard.ola b{border-color:#58c4e0;color:#bff1ff}
+.sidechips .placecard.ya b{background:#0b6f86;color:#fff;animation:orbeL 1s ease-in-out infinite}
+@keyframes ficha{from{opacity:0;transform:translateX(9cqw) scale(1.7)}}
 
 /* ---- Arrastrar ---- */
 #gH>.gu,#fP .gu.rdy{touch-action:none}
@@ -130,9 +142,10 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
   .sendaMapa{height:112px;margin-bottom:4px}.sendaFicha{grid-template-columns:1fr;border-width:20px 48px 18px}.sf-txt>small{display:none}.sf-img{display:none}.sf-txt{padding:0}.sf-txt h3{font-size:20px;margin:0 0 2px}.sf-txt .regla{padding:4px 10px}.sf-txt p{line-height:1.3;max-width:none}.sf-txt ul{display:flex;flex-wrap:wrap;gap:0 16px}.sf-pie button{padding:8px 22px;font-size:16px}
   .encargos{grid-template-columns:repeat(3,1fr)}.encargo{padding:8px 10px;gap:8px}.encargo b,.gesta b{font-size:14px}.encargo>span{font-size:20px}
   .medalla{top:auto;bottom:8px;translate:-50% 200%}
-  .orbe{width:9.4cqw;height:9.4cqw}#pwP{left:101%;top:67%}#pwE{left:-1%;top:33%}.orbe>b{min-width:15px;height:15px;font-size:11px}.otip{max-width:220px}
+  .orbe{width:9.4cqw;height:9.4cqw}#pwP{left:101%;top:67%}#pwE{left:-2.5%;top:21%}.orbe>b{min-width:15px;height:15px;font-size:11px}.otip{max-width:220px}
+  #game.show #gameLayer .sidechips{--w:6.6cqw;--tot:20cqw;left:-14cqw}
   #result .rb{padding:12px 16px}#result h2{font-size:34px!important;margin-bottom:4px}#result p{margin-bottom:8px;font-size:14px!important}#rInfo{margin:0 0 6px}#rInfo .est{font-size:26px;margin:0}.rnum{margin-bottom:4px}.rnum b{font-size:18px}.mvp img{width:34px;height:34px}#result .rgain{margin:0 0 8px;font-size:15px}
   .medalla{padding:5px 16px 5px 10px}.medalla i{font-size:20px}.medalla b{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){.flecha .f1,.hito.sig::before,#pwP.lista::before,#rInfo .est i.on{animation:none}.medalla{transition:none}}
+@media(prefers-reduced-motion:reduce){.flecha .f1,.hito.sig::before,#pwP.lista::before,#rInfo .est i.on,.sidechips .placecard,.sidechips .placecard b{animation:none}.medalla{transition:none}}
 .ligero #pwP.lista::before,.ligero .hito.sig::before{animation:none}
