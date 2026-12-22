@@ -1,0 +1,90 @@
+/* ---------- Pantallas ---------- */
+const $ = id => document.getElementById(id);
+const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',gestas:'right',coll:'right',shop:'right'};
+let forgeReturnRunning = false;
+function returnToForge(){
+  if(forgeReturnRunning) return;
+  const active = [...document.querySelectorAll('.screen')].find(el => el.classList.contains('show') && WING_SIDE[el.id]);
+  if(!active){ show('menu'); return; }
+  forgeReturnRunning = true; snd('slide');   // sonido de la losa deslizándose (ida y vuelta)
+  const side = WING_SIDE[active.id];
+  active.classList.remove('wing-enter-left','wing-enter-right');
+  active.classList.add(side === 'left' ? 'wing-leave-left' : 'wing-leave-right');
+  document.body.classList.add('wing-return');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finish = () => {
+    active.classList.remove('wing-leave-left','wing-leave-right');
+    document.body.classList.remove('wing-return');
+    show('menu');
+    const menu = $('menu');
+    menu.classList.add(side === 'left' ? 'returning-from-left' : 'returning-from-right');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      menu.classList.remove('returning-from-left','returning-from-right');
+      forgeReturnRunning = false;
+    }));
+  };
+  setTimeout(finish, reduced ? 0 : 600);
+}
+const show = id => {
+  const wasWing = document.body.classList.contains('wing-mode');
+  if(id === 'menu'){ const fv = document.getElementById('forgeViewport'); if(fv) fv.classList.add('ready'); }
+  if(id === 'menu' && typeof resetForgeMenu === 'function') resetForgeMenu();
+  const side = WING_SIDE[id] || '';
+  if (side && !wasWing) snd('slide');
+  document.body.classList.toggle('wing-mode', !!side);
+  document.body.classList.toggle('wing-left', side === 'left');
+  document.body.classList.toggle('wing-right', side === 'right');
+  document.querySelectorAll('.screen').forEach(el => {
+    const active = el.id === id;
+    el.classList.toggle('show', active);
+    el.classList.toggle('wing-screen', active && !!side);
+    if(active && side) {
+      el.classList.remove('wing-enter-left','wing-enter-right');
+      el.classList.add(side === 'left' ? 'wing-enter-left' : 'wing-enter-right');
+    } else {
+      el.classList.remove('wing-enter-left','wing-enter-right');
+    }
+  });
+  if (id === 'menu') forgeWake();   // la forja solo se dibuja mientras se ve
+};
+
+const PFP = IMG_DIR + 'pfps/pfp_';
+const SAURON = PFP + 'sauron_1.webp', DURIN = PFP + 'durin_1.webp', GALADRIEL = PFP + 'galadriel.webp', PHARAZON = PFP + 'pharazon.webp';
+const opponentPortrait = () => selectedOpponent === 'pharazon' ? PHARAZON : selectedOpponent === 'durin' ? DURIN : selectedOpponent === 'galadriel' ? GALADRIEL : SAURON;
+const HEROES = [
+  {id:'arondir',  n:'Arondir',   img:PFP + 'arondir.webp'},
+  {id:'elrond',   n:'Elrond',    img:PFP + 'elrond.webp'},
+  {id:'galadriel',n:'Galadriel', img:GALADRIEL},
+  {id:'gilgalad', n:'Gil-galad', img:PFP + 'gilgalad.webp'},
+  {id:'sauron', n:'Sauron', img:SAURON},
+  {id:'durin', n:'Durin', img:DURIN},
+  {id:'pharazon', n:'Ar-Pharazôn', img:PHARAZON}
+];
+let heroId = 'galadriel';
+try { const h = localStorage.getItem('heroe'); if (HEROES.some(x => x.id === h)) heroId = h; } catch (e) {}
+const hero = () => HEROES.find(x => x.id === heroId);
+function renderChar(){
+  $('btnChar').innerHTML = `<img src="${hero().img}" alt=""><span>Personaje: ${esc(hero().n)}</span>`;
+}
+function renderChars(){
+  const selected = hero();
+  $('heroSelectionStatus').innerHTML = `<span class="hero-status-check">✓</span><span>PERSONAJE ACTUAL</span><strong>${esc(selected.n)}</strong><small>La selección resaltada es la que usarás al jugar.</small>`;
+  $('chgrid').innerHTML = HEROES.map(h => `<button type="button" class="chopt${h.id === heroId ? ' sel' : ''}" data-h="${h.id}" aria-pressed="${h.id === heroId}" aria-label="${esc(h.n)}${h.id === heroId ? ', personaje seleccionado' : ', seleccionar personaje'}"><span class="hero-picked">✓ SELECCIONADO</span><img src="${h.img}" alt="Retrato de ${esc(h.n)}"><span class="hero-name">${esc(h.n)}</span><small class="hero-pw"><b>${esc(PODERES[h.id].n)}</b> ${esc(PODERES[h.id].d)}</small></button>`).join('');
+}
+$('chgrid').onclick = e => {
+  const b = e.target.closest('.chopt'); if (!b) return;
+  heroId = b.dataset.h;
+  try { localStorage.setItem('heroe', heroId); } catch (e) {}
+  renderChar(); renderChars();
+};
+$('btnChar').onclick = () => { renderChars(); show('chars'); };
+$('btnBack4').onclick = returnToForge;
+renderChar();
+
+$('btnPlay').onclick = () => show('opponentPick');
+$('btnOpponentBack').onclick = returnToForge;
+$('opponentPick').onclick = e => { const b = e.target.closest('[data-opponent]'); if (!b) return; reto = null; selectedOpponent = b.dataset.opponent; show('game'); newGame(selectedOpponent); };
+$('btnColl').onclick = () => { show('coll'); render(); };
+$('btnBack').onclick = returnToForge;
+$('btnBack2').onclick = returnToForge;
+$('btnDecks').onclick = () => { show('decks'); renderDecks(); };
