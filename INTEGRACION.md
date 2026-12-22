@@ -1,5 +1,7 @@
 # Integración con Supabase — La Forja de los Anillos
 
+> Desde diciembre de 2026 el juego está repartido en `css/` y `js/juego/` (ver `LEEME-OPTIMIZACION.md`). Los ganchos siguen siendo los mismos; abajo se indica dónde están ahora.
+
 Base: `index-prototipo-tablero-v40`. Diseño, mecánicas, cartas y tablero sin cambios.
 
 ## 1. Estructura del repositorio (GitHub Pages)
@@ -33,7 +35,8 @@ Gracias a RLS cada jugador solo accede a **sus** filas, pero dentro de ellas el 
 
 ## 5. Mantener la integración cuando se actualice el juego
 Dile a Claude: *"Mantén intactos todos los bloques `[SUPABASE-HOOK n]` y el contrato de `GameBridge`; no uses localStorage para guardar."*
-Ganchos en `index.html`: 0 (head: css + game-bridge.js), 1 (SAVE inicial y `saveGame` → `GameBridge.notifySave`), 2 (`enterMenuCinematic` / `startGuestGame`), 3 (botones LOGIN/REGISTER sin onclick), 4 (id de mazo nuevo), 5 (fin de partida → `GameBridge.onGameEnd`), 6 (módulo `auth-ui.js` antes de `</body>`).
+Dónde están los ganchos ahora: 0 y 6 en `index.html`; 1, 2 y 3 en `js/juego/sobres.js`; 4 en `js/juego/mazos.js`; 5 en `js/juego/tablero.js`; SOUND-HOOK 2 en `martillo.js`, 3 en `partida.js` y 4 en `tablero.js`.
+Lista original: 0 (head: css + game-bridge.js), 1 (SAVE inicial y `saveGame` → `GameBridge.notifySave`), 2 (`enterMenuCinematic` / `startGuestGame`), 3 (botones LOGIN/REGISTER sin onclick), 4 (id de mazo nuevo), 5 (fin de partida → `GameBridge.onGameEnd`), 6 (módulo `auth-ui.js` antes de `</body>`).
 El juego debe seguir exponiendo estos globales: `SAVE`, `saveGame`, `updateBal`, `show`, `byId`, `PUNTOS_INICIO`, `E`, `SAVE_KEY`, `enterMenuCinematic`, `startGuestGame`. Si algo falta, `GameBridge.selfCheck()` lo avisa en la consola del navegador (F12) al cargar.
 Si cambia la forma de `SAVE` (campos nuevos), hay que ampliar `persistence.js` y el esquema SQL; si no, esos campos simplemente no se guardan en la nube.
 
@@ -42,7 +45,7 @@ Si cambia la forma de `SAVE` (campos nuevos), hay que ampliar `persistence.js` y
 - Probado con un Supabase simulado, no con el real (ver mensaje de entrega).
 
 ## 7. Sonido
-`js/sound.js` (script clásico, independiente de Supabase) gestiona todos los sonidos y se engancha observando el HTML: bucle de forja y bienvenida diaria al mostrarse `#menu`, transición al pulsar la forja (`#lid`), victoria/derrota al aparecer `#result`. El martillo lo llama el juego con `GameSound.hammer('click'|'final')` ([SOUND-HOOK 2]). Combate y cartas: `fx()` y `play()` avisan a `GameSound.fx` y `GameSound.card` ([SOUND-HOOK 3] y [SOUND-HOOK 4]); el cambio de carta en la mano se detecta solo en `#gH`. El script se carga con [SOUND-HOOK 1]. Los archivos están en `/sounds` del repositorio, referenciados por commit.
+`js/sound.js` (script clásico, independiente de Supabase) gestiona todos los sonidos y se engancha observando el HTML: bucle de forja y bienvenida diaria al mostrarse `#menu`, transición al pulsar la forja (`#lid`), victoria/derrota al aparecer `#result`. El martillo lo llama el juego con `GameSound.hammer('click'|'final')` ([SOUND-HOOK 2]). Combate y cartas: `fx()` y `play()` avisan a `GameSound.fx` y `GameSound.card` ([SOUND-HOOK 3] y [SOUND-HOOK 4]); el cambio de carta en la mano se detecta solo en `#gH`. El script se carga con [SOUND-HOOK 1]. Los archivos se leen de la carpeta `sounds/` del propio sitio; la música va en streaming.
 
 ## 8. Códigos regalo
 `js/codes.js` (script clásico, [CODES-HOOK 1]): botón en la pantalla Personaje y ventana para canjear. Los códigos están guardados como huella SHA-256 con sal, no en claro (esto los oculta de una lectura casual, pero no es seguridad real: todo corre en el navegador). Cada código se canjea una vez por cuenta; los ya canjeados se guardan en `player_progress.redeemed_codes` (ejecutar `supabase/migration_003.sql` ANTES de subir `persistence.js`). En modo prueba no se guarda nada, así que se pueden volver a canjear en cada visita.
