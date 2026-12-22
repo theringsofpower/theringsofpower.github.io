@@ -1,0 +1,46 @@
+/* ---------- Precarga inteligente ----------
+   Adelanta imágenes en segundo plano, de dos en dos y con prioridad baja, en el orden en que el jugador las va a necesitar.
+   Con "ahorro de datos" activado en el móvil solo se carga lo que se ve. */
+const Precarga = (() => {
+  const ahorro = !!(navigator.connection && navigator.connection.saveData);
+  const pedidas = new Set();
+  let cola = [], activas = 0;
+  const siguiente = () => {
+    while (activas < 2 && cola.length){
+      const {url, id} = cola.shift(), im = new Image();
+      activas++; im.decoding = 'async'; im.fetchPriority = 'low';
+      const fin = ok => { activas--; if (!ok && id !== undefined) retratoFallido(id); siguiente(); };
+      im.onload = () => fin(true); im.onerror = () => fin(false);
+      im.src = url;
+    }
+  };
+  const pedir = (lista, urgente) => {
+    const nuevas = lista.map(x => typeof x === 'string' ? {url:x} : x).filter(x => {
+      if (!x.url) return false;
+      if (!pedidas.has(x.url)){ pedidas.add(x.url); return true; }
+      if (!urgente) return false;                                  // ya estaba en cola: si ahora corre prisa, se adelanta
+      const i = cola.findIndex(y => y.url === x.url); if (i < 0) return false; cola.splice(i, 1); return true;
+    });
+    cola = urgente ? [...nuevas, ...cola] : [...cola, ...nuevas]; siguiente();
+  };
+  const retratos = ids => ids.map(id => ({url:IMG.retrato(id), id})), rarezas = Object.keys(RAREZA);
+  const F = IMG_DIR + 'fondos/', L = IMG_DIR + 'landing/', T = IMG_DIR + 'paneljugar/';
+
+  /* Con el menú a la vista: marcos, dorsos, tablero, rivales, salas laterales y, por último, todos los retratos */
+  const menu = () => {
+    if (ahorro) return;
+    pedir([...rarezas.map(IMG.marco), L + 'parte_izquierda.webp', L + 'parte_derecha.webp', ...HEROES.map(h => h.img), ...['uruk', 'adar', 'balrog', 'ola'].map(n => PFP + n + '.webp'), L + 'fondo_pantallas.webp',
+      T + 'tablero_imagenes.webp', T + 'fondo-tablero.webp', T + 'turno_on.webp', T + 'turno_off.webp', ...rarezas.map(IMG.dorso), IMG_DIR + 'hammer/hammer-feanor_nd.webp',
+      ...['valinor', 'sauron', 'khazad', 'numenor'].map(n => F + 'fondo_' + n + '.webp'), IMG.efecto,
+      ...retratos(activeDeck().cartas.map(([id]) => id)), IMG.sobre, IMG.sobreOscuro, IMG.sobreEnanos, IMG.sobreNumenor,
+      ...retratos(CARDS.map(c => c.id)), ...retratos(['marinero', 'orco', 'dwarf-token']), IMG.embestida, IMG.marcoCarta({especial:true}), IMG.dorsoCarta({especial:true}), ...Object.values(DECK_IMG)]);
+  };
+  /* Al empezar un duelo: primero las cartas de los dos mazos */
+  const duelo = () => { if (G) pedir([...(G.p.pw ? [T + 'poder.webp', T + 'poder_tapa.webp'] : []), ...retratos([...new Set([...G.p.hand, ...G.p.deck, ...G.e.deck, ...G.e.hand].map(c => c.id))]), IMG.efecto, IMG.embestida], true); };
+
+  let g = -1; uiHooks.push(() => { if (g !== gid){ g = gid; duelo(); } });
+  const m = $('menu'); let hecho = false;
+  const ver = () => { if (!hecho && m.classList.contains('show')){ hecho = true; ob.disconnect(); setTimeout(menu, 1500); } };
+  const ob = new MutationObserver(ver); ob.observe(m, {attributes:true, attributeFilter:['class']}); ver();
+  return {pedir, duelo};
+})();

@@ -3,24 +3,20 @@
    El resto se engancha solo observando el HTML (menú visible, clic en la forja, popup de resultado). */
 (function () {
   'use strict';
-  const BASE = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/0f109caf0407353d1b03b6eb26ee9b8483b6474c/sounds/';
-  const B2 = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/b7eb9333548292a248c483b06da69ce951b3d7b0/sounds/';
-  const B3 = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/81a26595540bd4fe55c68aab57d4af7a02debda0/sounds/';
-  const B4 = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/cc9fcf1ed64f5f22403d57f27a088ee03b3bb5f5/sounds/';
-  const MUSIC_URL = B4 + 'Galad%20e-Valinor.mp3';
-  const B5 = 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/49f4e640c9a009849a77c6189879d51ddcb4adb3/sounds/';
-  const url = k => /^https?:/.test(SRC[k]) ? SRC[k] : BASE + SRC[k];
+  const BASE = 'sounds/';
+        const MUSIC_URL = BASE + 'Galad%20e-Valinor.mp3';
+    const url = k => SRC[k].startsWith(BASE) ? SRC[k] : BASE + SRC[k];
   const SRC = {
     welcome: 'welcome_to_the_game.mp3', forge: 'forge_sound.mp3', play: 'play.mp3', whispers: 'dark_whispers.mp3',
     lose: 'game_over.mp3', win: 'you_Are_the_winner.mp3',
     cling1: 'hammer_cling_1.mp3', cling2: 'hammer_cling_2.mp3', final: 'oh_hammer.mp3', music: MUSIC_URL,
-    attack1: B2 + 'attack_1.mp3', attack2: B2 + 'attack_2.mp3', attack3: B2 + 'attack_3.mp3', heal: B2 + 'heal.mp3',
-    button: 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/acd7f0a5fb8d63a2b879ac2327e4147268492dd9/sounds/button_on.mp3',
-    click: B3 + 'click_card.mp3', swipe: B3 + 'swipe%20card.mp3', magic: B3 + 'effect_magic.mp3',
-    waveCast: B5 + 'great_Wave_loop.mp3', waveHit: B5 + 'grat_wave_hit.mp3', sell: B5 + 'sell_duplicate_cards.mp3', buy: B5 + 'buy_with_coins.mp3',
-    shield: B5 + 'hit_shield.mp3', legend: B5 + 'legendary_Card_entrance.mp3', summon: B5 + 'fantasy_summon_spell.mp3', leader: B5 + 'hit_on_leader.mp3',
-    death: B5 + 'death_unit.mp3', flip: B5 + 'carp_flip_whoosh.mp3', legendReveal: B5 + 'legendary_card_reveal.mp3', packOpen: B5 + 'opening_trading_card.mp3',
-    slide: 'https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/2a1fcc8d07d2660df575a864abf315c29197a8ed/sounds/transicion_lateral_ida_vuelta.mp3'
+    attack1: BASE + 'attack_1.mp3', attack2: BASE + 'attack_2.mp3', attack3: BASE + 'attack_3.mp3', heal: BASE + 'heal.mp3',
+    button: BASE + 'button_on.mp3',
+    click: BASE + 'click_card.mp3', swipe: BASE + 'swipe%20card.mp3', magic: BASE + 'effect_magic.mp3',
+    waveCast: BASE + 'great_Wave_loop.mp3', waveHit: BASE + 'grat_wave_hit.mp3', sell: BASE + 'sell_duplicate_cards.mp3', buy: BASE + 'buy_with_coins.mp3',
+    shield: BASE + 'hit_shield.mp3', legend: BASE + 'legendary_Card_entrance.mp3', summon: BASE + 'fantasy_summon_spell.mp3', leader: BASE + 'hit_on_leader.mp3',
+    death: BASE + 'death_unit.mp3', flip: BASE + 'carp_flip_whoosh.mp3', legendReveal: BASE + 'legendary_card_reveal.mp3', packOpen: BASE + 'opening_trading_card.mp3',
+    slide: BASE + 'transicion_lateral_ida_vuelta.mp3'
   };
   const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3, waveCast: .7, waveHit: .8, sell: .5, buy: .5, shield: .5, legend: .6, summon: .5, leader: .6, death: .5, flip: .4, legendReveal: .6, packOpen: .6, slide: .8 };
 
@@ -35,14 +31,22 @@
   const dbg = { buf: 0, el: 0 };
   let ctx = null; const bufs = {};
   try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); } catch (e) {}
-  if (ctx) Object.keys(SRC).forEach(k => {
-    fetch(url(k)).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).then(b => { bufs[k] = b; }).catch(() => {});
-  });
+  /* Los efectos se traen de uno en uno y sin competir con las imágenes: primero los del menú, luego los de la partida.
+     La música (4 MB) NO se decodifica en memoria: ocuparía más de 80 MB de RAM. Se reproduce en streaming con <audio>. */
+  const ORDEN = ['forge', 'welcome', 'slide', 'play', 'whispers', 'click', 'swipe', 'button', 'attack1', 'attack2', 'attack3'];
+  let cargando = false;
+  async function cargarSonidos() {
+    if (!ctx || cargando) return; cargando = true;
+    for (const k of [...ORDEN, ...Object.keys(SRC).filter(k => k !== 'music' && !ORDEN.includes(k))]) {
+      try { const r = await fetch(url(k)); if (!r.ok) continue; const b = await r.arrayBuffer(); bufs[k] = await new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); } catch (e) {}
+    }
+  }
+  if (document.readyState === 'complete') setTimeout(cargarSonidos, 1500); else window.addEventListener('load', () => setTimeout(cargarSonidos, 1500));
   const ready = k => !!(ctx && bufs[k] && ctx.state === 'running');
 
   /* Los navegadores no dejan sonar nada hasta el primer toque del jugador: lo pendiente espera a ese momento */
   let unlocked = false; const waiting = [];
-  const unlock = () => { if (unlocked) return; unlocked = true; const run = () => waiting.splice(0).forEach(f => f()); if (ctx && ctx.state !== 'running') { let d = false; const once = () => { if (!d) { d = true; run(); } }; ctx.resume().then(once, once); setTimeout(once, 200); } else run(); };
+  const unlock = () => { if (unlocked) return; unlocked = true; cargarSonidos(); const run = () => waiting.splice(0).forEach(f => f()); if (ctx && ctx.state !== 'running') { let d = false; const once = () => { if (!d) { d = true; run(); } }; ctx.resume().then(once, once); setTimeout(once, 200); } else run(); };
   ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'keydown', 'touchstart', 'touchend'].forEach(e => window.addEventListener(e, unlock, { capture: true, passive: true }));
   const whenAllowed = f => { if (unlocked) f(); else waiting.push(f); };
 
@@ -107,7 +111,7 @@
   /* ---- Menú visible / oculto ---- */
   const menu = document.getElementById('menu');
   /* El fuego de la forja suena en el menú y en sus salas (personaje, mazos, colección, sobres); solo se apaga al ir a JUGAR */
-  const forgeEls = ['menu', 'chars', 'decks', 'builder', 'coll', 'shop'].map(id => document.getElementById(id)).filter(Boolean);
+  const forgeEls = ['menu', 'chars', 'decks', 'builder', 'coll', 'shop', 'senda', 'gestas'].map(id => document.getElementById(id)).filter(Boolean);
   const inForge = () => forgeEls.some(el => el.classList.contains('show'));
   if (menu) {
     let on = inForge(), menuOn = menu.classList.contains('show');
@@ -253,6 +257,13 @@
   function syncMusic() { if (musicDesired()) startMusic(); else stopMusic(inGame()); }   // en pantalla de partida solo se pausa; al salir al menú se reinicia
   [pickEl, gameEl, resEl].forEach(el => { if (el) new MutationObserver(syncMusic).observe(el, { attributes: true, attributeFilter: ['class'] }); });
   syncMusic();
+
+  /* Al cambiar de pestaña o bloquear el móvil, el juego se calla; al volver, sigue donde estaba */
+  let musicaEnEspera = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { musicaEnEspera = !!(music && !music.paused); if (musicaEnEspera) music.pause(); if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }
+    else { if (unlocked && ctx) ctx.resume().catch(() => {}); if (musicaEnEspera && musicDesired()) music.play().catch(() => {}); musicaEnEspera = false; }
+  });
 
   /* Aplica los niveles elegidos a lo que ya está sonando */
   function applyLevels() {

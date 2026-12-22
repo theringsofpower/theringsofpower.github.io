@@ -2116,5 +2116,653 @@ window.ROP_LANG.en = [
 [
 "Ese código de invitación no es válido o ya se ha usado.",
 "That invitation code is not valid or has already been used."
+],
+[
+"Cada sobre trae 3 cartas de su facción. Elige una facción y compra 1, 5 o 10 sobres.",
+"Each pack contains 3 cards from its faction. Choose a faction and buy 1, 5 or 10 packs."
+],
+[
+"Quedará cansada y no podrá atacar durante su próximo turno.",
+"It will be exhausted and unable to attack during its next turn."
+],
+[
+"Partida en pausa",
+"Game paused"
+],
+[
+"Continuar partida",
+"Resume game"
+],
+[
+"Reiniciar partida",
+"Restart game"
+],
+[
+"Pantalla completa",
+"Full screen"
+],
+[
+"Salir de pantalla completa",
+"Exit full screen"
+],
+[
+"Gráficos: completos",
+"Graphics: full"
+],
+[
+"Gráficos: ligeros",
+"Graphics: light"
+],
+[
+"Salir al menú",
+"Exit to menu"
+],
+[
+"Si sales, pierdes esta partida y sus puntos.",
+"If you leave, you lose this game and its points."
+],
+[
+"Historial de la partida",
+"Game log"
+],
+[
+"Menú de pausa",
+"Pause menu"
+],
+[
+"Tu turno",
+"Your turn"
+],
+[
+"Turno del rival",
+"Opponent's turn"
+],
+[
+"Toca para saltar",
+"Tap to skip"
+],
+[
+"Tú: {n} en la mano, {n} en el mazo",
+"You: {1} in hand, {2} in deck"
+],
+[
+"Rival: {n} en la mano, {n} en el mazo",
+"Opponent: {1} in hand, {2} in deck"
+],
+[
+"SENDA",
+"THE PATH"
+],
+[
+"GESTAS",
+"DEEDS"
+],
+[
+"La Senda de los Anillos",
+"The Path of the Rings"
+],
+[
+"Gestas y encargos",
+"Deeds and errands"
+],
+[
+"Encargos de hoy",
+"Today's errands"
+],
+[
+"Gestas",
+"Deeds"
+],
+[
+"En modo prueba, las gestas y la Senda se pierden al salir. Con una cuenta se guardan.",
+"In trial mode, deeds and Path progress are lost when you leave. With an account they are saved."
+],
+[
+"Rival",
+"Opponent"
+],
+[
+"Clásico",
+"Classic"
+],
+[
+"Difícil · +100 🪙",
+"Hard · +100 🪙"
+],
+[
+"Poderes de líder",
+"Leader powers"
+],
+[
+"Sin poderes",
+"No powers"
+],
+[
+"Con poderes",
+"With powers"
+],
+[
+"La IA planea sus jugadas. Ganarle da +100 puntos",
+"The AI plans its moves. Beating it gives +100 points"
+],
+[
+"Tu personaje y el rival tienen una habilidad propia",
+"Your character and the opponent each have their own ability"
+],
+[
+"Flecha certera",
+"True Arrow"
+],
+[
+"Inflige 1 de daño a una unidad enemiga.",
+"Deal 1 damage to an enemy unit."
+],
+[
+"Manos sanadoras",
+"Healing Hands"
+],
+[
+"Cura 2 VIDA a tu líder.",
+"Restore 2 HEALTH to your leader."
+],
+[
+"Luz de Eärendil",
+"Light of Eärendil"
+],
+[
+"Una unidad aliada gana +0/+2.",
+"An allied unit gains +0/+2."
+],
+[
+"Lanza Aeglos",
+"Spear Aeglos"
+],
+[
+"Una unidad aliada gana +2 ATQ hasta el final del turno.",
+"An allied unit gains +2 ATK until end of turn."
+],
+[
+"Voluntad oscura",
+"Dark Will"
+],
+[
+"Drena 1 VIDA al líder enemigo.",
+"Drain 1 HEALTH from the enemy leader."
+],
+[
+"Llamada del clan",
+"Call of the Clan"
+],
+[
+"Invoca una Guerrera enana 1/1.",
+"Summon a 1/1 Dwarf Warrior."
+],
+[
+"Tributo del Rey",
+"King's Tribute"
+],
+[
+"Roba 1 carta y tu líder pierde 1 VIDA.",
+"Draw 1 card and your leader loses 1 HEALTH."
+],
+[
+"{x} usa «{x}»",
+"{1} uses «{2}»"
+],
+[
+"Ya has usado tu poder este turno",
+"You have already used your power this turn"
+],
+[
+"Ahora mismo tu poder no tendría efecto",
+"Your power would have no effect right now"
+],
+[
+"Elige una unidad enemiga para tu poder",
+"Choose an enemy unit for your power"
+],
+[
+"Elige una unidad aliada para tu poder",
+"Choose an allied unit for your power"
+],
+[
+"La torre caída",
+"The Fallen Tower"
+],
+[
+"Hueste uruk",
+"Uruk Host"
+],
+[
+"Los túneles llegan ya bajo las aldeas del sur. Alguien cava en la oscuridad, y la vieja torre élfica ha dejado de responder.",
+"The tunnels already run beneath the southern villages. Someone is digging in the dark, and the old elven tower no longer answers."
+],
+[
+"El rival empieza con 15 de VIDA.",
+"The opponent starts with 15 HEALTH."
+],
+[
+"Las puertas de Khazad-dûm",
+"The Gates of Khazad-dûm"
+],
+[
+"Los enanos no abren a cualquiera. Quien quiera su alianza tendrá que demostrar antes que sabe golpear la piedra.",
+"The Dwarves do not open to just anyone. Whoever seeks their alliance must first prove they can strike the stone."
+],
+[
+"El rival empieza con 12 de VIDA y un Enano Guardián en el campo.",
+"The opponent starts with 12 HEALTH and a Dwarf Guardian on the field."
+],
+[
+"El padre de los orcos",
+"The Father of Orcs"
+],
+[
+"No pelea por un trono, sino por un hogar sin sol para sus hijos. Y sus hijos no dejan de llegar.",
+"He fights not for a throne but for a sunless home for his children. And his children keep coming."
+],
+[
+"Cada 3 turnos del rival acude un Orco de Mordor 2/2 a su lado.",
+"Every 3 opponent turns, a 2/2 Orc of Mordor joins them."
+],
+[
+"Adar llama a los suyos: acude un Orco de Mordor 2/2",
+"Adar calls his own: a 2/2 Orc of Mordor arrives"
+],
+[
+"Velas en el horizonte",
+"Sails on the Horizon"
+],
+[
+"La flota más grande que vieron los hombres zarpa hacia el este. Nadie en la orilla sabe si viene a salvar o a conquistar.",
+"The greatest fleet Men have ever seen sails east. No one on the shore knows whether it comes to save or to conquer."
+],
+[
+"El Puerto de Armenelos del rival está activo toda la partida: sus barcos cuestan 1 menos. IA difícil.",
+"The opponent's Port of Armenelos is active all game: their ships cost 1 less. Hard AI."
+],
+[
+"Fuego bajo la montaña",
+"Fire Beneath the Mountain"
+],
+[
+"Cavaron demasiado hondo buscando mithril. Algo que dormía desde los Días Antiguos ha abierto los ojos.",
+"They dug too deep in search of mithril. Something asleep since the Elder Days has opened its eyes."
+],
+[
+"Desde el 4.º turno del rival, al empezar cada uno de sus turnos el fuego hace 1 de daño a tus unidades. IA difícil.",
+"From the opponent's 4th turn, at the start of each of their turns fire deals 1 damage to your units. Hard AI."
+],
+[
+"El fuego del Balrog abrasa tus unidades: 1 de daño a cada una",
+"The Balrog's fire scorches your units: 1 damage to each"
+],
+[
+"El asedio de Eregion",
+"The Siege of Eregion"
+],
+[
+"El herrero comprende tarde quién sostenía el fuelle. Fuera, las catapultas ya apuntan a los muros.",
+"The smith learns too late who was working the bellows. Outside, the catapults are already aimed at the walls."
+],
+[
+"Batalla abierta: los dos líderes empiezan con 4 de maná y Sauron tiene 26 de VIDA. IA difícil.",
+"Open battle: both leaders start with 4 mana and Sauron has 26 HEALTH. Hard AI."
+],
+[
+"La isla que se hunde",
+"The Sinking Island"
+],
+[
+"El mar se ha retirado de la bahía y los pájaros no cantan. Lo que viene no distingue entre fieles y hombres del rey.",
+"The sea has drawn back from the bay and the birds are silent. What is coming makes no difference between the Faithful and the King's Men."
+],
+[
+"La Gran Ola ya está en camino: en 6 turnos del rival arrasará el campo entero. IA difícil.",
+"The Great Wave is already on its way: in 6 opponent turns it will sweep the whole field. Hard AI."
+],
+[
+"Todos los caminos llevaban aquí. Un anillo para gobernarlos, y solo tu mazo entre él y la Tierra Media.",
+"Every road led here. Only your deck stands between him and Middle-earth."
+],
+[
+"Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: una carta Legendaria.",
+"Sauron starts with 28 HEALTH and a 2/2 Orc of Mordor. Hard AI. Reward: a Legendary card."
+],
+[
+"La Senda · Capítulo {n}",
+"The Path · Chapter {1}"
+],
+[
+"Capítulo {n}",
+"Chapter {1}"
+],
+[
+"Regla especial",
+"Special rule"
+],
+[
+"Vence al rival",
+"Beat the opponent"
+],
+[
+"Acaba con 10 de VIDA o más",
+"Finish with 10 or more HEALTH"
+],
+[
+"Vence en {n} turnos tuyos o menos",
+"Win in {1} of your turns or fewer"
+],
+[
+"Superado · {n} 🪙 por estrella nueva",
+"Cleared · {1} 🪙 per new star"
+],
+[
+"Premio: {n} 🪙 · {n} 🪙 por estrella nueva",
+"Reward: {1} 🪙 · {2} 🪙 per new star"
+],
+[
+"Repetir duelo",
+"Replay duel"
+],
+[
+"Combatir",
+"Fight"
+],
+[
+"Supera el capítulo anterior",
+"Clear the previous chapter"
+],
+[
+"Siguiente capítulo",
+"Next chapter"
+],
+[
+"Volver a la Senda",
+"Back to the Path"
+],
+[
+"Encargo cumplido",
+"Errand complete"
+],
+[
+"Gesta conseguida",
+"Deed achieved"
+],
+[
+"Primera sangre",
+"First Blood"
+],
+[
+"Gana tu primer duelo.",
+"Win your first duel."
+],
+[
+"Veterano de la Forja",
+"Veteran of the Forge"
+],
+[
+"Gana 10 duelos.",
+"Win 10 duels."
+],
+[
+"La Dama cede",
+"The Lady Yields"
+],
+[
+"Vence a Galadriel.",
+"Beat Galadriel."
+],
+[
+"El ojo parpadea",
+"The Eye Blinks"
+],
+[
+"Vence a Sauron.",
+"Beat Sauron."
+],
+[
+"Más duro que la piedra",
+"Harder than Stone"
+],
+[
+"Vence a Durin IV.",
+"Beat Durin IV."
+],
+[
+"Motín en la flota",
+"Mutiny in the Fleet"
+],
+[
+"Vence a Ar-Pharazôn.",
+"Beat Ar-Pharazôn."
+],
+[
+"Estratega",
+"Strategist"
+],
+[
+"Vence a la IA difícil.",
+"Beat the hard AI."
+],
+[
+"Ni un rasguño",
+"Not a Scratch"
+],
+[
+"Gana con 20 de VIDA o más.",
+"Win with 20 or more HEALTH."
+],
+[
+"Al filo",
+"On the Edge"
+],
+[
+"Gana con 3 de VIDA o menos.",
+"Win with 3 or less HEALTH."
+],
+[
+"Carga de los Rohirrim",
+"Charge of the Rohirrim"
+],
+[
+"Gana en 7 turnos tuyos o menos.",
+"Win in 7 of your turns or fewer."
+],
+[
+"Golpe de leyenda",
+"Legendary Blow"
+],
+[
+"Haz 10 o más de daño en un solo ataque.",
+"Deal 10 or more damage in a single attack."
+],
+[
+"Muralla viva",
+"Living Wall"
+],
+[
+"Ten 3 unidades con Guardia a la vez.",
+"Have 3 units with Guard at once."
+],
+[
+"La gran armada",
+"The Great Armada"
+],
+[
+"Ten 3 barcos en el campo a la vez.",
+"Have 3 ships on the field at once."
+],
+[
+"La espada que fue quebrada",
+"The Blade That Was Broken"
+],
+[
+"Equipa a Isildur con Narsil.",
+"Equip Isildur with Narsil."
+],
+[
+"Nadie escapa al mar",
+"None Escape the Sea"
+],
+[
+"Destruye 3 unidades enemigas con tu Gran Ola.",
+"Destroy 3 enemy units with your Great Wave."
+],
+[
+"Maestro de mazos",
+"Deck Master"
+],
+[
+"Crea tu propio mazo.",
+"Create your own deck."
+],
+[
+"Coleccionista",
+"Collector"
+],
+[
+"Consigue 27 cartas distintas.",
+"Collect 27 different cards."
+],
+[
+"Un álbum para gobernarlas a todas",
+"One Album to Rule Them All"
+],
+[
+"Consigue las 54 cartas.",
+"Collect all 54 cards."
+],
+[
+"Fin del camino",
+"Road's End"
+],
+[
+"Completa La Senda de los Anillos.",
+"Complete The Path of the Rings."
+],
+[
+"Leyenda de la Segunda Edad",
+"Legend of the Second Age"
+],
+[
+"Consigue las 24 estrellas de la Senda.",
+"Earn all 24 stars on the Path."
+],
+[
+"El herrero secreto",
+"The Secret Smith"
+],
+[
+"Enciende las 12 gemas del martillo.",
+"Light the hammer's 12 gems."
+],
+[
+"Gana 2 duelos",
+"Win 2 duels"
+],
+[
+"Termina 3 duelos",
+"Finish 3 duels"
+],
+[
+"Haz 30 de daño a líderes rivales",
+"Deal 30 damage to enemy leaders"
+],
+[
+"Destruye 12 unidades enemigas",
+"Destroy 12 enemy units"
+],
+[
+"Juega 15 unidades",
+"Play 15 units"
+],
+[
+"Juega 5 unidades con Guardia",
+"Play 5 units with Guard"
+],
+[
+"Juega 5 hechizos o mejoras",
+"Play 5 spells or upgrades"
+],
+[
+"Juega 4 cartas legendarias",
+"Play 4 legendary cards"
+],
+[
+"Abre 3 sobres",
+"Open 3 packs"
+],
+[
+"Juega 4 cartas de coste 5 o más",
+"Play 4 cards costing 5 or more"
+],
+[
+"Cumplido · {n} 🪙",
+"Done · {1} 🪙"
+],
+[
+"☠ Cae",
+"☠ Dies"
+],
+[
+"☠ Victoria",
+"☠ Victory"
+],
+[
+"La tuya cae",
+"Yours dies"
+],
+[
+"Recibes {n}",
+"You take {1}"
+],
+[
+"turnos",
+"turns"
+],
+[
+"daño",
+"damage"
+],
+[
+"bajas",
+"kills"
+],
+[
+"Carta decisiva",
+"Key card"
+],
+[
+"{n} de daño",
+"{1} damage"
+],
+[
+"Carta ganada:",
+"Card won:"
+],
+[
+"Completar mazo",
+"Complete deck"
+],
+[
+"Curva de maná",
+"Mana curve"
+],
+[
+"unidades",
+"units"
+],
+[
+"apoyos",
+"supports"
+],
+[
+"Coste {n}: {n}",
+"Cost {1}: {2}"
+],
+[
+"No tienes bastantes cartas de esta facción: faltan {n}. Abre sobres o prueba un mazo Mixto.",
+"You don't have enough cards of this faction: {1} missing. Open packs or try a Mixed deck."
 ]
 ];

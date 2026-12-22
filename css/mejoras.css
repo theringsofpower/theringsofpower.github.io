@@ -1,0 +1,77 @@
+/* Estilos de js/juego/mejoras.js y ajustes de fluidez. Todo lo añadido está aquí, separado de game.css. */
+
+/* Cartel de turno */
+.cartel-turno{position:fixed;left:0;right:0;top:50%;z-index:85;translate:0 -50%;padding:18px 0;text-align:center;pointer-events:none;visibility:hidden;
+  font:normal clamp(24px,4.4vw,64px)/1.1 Georgia,"Palatino Linotype",serif;letter-spacing:.14em;text-transform:uppercase;color:#f3e2b8;text-shadow:0 2px 14px #000,0 0 26px rgba(201,162,77,.5);
+  background:linear-gradient(90deg,transparent,rgba(10,8,5,.86) 28%,rgba(10,8,5,.86) 72%,transparent)}
+.cartel-turno::before,.cartel-turno::after{content:"";position:absolute;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#e5c783,transparent)}
+.cartel-turno::before{top:0}.cartel-turno::after{bottom:0}
+.cartel-turno.rival{color:#f0b3a4;text-shadow:0 2px 14px #000,0 0 26px rgba(217,83,79,.5)}
+.cartel-turno.va{visibility:visible;animation:cartel 1.25s ease both}
+@keyframes cartel{0%{opacity:0;transform:scaleX(1.12)}16%{opacity:1;transform:none}74%{opacity:1}100%{opacity:0}}
+
+/* Avisos */
+.aviso{position:fixed;left:50%;bottom:23vh;z-index:130;max-width:min(560px,88vw);padding:9px 20px;border:1px solid #c5a36a;border-radius:999px;background:rgba(20,15,11,.95);color:#f1dfba;
+  font:clamp(13px,1.15vw,18px)/1.35 Georgia,serif;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.6);pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .2s,transform .2s,visibility .2s}
+.aviso.ve{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* Ventanas de pausa e historial */
+.forja-dlg{width:min(400px,92vw);max-height:92vh;max-height:92dvh;box-sizing:border-box;padding:24px 26px;border:1px solid #c5a36a;border-radius:18px;background:linear-gradient(#2b2118,#14100c);color:#ead9b5;font:16px/1.45 Georgia,serif;text-align:center;box-shadow:0 24px 80px #000}
+.forja-dlg::backdrop{background:rgba(6,5,4,.72)}
+.forja-dlg[open]{animation:epin .22s}
+.forja-dlg h2{margin:0 0 16px;font-weight:normal;font-size:26px;letter-spacing:.05em;color:#f1dfba}
+.forja-dlg p{margin:14px 0 0;font-size:14px;color:#c8b99c}
+.fd-btns{display:flex;flex-direction:column;gap:10px}
+.fd-btns button{min-height:44px}
+.fd-btns button[hidden]{display:none}
+.forja-hist{width:min(560px,94vw)}
+.forja-hist[open]{display:flex;flex-direction:column}
+.fh-n{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:10px;font-size:14px;color:#c8b99c}
+.forja-hist ol{flex:1 1 auto;min-height:0;margin:0 0 14px;padding:4px 12px;list-style:none;overflow:auto;text-align:left;font-size:15px;border:1px solid rgba(169,133,80,.4);border-radius:10px;background:rgba(0,0,0,.28)}
+.forja-hist li{padding:5px 0;border-bottom:1px solid rgba(169,133,80,.16)}
+.forja-hist li.t{color:#e5c783;text-align:center;border:0;padding-top:10px}
+
+/* Botones de icono junto a "Salir" */
+#game.show #gameLayer>.bar .btn-ico{width:3.1cqw!important;height:3.1cqw!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:50%!important;flex:none}
+.btn-ico svg{width:58%;height:58%}
+.salta{position:absolute;z-index:20;left:0;right:0;bottom:max(4vh,22px);text-align:center;color:#f1dfba;font-size:15px;letter-spacing:.12em;text-shadow:0 1px 4px #000,0 0 12px #000;opacity:0;transition:opacity .5s;pointer-events:none}
+.salta.ve{opacity:.9}
+
+/* Unidad destruida */
+.caida{position:fixed;z-index:58;pointer-events:none;animation:caida .5s ease-in both}
+@keyframes caida{from{opacity:1;filter:grayscale(0) brightness(1.25)}to{opacity:0;transform:translateY(12%) scale(.88) rotate(2deg);filter:grayscale(1) brightness(.5)}}
+
+/* Halos pulsantes: mismo dibujo, pero lo que late es la opacidad de una capa (lo mueve la GPU) en vez de repintar la sombra en cada fotograma */
+#game.show #gameLayer #gH>.gu:not(.dim){animation:none;box-shadow:0 0 0 .18cqw rgba(255,226,150,.85),0 0 .9cqw .15cqw rgba(255,205,100,.55)}
+#game.show #gameLayer .field .gu.gtgt{animation:none!important;isolation:isolate;box-shadow:0 0 0 .2cqw rgba(255,110,85,.9),0 0 1cqw .1cqw rgba(255,60,40,.55)}
+#game.show #gameLayer #gH>.gu:not(.dim)::after,#game.show #gameLayer .field .gu.gtgt::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;will-change:opacity;animation:halo 2s ease-in-out infinite}
+#game.show #gameLayer #gH>.gu:not(.dim)::after{box-shadow:0 0 0 .2cqw rgba(255,236,170,1),0 0 1.6cqw .45cqw rgba(255,210,110,.9)}
+#game.show #gameLayer .field .gu.gtgt::after{box-shadow:0 0 0 .28cqw rgba(255,140,110,1),0 0 2cqw .6cqw rgba(255,50,35,.95);animation-duration:1.2s}
+@keyframes halo{50%{opacity:1}}
+
+/* Móvil apaisado: los controles de arriba tenían un tamaño imposible de tocar con el dedo */
+@media (max-height:520px){
+  #game.show #gameLayer>div.bar{right:-92px!important;top:2px!important;display:grid!important;grid-template-columns:38px 38px;gap:6px!important;justify-content:end}
+  #game.show #gameLayer>div.bar #ropMusic,#game.show #gameLayer>.bar .btn-ico{width:38px!important;height:38px!important}
+  #game.show #gameLayer>.bar #btnBack3{display:none!important}
+  .aviso{bottom:14px}
+  .forja-dlg{padding:14px 18px;width:min(520px,92vw)}
+  .forja-dlg h2{font-size:20px;margin-bottom:10px}.forja-dlg p{margin-top:8px}
+  .fd-btns:has([data-p]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fd-btns [data-p="seguir"]{grid-column:1/-1}
+}
+
+/* Gráficos ligeros: para equipos modestos. Quita filtros y brasas animadas; las cartas y el tablero no cambian */
+.ligero .gfx,.ligero .efx-emb{animation:none;filter:none;opacity:.9}
+.ligero #prehome .embers,.ligero #forgeStage .bruma{display:none!important}
+.ligero #forgeStage .eye .a,.ligero #forgeStage .eye .b{animation:none}
+.ligero #gameLayer .gu::after{animation:none!important;opacity:.6!important}
+.ligero #game.show #gameLayer #gEnd.on,.ligero #game.show #gameLayer .leader .orb.tgt{animation:none!important}
+.ligero .ow-layer,.ligero .ow-strip{animation:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .cartel-turno.va{animation-name:cartelQuieto}
+  .caida,.forja-dlg[open]{animation:none}
+  #game.show #gameLayer .gu::after{animation:none!important;opacity:.6!important}
+}
+@keyframes cartelQuieto{0%,100%{opacity:0}16%,74%{opacity:1}}

@@ -3,12 +3,12 @@
    API:  OlaWater.set(nivel)  nivel 0 (nada) … 0.74 (casi llena); se llama desde ui() en cada turno
          OlaWater.hit()       la ola llega: el agua cubre todo, flash y sacudida, luego se retira
          OlaWater.reset()     quita todo al instante (nueva partida / salir)
-   Imagen: landing/waves_1.png (1920×1080, repetible en horizontal).
+   Imagen: img/landing/waves_1.webp (1920×1080, repetible en horizontal).
    El agua cubre SIEMPRE toda la ventana (también los lados si la pantalla no es 16:9): se calcula en píxeles
    y se repite la imagen las veces que haga falta, sin cortes. */
 (function () {
   'use strict';
-  var IMG = 'https://github.com/theringsofpower/theringsofpower.github.io/blob/main/landing/waves_1.png?raw=true';
+  var IMG = 'img/landing/waves_1.webp';
   var TILES = 3;        // cuántas veces se repite la imagen a lo ancho del tablero (más = olas más pequeñas)
   var STEP = 0.62;      // separación entre hileras de olas (1 = una imagen entera de alto; menos = más hileras)
   var FILL = '#00636c'; // color del agua profunda (borde inferior de la imagen)

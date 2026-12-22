@@ -2116,5 +2116,653 @@ window.ROP_LANG.ca = [
 [
 "Ese código de invitación no es válido o ya se ha usado.",
 "Aquest codi d'invitació no és vàlid o ja s'ha fet servir."
+],
+[
+"Cada sobre trae 3 cartas de su facción. Elige una facción y compra 1, 5 o 10 sobres.",
+"Cada sobre porta 3 cartes de la seva facció. Tria una facció i compra 1, 5 o 10 sobres."
+],
+[
+"Quedará cansada y no podrá atacar durante su próximo turno.",
+"Quedarà cansada i no podrà atacar durant el seu pròxim torn."
+],
+[
+"Partida en pausa",
+"Partida en pausa"
+],
+[
+"Continuar partida",
+"Continua la partida"
+],
+[
+"Reiniciar partida",
+"Reinicia la partida"
+],
+[
+"Pantalla completa",
+"Pantalla completa"
+],
+[
+"Salir de pantalla completa",
+"Surt de la pantalla completa"
+],
+[
+"Gráficos: completos",
+"Gràfics: complets"
+],
+[
+"Gráficos: ligeros",
+"Gràfics: lleugers"
+],
+[
+"Salir al menú",
+"Surt al menú"
+],
+[
+"Si sales, pierdes esta partida y sus puntos.",
+"Si surts, perds aquesta partida i els seus punts."
+],
+[
+"Historial de la partida",
+"Historial de la partida"
+],
+[
+"Menú de pausa",
+"Menú de pausa"
+],
+[
+"Tu turno",
+"El teu torn"
+],
+[
+"Turno del rival",
+"Torn del rival"
+],
+[
+"Toca para saltar",
+"Toca per saltar"
+],
+[
+"Tú: {n} en la mano, {n} en el mazo",
+"Tu: {1} a la mà, {2} al masset"
+],
+[
+"Rival: {n} en la mano, {n} en el mazo",
+"Rival: {1} a la mà, {2} al masset"
+],
+[
+"SENDA",
+"SENDA"
+],
+[
+"GESTAS",
+"GESTES"
+],
+[
+"La Senda de los Anillos",
+"La Senda dels Anells"
+],
+[
+"Gestas y encargos",
+"Gestes i encàrrecs"
+],
+[
+"Encargos de hoy",
+"Encàrrecs d'avui"
+],
+[
+"Gestas",
+"Gestes"
+],
+[
+"En modo prueba, las gestas y la Senda se pierden al salir. Con una cuenta se guardan.",
+"En mode prova, les gestes i la Senda es perden en sortir. Amb un compte es guarden."
+],
+[
+"Rival",
+"Rival"
+],
+[
+"Clásico",
+"Clàssic"
+],
+[
+"Difícil · +100 🪙",
+"Difícil · +100 🪙"
+],
+[
+"Poderes de líder",
+"Poders de líder"
+],
+[
+"Sin poderes",
+"Sense poders"
+],
+[
+"Con poderes",
+"Amb poders"
+],
+[
+"La IA planea sus jugadas. Ganarle da +100 puntos",
+"La IA planeja les jugades. Guanyar-la dona +100 punts"
+],
+[
+"Tu personaje y el rival tienen una habilidad propia",
+"El teu personatge i el rival tenen una habilitat pròpia"
+],
+[
+"Flecha certera",
+"Fletxa certera"
+],
+[
+"Inflige 1 de daño a una unidad enemiga.",
+"Infligeix 1 de dany a una unitat enemiga."
+],
+[
+"Manos sanadoras",
+"Mans guaridores"
+],
+[
+"Cura 2 VIDA a tu líder.",
+"Cura 2 VIDA al teu líder."
+],
+[
+"Luz de Eärendil",
+"Llum d'Eärendil"
+],
+[
+"Una unidad aliada gana +0/+2.",
+"Una unitat aliada guanya +0/+2."
+],
+[
+"Lanza Aeglos",
+"Llança Aeglos"
+],
+[
+"Una unidad aliada gana +2 ATQ hasta el final del turno.",
+"Una unitat aliada guanya +2 ATQ fins al final del torn."
+],
+[
+"Voluntad oscura",
+"Voluntat fosca"
+],
+[
+"Drena 1 VIDA al líder enemigo.",
+"Drena 1 VIDA al líder enemic."
+],
+[
+"Llamada del clan",
+"Crida del clan"
+],
+[
+"Invoca una Guerrera enana 1/1.",
+"Invoca una Guerrera nana 1/1."
+],
+[
+"Tributo del Rey",
+"Tribut del Rei"
+],
+[
+"Roba 1 carta y tu líder pierde 1 VIDA.",
+"Roba 1 carta i el teu líder perd 1 VIDA."
+],
+[
+"{x} usa «{x}»",
+"{1} fa servir «{2}»"
+],
+[
+"Ya has usado tu poder este turno",
+"Ja has fet servir el teu poder aquest torn"
+],
+[
+"Ahora mismo tu poder no tendría efecto",
+"Ara mateix el teu poder no tindria efecte"
+],
+[
+"Elige una unidad enemiga para tu poder",
+"Tria una unitat enemiga per al teu poder"
+],
+[
+"Elige una unidad aliada para tu poder",
+"Tria una unitat aliada per al teu poder"
+],
+[
+"La torre caída",
+"La torre caiguda"
+],
+[
+"Hueste uruk",
+"Host uruk"
+],
+[
+"Los túneles llegan ya bajo las aldeas del sur. Alguien cava en la oscuridad, y la vieja torre élfica ha dejado de responder.",
+"Els túnels ja arriben sota els llogarets del sud. Algú cava en la foscor, i la vella torre èlfica ha deixat de respondre."
+],
+[
+"El rival empieza con 15 de VIDA.",
+"El rival comença amb 15 de VIDA."
+],
+[
+"Las puertas de Khazad-dûm",
+"Les portes de Khazad-dûm"
+],
+[
+"Los enanos no abren a cualquiera. Quien quiera su alianza tendrá que demostrar antes que sabe golpear la piedra.",
+"Els nans no obren a qualsevol. Qui vulgui la seva aliança haurà de demostrar abans que sap colpejar la pedra."
+],
+[
+"El rival empieza con 12 de VIDA y un Enano Guardián en el campo.",
+"El rival comença amb 12 de VIDA i un Nan Guardià al camp."
+],
+[
+"El padre de los orcos",
+"El pare dels orcs"
+],
+[
+"No pelea por un trono, sino por un hogar sin sol para sus hijos. Y sus hijos no dejan de llegar.",
+"No lluita per un tron, sinó per una llar sense sol per als seus fills. I els seus fills no paren d'arribar."
+],
+[
+"Cada 3 turnos del rival acude un Orco de Mordor 2/2 a su lado.",
+"Cada 3 torns del rival acudeix un Orc de Mordor 2/2 al seu costat."
+],
+[
+"Adar llama a los suyos: acude un Orco de Mordor 2/2",
+"Adar crida els seus: acudeix un Orc de Mordor 2/2"
+],
+[
+"Velas en el horizonte",
+"Veles a l'horitzó"
+],
+[
+"La flota más grande que vieron los hombres zarpa hacia el este. Nadie en la orilla sabe si viene a salvar o a conquistar.",
+"La flota més gran que van veure els homes salpa cap a l'est. Ningú a la riba no sap si ve a salvar o a conquerir."
+],
+[
+"El Puerto de Armenelos del rival está activo toda la partida: sus barcos cuestan 1 menos. IA difícil.",
+"El Port d'Armenelos del rival està actiu tota la partida: els seus vaixells costen 1 menys. IA difícil."
+],
+[
+"Fuego bajo la montaña",
+"Foc sota la muntanya"
+],
+[
+"Cavaron demasiado hondo buscando mithril. Algo que dormía desde los Días Antiguos ha abierto los ojos.",
+"Van cavar massa endins buscant mithril. Alguna cosa que dormia des dels Dies Antics ha obert els ulls."
+],
+[
+"Desde el 4.º turno del rival, al empezar cada uno de sus turnos el fuego hace 1 de daño a tus unidades. IA difícil.",
+"Des del 4t torn del rival, en començar cada un dels seus torns el foc fa 1 de dany a les teves unitats. IA difícil."
+],
+[
+"El fuego del Balrog abrasa tus unidades: 1 de daño a cada una",
+"El foc del Balrog abrasa les teves unitats: 1 de dany a cada una"
+],
+[
+"El asedio de Eregion",
+"El setge d'Eregion"
+],
+[
+"El herrero comprende tarde quién sostenía el fuelle. Fuera, las catapultas ya apuntan a los muros.",
+"El ferrer comprèn tard qui sostenia la manxa. A fora, les catapultes ja apunten als murs."
+],
+[
+"Batalla abierta: los dos líderes empiezan con 4 de maná y Sauron tiene 26 de VIDA. IA difícil.",
+"Batalla oberta: els dos líders comencen amb 4 de mana i Sauron té 26 de VIDA. IA difícil."
+],
+[
+"La isla que se hunde",
+"L'illa que s'enfonsa"
+],
+[
+"El mar se ha retirado de la bahía y los pájaros no cantan. Lo que viene no distingue entre fieles y hombres del rey.",
+"El mar s'ha retirat de la badia i els ocells no canten. El que ve no distingeix entre fidels i homes del rei."
+],
+[
+"La Gran Ola ya está en camino: en 6 turnos del rival arrasará el campo entero. IA difícil.",
+"La Gran Onada ja és en camí: en 6 torns del rival arrasarà el camp sencer. IA difícil."
+],
+[
+"Todos los caminos llevaban aquí. Un anillo para gobernarlos, y solo tu mazo entre él y la Tierra Media.",
+"Tots els camins portaven aquí. Un anell per governar-los, i només el teu masset entre ell i la Terra Mitjana."
+],
+[
+"Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: una carta Legendaria.",
+"Sauron comença amb 28 de VIDA i un Orc de Mordor 2/2. IA difícil. Premi: una carta Llegendària."
+],
+[
+"La Senda · Capítulo {n}",
+"La Senda · Capítol {1}"
+],
+[
+"Capítulo {n}",
+"Capítol {1}"
+],
+[
+"Regla especial",
+"Regla especial"
+],
+[
+"Vence al rival",
+"Venç el rival"
+],
+[
+"Acaba con 10 de VIDA o más",
+"Acaba amb 10 de VIDA o més"
+],
+[
+"Vence en {n} turnos tuyos o menos",
+"Venç en {1} torns teus o menys"
+],
+[
+"Superado · {n} 🪙 por estrella nueva",
+"Superat · {1} 🪙 per estrella nova"
+],
+[
+"Premio: {n} 🪙 · {n} 🪙 por estrella nueva",
+"Premi: {1} 🪙 · {2} 🪙 per estrella nova"
+],
+[
+"Repetir duelo",
+"Repeteix el duel"
+],
+[
+"Combatir",
+"Combat"
+],
+[
+"Supera el capítulo anterior",
+"Supera el capítol anterior"
+],
+[
+"Siguiente capítulo",
+"Capítol següent"
+],
+[
+"Volver a la Senda",
+"Torna a la Senda"
+],
+[
+"Encargo cumplido",
+"Encàrrec complert"
+],
+[
+"Gesta conseguida",
+"Gesta aconseguida"
+],
+[
+"Primera sangre",
+"Primera sang"
+],
+[
+"Gana tu primer duelo.",
+"Guanya el teu primer duel."
+],
+[
+"Veterano de la Forja",
+"Veterà de la Forja"
+],
+[
+"Gana 10 duelos.",
+"Guanya 10 duels."
+],
+[
+"La Dama cede",
+"La Dama cedeix"
+],
+[
+"Vence a Galadriel.",
+"Venç Galadriel."
+],
+[
+"El ojo parpadea",
+"L'ull parpelleja"
+],
+[
+"Vence a Sauron.",
+"Venç Sauron."
+],
+[
+"Más duro que la piedra",
+"Més dur que la pedra"
+],
+[
+"Vence a Durin IV.",
+"Venç Durin IV."
+],
+[
+"Motín en la flota",
+"Motí a la flota"
+],
+[
+"Vence a Ar-Pharazôn.",
+"Venç Ar-Pharazôn."
+],
+[
+"Estratega",
+"Estrateg"
+],
+[
+"Vence a la IA difícil.",
+"Venç la IA difícil."
+],
+[
+"Ni un rasguño",
+"Ni una esgarrapada"
+],
+[
+"Gana con 20 de VIDA o más.",
+"Guanya amb 20 de VIDA o més."
+],
+[
+"Al filo",
+"Al límit"
+],
+[
+"Gana con 3 de VIDA o menos.",
+"Guanya amb 3 de VIDA o menys."
+],
+[
+"Carga de los Rohirrim",
+"Càrrega dels Rohirrim"
+],
+[
+"Gana en 7 turnos tuyos o menos.",
+"Guanya en 7 torns teus o menys."
+],
+[
+"Golpe de leyenda",
+"Cop de llegenda"
+],
+[
+"Haz 10 o más de daño en un solo ataque.",
+"Fes 10 o més de dany en un sol atac."
+],
+[
+"Muralla viva",
+"Muralla viva"
+],
+[
+"Ten 3 unidades con Guardia a la vez.",
+"Tingues 3 unitats amb Guàrdia alhora."
+],
+[
+"La gran armada",
+"La gran armada"
+],
+[
+"Ten 3 barcos en el campo a la vez.",
+"Tingues 3 vaixells al camp alhora."
+],
+[
+"La espada que fue quebrada",
+"L'espasa que va ser trencada"
+],
+[
+"Equipa a Isildur con Narsil.",
+"Equipa Isildur amb Narsil."
+],
+[
+"Nadie escapa al mar",
+"Ningú escapa del mar"
+],
+[
+"Destruye 3 unidades enemigas con tu Gran Ola.",
+"Destrueix 3 unitats enemigues amb la teva Gran Onada."
+],
+[
+"Maestro de mazos",
+"Mestre de massets"
+],
+[
+"Crea tu propio mazo.",
+"Crea el teu propi masset."
+],
+[
+"Coleccionista",
+"Col·leccionista"
+],
+[
+"Consigue 27 cartas distintas.",
+"Aconsegueix 27 cartes diferents."
+],
+[
+"Un álbum para gobernarlas a todas",
+"Un àlbum per governar-les totes"
+],
+[
+"Consigue las 54 cartas.",
+"Aconsegueix les 54 cartes."
+],
+[
+"Fin del camino",
+"Fi del camí"
+],
+[
+"Completa La Senda de los Anillos.",
+"Completa La Senda dels Anells."
+],
+[
+"Leyenda de la Segunda Edad",
+"Llegenda de la Segona Edat"
+],
+[
+"Consigue las 24 estrellas de la Senda.",
+"Aconsegueix les 24 estrelles de la Senda."
+],
+[
+"El herrero secreto",
+"El ferrer secret"
+],
+[
+"Enciende las 12 gemas del martillo.",
+"Encén les 12 gemmes del martell."
+],
+[
+"Gana 2 duelos",
+"Guanya 2 duels"
+],
+[
+"Termina 3 duelos",
+"Acaba 3 duels"
+],
+[
+"Haz 30 de daño a líderes rivales",
+"Fes 30 de dany a líders rivals"
+],
+[
+"Destruye 12 unidades enemigas",
+"Destrueix 12 unitats enemigues"
+],
+[
+"Juega 15 unidades",
+"Juga 15 unitats"
+],
+[
+"Juega 5 unidades con Guardia",
+"Juga 5 unitats amb Guàrdia"
+],
+[
+"Juega 5 hechizos o mejoras",
+"Juga 5 encanteris o millores"
+],
+[
+"Juega 4 cartas legendarias",
+"Juga 4 cartes llegendàries"
+],
+[
+"Abre 3 sobres",
+"Obre 3 sobres"
+],
+[
+"Juega 4 cartas de coste 5 o más",
+"Juga 4 cartes de cost 5 o més"
+],
+[
+"Cumplido · {n} 🪙",
+"Complert · {1} 🪙"
+],
+[
+"☠ Cae",
+"☠ Cau"
+],
+[
+"☠ Victoria",
+"☠ Victòria"
+],
+[
+"La tuya cae",
+"La teva cau"
+],
+[
+"Recibes {n}",
+"Reps {1}"
+],
+[
+"turnos",
+"torns"
+],
+[
+"daño",
+"dany"
+],
+[
+"bajas",
+"baixes"
+],
+[
+"Carta decisiva",
+"Carta decisiva"
+],
+[
+"{n} de daño",
+"{1} de dany"
+],
+[
+"Carta ganada:",
+"Carta guanyada:"
+],
+[
+"Completar mazo",
+"Completa el masset"
+],
+[
+"Curva de maná",
+"Corba de mana"
+],
+[
+"unidades",
+"unitats"
+],
+[
+"apoyos",
+"suports"
+],
+[
+"Coste {n}: {n}",
+"Cost {1}: {2}"
+],
+[
+"No tienes bastantes cartas de esta facción: faltan {n}. Abre sobres o prueba un mazo Mixto.",
+"No tens prou cartes d'aquesta facció: en falten {1}. Obre sobres o prova un masset Mixt."
 ]
 ];
