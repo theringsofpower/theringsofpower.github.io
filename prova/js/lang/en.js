@@ -1,0 +1,3028 @@
+/* Traducción automática (revisar) — clave = texto original en castellano. {n}=número, {x}=texto; en la traducción {1},{2}… */
+window.ROP_LANG = window.ROP_LANG || {};
+window.ROP_LANG.en = [
+[
+"LOGIN",
+"LOGIN"
+],
+[
+"REGISTRAR",
+"REGISTER"
+],
+[
+"INVITADO",
+"GUEST"
+],
+[
+"JUEGO FAN SIN ÁNIMO DE LUCRO",
+"NON-PROFIT FAN GAME"
+],
+[
+"Creado por pasión a",
+"Made out of passion for"
+],
+[
+"Los Anillos de Poder",
+"The Rings of Power"
+],
+[
+"y al universo de",
+"and the universe of"
+],
+[
+"El Señor de los Anillos",
+"The Lord of the Rings"
+],
+[
+"No se recauda dinero ni se realizan compras con dinero real.",
+"No money is collected and no real-money purchases are made."
+],
+[
+"Todos los puntos y monedas son ficticios y se consiguen jugando.",
+"All points and coins are fictional and are earned by playing."
+],
+[
+"Proyecto de fans, sin finalidad comercial y no oficial.",
+"Fan project, non-commercial and unofficial."
+],
+[
+"Acceso al juego",
+"Game access"
+],
+[
+"Trading Cards · Rings of Power",
+"Trading Cards · Rings of Power"
+],
+[
+"Entrar como invitado",
+"Enter as guest"
+],
+[
+"Aviso: juego fan sin ánimo de lucro",
+"Notice: non-profit fan game"
+],
+[
+"Menú principal",
+"Main menu"
+],
+[
+"La Forja de los Anillos",
+"The Forge of the Rings"
+],
+[
+"Opciones del menú",
+"Menu options"
+],
+[
+"Entrar a jugar",
+"Enter to play"
+],
+[
+"PERSONAJE",
+"CHARACTER"
+],
+[
+"MIS MAZOS",
+"MY DECKS"
+],
+[
+"COLECCIÓN",
+"COLLECTION"
+],
+[
+"COMPRAR SOBRES",
+"BUY PACKS"
+],
+[
+"Pulsa la forja para jugar",
+"Tap the forge to play"
+],
+[
+"Volver a la forja",
+"Back to the forge"
+],
+[
+"Jugar",
+"Play"
+],
+[
+"Mis mazos",
+"My decks"
+],
+[
+"Colección",
+"Collection"
+],
+[
+"Comprar sobres",
+"Buy packs"
+],
+[
+"Álbum",
+"Album"
+],
+[
+"Ordenar por:",
+"Sort by:"
+],
+[
+"Nº",
+"No."
+],
+[
+"Rareza",
+"Rarity"
+],
+[
+"Valor",
+"Value"
+],
+[
+"Facciones",
+"Factions"
+],
+[
+"Ataque alto",
+"High attack"
+],
+[
+"Ataque bajo",
+"Low attack"
+],
+[
+"Cada sobre trae 3 cartas de su facción. Elige Elfos u Oscuridad y compra 1, 5 o 10 sobres.",
+"Each pack contains 3 cards from its faction. Choose Elves or Darkness and buy 1, 5 or 10 packs."
+],
+[
+"Comprar sobre",
+"Buy pack"
+],
+[
+"Cartas que pueden salir · toca una para verla",
+"Possible cards · tap one to view it"
+],
+[
+"Volver a mis mazos",
+"Back to my decks"
+],
+[
+"Crear mazo",
+"Create deck"
+],
+[
+"Crear mazo nuevo",
+"Create new deck"
+],
+[
+"Mixto · todas las facciones",
+"Mixed · all factions"
+],
+[
+"Guardar mazo",
+"Save deck"
+],
+[
+"SKIP",
+"SKIP"
+],
+[
+"Abrir otro",
+"Open another"
+],
+[
+"Abrir otros {n}",
+"Open {1} more"
+],
+[
+"Cerrar",
+"Close"
+],
+[
+"Pulsa la carta para girarla y ver el reverso.",
+"Tap the card to flip it and see the back."
+],
+[
+"Volver a los sobres",
+"Back to the packs"
+],
+[
+"Elige tu personaje",
+"Choose your character"
+],
+[
+"Volver",
+"Back"
+],
+[
+"Elige a tu rival",
+"Choose your opponent"
+],
+[
+"Cada rival utiliza el mazo completo de su propia facción.",
+"Each opponent uses the full deck of their own faction."
+],
+[
+"Mazo completo de los Elfos",
+"Full Elf deck"
+],
+[
+"Mazo completo de las Fuerzas Oscuras",
+"Full Dark Forces deck"
+],
+[
+"Mazo completo de los Enanos",
+"Full Dwarf deck"
+],
+[
+"Tu mano inicial",
+"Your starting hand"
+],
+[
+"está abajo. ¿Te quedas con ella o la cambias entera? (gratis)",
+"is below. Keep it or swap the whole hand? (free)"
+],
+[
+"Quedarme",
+"Keep it"
+],
+[
+"Cambiar todas",
+"Swap all"
+],
+[
+"No te quedan jugadas posibles. ¿Terminar el turno?",
+"You have no moves left. End your turn?"
+],
+[
+"Terminar turno",
+"End turn"
+],
+[
+"Aún no",
+"Not yet"
+],
+[
+"Jugar de nuevo",
+"Play again"
+],
+[
+"Ver tablero",
+"View board"
+],
+[
+"Menú",
+"Menu"
+],
+[
+"Salir",
+"Quit"
+],
+[
+"Partida rápida",
+"Quick match"
+],
+[
+"Reiniciar",
+"Restart"
+],
+[
+"Pasar",
+"Pass"
+],
+[
+"turno",
+"turn"
+],
+[
+"Arrastra para inclinarla · clic para girarla · clic en un [EFECTO] para ver qué hace · Esc para cerrar",
+"Drag to tilt it · click to flip it · click an [EFFECT] to see what it does · Esc to close"
+],
+[
+"Ordenar cartas",
+"Sort cards"
+],
+[
+"Página anterior",
+"Previous page"
+],
+[
+"Página siguiente",
+"Next page"
+],
+[
+"Nombre del mazo",
+"Deck name"
+],
+[
+"Facción del mazo",
+"Deck faction"
+],
+[
+"Total de cartas que tienes en tu colección",
+"Total cards in your collection"
+],
+[
+"Apertura de sobre",
+"Pack opening"
+],
+[
+"Vista ampliada de carta",
+"Enlarged card view"
+],
+[
+"Mano inicial",
+"Starting hand"
+],
+[
+"Resultado de la partida",
+"Match result"
+],
+[
+"Carta ampliada",
+"Enlarged card"
+],
+[
+"Carta anterior",
+"Previous card"
+],
+[
+"Carta siguiente",
+"Next card"
+],
+[
+"Entrar a jugar",
+"Enter to play"
+],
+[
+"Fuerzas Oscuras",
+"Dark Forces"
+],
+[
+"Oscuridad",
+"Darkness"
+],
+[
+"Elfos",
+"Elves"
+],
+[
+"Elfo",
+"Elf"
+],
+[
+"Enanos",
+"Dwarves"
+],
+[
+"Enano",
+"Dwarf"
+],
+[
+"Mixto",
+"Mixed"
+],
+[
+"Orcos",
+"Orcs"
+],
+[
+"Orco",
+"Orc"
+],
+[
+"Unidad",
+"Unit"
+],
+[
+"Hechizo",
+"Spell"
+],
+[
+"Mejora",
+"Upgrade"
+],
+[
+"Común",
+"Common"
+],
+[
+"Rara",
+"Rare"
+],
+[
+"Élite",
+"Elite"
+],
+[
+"Legendaria",
+"Legendary"
+],
+[
+"Cartas de los pueblos élficos",
+"Cards of the Elven peoples"
+],
+[
+"Cartas de las Fuerzas Oscuras",
+"Cards of the Dark Forces"
+],
+[
+"Los clanes y reyes de Khazad-dûm",
+"The clans and kings of Khazad-dûm"
+],
+[
+"Sobre {x}",
+"{1} pack"
+],
+[
+"Entrada",
+"Entry"
+],
+[
+"Último aliento",
+"Last Breath"
+],
+[
+"ULTIMO ALIENTO",
+"LAST BREATH"
+],
+[
+"Represalia",
+"Retaliation"
+],
+[
+"Sinergia",
+"Synergy"
+],
+[
+"Guardia",
+"Guard"
+],
+[
+"Embestir",
+"Charge"
+],
+[
+"Explicación de {x}",
+"Explanation of {1}"
+],
+[
+"EFECTO",
+"EFFECT"
+],
+[
+"ATQ",
+"ATK"
+],
+[
+"VIDA",
+"HP"
+],
+[
+"VID",
+"HP"
+],
+[
+"Sin descripción.",
+"No description."
+],
+[
+"Se activa una sola vez cuando la criatura o personaje entra en el campo.",
+"Triggers once when the creature or character enters the field."
+],
+[
+"Se activa cuando la criatura o personaje es destruido.",
+"Triggers when the creature or character is destroyed."
+],
+[
+"Se activa cuando recibe daño de un ataque y sobrevive.",
+"Triggers when it takes damage from an attack and survives."
+],
+[
+"Mejora los valores si se cumple la condición indicada de aliados u objetos clave.",
+"Improves stats if the stated condition on allies or key items is met."
+],
+[
+"Mientras esté activa, los enemigos deben atacar primero a esta unidad.",
+"While active, enemies must attack this unit first."
+],
+[
+"Puede atacar el mismo turno en que entra en el campo; no entra cansada.",
+"Can attack the same turn it enters the field; it does not enter tired."
+],
+[
+"Los Tres Anillos Élficos",
+"The Three Elven Rings"
+],
+[
+"El Gran Árbol de Lindon",
+"The Great Tree of Lindon"
+],
+[
+"Guardia de Lindon",
+"Lindon Guard"
+],
+[
+"Arquero élfico de Eregion",
+"Elven Archer of Eregion"
+],
+[
+"La daga de Finrod",
+"Finrod's Dagger"
+],
+[
+"Explorador Uruk",
+"Uruk Scout"
+],
+[
+"Emboscador Uruk",
+"Uruk Ambusher"
+],
+[
+"Bruto orco",
+"Orc Brute"
+],
+[
+"Hoja negra",
+"Black Blade"
+],
+[
+"El Mago Oscuro",
+"The Dark Mage"
+],
+[
+"Canto a la Montaña",
+"Song of the Mountain"
+],
+[
+"Enano Guardián",
+"Dwarf Guardian"
+],
+[
+"Bruto enano",
+"Dwarf Brute"
+],
+[
+"Guerreras enanas",
+"Dwarf Warriors"
+],
+[
+"Guerrera enana",
+"Dwarf Warrior"
+],
+[
+"Guerreras",
+"Warriors"
+],
+[
+"Orco de Mordor",
+"Orc of Mordor"
+],
+[
+"Orcos de Mordor",
+"Orcs of Mordor"
+],
+[
+"Mordor",
+"Mordor"
+],
+[
+"tus Guardias aliados obtienen +2 ATQ (+2/0).",
+"your allied Guards gain +2 ATK (+2/0)."
+],
+[
+"si los lleva Galadriel, Gil-galad o Círdan, +2/+2. Si los lleva otro Elfo, +0/+1.",
+"if carried by Galadriel, Gil-galad or Círdan, +2/+2. If carried by another Elf, +0/+1."
+],
+[
+"si la lleva Galadriel, +2/+1. Si la lleva otro Elfo, +0/+1.",
+"if carried by Galadriel, +2/+1. If carried by another Elf, +0/+1."
+],
+[
+"Cura 1 VIDA a tus aliados Elfos y roba 1 carta.",
+"Heals 1 HP to your Elf allies and draws 1 card."
+],
+[
+"+0/+1 por cada otro Elfo aliado.",
+"+0/+1 for each other allied Elf."
+],
+[
+"Al atacar a una unidad, inflige 1 de daño a las dos enemigas adyacentes.",
+"When attacking a unit, deals 1 damage to the two adjacent enemy units."
+],
+[
+"puede atacar el turno en que entra.",
+"can attack the turn it enters."
+],
+[
+"tus otros Elfos obtienen +1/+1.",
+"your other Elves gain +1/+1."
+],
+[
+"+1/+1 si Galadriel está en el campo.",
+"+1/+1 if Galadriel is on the field."
+],
+[
+"roba 2 cartas.",
+"draw 2 cards."
+],
+[
+"roba 1 carta.",
+"draw 1 card."
+],
+[
+"obtiene +2/+2 si Mirdania está en tu campo cuando entra.",
+"gains +2/+2 if Mirdania is on your field when it enters."
+],
+[
+"Al final de tu turno, cura 1 VIDA a tus demás aliados.",
+"At the end of your turn, heals 1 HP to your other allies."
+],
+[
+"tus otros Elfos en el campo obtienen +1/+1.",
+"your other Elves on the field gain +1/+1."
+],
+[
+"vuelve a tu mano una vez por partida.",
+"returns to your hand once per match."
+],
+[
+"hace 1 de daño al atacante si sobrevive al golpe.",
+"deals 1 damage to the attacker if it survives the hit."
+],
+[
+"hace 1 de daño a un enemigo.",
+"deals 1 damage to an enemy."
+],
+[
+"hace 2 de daño a un enemigo.",
+"deals 2 damage to an enemy."
+],
+[
+"+1 DEF si controlas otro aliado oscuro.",
+"+1 DEF if you control another dark ally."
+],
+[
+"+2 DEF si Adar u otro aliado oscuro está en el campo.",
+"+2 DEF if Adar or another dark ally is on the field."
+],
+[
+"+2 DEF si hay otro Orco o una carta herida en el campo.",
+"+2 DEF if there is another Orc or a wounded card on the field."
+],
+[
+"+1 DEF si controlas al menos otros dos Orcos.",
+"+1 DEF if you control at least two other Orcs."
+],
+[
+"Mejora: concede +1 ATQ y +1 VIDA. El daño sobrante al destruir una unidad se hace al líder enemigo.",
+"Upgrade: grants +1 ATK and +1 HP. Excess damage when destroying a unit hits the enemy leader."
+],
+[
+"+1 DEF si el rival tiene alguna carta herida.",
+"+1 DEF if the opponent has any wounded card."
+],
+[
+"invoca dos Orcos de Mordor 2/2.",
+"summons two Orcs of Mordor 2/2."
+],
+[
+"invoca un Orco de Mordor 2/2.",
+"summons an Orc of Mordor 2/2."
+],
+[
+"tus otros Enanos obtienen +0/+1.",
+"your other Dwarves gain +0/+1."
+],
+[
+"tus otros Enanos obtienen +1/+1.",
+"your other Dwarves gain +1/+1."
+],
+[
+"+1 DEF por cada otro Enano aliado.",
+"+1 DEF for each other allied Dwarf."
+],
+[
+"+0/+1 por cada otro Enano aliado, sin límite.",
+"+0/+1 for each other allied Dwarf, no limit."
+],
+[
+"cura 2 VIDA a otro aliado.",
+"heal 2 HP to another ally."
+],
+[
+"+1/+1 si tienes otro Enano en el campo.",
+"+1/+1 if you have another Dwarf on the field."
+],
+[
+"+2 DEF si tienes otro Enano herido.",
+"+2 DEF if you have another wounded Dwarf."
+],
+[
+"invoca dos Guerreras 1/1.",
+"summons two Warriors 1/1."
+],
+[
+"concede +1/+1 a otro Enano aliado.",
+"grants +1/+1 to another allied Dwarf."
+],
+[
+"roba 1 carta y tus otros Enanos obtienen +0/+1.",
+"draw 1 card and your other Dwarves gain +0/+1."
+],
+[
+"Invocado por Adar o Sauron.",
+"Summoned by Adar or Sauron."
+],
+[
+"Invocada por Guerreras enanas.",
+"Summoned by Dwarf Warriors."
+],
+[
+"Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · 🛡 = guardia",
+"Your turn · hold a card to enlarge it · green = can attack · 🛡 = guard"
+],
+[
+"Turno de la IA...",
+"AI's turn..."
+],
+[
+"(Tú)",
+"(You)"
+],
+[
+"(IA)",
+"(AI)"
+],
+[
+"Empate: los dos líderes caen.",
+"Draw: both leaders fall."
+],
+[
+"¡VICTORIA!",
+"VICTORY!"
+],
+[
+"DERROTA",
+"DEFEAT"
+],
+[
+"EMPATE",
+"DRAW"
+],
+[
+"Los dos líderes caen a la vez.",
+"Both leaders fall at the same time."
+],
+[
+"+{n} puntos · Total: 🪙 {n} puntos",
+"+{1} points · Total: 🪙 {2} points"
+],
+[
+"+{n} puntos · Total: 🪙 {n}",
+"+{1} points · Total: 🪙 {2}"
+],
+[
+"¡Aún no! Pulsa para jugar",
+"Not yet! Tap to play"
+],
+[
+"— Turno de {x} —",
+"— Turn: {1} —"
+],
+[
+"{x}: sin cartas, {n} de daño",
+"{1}: out of cards, {2} damage"
+],
+[
+"{x} juega {x} sobre {x}",
+"{1} plays {2} on {3}"
+],
+[
+"{x} juega {x}",
+"{1} plays {2}"
+],
+[
+"{x} ataca al líder dos veces: -{n}",
+"{1} attacks the leader twice: -{2}"
+],
+[
+"{x} ataca al líder: -{n}",
+"{1} attacks the leader: -{2}"
+],
+[
+"{x} ataca a {x} dos veces",
+"{1} attacks {2} twice"
+],
+[
+"{x} ataca a {x}",
+"{1} attacks {2}"
+],
+[
+"{x} ({x}) muere",
+"{1} ({2}) dies"
+],
+[
+"{x} activa Represalia: 1 de daño a {x}",
+"{1} triggers Retaliation: 1 damage to {2}"
+],
+[
+"{x} arrastra: 1 de daño a {x}",
+"{1} cleaves: 1 damage to {2}"
+],
+[
+"Disparo de cobertura: {x} recibe 1 de daño",
+"Covering shot: {1} takes 1 damage"
+],
+[
+"Hoja negra: {n} de daño sobrante al líder",
+"Black Blade: {1} excess damage to the leader"
+],
+[
+"[Entrada] {n} de daño al líder de {x}",
+"[Entry] {1} damage to {2}'s leader"
+],
+[
+"[Entrada] {n} de daño a {x}",
+"[Entry] {1} damage to {2}"
+],
+[
+"🎯 [Entrada]: elige un enemigo (unidad o líder) para infligirle {n} de daño",
+"🎯 [Entry]: choose an enemy (unit or leader) to deal it {1} damage"
+],
+[
+"Primero elige a quién infligir el daño del [Entrada]",
+"First choose who takes the [Entry] damage"
+],
+[
+"El Gran Árbol de Lindon: cura 1 VIDA a {n} aliado(s) Elfo y roba 1 carta.",
+"The Great Tree of Lindon: heals 1 HP to {1} Elf ally(ies) and draws 1 card."
+],
+[
+"El Gran Árbol de Lindon: cura 1 VIDA a {n} aliado(s) Elfo y no quedan cartas para robar.",
+"The Great Tree of Lindon: heals 1 HP to {1} Elf ally(ies); no cards left to draw."
+],
+[
+"Celeborn fortalece a los demás Elfos: +1/+1",
+"Celeborn strengthens the other Elves: +1/+1"
+],
+[
+"Sinergia de Celebrimbor: obtiene +2/+2 gracias a Mirdania",
+"Celebrimbor's Synergy: gains +2/+2 thanks to Mirdania"
+],
+[
+"Galadriel inspira a los demás Elfos: +1/+1",
+"Galadriel inspires the other Elves: +1/+1"
+],
+[
+"Adar invoca {n} Orco(s) de Mordor 2/2",
+"Adar summons {1} Orc(s) of Mordor 2/2"
+],
+[
+"Guerreras enanas invoca {n} Guerrera(s) 1/1",
+"Dwarf Warriors summons {1} Warrior(s) 1/1"
+],
+[
+"Mirdania fortalece a {n} Guardia(s) aliado(s): +2 ATQ",
+"Mirdania strengthens {1} allied Guard(s): +2 ATK"
+],
+[
+"Thráin fortalece a {x}: +0/+1",
+"Thráin strengthens {1}: +0/+1"
+],
+[
+"Elrond cura {n} VIDA a {x}",
+"Elrond heals {1} HP to {2}"
+],
+[
+"Círdan: robas {n} cartas",
+"Círdan: you draw {1} cards"
+],
+[
+"Último aliento de Galadriel: vuelve a la mano (una vez por partida)",
+"Galadriel's Last Breath: returns to hand (once per match)"
+],
+[
+"Último aliento de Sauron: invoca un Orco de Mordor 2/2",
+"Sauron's Last Breath: summons an Orc of Mordor 2/2"
+],
+[
+"Debes atacar primero a una unidad con GUARDIA (🛡)",
+"You must attack a unit with GUARD (🛡) first"
+],
+[
+"Esa unidad aún no puede atacar",
+"That unit can't attack yet"
+],
+[
+"Esta carta está cansada y no puedes jugarla durante este turno",
+"This card is tired and cannot be played this turn"
+],
+[
+"Elige una unidad aliada para la mejora",
+"Choose an allied unit for the upgrade"
+],
+[
+"Necesitas una unidad",
+"You need a unit"
+],
+[
+"No tienes maná suficiente",
+"Not enough mana"
+],
+[
+"Tablero lleno",
+"Board full"
+],
+[
+"Te quedas con tu mano inicial",
+"You keep your starting hand"
+],
+[
+"Cambias toda tu mano inicial",
+"You swap your whole starting hand"
+],
+[
+"(mano vacía)",
+"(empty hand)"
+],
+[
+"(sin unidades)",
+"(no units)"
+],
+[
+"Carta rival",
+"Opponent card"
+],
+[
+"⚔ ATACAR",
+"⚔ ATTACK"
+],
+[
+"🎯 ELEGIR",
+"🎯 CHOOSE"
+],
+[
+"🛡 BLOQUEADO",
+"🛡 BLOCKED"
+],
+[
+"Tu mano",
+"Your hand"
+],
+[
+"Personaje: {x}",
+"Character: {1}"
+],
+[
+"PERSONAJE ACTUAL",
+"CURRENT CHARACTER"
+],
+[
+"La selección resaltada es la que usarás al jugar.",
+"The highlighted selection is the one you will use to play."
+],
+[
+", personaje seleccionado",
+", character selected"
+],
+[
+"Mazo para jugar: {x}",
+"Deck to play: {1}"
+],
+[
+"Mazo inicial: Elfos",
+"Starter deck: Elves"
+],
+[
+"Mazo inicial: Oscuridad",
+"Starter deck: Darkness"
+],
+[
+"Mazo inicial: Enanos",
+"Starter deck: Dwarves"
+],
+[
+"Mazo inicial:",
+"Starter deck:"
+],
+[
+"{n} puntos",
+"{1} points"
+],
+[
+"{n} monedas",
+"{1} coins"
+],
+[
+"Modo prueba: tu progreso NO se guarda. Empiezas con 2.200 puntos y todas las cartas de los Elfos.",
+"Trial mode: your progress is NOT saved. You start with 2,200 points and all the Elf cards."
+],
+[
+"Editar mazo",
+"Edit deck"
+],
+[
+"Borrar",
+"Delete"
+],
+[
+"¿Seguro? Borrar",
+"Sure? Delete"
+],
+[
+"Usar para jugar",
+"Use to play"
+],
+[
+"En uso",
+"In use"
+],
+[
+"Límite de mazos alcanzado",
+"Deck limit reached"
+],
+[
+"{n}/{n} MAZOS CREADOS",
+"{1}/{2} DECKS CREATED"
+],
+[
+"Borra uno para crear otro",
+"Delete one to create another"
+],
+[
+"MÍN. {n} · MÁX. {n} CARTAS",
+"MIN. {1} · MAX. {2} CARDS"
+],
+[
+"Ya has creado {n} mazos. Borra uno para crear otro.",
+"You have already created {1} decks. Delete one to create another."
+],
+[
+"No la tienes",
+"You don't have it"
+],
+[
+"Tienes {n} · máx. {n}",
+"You have {1} · max. {2}"
+],
+[
+"En la caja · {x}: {n} cartas",
+"In the box · {1}: {2} cards"
+],
+[
+"Todas las facciones",
+"All factions"
+],
+[
+"Elige la facción de tu mazo",
+"Choose your deck's faction"
+],
+[
+"Facción:",
+"Faction:"
+],
+[
+"Facciones: todas",
+"Factions: all"
+],
+[
+"Filtrar por facción",
+"Filter by faction"
+],
+[
+"Necesitas al menos {n} cartas para guardarlo. Te faltan {n}.",
+"You need at least {1} cards to save it. You are missing {2}."
+],
+[
+"Escribe un nombre para el mazo.",
+"Enter a name for the deck."
+],
+[
+"Mazo válido · {n} cartas · multifacción. ¡Ya puedes guardarlo!",
+"Valid deck · {1} cards · multi-faction. You can save it now!"
+],
+[
+"Mazo válido · {n} cartas · {x}. ¡Ya puedes guardarlo!",
+"Valid deck · {1} cards · {2}. You can save it now!"
+],
+[
+"{n} / {n} cartas",
+"{1} / {2} cards"
+],
+[
+"{n} cartas",
+"{1} cards"
+],
+[
+"Ver {x}",
+"View {1}"
+],
+[
+"Probabilidad por carta:",
+"Chance per card:"
+],
+[
+"Comprar {n} sobre · 🪙 {n}",
+"Buy {1} pack · 🪙 {2}"
+],
+[
+"Comprar {n} sobres · 🪙 {n}",
+"Buy {1} packs · 🪙 {2}"
+],
+[
+"🪙 {n} / sobre",
+"🪙 {1} / pack"
+],
+[
+"Te faltan {n} puntos. Juega una partida: +{n} si pierdes, +{n} si ganas.",
+"You need {1} more points. Play a match: +{2} if you lose, +{3} if you win."
+],
+[
+"Elige facción y cantidad.",
+"Choose faction and quantity."
+],
+[
+"Abrirás {n} sobres de {x} y recibirás {n} cartas.",
+"You will open {1} packs of {2} and receive {3} cards."
+],
+[
+"Abrirás {n} sobre de {x} y recibirás {n} cartas.",
+"You will open {1} pack of {2} and receive {3} cards."
+],
+[
+"♻️ Duplicadas vendidas automáticamente: +{n} monedas",
+"♻️ Duplicates sold automatically: +{1} coins"
+],
+[
+" · VENDIDA +{n} 🪙",
+" · SOLD +{1} 🪙"
+],
+[
+" · ¡NUEVA!",
+" · NEW!"
+],
+[
+"Ampliar {x}",
+"Enlarge {1}"
+],
+[
+"Página {n} de {n}",
+"Page {1} of {2}"
+],
+[
+"{n} / {n} cartas",
+"{1} / {2} cards"
+],
+[
+"Códigos Regalo",
+"Gift Codes"
+],
+[
+"Código regalo",
+"Gift code"
+],
+[
+"Escribe tu código",
+"Enter your code"
+],
+[
+"Canjear",
+"Redeem"
+],
+[
+"Inválido",
+"Invalid"
+],
+[
+"Código ya canjeado",
+"Code already redeemed"
+],
+[
+"¡Canjeado! +{n} créditos",
+"Redeemed! +{1} credits"
+],
+[
+"¡Canjeado! Sobres de Oscuridad y Enanos desbloqueados: tienes el máximo de cada carta.",
+"Redeemed! Darkness and Dwarf packs unlocked: you have the maximum of every card."
+],
+[
+"Sonido",
+"Sound"
+],
+[
+"Sonido y volumen",
+"Sound and volume"
+],
+[
+"Silenciar todo",
+"Mute all"
+],
+[
+"Música",
+"Music"
+],
+[
+"Efectos",
+"Effects"
+],
+[
+"Gira tu teléfono",
+"Rotate your phone"
+],
+[
+"La Forja de los Anillos solo se juega en horizontal. Pon el teléfono tumbado para continuar.",
+"The Forge of the Rings is only played in landscape. Turn your phone sideways to continue."
+],
+[
+"Iniciar sesión",
+"Log in"
+],
+[
+"Cerrar sesión",
+"Log out"
+],
+[
+"Crear cuenta",
+"Create account"
+],
+[
+"Correo",
+"Email"
+],
+[
+"Contraseña",
+"Password"
+],
+[
+"Entrar",
+"Sign in"
+],
+[
+"Cancelar",
+"Cancel"
+],
+[
+"¿Olvidaste tu contraseña?",
+"Forgot your password?"
+],
+[
+"3-20 caracteres",
+"3-20 characters"
+],
+[
+"Mínimo 8 caracteres",
+"Minimum 8 characters"
+],
+[
+"Repite la contraseña",
+"Repeat password"
+],
+[
+"Al registrarte confirmas que tienes 14 años o más y aceptas los",
+"By registering you confirm you are 14 or older and accept the"
+],
+[
+"términos",
+"terms"
+],
+[
+"y la",
+"and the"
+],
+[
+"política de privacidad",
+"privacy policy"
+],
+[
+"Registrarme",
+"Sign up"
+],
+[
+"¿Ya tienes cuenta?",
+"Already have an account?"
+],
+[
+"Revisa tu correo",
+"Check your email"
+],
+[
+"Te hemos enviado un enlace de confirmación a",
+"We have sent a confirmation link to"
+],
+[
+"Con la configuración actual de Supabase no se puede guardar progreso hasta confirmarlo. Mientras tanto puedes probar el juego en",
+"With the current Supabase configuration, progress cannot be saved until it is confirmed. Meanwhile you can try the game in"
+],
+[
+"modo prueba",
+"trial mode"
+],
+[
+"(sin guardado)",
+"(no saving)"
+],
+[
+"Entrar en modo prueba",
+"Enter trial mode"
+],
+[
+"Entendido",
+"Got it"
+],
+[
+"Enlace enviado",
+"Link sent"
+],
+[
+"Si ese correo tiene una cuenta, recibirás un enlace para cambiar la contraseña. Revisa también la carpeta de spam.",
+"If that email has an account, you will receive a link to change the password. Also check your spam folder."
+],
+[
+"Vale",
+"OK"
+],
+[
+"Nueva contraseña",
+"New password"
+],
+[
+"Contraseña nueva",
+"New password"
+],
+[
+"Repítela",
+"Repeat it"
+],
+[
+"Guardar contraseña",
+"Save password"
+],
+[
+"Progreso de este navegador",
+"Progress from this browser"
+],
+[
+"Hemos encontrado un progreso guardado en este navegador",
+"We found saved progress in this browser"
+],
+[
+"¿Quieres subirlo a tu cuenta? Se hará una copia de seguridad y no se borrará nada de este navegador.",
+"Do you want to upload it to your account? A backup will be made and nothing will be deleted from this browser."
+],
+[
+"Subir a mi cuenta",
+"Upload to my account"
+],
+[
+"No subirlo",
+"Don't upload"
+],
+[
+"Dos progresos distintos",
+"Two different saves"
+],
+[
+"Tu cuenta ya tiene datos",
+"Your account already has data"
+],
+[
+"y este navegador también",
+"and this browser too"
+],
+[
+"No se mezclan: elige cuál conservar.",
+"They are not merged: choose which to keep."
+],
+[
+"Conservar mi cuenta",
+"Keep my account"
+],
+[
+"Usar el de este navegador",
+"Use this browser's"
+],
+[
+"¿Reemplazar tu cuenta?",
+"Replace your account?"
+],
+[
+"Los datos actuales de tu cuenta se sustituirán por los de este navegador. Esto no se puede deshacer.",
+"Your account's current data will be replaced by this browser's. This cannot be undone."
+],
+[
+"Sí, reemplazar",
+"Yes, replace"
+],
+[
+"Cargando tu cuenta…",
+"Loading your account…"
+],
+[
+"Subiendo tu progreso…",
+"Uploading your progress…"
+],
+[
+"Guardando y cerrando sesión…",
+"Saving and logging out…"
+],
+[
+"Cerrando sesión…",
+"Logging out…"
+],
+[
+"No se pudo cargar tu cuenta",
+"Could not load your account"
+],
+[
+"Reintentar",
+"Retry"
+],
+[
+"No se pudo subir el progreso",
+"Could not upload progress"
+],
+[
+"No se ha perdido nada: seguirá en este navegador y podrás reintentarlo al volver a entrar.",
+"Nothing has been lost: it will stay in this browser and you can retry next time you sign in."
+],
+[
+"Perfil",
+"Profile"
+],
+[
+"Borrar cuenta",
+"Delete account"
+],
+[
+"¿Borrar tu cuenta?",
+"Delete your account?"
+],
+[
+"Se eliminarán para siempre tu cuenta, tus cartas, tus mazos y tus puntos.",
+"Your account, cards, decks and points will be permanently deleted."
+],
+[
+"No se puede deshacer.",
+"This cannot be undone."
+],
+[
+"Continuar",
+"Continue"
+],
+[
+"Confirmar borrado",
+"Confirm deletion"
+],
+[
+"Escribe tu nickname",
+"Type your nickname"
+],
+[
+"para confirmar:",
+"to confirm:"
+],
+[
+"El nickname no coincide.",
+"The nickname does not match."
+],
+[
+"No se pudo borrar la cuenta",
+"Could not delete the account"
+],
+[
+"Tu cuenta sigue intacta. Si el problema continúa, escribe al contacto de la política de privacidad.",
+"Your account is intact. If the problem continues, write to the contact in the privacy policy."
+],
+[
+"Tu cuenta ha sido borrada. El progreso guardado en este navegador, si lo había, no se ha tocado.",
+"Your account has been deleted. Any progress saved in this browser has not been touched."
+],
+[
+"Cambios sin guardar",
+"Unsaved changes"
+],
+[
+"No se han podido guardar los últimos cambios (¿sin conexión?). Si cierras sesión ahora se perderán.",
+"The latest changes could not be saved (offline?). If you log out now they will be lost."
+],
+[
+"Cerrar sesión igualmente",
+"Log out anyway"
+],
+[
+"Sesión cerrada. Inicia sesión de nuevo o entra en modo prueba.",
+"Logged out. Sign in again or enter trial mode."
+],
+[
+"Tu sesión se cerró en otra pestaña.",
+"Your session was closed in another tab."
+],
+[
+"Sesión iniciada.",
+"Signed in."
+],
+[
+"Sesión restaurada.",
+"Session restored."
+],
+[
+"Contraseña actualizada.",
+"Password updated."
+],
+[
+"¡Correo verificado! Gracias.",
+"Email verified! Thank you."
+],
+[
+"¡Cuenta creada! Ya puedes jugar. Verifica tu correo cuando quieras (te hemos enviado un enlace).",
+"Account created! You can play now. Verify your email whenever you like (we've sent you a link)."
+],
+[
+"¡Cuenta creada!",
+"Account created!"
+],
+[
+"Confirma tu correo y luego inicia sesión para jugar con tu cuenta.",
+"Confirm your email, then sign in to play with your account."
+],
+[
+"Progreso del navegador subido a tu cuenta (copia de seguridad guardada).",
+"Browser progress uploaded to your account (backup saved)."
+],
+[
+"No se pudo cargar tu cuenta. Puedes reintentarlo o jugar en modo prueba.",
+"Could not load your account. You can retry or play in trial mode."
+],
+[
+"El sistema de cuentas no está disponible ahora mismo. Puedes jugar en modo prueba.",
+"The account system is not available right now. You can play in trial mode."
+],
+[
+"No se pudo cargar el sistema de cuentas (¿red bloqueada?). Puedes jugar en modo prueba.",
+"Could not load the account system (network blocked?). You can play in trial mode."
+],
+[
+"El enlace no es válido o ha caducado. Solicita uno nuevo desde \"Iniciar sesión\".",
+"The link is not valid or has expired. Request a new one from \"Log in\"."
+],
+[
+"Te hemos reenviado el correo de verificación.",
+"We have resent the verification email."
+],
+[
+"Tu correo no está verificado. Pulsa para reenviar el enlace.",
+"Your email is not verified. Tap to resend the link."
+],
+[
+"✉ Verificar",
+"✉ Verify"
+],
+[
+"Progreso guardado",
+"Progress saved"
+],
+[
+"Guardando…",
+"Saving…"
+],
+[
+"No se pudo guardar (se reintenta solo):",
+"Could not save (retrying automatically):"
+],
+[
+"Correo o contraseña incorrectos.",
+"Incorrect email or password."
+],
+[
+"Tu correo aún no está verificado y, con la configuración actual de Supabase, no se puede entrar sin verificarlo.",
+"Your email is not verified yet and, with the current Supabase configuration, you cannot sign in without verifying it."
+],
+[
+"Ese correo ya tiene una cuenta. Prueba a iniciar sesión.",
+"That email already has an account. Try logging in."
+],
+[
+"Ese nickname ya está en uso o no es válido. Elige otro (3-20 caracteres: letras, números, espacios, _ y -).",
+"That nickname is already taken or invalid. Choose another (3-20 characters: letters, numbers, spaces, _ and -)."
+],
+[
+"Demasiados intentos seguidos. Espera unos minutos e inténtalo de nuevo.",
+"Too many attempts in a row. Wait a few minutes and try again."
+],
+[
+"La contraseña es demasiado débil. Usa al menos 8 caracteres.",
+"The password is too weak. Use at least 8 characters."
+],
+[
+"No hay conexión con el servidor. Comprueba tu internet e inténtalo de nuevo.",
+"No connection to the server. Check your internet and try again."
+],
+[
+"La nueva contraseña debe ser distinta de la anterior.",
+"The new password must be different from the old one."
+],
+[
+"Escribe tu correo y tu contraseña.",
+"Enter your email and password."
+],
+[
+"El nickname debe tener entre 3 y 20 caracteres: letras, números, espacios, _ y -.",
+"The nickname must be 3-20 characters: letters, numbers, spaces, _ and -."
+],
+[
+"Introduce un correo válido.",
+"Enter a valid email."
+],
+[
+"La contraseña debe tener al menos 8 caracteres.",
+"The password must be at least 8 characters."
+],
+[
+"Las contraseñas no coinciden.",
+"Passwords do not match."
+],
+[
+"Privacidad",
+"Privacy"
+],
+[
+"Cookies",
+"Cookies"
+],
+[
+"Términos",
+"Terms"
+],
+[
+"Proyecto fan no oficial",
+"Unofficial fan project"
+],
+[
+"Retrato de {x}",
+"Portrait of {1}"
+],
+[
+"Maná",
+"Mana"
+],
+[
+"Maná: {n}",
+"Mana: {1}"
+],
+[
+"Añadir {x}",
+"Add {1}"
+],
+[
+"Quitar {x}",
+"Remove {1}"
+],
+[
+"Añadir",
+"Add"
+],
+[
+"Quitar",
+"Remove"
+],
+[
+"SELECCIONADO",
+"SELECTED"
+],
+[
+", seleccionar personaje",
+", select character"
+],
+[
+"EN SOBRES",
+"IN PACKS"
+],
+[
+"Retrato",
+"Portrait"
+],
+[
+"Editar",
+"Edit"
+],
+[
+"Ver las cartas de {x}",
+"View the cards of {1}"
+],
+[
+"Coste medio {x}",
+"Average cost {1}"
+],
+[
+"MAZO PROPIO",
+"YOUR DECK"
+],
+[
+"INICIAL · NO EDITABLE",
+"STARTER · NOT EDITABLE"
+],
+[
+"INICIAL",
+"STARTER"
+],
+[
+"IA",
+"AI"
+],
+[
+"Tú",
+"You"
+],
+[
+"¡Canjeado! Todas las cartas al máximo.",
+"Redeemed! All cards at maximum."
+],
+[
+"elige una carta del tablero rival. Queda cansada y no puede atacar durante su próximo turno.",
+"choose a card on the opponent's board. It becomes tired and cannot attack during their next turn."
+],
+[
+"El Mago Oscuro agota {x}: no podrá atacar durante el próximo turno",
+"The Dark Mage exhausts {1}: it cannot attack next turn"
+],
+[
+"El Mago Oscuro no encuentra cartas en el tablero rival",
+"The Dark Mage finds no cards on the opponent's board"
+],
+[
+"Elige una carta del tablero rival",
+"Choose a card on the opponent's board"
+],
+[
+"Quedará cansada y no podrá atacar durante el próximo turno de Mordor.",
+"It will be tired and unable to attack during Mordor's next turn."
+],
+[
+"ATQ {n} · VIDA {n}",
+"ATK {1} · HP {2}"
+],
+[
+"¡Felicidades, has ganado!",
+"Congratulations, you won!"
+],
+[
+"Has perdido... ¡inténtalo de nuevo!",
+"You lost... try again!"
+],
+[
+"¡Felicidades, has ganado la partida!",
+"Congratulations, you won the match!"
+],
+[
+"Esta vez no ha podido ser. ¡Suerte en la próxima!",
+"Not this time. Good luck next time!"
+],
+[
+"Idioma",
+"Language"
+],
+[
+"Númenor",
+"Númenor"
+],
+[
+"NÚMENOR",
+"NÚMENOR"
+],
+[
+"Galera Númenóreana",
+"Númenórean Galley"
+],
+[
+"Guardia Númenóreana",
+"Númenórean Guard"
+],
+[
+"Barcos de Combate",
+"Warships"
+],
+[
+"Gusano Marino",
+"Sea Worm"
+],
+[
+"Puerto de Armenelos",
+"Port of Armenelos"
+],
+[
+"Favor de Eärendil",
+"Favor of Eärendil"
+],
+[
+"Gran Expedición",
+"Great Expedition"
+],
+[
+"La Gran Ola",
+"The Great Wave"
+],
+[
+"Marinero",
+"Sailor"
+],
+[
+"Barco Explorador",
+"Scout Ship"
+],
+[
+"busca un barco en tu mazo y añádelo a tu mano.",
+"search your deck for a ship and add it to your hand."
+],
+[
+"Barco Explorador encuentra {x} en el mazo de {x}",
+"Scout Ship finds {1} in {2}'s deck"
+],
+[
+"Barco Explorador: no quedan barcos en el mazo",
+"Scout Ship: no ships left in the deck"
+],
+[
+"Ar-Pharazôn",
+"Ar-Pharazôn"
+],
+[
+"Lugar",
+"Place"
+],
+[
+"Equipamiento",
+"Equipment"
+],
+[
+"Cataclismo",
+"Cataclysm"
+],
+[
+"BARCO",
+"SHIP"
+],
+[
+"cura 2 VIDA a tus unidades.",
+"heal 2 HP to your units."
+],
+[
+"tus barcos tienen +0/+1.",
+"your ships have +0/+1."
+],
+[
+"tus barcos cuestan 1 menos. Cuando invocas un barco, Pharazôn gana +1 ATQ hasta el final del turno.",
+"your ships cost 1 less. When you summon a ship, Pharazôn gains +1 ATK until end of turn."
+],
+[
+"Cuando muere un barco aliado, Isildur gana +2 ATQ de forma permanente.",
+"When an allied ship dies, Isildur permanently gains +2 ATK."
+],
+[
+"si controlas un barco, robas 1 carta.",
+"if you control a ship, draw 1 card."
+],
+[
+"inflige 2 de daño a una unidad enemiga.",
+"deal 2 damage to an enemy unit."
+],
+[
+"invoca un Marinero 1/2 si hay espacio.",
+"summon a 1/2 Sailor if there is room."
+],
+[
+"gana +1 ATQ si controlas un barco.",
+"gains +1 ATK if you control a ship."
+],
+[
+"puede atacar al entrar. Inflige doble daño a los barcos.",
+"can attack when it enters. Deals double damage to ships."
+],
+[
+"{x} ataca a {x}: ¡doble daño a un barco!",
+"{1} attacks {2}: double damage to a ship!"
+],
+[
+"tus barcos cuestan 1 menos durante 4 turnos.",
+"your ships cost 1 less for 4 turns."
+],
+[
+"Mira las 3 primeras cartas de tu mazo, elige una y coloca las otras dos al fondo.",
+"Look at the top 3 cards of your deck, choose one and put the other two on the bottom."
+],
+[
+"Equipa a Isildur: +3 ATQ y +1 VIDA.",
+"Equip Isildur: +3 ATK and +1 HP."
+],
+[
+"Cura 3 VIDA a una unidad aliada, o 5 si es un barco.",
+"Heal 3 HP to an allied unit, or 5 if it is a ship."
+],
+[
+"Invoca 2 Marineros 1/2, o 3 si controlas un barco.",
+"Summon 2 1/2 Sailors, or 3 if you control a ship."
+],
+[
+"cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.",
+"5-turn countdown. Then destroy all units on the field, but all ships are left with 1 HP."
+],
+[
+"Invocado por la Galera Númenóreana o la Gran Expedición.",
+"Summoned by the Númenórean Galley or the Great Expedition."
+],
+[
+"Los reyes marinos de Númenor",
+"The sea kings of Númenor"
+],
+[
+"Mazo completo de Númenor",
+"Full Númenor deck"
+],
+[
+"Elige una unidad enemiga",
+"Choose an enemy unit"
+],
+[
+"Debes elegir un barco enemigo",
+"You must choose an enemy ship"
+],
+[
+"🎯 [Entrada]: elige un BARCO enemigo para infligirle {n} de daño",
+"🎯 [Entrada]: choose an enemy SHIP to deal {1} damage to"
+],
+[
+"🎯 [Entrada]: elige una unidad enemiga para infligirle {n} de daño",
+"🎯 [Entrada]: choose an enemy unit to deal {1} damage to"
+],
+[
+"Elige a Isildur para equiparle Narsil",
+"Choose Isildur to equip Narsil"
+],
+[
+"Narsil solo puede equiparse a Isildur",
+"Narsil can only be equipped to Isildur"
+],
+[
+"Elige una unidad aliada para curarla",
+"Choose an allied unit to heal"
+],
+[
+"Ese lugar ya está activo",
+"That place is already active"
+],
+[
+"Tu mazo está vacío",
+"Your deck is empty"
+],
+[
+"Esa carta no se puede usar sobre esa unidad",
+"That card can't be used on that unit"
+],
+[
+"Palantír: elige una carta",
+"Palantír: choose a card"
+],
+[
+"La elegida va a tu mano; las otras irán al fondo de tu mazo.",
+"The chosen card goes to your hand; the others go to the bottom of your deck."
+],
+[
+"Coste {n} · {x}",
+"Cost {1} · {2}"
+],
+[
+"Probabilidad por carta: {x} · La Gran Ola es muy difícil de conseguir (al comprar 10 sobres de Númenor, al menos 1 es segura)",
+"Chance per card: {1} · The Great Wave is very hard to get (buying 10 Númenor packs guarantees at least 1)"
+],
+[
+" · La Gran Ola es muy difícil de conseguir (al comprar 10 sobres de Númenor, al menos 1 es segura)",
+" · The Great Wave is very hard to get (buying 10 Númenor packs guarantees at least 1)"
+],
+[
+"🌊 Gran Ola · {n}",
+"🌊 Great Wave · {1}"
+],
+[
+"La Gran Ola llega en {n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)",
+"The Great Wave arrives in {1} turn(s) and destroys all units on the field (all ships are left with 1 HP)"
+],
+[
+"{x}: tus barcos cuestan 1 menos durante {n} turno(s)",
+"{1}: your ships cost 1 less for {2} turn(s)"
+],
+[
+"{x} activa {x}: sus barcos cuestan 1 menos durante 4 turnos",
+"{1} activates {2}: its ships cost 1 less for 4 turns"
+],
+[
+"{x} de {x} desaparece",
+"{1} of {2} disappears"
+],
+[
+"{x} desata La Gran Ola: llegará en 5 turnos",
+"{1} unleashes The Great Wave: it arrives in 5 turns"
+],
+[
+"¡La Gran Ola de {x} arrasa el campo! Todos los barcos resisten con 1 VIDA",
+"{1}'s Great Wave sweeps the field! All ships hold on with 1 HP"
+],
+[
+"La Gran Ola de {x}: faltan {x} turno(s)",
+"{1}'s Great Wave: {2} turn(s) left"
+],
+[
+"Isildur se enfurece por la caída de {x}: +2 ATQ permanente",
+"Isildur is enraged by the fall of {1}: +2 ATK permanently"
+],
+[
+"Pharazôn: +1 ATQ hasta el final del turno",
+"Pharazôn: +1 ATK until end of turn"
+],
+[
+"Míriel cura 2 VIDA a tus unidades ({n} herida(s))",
+"Míriel heals 2 HP to your units ({1} wounded)"
+],
+[
+"Anárion: controlas un barco, robas 1 carta",
+"Anárion: you control a ship, draw 1 card"
+],
+[
+"Anárion: no quedan cartas para robar",
+"Anárion: no cards left to draw"
+],
+[
+"Barcos de Combate: no hay unidades enemigas",
+"Warships: no enemy units"
+],
+[
+"Gusano Marino: no hay unidades enemigas",
+"Sea Worm: no enemy units"
+],
+[
+"Galera Númenóreana invoca un Marinero 1/2",
+"The Númenórean Galley summons a 1/2 Sailor"
+],
+[
+"Gran Expedición: invoca {n} Marinero(s) 1/2",
+"Great Expedition: summons {1} 1/2 Sailor(s)"
+],
+[
+"Favor de Eärendil: cura {n} VIDA a {x}",
+"Favor of Eärendil: heals {1} HP to {2}"
+],
+[
+"[Entrada] no hay unidades enemigas a las que dañar",
+"[Entrada] no enemy units to damage"
+],
+[
+"{x} usa el Palantír: se queda con {x} y deja {n} al fondo del mazo",
+"{1} uses the Palantír: keeps {2} and leaves {3} at the bottom of the deck"
+],
+[
+"{x} usa el Palantír: elige una carta y deja {n} al fondo del mazo",
+"{1} uses the Palantír: picks a card and leaves {2} at the bottom of the deck"
+],
+[
+"puntos,",
+"points,"
+],
+[
+"cartas y",
+"cards and"
+],
+[
+"mazo(s)",
+"deck(s)"
+],
+[
+"puntos",
+"points"
+],
+[
+"cartas",
+"cards"
+],
+[
+"carta",
+"card"
+],
+[
+"Código de invitación",
+"Invitation code"
+],
+[
+"Introduce tu código de invitación.",
+"Enter your invitation code."
+],
+[
+"Ese código de invitación no es válido o ya se ha usado.",
+"That invitation code is not valid or has already been used."
+],
+[
+"Cada sobre trae 3 cartas de su facción. Elige una facción y compra 1, 5 o 10 sobres.",
+"Each pack contains 3 cards from its faction. Choose a faction and buy 1, 5 or 10 packs."
+],
+[
+"Quedará cansada y no podrá atacar durante su próximo turno.",
+"It will be exhausted and unable to attack during its next turn."
+],
+[
+"Partida en pausa",
+"Game paused"
+],
+[
+"Continuar partida",
+"Resume game"
+],
+[
+"Reiniciar partida",
+"Restart game"
+],
+[
+"Pantalla completa",
+"Full screen"
+],
+[
+"Salir de pantalla completa",
+"Exit full screen"
+],
+[
+"Gráficos: completos",
+"Graphics: full"
+],
+[
+"Gráficos: ligeros",
+"Graphics: light"
+],
+[
+"Salir al menú",
+"Exit to menu"
+],
+[
+"Si sales, pierdes esta partida y sus puntos.",
+"If you leave, you lose this game and its points."
+],
+[
+"Historial de la partida",
+"Game log"
+],
+[
+"Menú de pausa",
+"Pause menu"
+],
+[
+"Tu turno",
+"Your turn"
+],
+[
+"Turno del rival",
+"Opponent's turn"
+],
+[
+"Toca para saltar",
+"Tap to skip"
+],
+[
+"Tú: {n} en la mano, {n} en el mazo",
+"You: {1} in hand, {2} in deck"
+],
+[
+"Rival: {n} en la mano, {n} en el mazo",
+"Opponent: {1} in hand, {2} in deck"
+],
+[
+"SENDA",
+"THE PATH"
+],
+[
+"GESTAS",
+"DEEDS"
+],
+[
+"La Senda de los Anillos",
+"The Path of the Rings"
+],
+[
+"Gestas y encargos",
+"Deeds and errands"
+],
+[
+"Encargos de hoy",
+"Today's errands"
+],
+[
+"Gestas",
+"Deeds"
+],
+[
+"En modo prueba, las gestas y la Senda se pierden al salir. Con una cuenta se guardan.",
+"In trial mode, deeds and Path progress are lost when you leave. With an account they are saved."
+],
+[
+"Rival",
+"Opponent"
+],
+[
+"Clásico",
+"Classic"
+],
+[
+"Difícil · +100 🪙",
+"Hard · +100 🪙"
+],
+[
+"Poderes de líder",
+"Leader powers"
+],
+[
+"Sin poderes",
+"No powers"
+],
+[
+"Con poderes",
+"With powers"
+],
+[
+"La IA planea sus jugadas. Ganarle da +100 puntos",
+"The AI plans its moves. Beating it gives +100 points"
+],
+[
+"Tu personaje y el rival tienen una habilidad propia",
+"Your character and the opponent each have their own ability"
+],
+[
+"Flecha certera",
+"True Arrow"
+],
+[
+"Inflige 1 de daño a una unidad enemiga.",
+"Deal 1 damage to an enemy unit."
+],
+[
+"Manos sanadoras",
+"Healing Hands"
+],
+[
+"Cura 2 VIDA a tu líder.",
+"Restore 2 HEALTH to your leader."
+],
+[
+"Luz de Eärendil",
+"Light of Eärendil"
+],
+[
+"Una unidad aliada gana +0/+2.",
+"An allied unit gains +0/+2."
+],
+[
+"Lanza Aeglos",
+"Spear Aeglos"
+],
+[
+"Una unidad aliada gana +2 ATQ hasta el final del turno.",
+"An allied unit gains +2 ATK until end of turn."
+],
+[
+"Voluntad oscura",
+"Dark Will"
+],
+[
+"Drena 1 VIDA al líder enemigo.",
+"Drain 1 HEALTH from the enemy leader."
+],
+[
+"Llamada del clan",
+"Call of the Clan"
+],
+[
+"Invoca una Guerrera enana 1/1.",
+"Summon a 1/1 Dwarf Warrior."
+],
+[
+"Tributo del Rey",
+"King's Tribute"
+],
+[
+"Roba 1 carta y tu líder pierde 1 VIDA.",
+"Draw 1 card and your leader loses 1 HEALTH."
+],
+[
+"{x} usa «{x}»",
+"{1} uses «{2}»"
+],
+[
+"Ya has usado tu poder este turno",
+"You have already used your power this turn"
+],
+[
+"Ahora mismo tu poder no tendría efecto",
+"Your power would have no effect right now"
+],
+[
+"Elige una unidad enemiga para tu poder",
+"Choose an enemy unit for your power"
+],
+[
+"Elige una unidad aliada para tu poder",
+"Choose an allied unit for your power"
+],
+[
+"La torre caída",
+"The Fallen Tower"
+],
+[
+"Hueste uruk",
+"Uruk Host"
+],
+[
+"Los túneles llegan ya bajo las aldeas del sur. Alguien cava en la oscuridad, y la vieja torre élfica ha dejado de responder.",
+"The tunnels already run beneath the southern villages. Someone is digging in the dark, and the old elven tower no longer answers."
+],
+[
+"El rival empieza con 15 de VIDA.",
+"The opponent starts with 15 HEALTH."
+],
+[
+"Las puertas de Khazad-dûm",
+"The Gates of Khazad-dûm"
+],
+[
+"Los enanos no abren a cualquiera. Quien quiera su alianza tendrá que demostrar antes que sabe golpear la piedra.",
+"The Dwarves do not open to just anyone. Whoever seeks their alliance must first prove they can strike the stone."
+],
+[
+"El rival empieza con 12 de VIDA y un Enano Guardián en el campo.",
+"The opponent starts with 12 HEALTH and a Dwarf Guardian on the field."
+],
+[
+"El padre de los orcos",
+"The Father of Orcs"
+],
+[
+"No pelea por un trono, sino por un hogar sin sol para sus hijos. Y sus hijos no dejan de llegar.",
+"He fights not for a throne but for a sunless home for his children. And his children keep coming."
+],
+[
+"Cada 3 turnos del rival acude un Orco de Mordor 2/2 a su lado.",
+"Every 3 opponent turns, a 2/2 Orc of Mordor joins them."
+],
+[
+"Adar llama a los suyos: acude un Orco de Mordor 2/2",
+"Adar calls his own: a 2/2 Orc of Mordor arrives"
+],
+[
+"Velas en el horizonte",
+"Sails on the Horizon"
+],
+[
+"La flota más grande que vieron los hombres zarpa hacia el este. Nadie en la orilla sabe si viene a salvar o a conquistar.",
+"The greatest fleet Men have ever seen sails east. No one on the shore knows whether it comes to save or to conquer."
+],
+[
+"El Puerto de Armenelos del rival está activo toda la partida: sus barcos cuestan 1 menos. IA difícil.",
+"The opponent's Port of Armenelos is active all game: their ships cost 1 less. Hard AI."
+],
+[
+"Fuego bajo la montaña",
+"Fire Beneath the Mountain"
+],
+[
+"Cavaron demasiado hondo buscando mithril. Algo que dormía desde los Días Antiguos ha abierto los ojos.",
+"They dug too deep in search of mithril. Something asleep since the Elder Days has opened its eyes."
+],
+[
+"Desde el 4.º turno del rival, al empezar cada uno de sus turnos el fuego hace 1 de daño a tus unidades. IA difícil.",
+"From the opponent's 4th turn, at the start of each of their turns fire deals 1 damage to your units. Hard AI."
+],
+[
+"El fuego del Balrog abrasa tus unidades: 1 de daño a cada una",
+"The Balrog's fire scorches your units: 1 damage to each"
+],
+[
+"El asedio de Eregion",
+"The Siege of Eregion"
+],
+[
+"El herrero comprende tarde quién sostenía el fuelle. Fuera, las catapultas ya apuntan a los muros.",
+"The smith learns too late who was working the bellows. Outside, the catapults are already aimed at the walls."
+],
+[
+"Batalla abierta: los dos líderes empiezan con 4 de maná y Sauron tiene 26 de VIDA. IA difícil.",
+"Open battle: both leaders start with 4 mana and Sauron has 26 HEALTH. Hard AI."
+],
+[
+"La isla que se hunde",
+"The Sinking Island"
+],
+[
+"El mar se ha retirado de la bahía y los pájaros no cantan. Lo que viene no distingue entre fieles y hombres del rey.",
+"The sea has drawn back from the bay and the birds are silent. What is coming makes no difference between the Faithful and the King's Men."
+],
+[
+"La Gran Ola ya está en camino: en 6 turnos del rival arrasará el campo entero. IA difícil.",
+"The Great Wave is already on its way: in 6 opponent turns it will sweep the whole field. Hard AI."
+],
+[
+"Todos los caminos llevaban aquí. Un anillo para gobernarlos, y solo tu mazo entre él y la Tierra Media.",
+"Every road led here. Only your deck stands between him and Middle-earth."
+],
+[
+"Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: una carta Legendaria.",
+"Sauron starts with 28 HEALTH and a 2/2 Orc of Mordor. Hard AI. Reward: a Legendary card."
+],
+[
+"La Senda · Capítulo {n}",
+"The Path · Chapter {1}"
+],
+[
+"Capítulo {n}",
+"Chapter {1}"
+],
+[
+"Regla especial",
+"Special rule"
+],
+[
+"Vence al rival",
+"Beat the opponent"
+],
+[
+"Acaba con 10 de VIDA o más",
+"Finish with 10 or more HEALTH"
+],
+[
+"Vence en {n} turnos tuyos o menos",
+"Win in {1} of your turns or fewer"
+],
+[
+"Superado · {n} 🪙 por estrella nueva",
+"Cleared · {1} 🪙 per new star"
+],
+[
+"Premio: {n} 🪙 · {n} 🪙 por estrella nueva",
+"Reward: {1} 🪙 · {2} 🪙 per new star"
+],
+[
+"Repetir duelo",
+"Replay duel"
+],
+[
+"Combatir",
+"Fight"
+],
+[
+"Supera el capítulo anterior",
+"Clear the previous chapter"
+],
+[
+"Siguiente capítulo",
+"Next chapter"
+],
+[
+"Volver a la Senda",
+"Back to the Path"
+],
+[
+"Encargo cumplido",
+"Errand complete"
+],
+[
+"Gesta conseguida",
+"Deed achieved"
+],
+[
+"Primera sangre",
+"First Blood"
+],
+[
+"Gana tu primer duelo.",
+"Win your first duel."
+],
+[
+"Veterano de la Forja",
+"Veteran of the Forge"
+],
+[
+"Gana 10 duelos.",
+"Win 10 duels."
+],
+[
+"La Dama cede",
+"The Lady Yields"
+],
+[
+"Vence a Galadriel.",
+"Beat Galadriel."
+],
+[
+"El ojo parpadea",
+"The Eye Blinks"
+],
+[
+"Vence a Sauron.",
+"Beat Sauron."
+],
+[
+"Más duro que la piedra",
+"Harder than Stone"
+],
+[
+"Vence a Durin IV.",
+"Beat Durin IV."
+],
+[
+"Motín en la flota",
+"Mutiny in the Fleet"
+],
+[
+"Vence a Ar-Pharazôn.",
+"Beat Ar-Pharazôn."
+],
+[
+"Estratega",
+"Strategist"
+],
+[
+"Vence a la IA difícil.",
+"Beat the hard AI."
+],
+[
+"Ni un rasguño",
+"Not a Scratch"
+],
+[
+"Gana con 20 de VIDA o más.",
+"Win with 20 or more HEALTH."
+],
+[
+"Al filo",
+"On the Edge"
+],
+[
+"Gana con 3 de VIDA o menos.",
+"Win with 3 or less HEALTH."
+],
+[
+"Carga de los Rohirrim",
+"Charge of the Rohirrim"
+],
+[
+"Gana en 7 turnos tuyos o menos.",
+"Win in 7 of your turns or fewer."
+],
+[
+"Golpe de leyenda",
+"Legendary Blow"
+],
+[
+"Haz 10 o más de daño en un solo ataque.",
+"Deal 10 or more damage in a single attack."
+],
+[
+"Muralla viva",
+"Living Wall"
+],
+[
+"Ten 3 unidades con Guardia a la vez.",
+"Have 3 units with Guard at once."
+],
+[
+"La gran armada",
+"The Great Armada"
+],
+[
+"Ten 3 barcos en el campo a la vez.",
+"Have 3 ships on the field at once."
+],
+[
+"La espada que fue quebrada",
+"The Blade That Was Broken"
+],
+[
+"Equipa a Isildur con Narsil.",
+"Equip Isildur with Narsil."
+],
+[
+"Nadie escapa al mar",
+"None Escape the Sea"
+],
+[
+"Destruye 3 unidades enemigas con tu Gran Ola.",
+"Destroy 3 enemy units with your Great Wave."
+],
+[
+"Maestro de mazos",
+"Deck Master"
+],
+[
+"Crea tu propio mazo.",
+"Create your own deck."
+],
+[
+"Coleccionista",
+"Collector"
+],
+[
+"Consigue 27 cartas distintas.",
+"Collect 27 different cards."
+],
+[
+"Un álbum para gobernarlas a todas",
+"One Album to Rule Them All"
+],
+[
+"Consigue las 54 cartas.",
+"Collect all 54 cards."
+],
+[
+"Fin del camino",
+"Road's End"
+],
+[
+"Completa La Senda de los Anillos.",
+"Complete The Path of the Rings."
+],
+[
+"Leyenda de la Segunda Edad",
+"Legend of the Second Age"
+],
+[
+"Consigue las 24 estrellas de la Senda.",
+"Earn all 24 stars on the Path."
+],
+[
+"El herrero secreto",
+"The Secret Smith"
+],
+[
+"Enciende las 12 gemas del martillo.",
+"Light the hammer's 12 gems."
+],
+[
+"Gana 2 duelos",
+"Win 2 duels"
+],
+[
+"Termina 3 duelos",
+"Finish 3 duels"
+],
+[
+"Haz 30 de daño a líderes rivales",
+"Deal 30 damage to enemy leaders"
+],
+[
+"Destruye 12 unidades enemigas",
+"Destroy 12 enemy units"
+],
+[
+"Juega 15 unidades",
+"Play 15 units"
+],
+[
+"Juega 5 unidades con Guardia",
+"Play 5 units with Guard"
+],
+[
+"Juega 5 hechizos o mejoras",
+"Play 5 spells or upgrades"
+],
+[
+"Juega 4 cartas legendarias",
+"Play 4 legendary cards"
+],
+[
+"Abre 3 sobres",
+"Open 3 packs"
+],
+[
+"Juega 4 cartas de coste 5 o más",
+"Play 4 cards costing 5 or more"
+],
+[
+"Cumplido · {n} 🪙",
+"Done · {1} 🪙"
+],
+[
+"☠ Cae",
+"☠ Dies"
+],
+[
+"☠ Victoria",
+"☠ Victory"
+],
+[
+"La tuya cae",
+"Yours dies"
+],
+[
+"Recibes {n}",
+"You take {1}"
+],
+[
+"turnos",
+"turns"
+],
+[
+"daño",
+"damage"
+],
+[
+"bajas",
+"kills"
+],
+[
+"Carta decisiva",
+"Key card"
+],
+[
+"{n} de daño",
+"{1} damage"
+],
+[
+"Carta ganada:",
+"Card won:"
+],
+[
+"Completar mazo",
+"Complete deck"
+],
+[
+"Curva de maná",
+"Mana curve"
+],
+[
+"unidades",
+"units"
+],
+[
+"apoyos",
+"supports"
+],
+[
+"Coste {n}: {n}",
+"Cost {1}: {2}"
+],
+[
+"No tienes bastantes cartas de esta facción: faltan {n}. Abre sobres o prueba un mazo Mixto.",
+"You don't have enough cards of this faction: {1} missing. Open packs or try a Mixed deck."
+],
+[
+"Aprende a jugar",
+"Learn to play"
+],
+[
+"Aprendiz de la Forja",
+"Apprentice of the Forge"
+],
+[
+"Completa el tutorial.",
+"Complete the tutorial."
+],
+[
+"¡Bienvenido a la Forja!",
+"Welcome to the Forge!"
+],
+[
+"Cada líder empieza con 20 de vida. Gana quien deje a 0 la del rival. A este uruk le quedan solo 8: vamos a por él.",
+"Each leader starts with 20 health. Bring your opponent's to 0 to win. This uruk has only 8 left: let's get him."
+],
+[
+"Tu maná",
+"Your mana"
+],
+[
+"La gema verde es tu maná: lo que gastas para jugar cartas. Cada turno tienes 1 más, hasta 10.",
+"The green gem is your mana: what you spend to play cards. You get 1 more each turn, up to 10."
+],
+[
+"Juega tu primera carta",
+"Play your first card"
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Arrástrala al tablero o haz clic en ella.",
+"Mirdania costs 1, exactly what you have. Drag her onto the board or click her."
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Abre tu mano, tócala y pulsa Jugar.",
+"Mirdania costs 1, exactly what you have. Open your hand, tap her and press Play."
+],
+[
+"Ataque y vida",
+"Attack and health"
+],
+[
+"Abajo a la izquierda, su ataque. A la derecha, su vida. Las unidades llegan cansadas: podrá atacar el próximo turno.",
+"Bottom left is attack. Bottom right is health. Units arrive tired: she can attack next turn."
+],
+[
+"Pasa el turno",
+"End your turn"
+],
+[
+"Ya no te queda maná. Pulsa el botón para que juegue el rival.",
+"You are out of mana. Press the button to let your opponent play."
+],
+[
+"¡A la carga!",
+"Charge!"
+],
+[
+"El borde verde indica que Mirdania ya puede atacar. Arrástrala hasta el retrato del rival, o haz clic en ella y luego en él.",
+"The green border means Mirdania can attack. Drag her onto the opponent's portrait, or click her and then him."
+],
+[
+"Mejora a tus unidades",
+"Upgrade your units"
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Suéltala encima de Mirdania.",
+"Finrod's dagger is an upgrade: it gives an Elf +0/+1. Drop it on Mirdania."
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Juégala desde tu mano y luego toca a Mirdania.",
+"Finrod's dagger is an upgrade: it gives an Elf +0/+1. Play it from your hand, then tap Mirdania."
+],
+[
+"Bien hecho. Veamos qué hace el rival.",
+"Well done. Let's see what your opponent does."
+],
+[
+"Levanta un muro",
+"Raise a wall"
+],
+[
+"El uruk te ha golpeado. El Guardia de Lindon tiene Guardia: mientras viva, el rival tendrá que atacarlo a él primero.",
+"The uruk hit you. The Lindon Guard has Guard: while he lives, your opponent must attack him first."
+],
+[
+"Elige bien tus ataques",
+"Choose your attacks"
+],
+[
+"Si eliges una unidad, cada objetivo muestra lo que pasará antes de atacar. Haz que Mirdania ataque si quieres, y pasa el turno.",
+"When you pick a unit, each target shows what will happen before you attack. Attack with Mirdania if you like, then end your turn."
+],
+[
+"Llega Arondir",
+"Arondir arrives"
+],
+[
+"La Guardia ha cumplido. Arondir tiene Embestir: puede atacar el mismo turno en que entra. ¡Juégalo!",
+"The Guard did its job. Arondir has Charge: he can attack the turn he arrives. Play him!"
+],
+[
+"¡Remata!",
+"Finish it!"
+],
+[
+"Ataca al líder rival con todas tus unidades y gana el duelo.",
+"Attack the enemy leader with all your units and win the duel."
+],
+[
+"Siguiente",
+"Next"
+],
+[
+"Saltar tutorial",
+"Skip tutorial"
+],
+[
+"¡Ya sabes jugar!",
+"You know how to play!"
+],
+[
+"Mantén pulsada cualquier carta para leerla en grande. Cuando quieras más, prueba los poderes de líder, la Senda o crea tu propio mazo.",
+"Press and hold any card to read it full size. When you want more, try leader powers, the Path or build your own deck."
+],
+[
+"Elegir rival",
+"Choose opponent"
+],
+[
+"Ir a la Senda",
+"Go to the Path"
+],
+[
+"Mazo completo: Fuerzas Oscuras",
+"Full deck: Dark Forces"
+],
+[
+"Mazo completo: Enanos",
+"Full deck: Dwarves"
+],
+[
+"Mazo completo: Númenor",
+"Full deck: Númenor"
+],
+[
+"En modo prueba ya tienes todas las cartas: los sobres que abras se venderán como repetidas.",
+"In trial mode you already own every card: cards from packs will be sold as duplicates."
+],
+[
+"Modo prueba: tu progreso NO se guarda. Tienes todas las cartas y un mazo completo de cada facción.",
+"Trial mode: your progress is NOT saved. You have every card and a full deck of each faction."
+],
+[
+"Desliza y toca una carta",
+"Swipe and tap a card"
+],
+[
+"Mano",
+"Hand"
+],
+[
+"🔥 Forjar cartas",
+"🔥 Forge cards"
+],
+[
+"Volver al álbum",
+"Back to album"
+],
+[
+"La forja de cartas",
+"The Card Forge"
+],
+[
+"de mithril",
+"mithril"
+],
+[
+"Me faltan",
+"Missing"
+],
+[
+"Repetidas",
+"Duplicates"
+],
+[
+"No hay cartas con este filtro.",
+"No cards match this filter."
+],
+[
+"Elige una carta",
+"Choose a card"
+],
+[
+"Funde tus repetidas para conseguir mithril y forja con él las cartas que te falten.",
+"Melt your duplicates into mithril and use it to forge the cards you are missing."
+],
+[
+"Tienes {n} de {n}",
+"You have {1} of {2}"
+],
+[
+"Forjar",
+"Forge"
+],
+[
+"Fundir una",
+"Melt one"
+],
+[
+"Ya tienes todas las copias que caben en un mazo.",
+"You already have every copy a deck can hold."
+],
+[
+"Te faltan {n} de mithril para forjarla.",
+"You need {1} more mithril to forge it."
+],
+[
+"Tus repetidas están en uso en un mazo.",
+"Your duplicates are in use in a deck."
+],
+[
+" · FUNDIDA +{n}",
+" · MELTED +{1}"
+],
+[
+"🔥 Repetidas fundidas: +{n} de mithril",
+"🔥 Duplicates melted: +{1} mithril"
+],
+[
+"En modo prueba ya tienes todas las cartas: las de los sobres que abras se fundirán en mithril.",
+"In trial mode you already own every card: cards from packs will be melted into mithril."
+],
+[
+"Consigue todas las cartas.",
+"Collect every card."
+],
+[
+"Obra del maestro",
+"Master's Work"
+],
+[
+"Forja tu primera carta.",
+"Forge your first card."
+],
+[
+"Hasta la última veta",
+"To the Last Vein"
+],
+[
+"Forja una carta Legendaria.",
+"Forge a Legendary card."
+],
+[
+" · Al menos una Rara o mejor en cada sobre",
+" · At least one Rare or better in every pack"
+]
+];

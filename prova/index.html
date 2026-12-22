@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* Logo según idioma (misma detección que js/i18n.js: ?lang > rop_lang > idioma del navegador > castellano) */
+(function(){var B='img/landing/',L={es:'Logo_flame_es.webp',ca:'Logo_flame_cat.webp',en:'Logo_flame_en.webp'};
+function d(){try{var q=new URLSearchParams(location.search).get('lang');if(L[q])return q}catch(e){}try{var s=localStorage.getItem('rop_lang');if(L[s])return s}catch(e){}var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'es'];for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);if(L[c])return c}return'es'}
+window.ROP_LOGO=B+L[d()];})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCG The Forge of the Rings | Free Fan Game</title>
+<meta name="description" content="Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.">
+<meta name="keywords" content="trading card game, TCG, free card game, fan game, The Rings of Power, Lord of the Rings, Tolkien, Middle-earth, browser game, deck builder, La Forja de los Anillos">
+<meta name="robots" content="noindex">
+<meta name="author" content="The Forge of the Rings">
+<meta name="theme-color" content="#100f0d">
+<link rel="canonical" href="https://theringsofpower.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Forge of the Rings">
+<meta property="og:title" content="TCG The Forge of the Rings | Free Fan Game">
+<meta property="og:description" content="Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.">
+<meta property="og:url" content="https://theringsofpower.github.io/">
+<meta property="og:image" content="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png">
+<meta property="og:image:secure_url" content="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="TCG The Forge of the Rings: free fan card game">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TCG The Forge of the Rings | Free Fan Game">
+<meta name="twitter:description" content="Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png">
+<meta name="twitter:image:alt" content="TCG The Forge of the Rings: free fan card game">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"TCG The Forge of the Rings","alternateName":["La Forja de los Anillos","The Forge of the Rings"],"url":"https://theringsofpower.github.io/","image":"https://raw.githubusercontent.com/theringsofpower/theringsofpower.github.io/main/banners/forge_of_the_rings_free_tcg_card_gane_thumbnail.png","description":"Free fan-made fantasy trading card game set in the world of The Rings of Power. Build your deck of Elves, Dwarves, Dark Forces and Númenor, duel the AI, open card packs and collect every card. Play in your browser, no download needed.","genre":["Trading card game","Fantasy","Strategy"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["es","ca","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/iconos/favicon.png">
+<link rel="apple-touch-icon" href="img/iconos/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/landing/fondo_pre-home.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/game.css?v=20261223f">
+<link rel="stylesheet" href="css/mejoras.css?v=20261223f">
+<link rel="stylesheet" href="css/expansion.css?v=20261223f">
+<!-- [SUPABASE-HOOK 0] Sistema de cuentas: estilos y puente con el juego (ver INTEGRACION.md) -->
+<link rel="stylesheet" href="css/auth.css?v=20261223f">
+<script defer src="js/game-bridge.js?v=20261223f"></script>
+<!-- El juego. Los archivos se ejecutan en este orden (ver LEEME-OPTIMIZACION.md) -->
+<script defer src="js/juego/cartas.js?v=20261223f"></script>
+<script defer src="js/juego/forja.js?v=20261223f"></script>
+<script defer src="js/juego/pantallas.js?v=20261223f"></script>
+<script defer src="js/juego/mazos.js?v=20261223f"></script>
+<script defer src="js/juego/partida.js?v=20261223f"></script>
+<script defer src="js/juego/tablero.js?v=20261223f"></script>
+<script defer src="js/juego/ia.js?v=20261223f"></script>
+<script defer src="js/juego/sobres.js?v=20261223f"></script>
+<script defer src="js/juego/album.js?v=20261223f"></script>
+<script defer src="js/juego/visor.js?v=20261223f"></script>
+<script defer src="js/juego/progreso.js?v=20261223f"></script>
+<script defer src="js/juego/poderes.js?v=20261223f"></script>
+<script defer src="js/juego/yunque.js?v=20261223f"></script>
+<script defer src="js/juego/senda.js?v=20261223f"></script>
+<script defer src="js/juego/gestas.js?v=20261223f"></script>
+<script defer src="js/juego/duelo.js?v=20261223f"></script>
+<script defer src="js/juego/taller.js?v=20261223f"></script>
+<script defer src="js/juego/tutorial.js?v=20261223f"></script>
+<script defer src="js/juego/martillo.js?v=20261223f"></script>
+<script defer src="js/juego/portada.js?v=20261223f"></script>
+<script defer src="js/juego/movil.js?v=20261223f"></script>
+<script defer src="js/juego/precarga.js?v=20261223f"></script>
+<script defer src="js/juego/mejoras.js?v=20261223f"></script>
+<script defer src="js/ola-water.js?v=20261223f"></script><!-- agua de La Gran Ola -->
+<script defer src="js/sound.js?v=20261223f"></script><!-- [SOUND-HOOK 1] -->
+<script defer src="js/codes.js?v=20261223f"></script><!-- [CODES-HOOK 1] -->
+<script defer src="js/orientation.js?v=20261223f"></script><!-- [ORIENT-HOOK 1] -->
+<script defer src="js/i18n.js?v=20261223f"></script><!-- [I18N-HOOK 1] Traducción ca/en (ver INTEGRACION.md) -->
+<!-- [SUPABASE-HOOK 6] Cuentas y guardado en la nube (módulos externos) -->
+<script type="module" src="js/auth-ui.js?v=20261223f"></script>
+</head>
+<body>
+<noscript>La Forja de los Anillos necesita JavaScript para funcionar. / This game needs JavaScript.</noscript>
+<div id="cinematicVeil" aria-hidden="true"></div>
+
+
+<section id="prehome" class="screen show" aria-label="Acceso al juego">
+  <div class="prehome-content">
+    <img class="prehome-logo" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Los Anillos de Poder"><script>document.querySelector(".prehome-logo").src=window.ROP_LOGO</script>
+    <img class="prehome-subtitle" src="img/landing/trading-cards-ringsofpower.webp" alt="Trading Cards · Rings of Power">
+    <div class="prehome-actions">
+      <button id="btnLogin" class="image-action" type="button" aria-label="Login"><img src="img/landing/button.webp" alt=""><span>LOGIN</span></button>
+      <button id="btnRegister" class="image-action" type="button" aria-label="Registrar"><img src="img/landing/button.webp" alt=""><span>REGISTRAR</span></button>
+      <button id="btnGuest" class="image-action" type="button" aria-label="Entrar como invitado"><img src="img/landing/button.webp" alt=""><span>INVITADO</span></button>
+    </div>
+    <div class="prehome-note" id="welcomeNote" role="status"></div>
+    <div class="fan-disclaimer" role="note" aria-label="Aviso: juego fan sin ánimo de lucro">
+      <strong>JUEGO FAN SIN ÁNIMO DE LUCRO</strong>
+      <p>Creado por pasión a <em>Los Anillos de Poder</em> y al universo de <em>El Señor de los Anillos</em>.</p>
+      <p><b>No se recauda dinero ni se realizan compras con dinero real.</b> Todos los puntos y monedas son ficticios y se consiguen jugando.</p>
+      <small>Proyecto de fans, sin finalidad comercial y no oficial.</small>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="screen forge-menu" aria-label="Menú principal">
+  <div id="forgeViewport">
+    <div id="forgeStage">
+      <div class="layer" id="lavaL"><div class="c lava"></div></div>
+      <div class="layer" id="eyeL"><div class="c eye">
+        <img class="a" src="img/landing/sauron-eye.webp" alt="">
+        <img class="b" src="img/landing/sauron-eye.webp" alt="">
+      </div></div>
+      <div class="layer" id="forjaL">
+        <img id="forja" src="img/landing/capa_forja.webp" alt="">
+        <div class="c well"></div>
+        <div class="c bruma b1" id="bruma1"><div class="g"><div class="p">
+          <img src="img/landing/bruma.webp" alt=""><img src="img/landing/bruma.webp" alt=""><img src="img/landing/bruma.webp" alt="">
+        </div></div></div>
+        <div class="c bruma b2" id="bruma2"><div class="g"><div class="p">
+          <img src="img/landing/bruma.webp" alt=""><img src="img/landing/bruma.webp" alt=""><img src="img/landing/bruma.webp" alt="">
+        </div></div></div>
+        <canvas id="smoke" width="1280" height="720"></canvas>
+      </div>
+    </div>
+    <div id="vignette"></div><div id="logoShade"></div>
+    <div id="logoWrap">
+      <img class="sh halo" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+      <img class="sh core" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+      <img id="logo" data-logo src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="La Forja de los Anillos">
+    </div>
+    <script>document.querySelectorAll("img[data-logo]").forEach(function(i){i.src=window.ROP_LOGO})</script>
+    <div id="forgeNav" aria-label="Opciones del menú">
+      <button class="forge-nav-btn left top" id="forgeCharacter"><img src="img/landing/button.webp" alt="">PERSONAJE</button>
+      <button class="forge-nav-btn left bottom" id="forgeDecks"><img src="img/landing/button.webp" alt="">MIS MAZOS</button>
+      <button class="forge-nav-btn right top" id="forgeCollection"><img src="img/landing/button.webp" alt="">COLECCIÓN</button>
+      <button class="forge-nav-btn right bottom" id="forgeShop"><img src="img/landing/button.webp" alt="">COMPRAR SOBRES</button>
+      <button class="forge-nav-btn left low" id="forgeSenda"><img src="img/landing/button.webp" alt="">SENDA</button>
+      <button class="forge-nav-btn right low" id="forgeGestas"><img src="img/landing/button.webp" alt="">GESTAS</button>
+    </div>
+    <div id="hint">Pulsa la forja para jugar</div>
+    <div id="stageTop">
+      <button id="lid" type="button" aria-label="Entrar a jugar">
+        <img class="lidShadow" id="lidShadow" src="img/landing/capa_tapa.webp" alt="">
+        <div id="lidBody"><img id="lidImg" class="face front" src="img/landing/capa_tapa.webp" alt=""><div class="face back" id="lidBack"></div></div>
+      </button>
+    </div>
+    <div id="flash"></div>
+    <div id="forgePanel" aria-hidden="true">
+      <div class="forge-panel-top"><button id="forgePanelClose" type="button">Volver a la forja</button></div>
+    </div>
+  </div>
+  <div class="forge-hidden-controls" aria-hidden="true">
+    <button id="btnPlay">Jugar</button><button id="btnChar"></button><button id="btnDecks">Mis mazos</button><button id="btnColl">Colección</button><button id="btnShop">Comprar sobres</button>
+    <div class="bal" id="menuBal"></div><div class="deckcur" id="menuDeck"></div><div id="toast" role="status"></div>
+  </div>
+</section>
+
+<section id="coll" class="screen">
+  <div class="bar">
+    <button id="btnBack">↶ Volver a la forja</button>
+    <h2>Álbum <span class="count" id="count"></span></h2>
+    <button id="collForja" class="aForja">🔥 Forjar cartas</button>
+  </div>
+  <div class="sorts" id="sorts" role="group" aria-label="Ordenar cartas">
+    <span>Ordenar por:</span>
+    <button data-sort="rareza">Rareza</button>
+    <button data-sort="valor">Valor</button>
+    <select id="factionFilter" aria-label="Filtrar por facción"><option value="">Facciones: todas</option><option value="Elfos">Elfos</option><option value="Fuerzas Oscuras">Fuerzas Oscuras</option><option value="Enanos">Enanos</option><option value="Númenor">Númenor</option></select>
+    <button data-sort="atkAlto">Ataque alto</button>
+    <button data-sort="atkBajo">Ataque bajo</button>
+  </div>
+  <div class="album">
+    <div class="book" id="book">
+      <i class="cc tl"></i><i class="cc tr"></i><i class="cc bl"></i><i class="cc br"></i><i class="ribbon"></i>
+      <div class="spread" id="spread"><div class="page" id="page"></div></div>
+      <div class="pager">
+        <button class="nav" id="pPrev" aria-label="Página anterior">&#8249;</button>
+        <span id="pInfo"></span>
+        <button class="nav" id="pNext" aria-label="Página siguiente">&#8250;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="screen">
+  <div class="bar"><button id="btnBack5">↶ Volver a la forja</button><h2>Comprar sobres</h2><button id="shopForja" class="aForja">🔥 Forjar cartas</button><div class="bal" id="shopBal"></div></div>
+  <p class="shopnote">Cada sobre trae 3 cartas de su facción. Elige una facción y compra 1, 5 o 10 sobres.</p>
+  <p class="shopnote" id="shopTodas" hidden>En modo prueba ya tienes todas las cartas: las de los sobres que abras se fundirán en mithril.</p>
+  <div class="packs" id="packs"></div>
+  <div class="shopbuy"><button id="btnBuy">Comprar sobre</button><div id="shopMsg" role="status"></div></div>
+  <div class="odds" id="odds"></div>
+  <div class="poolbox"><div class="pooltit">Cartas que pueden salir · toca una para verla</div><div class="pool" id="pool"></div></div>
+</section>
+
+<section id="deckPick" class="screen">
+  <div class="bar"><button id="dpBack">Volver a mis mazos</button><h2>Elige la facción de tu mazo</h2></div>
+  <div class="dpgrid" id="dpGrid">
+    <button type="button" class="dpbox" data-faction="Elfos" aria-label="Elfos"><img loading="lazy" decoding="async" draggable="false" src="img/creamazo/mazo_elfos.webp" alt=""><span>Elfos</span></button>
+    <button type="button" class="dpbox" data-faction="Fuerzas Oscuras" aria-label="Fuerzas Oscuras"><img loading="lazy" decoding="async" draggable="false" src="img/creamazo/mazo_fuerzas_oscuras.webp" alt=""><span>Fuerzas Oscuras</span></button>
+    <button type="button" class="dpbox" data-faction="Enanos" aria-label="Enanos"><img loading="lazy" decoding="async" draggable="false" src="img/creamazo/mazo_enanos.webp" alt=""><span>Enanos</span></button>
+    <button type="button" class="dpbox" data-faction="Númenor" aria-label="Númenor"><img loading="lazy" decoding="async" draggable="false" src="img/creamazo/mazo_numenor.webp" alt=""><span>Númenor</span></button>
+    <button type="button" class="dpbox" data-faction="Mixto" aria-label="Mixto"><img loading="lazy" decoding="async" draggable="false" src="img/creamazo/mazo_mixto.webp" alt=""><span>Mixto</span></button>
+  </div>
+</section>
+
+<section id="builder" class="screen">
+  <div class="bar"><button id="bdBack">Volver a mis mazos</button><h2 id="bdTitle">Crear mazo</h2></div>
+  <div class="bdtop">
+    <input id="bdName" type="text" maxlength="24" placeholder="Nombre del mazo" autocomplete="off" aria-label="Nombre del mazo">
+    <span class="bdcount">Facción:</span><span class="bdcount" id="bdFacTag" style="color:#f1dfba"></span>
+    <select id="bdFaction" hidden aria-label="Facción del mazo" style="padding:11px 16px;border:1px solid var(--gold);border-radius:24px;background:#241b14;color:#f1dfba;font:16px Georgia,serif"><option value="Elfos">Elfos</option><option value="Fuerzas Oscuras">Fuerzas Oscuras</option><option value="Enanos">Enanos</option><option value="Númenor">Númenor</option><option value="Mixto">Mixto · todas las facciones</option></select>
+    <span class="bdcount" id="bdCount"></span>
+    <span class="bdcount" id="bdBoxCount" title="Total de cartas que tienes en tu colección"></span>
+    <button id="bdSave">Guardar mazo</button>
+  </div>
+  <div class="bdmsg" id="bdMsg" role="status"></div>
+  <div class="bdgrid" id="bdPool"></div>
+  <div class="bdsum" id="bdSum"></div>
+</section>
+
+<div id="opening" role="dialog" aria-label="Apertura de sobre">
+  <div class="ob">
+    <div id="opStage"></div>
+    <div id="opCards"></div>
+    <button id="opSkip" hidden>SKIP</button>
+    <div id="opBtns"><button id="opAgain">Abrir otro</button><button id="opClose">Cerrar</button></div>
+  </div>
+  <div id="packZoom" aria-label="Vista ampliada de carta">
+    <div class="zoomcard" id="packZoomCard"></div>
+    <div class="zoomhint">Pulsa la carta para girarla y ver el reverso.</div>
+    <button id="packZoomClose">Volver a los sobres</button>
+  </div>
+</div>
+
+<section id="decks" class="screen">
+  <div class="bar">
+    <button id="btnBack2">↶ Volver a la forja</button>
+    <h2>Mis mazos</h2>
+  </div>
+  <div class="decklist" id="decklist"></div>
+</section>
+
+<section id="chars" class="screen">
+  <h2>Elige tu personaje</h2>
+  <div class="hero-selection-status" id="heroSelectionStatus" role="status" aria-live="polite"></div>
+  <div class="chgrid" id="chgrid"></div>
+  <button id="btnBack4">↶ Volver a la forja</button>
+</section>
+
+<section id="yunque" class="screen">
+  <div class="bar"><button id="fjBack">Volver al álbum</button><h2>La forja de cartas</h2><div class="bal fjMith" id="fjMith"></div></div>
+  <div class="fjSala">
+    <div class="fjYunque" id="fjYunque"></div>
+    <div class="fjPanel">
+      <div class="sorts" id="fjFiltros" role="group" aria-label="Filtrar cartas"><button type="button" data-f="falta">Me faltan</button><button type="button" data-f="sobra">Repetidas</button><select id="fjFac" aria-label="Filtrar por facción"><option value="">Facciones: todas</option><option value="Elfos">Elfos</option><option value="Fuerzas Oscuras">Fuerzas Oscuras</option><option value="Enanos">Enanos</option><option value="Númenor">Númenor</option></select></div>
+      <div class="fjLista" id="fjLista"></div>
+    </div>
+  </div>
+</section>
+
+<section id="senda" class="screen">
+  <div class="bar"><button id="sendaBack">↶ Volver a la forja</button><h2>La Senda de los Anillos</h2><div class="bal" id="sendaTot"></div></div>
+  <div class="sendaMapa" id="sendaMapa"></div>
+  <div class="sendaFicha" id="sendaFicha" aria-live="polite"></div>
+</section>
+
+<section id="gestas" class="screen">
+  <div class="bar"><button id="gestasBack">↶ Volver a la forja</button><h2>Gestas y encargos</h2><div class="bal" id="gestasBal"></div></div>
+  <div class="gestasCaja">
+    <h3>Encargos de hoy</h3><div class="encargos" id="encargos"></div>
+    <h3><span>Gestas</span> <span class="count" id="gestasTot"></span></h3><div class="gestasLista" id="gestasLista"></div>
+    <p id="gestasNota">En modo prueba, las gestas y la Senda se pierden al salir. Con una cuenta se guardan.</p>
+  </div>
+</section>
+
+<section id="opponentPick" class="screen">
+  <button id="btnOpponentBack" type="button">Volver</button>
+  <h2>Elige a tu rival</h2>
+  <p class="opponent-sub">Cada rival utiliza el mazo completo de su propia facción.</p>
+  <div class="opponent-options">
+    <button class="opponent-option galadriel" type="button" data-opponent="galadriel">
+      <img loading="lazy" decoding="async" src="img/pfps/pfp_galadriel.webp" alt="Galadriel">
+      <b>Galadriel</b><small>Mazo completo de los Elfos</small>
+    </button>
+    <button class="opponent-option sauron" type="button" data-opponent="sauron">
+      <img loading="lazy" decoding="async" src="img/pfps/pfp_sauron_1.webp" alt="Sauron">
+      <b>Sauron</b><small>Mazo completo de las Fuerzas Oscuras</small>
+    </button>
+    <button class="opponent-option durin" type="button" data-opponent="durin">
+      <img loading="lazy" decoding="async" src="img/pfps/pfp_durin_1.webp" alt="Durin IV">
+      <b>Durin IV</b><small>Mazo completo de los Enanos</small>
+    </button>
+    <button class="opponent-option pharazon" type="button" data-opponent="pharazon">
+      <img loading="lazy" decoding="async" src="img/pfps/pfp_pharazon.webp" alt="Ar-Pharazôn">
+      <b>Ar-Pharazôn</b><small>Mazo completo de Númenor</small>
+    </button>
+  </div>
+</section>
+
+<div id="mull" role="dialog" aria-label="Mano inicial">
+  <p><b>Tu mano inicial</b> está abajo. ¿Te quedas con ella o la cambias entera? (gratis)</p>
+  <p id="mullReto"></p>
+  <div class="mb"><button id="mKeep">Quedarme</button><button id="mSwap">Cambiar todas</button></div>
+</div>
+
+<div id="endpop" role="status">
+  <span>No te quedan jugadas posibles. ¿Terminar el turno?</span>
+  <div class="eb"><button id="epYes">Terminar turno</button><button id="epNo">Aún no</button></div>
+</div>
+
+<div id="result" role="dialog" aria-live="assertive" aria-label="Resultado de la partida">
+  <div class="rb"><h2 id="rTitle"></h2><p id="rSub"></p><div class="rgain" id="rGain"></div>
+    <div class="rbtn"><button id="rAgain">Jugar de nuevo</button><button id="rShop">Comprar sobres</button><button id="rView">Ver tablero</button><button id="rMenu">Menú</button></div>
+  </div>
+</div>
+
+<section id="game" class="screen">
+  <div class="game-layer" id="gameLayer">
+    <div class="bar"><button id="btnBack3">Salir</button><h2>Partida rápida</h2><button id="btnNew">Reiniciar</button></div>
+    <div class="side"><div id="cE"></div><div class="field" id="fE"></div></div>
+    <div class="gstat" id="gst"></div>
+    <div class="grow"><button id="gEnd" data-z="end">Pasar<br>turno</button></div>
+    <div class="side"><div id="cP"></div><div class="field" id="fP"></div></div>
+    <div class="hand" id="gH"></div>
+    <div id="magePick" class="mage-pick" aria-live="polite"></div>
+  </div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Carta ampliada">
+  <button id="close">Cerrar</button>
+  <div class="lbrow">
+    <button class="nav" id="prev" aria-label="Carta anterior">&#8249;</button>
+    <div class="lbcard" id="lbcard"></div>
+    <button class="nav" id="next" aria-label="Carta siguiente">&#8250;</button>
+  </div>
+  <div class="hint">Arrastra para inclinarla · clic para girarla · clic en un [EFECTO] para ver qué hace · Esc para cerrar</div>
+</div>
+
+<div id="tip" role="tooltip"></div>
+</body>
+</html>
