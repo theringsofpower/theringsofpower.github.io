@@ -2183,11 +2183,11 @@ window.ROP_LANG.ca = [
 ],
 [
 "Tú: {n} en la mano, {n} en el mazo",
-"Tu: {1} a la mà, {2} al masset"
+"Tu: {1} a la mà, {2} a la baralla"
 ],
 [
 "Rival: {n} en la mano, {n} en el mazo",
-"Rival: {1} a la mà, {2} al masset"
+"Rival: {1} a la mà, {2} a la baralla"
 ],
 [
 "SENDA",
@@ -2423,7 +2423,7 @@ window.ROP_LANG.ca = [
 ],
 [
 "Todos los caminos llevaban aquí. Un anillo para gobernarlos, y solo tu mazo entre él y la Tierra Media.",
-"Tots els camins portaven aquí. Un anell per governar-los, i només el teu masset entre ell i la Terra Mitjana."
+"Tots els camins portaven aquí. Un anell per governar-los, i només la teva baralla entre ell i la Terra Mitjana."
 ],
 [
 "Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: una carta Legendaria.",
@@ -2611,11 +2611,11 @@ window.ROP_LANG.ca = [
 ],
 [
 "Maestro de mazos",
-"Mestre de massets"
+"Mestre de baralles"
 ],
 [
 "Crea tu propio mazo.",
-"Crea el teu propi masset."
+"Crea la teva pròpia baralla."
 ],
 [
 "Coleccionista",
@@ -2743,7 +2743,7 @@ window.ROP_LANG.ca = [
 ],
 [
 "Completar mazo",
-"Completa el masset"
+"Completa la baralla"
 ],
 [
 "Curva de maná",
@@ -2763,6 +2763,6 @@ window.ROP_LANG.ca = [
 ],
 [
 "No tienes bastantes cartas de esta facción: faltan {n}. Abre sobres o prueba un mazo Mixto.",
-"No tens prou cartes d'aquesta facció: en falten {1}. Obre sobres o prova un masset Mixt."
+"No tens prou cartes d'aquesta facció: en falten {1}. Obre sobres o prova una baralla Mixta."
 ]
 ];

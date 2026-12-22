@@ -1,7 +1,11 @@
 /* Expansión: senda, gestas, poderes de líder, arrastre, previsión, resumen y taller. */
 
-/* Botones nuevos del menú */
-#menu #forgeNav .forge-nav-btn.low{top:calc(74% - var(--W) * .155 / 3.5 / 2)}
+/* Menú: los tres botones de cada lado, centrados con la tapa de la forja (--cx, --cy). --paso = separación entre botones */
+#menu #forgeNav{--paso:10.6%;--alto:calc(var(--W) * .155 / 3.5 / 2)}
+#menu #forgeNav .forge-nav-btn.top{top:calc(var(--cy) - var(--paso) - var(--alto))}
+#menu #forgeNav .forge-nav-btn.bottom{top:calc(var(--cy) - var(--alto))}
+#menu #forgeNav .forge-nav-btn.low{top:calc(var(--cy) + var(--paso) - var(--alto))}
+#menu #forgeNav .forge-nav-btn.right{right:14.75%}
 
 /* ---- Modos de duelo ---- */
 .modos{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
