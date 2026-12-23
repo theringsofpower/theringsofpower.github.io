@@ -90,11 +90,13 @@ oyentes.push((t, x) => {
   else if (t === 'forja'){ logra('forja'); if (x.c.rareza === 'Legendaria') logra('mithril'); revisaColeccion(); }
   else if (t === 'martillo') logra('martillo');
 });
+const gestasPag = crearPaginas($('gestasLista'), {get min(){ return bajo() ? 235 : amplio() ? 370 : 300; }, get alto(){ return bajo() ? 48 : amplio() ? 84 : 70; }, get gap(){ return bajo() ? 7 : 11; }},
+  x => { const ok = tieneGesta(x.id); return `<div class="gesta${ok ? ' ok' : ''}"><i>${x.ico}</i><div><b>${esc(x.n)}</b><small>${esc(x.d)}</small></div><span>${ok ? '✓' : x.pts + ' 🪙'}</span></div>`; });
 function renderGestas(){
   const g = Progreso.lista('gestas');
   $('gestasTot').textContent = `${g.length} / ${GESTAS.length}`; $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`;
   $('encargos').innerHTML = encargosHoy().map(e => `<div class="encargo${e.n >= e.meta ? ' ok' : ''}"><span>📜</span><div><b>${esc(e.t)}</b><i><u style="width:${e.n / e.meta * 100}%"></u></i><small>${e.n >= e.meta ? 'Cumplido' : `${e.n} / ${e.meta}`} · ${ENC_PTS} 🪙</small></div></div>`).join('');
-  $('gestasLista').innerHTML = GESTAS.map(x => `<div class="gesta${g.includes(x.id) ? ' ok' : ''}"><i>${x.ico}</i><div><b>${esc(x.n)}</b><small>${esc(x.d)}</small></div><span>${g.includes(x.id) ? '✓' : x.pts + ' 🪙'}</span></div>`).join('');
+  gestasPag.set(GESTAS);
   $('gestasNota').hidden = !!(window.GameBridge && GameBridge.online);
 }
 $('forgeGestas').onclick = () => { revisaColeccion(); renderGestas(); show('gestas'); };

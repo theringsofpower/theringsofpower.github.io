@@ -43,3 +43,7 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 - Añadir un capítulo: copia una línea de la tabla `SENDA`, con un `id` nuevo.
 - Las reglas de siempre siguen en `partida.js`. Los módulos nuevos solo escuchan sus avisos (`suceso(...)`).
 - El progreso se guarda como etiquetas `x:...` dentro de `SAVE.codes` (columna `redeemed_codes`). No hace falta cambiar la base de datos si ya tienes esa columna.
+
+## Salas sin scroll
+Todas las secciones caben enteras en la pantalla. `css/salas.css` da la estructura común y `js/juego/salas.js` reparte el contenido:
+`crearPaginas(caja, opciones, ficha, tras)` busca el tamaño más grande con el que cabe todo y, si quedaría ilegible, lo parte en páginas (flechas, puntos, rueda, teclas ← → o deslizar). Al añadir cartas nuevas no hay que tocar nada.

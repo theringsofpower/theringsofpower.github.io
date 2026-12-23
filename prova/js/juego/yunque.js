@@ -17,11 +17,12 @@ let fjSel = null, fjFac = '', fjFiltro = '', fjBusy = false;
 function renderForja(){
   $('fjMith').innerHTML = `${MTH} <b>${mithril()}</b> <span>de mithril</span>`;
   const L = CARDS.filter(c => (!fjFac || c.bando === fjFac) && (!fjFiltro || (fjFiltro === 'falta' ? tengo(c.id) === 0 : sobran(c.id) > 0))).sort((a, b) => a.id - b.id);
-  $('fjLista').innerHTML = L.map(c => { const n = tengo(c.id), mx = maxCopiesFor(c.id);
-    return `<button type="button" class="fjc${n ? '' : ' no'}${fjSel === c.id ? ' sel' : ''}${n < mx && mithril() >= costeForja(c) ? ' puede' : ''}" data-id="${c.id}" aria-label="${esc(c.nombre)}">${cardHTML(c)}<span>${n}/${mx}</span></button>`; }).join('') || '<p class="fjNada">No hay cartas con este filtro.</p>';
+  fjPag.set(L);
   document.querySelectorAll('#fjFiltros [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === fjFiltro));
   pintarYunque();
 }
+const fjPag = crearPaginas($('fjLista'), {get min(){ return bajo() ? 66 : amplio() ? 132 : 104; }, max:180, extra:10, get gap(){ return bajo() ? 12 : 18; }, vacio:'No hay cartas con este filtro.'}, c => { const n = tengo(c.id), mx = maxCopiesFor(c.id);
+  return `<button type="button" class="fjc${n ? '' : ' no'}${fjSel === c.id ? ' sel' : ''}${n < mx && mithril() >= costeForja(c) ? ' puede' : ''}" data-id="${c.id}" aria-label="${esc(c.nombre)}">${cardHTML(c)}<span>${n}/${mx}</span></button>`; });
 function pintarYunque(){
   const box = $('fjYunque'), c = fjSel && byId(fjSel);
   if (!c){ box.innerHTML = '<div class="fjVacio"><b>Elige una carta</b><p>Funde tus repetidas para conseguir mithril y forja con él las cartas que te falten.</p></div>'; return; }

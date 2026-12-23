@@ -3024,5 +3024,9 @@ window.ROP_LANG.en = [
 [
 " · Al menos una Rara o mejor en cada sobre",
 " · At least one Rare or better in every pack"
+],
+[
+"Todas",
+"All"
 ]
 ];

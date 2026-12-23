@@ -3024,5 +3024,9 @@ window.ROP_LANG.ca = [
 [
 " · Al menos una Rara o mejor en cada sobre",
 " · Almenys una Rara o millor a cada sobre"
+],
+[
+"Todas",
+"Totes"
 ]
 ];

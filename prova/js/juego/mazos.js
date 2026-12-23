@@ -29,7 +29,7 @@ let delArm = null;
 const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',mixed:'mixto'}).map(([k,v]) => [k, `${IMG_DIR}creamazo/mazo_${v}.webp`]));
 function renderDecks(){
   const act = activeDeck().id;
-  $('decklist').innerHTML = allDecks().map(m => {
+  const fichas = allDecks().map(m => {
     const total = m.cartas.reduce((n, [, q]) => n + q, 0);
     const cartas = m.cartas.map(([id, q]) => ({c: byId(id), q}));
     const coste = (cartas.reduce((n, x) => n + x.c.coste * x.q, 0) / total).toFixed(1);
@@ -42,10 +42,13 @@ function renderDecks(){
       <div class="sub"><span class="lock">${m.user ? 'MAZO PROPIO' : '&#128274; INICIAL'}</span><span>${total} cartas</span><span>Coste medio ${coste}</span></div>
       ${foot}
     </div>`;
-  }).join('') + (SAVE.decks.length < MAX_USER_DECKS
+  });
+  fichas.push(SAVE.decks.length < MAX_USER_DECKS
     ? `<div class="newdeck" role="button" tabindex="0" data-act="new"><b>+</b><span>Crear mazo nuevo</span><small>MÍN. ${MIN_DECK_SIZE} · MÁX. ${DECK_SIZE} CARTAS</small><small>${SAVE.decks.length}/${MAX_USER_DECKS} MAZOS CREADOS</small></div>`
     : `<div class="newdeck" aria-disabled="true"><b>✓</b><span>Límite de mazos alcanzado</span><small>${MAX_USER_DECKS}/${MAX_USER_DECKS} MAZOS CREADOS</small><small>Borra uno para crear otro</small></div>`);
+  mazosPag.set(fichas);
 }
+const mazosPag = crearPaginas($('decklist'), {get min(){ return bajo() ? 190 : 176; }, get ratio(){ return bajo() ? .62 : 1.62; }, get max(){ return amplio() ? 288 : 262; }, gap:14}, x => x);
 $('decklist').onclick = e => {
   const a = e.target.closest('[data-act]');
   if (a){
@@ -102,12 +105,15 @@ function openBuilder(id, fac){
 }
 function renderBuilderPool(){
   const pool = CARDS.filter(c => bd.faccion === 'Mixto' || c.bando === bd.faccion).sort((x, y) => x.id - y.id);
-  $('bdPool').innerHTML = pool.map(c => {
-    const ok = copiesOf(c.id) > 0;
-    const note = copiesOf(c.id) === 0 ? 'No la tienes' : `Tienes ${copiesOf(c.id)} · máx. ${maxCopiesFor(c.id)}`;
-    return `<div class="bdc${ok ? '' : ' off'}" data-id="${c.id}"><button class="bdv" data-act="view" aria-label="Ver ${esc(c.nombre)}">${cardHTML(c)}</button><div class="bdctl"><button data-act="rem" aria-label="Quitar ${esc(c.nombre)}">&minus;</button><span class="bdn"></span><button data-act="add" aria-label="Añadir ${esc(c.nombre)}">+</button></div><div class="bdnote">${note}</div></div>`;
-  }).join('');
+  const F = bd.faccion === 'Mixto' ? ['', E, O, D, N] : [];
+  $('bdFil').innerHTML = F.map(f => `<button type="button" data-f="${f}"${(bd.fil || '') === f ? ' class="on"' : ''}>${f || 'Todas'}</button>`).join('');
+  bdPag.set(pool.filter(c => !bd.fil || c.bando === bd.fil), true);
 }
+const bdPag = crearPaginas($('bdPool'), {get min(){ return bajo() ? 68 : amplio() ? 128 : 98; }, max:190, get extra(){ return bajo() ? 30 : 38; }, get gap(){ return bajo() ? 7 : 14; }}, c => {
+  const ok = copiesOf(c.id) > 0, note = ok ? `Tienes ${copiesOf(c.id)} · máx. ${maxCopiesFor(c.id)}` : 'No la tienes';
+  return `<div class="bdc${ok ? '' : ' off'}" data-id="${c.id}" title="${note}"><button class="bdv" data-act="view" aria-label="Ver ${esc(c.nombre)}">${cardHTML(c)}</button><div class="bdctl"><button data-act="rem" aria-label="Quitar ${esc(c.nombre)}">&minus;</button><span class="bdn"></span><button data-act="add" aria-label="Añadir ${esc(c.nombre)}">+</button></div></div>`;
+}, () => bd && updateBd());
+$('bdFil').onclick = e => { const b = e.target.closest('[data-f]'); if (b && bd){ bd.fil = b.dataset.f; renderBuilderPool(); } };
 function updateBd(){
   const t = bdTotal();
   $('bdCount').textContent = `${t} / ${DECK_SIZE} cartas`; $('bdCount').classList.toggle('ok', t >= MIN_DECK_SIZE);
@@ -119,7 +125,7 @@ function updateBd(){
     el.querySelector('[data-act="add"]').disabled = !ok || q >= cp || t >= DECK_SIZE;
     el.classList.toggle('has', q > 0);
   });
-  $('bdSum').textContent = Object.keys(bd.q).map(Number).sort((x, y) => x - y).map(id => `${bd.q[id]}× ${byId(id).nombre} (${byId(id).coste})`).join(' · ');
+$('bdSum').innerHTML = Object.keys(bd.q).map(Number).sort((x, y) => byId(x).coste - byId(y).coste || x - y).map(id => `<span><b>${bd.q[id]}</b><i>${esc(byId(id).nombre)}</i><small>${byId(id).coste}</small></span>`).join('');
   $('bdSave').disabled = t < MIN_DECK_SIZE || !$('bdName').value.trim();
   $('bdMsg').textContent = t < MIN_DECK_SIZE ? `Necesitas al menos ${MIN_DECK_SIZE} cartas para guardarlo. Te faltan ${MIN_DECK_SIZE - t}.` : !$('bdName').value.trim() ? 'Escribe un nombre para el mazo.' : `Mazo válido · ${t} cartas · ${bd.faccion === 'Mixto' ? 'multifacción' : bd.faccion}. ¡Ya puedes guardarlo!`;
   pintarCurva();
