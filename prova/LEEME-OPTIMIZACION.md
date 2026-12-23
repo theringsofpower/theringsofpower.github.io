@@ -50,3 +50,6 @@ Todas las secciones caben enteras en la pantalla. `css/salas.css` da la estructu
 
 ## Móvil
 `css/movil.css` y `js/juego/movil.js`: la mano está siempre a la vista bajo el tablero (tocar = ver en grande, arrastrar al tablero = jugar). Las reglas siguen en un solo sitio: la mano del móvil solo pulsa la carta de `#gH`.
+
+## Espectáculo
+`js/juego/epica.js` y `css/epica.css`: entradas de legendarias, golpes, muertes y final. Solo adorno: si se quitan, el juego funciona igual. Una legendaria nueva ya tiene su entrada; para darle un título propio, añade su número en `EPITETO` (y la traducción en `js/lang/`).

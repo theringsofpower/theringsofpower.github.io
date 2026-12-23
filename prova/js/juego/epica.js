@@ -1,0 +1,86 @@
+/* ---------- Espectáculo ----------
+   Entradas de legendarias, golpes, muertes y final de partida. Solo adorna: escucha los avisos del motor, no bloquea ningún toque,
+   no hace esperar a nadie y no usa Math.random ni temporizadores del juego. Con «Gráficos ligeros» o movimiento reducido no aparece. */
+(() => {
+  const TEMA = {[E]:['#fff6d8', '#9fdcff', '#7fe6b4'], [O]:['#ffd08a', '#ff5a2a', '#b3122a'], [D]:['#fff0b8', '#ffb23e', '#e0701c'], [N]:['#eafcff', '#58d3e6', '#2a86c8']};
+  const EPITETO = {11:'Heraldo del Rey Supremo', 12:'La Dama de la Luz', 13:'Rey Supremo de los Noldor', 21:'El terror de las profundidades', 25:'La sombra de Rhûn', 26:'El Señor Oscuro', 28:'Rey de Khazad-dûm',
+    29:'Príncipe de Khazad-dûm', 37:'El reino bajo la montaña', 40:'Reina de Númenor', 41:'El último rey de Númenor', 42:'Heredero de Elendil', 45:'Orgullo de la flota', 50:'La espada de Elendil', 52:'Hacia la Tierra Media', 53:'El castigo del mar'};
+  const lienzo = document.createElement('canvas'); lienzo.id = 'epica'; lienzo.setAttribute('aria-hidden', 'true'); document.body.appendChild(lienzo);
+  const cx = lienzo.getContext('2d'); let P = [], raf = 0, antes = 0, esc = 1;
+  let sem = 7; const az = () => (sem = (sem * 16807) % 2147483647) / 2147483647, entre = (a, b) => a + (b - a) * az();   // azar propio: no toca el de las reglas
+  const activo = () => !document.documentElement.classList.contains('ligero') && !matchMedia('(prefers-reduced-motion:reduce)').matches && $('game').classList.contains('show') && !document.hidden;
+  const talla = () => Math.max(.55, Math.min(1.3, innerHeight / 800));
+
+  const bucle = t => {
+    const dt = Math.min(.04, (t - antes) / 1000 || .016); antes = t; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, lienzo.width, lienzo.height); cx.setTransform(esc, 0, 0, esc, 0, 0); cx.globalCompositeOperation = 'lighter';
+    P = P.filter(p => {
+      p.v += dt; if (p.v < 0) return true; const k = p.v / p.d; if (k >= 1) return false;
+      if (p.onda){ cx.globalAlpha = (1 - k) * (1 - k) * .9; cx.strokeStyle = p.c; cx.lineWidth = p.g * (1 - k) + 1; cx.beginPath(); cx.ellipse(p.x, p.y, p.r * (1 - (1 - k) ** 3), p.r * (1 - (1 - k) ** 3) * p.a, 0, 0, 7); cx.stroke(); return true; }
+      if (p.luz){ const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, p.c); g.addColorStop(1, 'transparent'); cx.globalAlpha = (1 - k) ** 2 * p.a; cx.fillStyle = g; cx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); return true; }
+      p.vx *= 1 - 1.8 * dt; p.vy = p.vy * (1 - 1.8 * dt) + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      cx.globalAlpha = Math.min(1, (1 - k) * 1.6); cx.strokeStyle = p.c; cx.lineWidth = p.r * (1 - k * .5); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.vx * .035, p.y - p.vy * .035 + .1); cx.stroke(); return true;
+    });
+    if (P.length) raf = requestAnimationFrame(bucle); else { raf = 0; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, lienzo.width, lienzo.height); lienzo.style.display = 'none'; }
+  };
+  const arranca = () => {
+    if (raf) return; esc = Math.min(1.5, devicePixelRatio || 1); const w = Math.round(innerWidth * esc), h = Math.round(innerHeight * esc);
+    if (lienzo.width !== w || lienzo.height !== h){ lienzo.width = w; lienzo.height = h; } lienzo.style.display = 'block'; antes = performance.now(); raf = requestAnimationFrame(bucle);
+  };
+  const chispas = (x, y, n, cs, {f = 300, g = 420, r = 2.6, d = .7, ang = 0, ap = Math.PI * 2, t = 0, an = 0} = {}) => {
+    const s = talla(); if (P.length > 420) return;
+    for (let i = 0; i < n; i++){ const a = ang + (az() - .5) * ap, v = f * s * entre(.25, 1); P.push({x:x + entre(-an, an), y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, g:g * s, r:r * s * entre(.5, 1.2), c:cs[Math.floor(az() * cs.length)], d:d * entre(.6, 1.2), v:-t}); } arranca();
+  };
+  const onda = (x, y, r, c, {a = .5, g = 7, d = .5, t = 0} = {}) => { P.push({onda:1, x, y, r, c, a, g:g * talla(), d, v:-t}); arranca(); };
+  const luz = (x, y, r, c, {a = .8, d = .45, t = 0} = {}) => { P.push({luz:1, x, y, r, c, a, d, v:-t}); arranca(); };
+  const centro = el => { const r = el.getBoundingClientRect(); return {x:r.left + r.width / 2, y:r.top + r.height / 2, w:r.width, h:r.height}; };
+  const unidad = u => document.querySelector(`[data-uid="${u.id}"]`), lider = k => $('o' + k.toUpperCase());
+  const tiembla = (px, ms = 260, delay = 0) => { const s = px * talla(); $('gameLayer').animate([{transform:'translate(0,0)'}, {transform:`translate(${s}px,${-s * .6}px)`}, {transform:`translate(${-s * .8}px,${s * .7}px)`}, {transform:`translate(${s * .4}px,${s * .3}px)`}, {transform:'translate(0,0)'}], {duration:ms, delay, composite:'add', easing:'ease-out'}); };
+
+  /* Una legendaria cae en su sitio: baja con peso, onda y chispas de su facción, y su nombre asoma un momento junto a ella */
+  const rotulo = (c, x, y, col, bajo) => {
+    document.querySelectorAll('.ep-rot').forEach(e => e.remove());
+    const d = document.createElement('div'); d.className = 'ep-rot'; d.style.setProperty('--c', col); d.innerHTML = `<b>${esc2(c.nombre)}</b><small>${esc2(EPITETO[c.id] || c.bando)}</small>`; document.body.appendChild(d);
+    d.style.left = Math.max(d.offsetWidth / 2 + 6, Math.min(innerWidth - d.offsetWidth / 2 - 6, x)) + 'px'; d.style.top = (bajo || Math.max(4, y - d.offsetHeight)) + 'px'; d.addEventListener('animationend', () => d.remove());
+  };
+  const esc2 = window.esc || (s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[m])));
+  let llegan = [], caidos = [];
+  const entra = (c, u, k) => {
+    const T = TEMA[c.bando] || TEMA[E], el = u && unidad(u); if (!el){ const p = centro($(k === 'p' ? 'fP' : 'fE')); luz(p.x, p.y, p.h * 1.3, T[1], {a:.5, d:.7}); onda(p.x, p.y, p.w * .5, T[1], {a:.3, d:.7}); return; }
+    const p = centro(el), cae = .24, y = p.y + p.h * .42;
+    el.style.zIndex = 40; const im = el.querySelector('.card').animate([{transform:'translateY(-55%) scale(1.55)', filter:'brightness(1.8)'}, {transform:'translateY(0) scale(.96)', filter:'brightness(1.5)', offset:.45, easing:'ease-out'}, {transform:'none', filter:'brightness(1)'}], {duration:cae * 1000 / .45, easing:'cubic-bezier(.6,0,.9,.6)'});
+    im.onfinish = im.oncancel = () => { el.style.zIndex = ''; };
+    luz(p.x, p.y, p.h * 1.5, T[1], {a:.75, d:.6, t:cae}); onda(p.x, y, p.w * 1.9, T[0], {a:.34, d:.5, t:cae}); onda(p.x, y, p.w * 2.7, T[1], {a:.34, d:.7, g:4, t:cae + .07});
+    chispas(p.x, y, 34, T, {f:430, ang:-Math.PI / 2, ap:2.6, g:c.bando === N ? 900 : c.bando === E ? 90 : 420, d:.75, t:cae, an:p.w * .4});
+    tiembla(6, 260, cae * 1000); rotulo(c, p.x, p.y - p.h * .56, T[1]);
+  };
+
+  oyentes.push((t, x) => {
+    if (t === 'prepara'){ llegan = []; caidos.forEach(a => a.cancel()); caidos = []; document.body.classList.remove('fin-epico'); P = []; document.querySelectorAll('.ep-rot').forEach(e => e.remove()); return; }
+    if (t === 'poder' && $('game').classList.contains('show')){   // que se note quién usa su poder y cuál es
+      const b = $(x.k === 'p' ? 'pwP' : 'pwE'), W = PODERES[G[x.k].pw]; if (!b || b.hidden) return; const p = centro(b);
+      if (x.k === 'e') rotulo({nombre:W.n, bando:'Poder del rival'}, p.x, p.y, '#8fdcff', p.y + p.h * .75);
+      if (activo()){ b.animate([{scale:1}, {scale:1.5, filter:'brightness(1.9)'}, {scale:1}], {duration:520, easing:'ease-out'}); onda(p.x, p.y, p.w * 1.8, '#8fdcff', {a:1, d:.55}); chispas(p.x, p.y, 18, ['#e6fbff', '#7fd4ff', '#3f9fe0'], {f:230, g:0, d:.6}); }
+      return;
+    }
+    if (!activo()) return;
+    if (t === 'juega' && (x.c.rareza === 'Legendaria' || x.c.id === 21)) llegan.push({c:x.c, k:x.k, u:x.tgt || (x.c.tipo === 'Unidad' ? G[x.k].board.find(u => u.c === x.c && u.nw) : null)});   // se anima cuando ya está pintada en el tablero
+    else if (t === 'ataca'){
+      const el = x.t === 'L' ? lider(foe(x.k)) : unidad(x.t); if (!el || !x.tot) return;
+      const p = centro(el), T = TEMA[x.u.c.bando] || TEMA[E], n = Math.min(10, x.tot), duro = x.tot >= 5;
+      luz(p.x, p.y, p.w * (.7 + n * .07), '#ffd9a0', {a:.85, d:.22}); chispas(p.x, p.y, 8 + n * 3, ['#fff3d0', '#ffb14a', T[1]], {f:240 + n * 34, r:2 + n * .13, d:.5});
+      if (duro){ onda(p.x, p.y, p.w * 1.7, '#ffcf8a', {a:.8, d:.38}); document.querySelectorAll('.pop.dmg').forEach(e => { if (Math.abs(parseFloat(e.style.left) - p.x) < 6 && Math.abs(parseFloat(e.style.top) - p.y) < 6) e.classList.add('gordo'); }); }
+      if (duro || x.t === 'L') tiembla(Math.min(9, 2 + n * .8), 240);
+      if (x.t === 'L' && x.k === 'e'){ const d = document.createElement('div'); d.className = 'ep-herida'; d.addEventListener('animationend', () => d.remove()); document.body.appendChild(d); }
+    }
+    else if (t === 'muere'){ const el = unidad(x.u); if (!el) return; const p = centro(el), T = TEMA[x.u.c.bando] || TEMA[E]; chispas(p.x, p.y + p.h * .2, 16, [T[1], T[2]], {f:130, g:-150, r:2.4, d:.9, ang:-Math.PI / 2, ap:3, an:p.w * .4}); }
+    else if (t === 'fin' && !tuto){
+      document.body.classList.add('fin-epico'); const cae = x.r === 'p' ? ['e'] : x.r === 'e' ? ['p'] : ['p', 'e'];
+      cae.forEach(k => { const el = lider(k); if (!el) return; const p = centro(el), c = x.r === 'p' ? ['#fff6d8', '#ffd05e', '#ff8a2a'] : ['#ffb08a', '#e0352a', '#7a1210'];
+        caidos.push(el.animate([{transform:'scale(1)', filter:'brightness(1)'}, {transform:'scale(1.22)', filter:'brightness(2.2)', offset:.3}, {transform:'scale(.94)', filter:'grayscale(1) brightness(.45)'}], {duration:900, fill:'forwards'}));
+        luz(p.x, p.y, p.w * 4, c[1], {a:1, d:.7, t:.26}); [2.4, 4, 6].forEach((r, i) => onda(p.x, p.y, p.w * r, c[Math.min(i, 1)], {a:1, d:.6 + i * .15, t:.26 + i * .07})); chispas(p.x, p.y, 80, c, {f:620, r:3.2, d:1.1, t:.26}); });
+      tiembla(11, 420, 260);
+      if (x.r === 'p') for (let i = 0; i < 6; i++) chispas(innerWidth / 2, innerHeight + 6, 16, ['#fff0b8', '#ffc54e', '#ff9a3a'], {f:innerHeight / talla() * 1.05, g:60, r:2.6, d:1.9, ang:-Math.PI / 2, ap:.7, t:.95 + i * .3, an:innerWidth * .5});
+    }
+  });
+  uiHooks.push(() => { if (!llegan.length) return; const L = llegan; llegan = []; if (activo()) L.forEach(x => entra(x.c, x.u, x.k)); });
+})();

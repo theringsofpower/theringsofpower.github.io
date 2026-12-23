@@ -24,13 +24,13 @@ function valorCarta(c, s, o){
     default: return base;
   }
 }
-function planMana(s, o){   // el grupo de cartas que mejor aprovecha el maná disponible
+function planMana(s, o, tope = s.mana){   // el grupo de cartas que mejor aprovecha el maná disponible
   const op = s.hand.filter(c => canPlay(s, c) && !(G.aiSkip && G.aiSkip.has(c))).map(c => ({c, k:costOf(s, c), v:valorCarta(c, s, o)})).filter(x => x.v > 0).slice(0, 10);
   let mejor = null;
   for (let m = 1; m < 1 << op.length; m++){
     let k = 0, v = 0, u = 0; const g = [];
     for (let i = 0; i < op.length; i++) if (m >> i & 1){ k += op[i].k; v += op[i].v; g.push(op[i].c); if (op[i].c.tipo === 'Unidad') u++; }
-    if (k > s.mana || s.board.length + u > MAXB) continue;
+    if (k > tope || s.board.length + u > MAXB) continue;
     if (!mejor || v > mejor.v) mejor = {v, g};
   }
   if (!mejor) return null;
@@ -50,8 +50,9 @@ function iaDificil(){
   const s = G.e, o = G.p, listas = s.board.filter(u => u.rdy), g = guards(o), fuerza = listas.reduce((n, u) => n + curAtk(u, s), 0);
   const ataca = (u, t) => { doAttack('e', u, t, () => later(aiStep, 350)); return true; };
   if (!g.length && fuerza >= o.hp && listas.length) return ataca(listas.sort((a, b) => curAtk(b, s) - curAtk(a, s))[0], 'L');   // remate
-  const c = planMana(s, o);
+  const res = iaReserva(), c = planMana(s, o, s.mana - res);
   if (c){ if (!play('e', s.hand.indexOf(c), objetivoAliado(c, s))) (G.aiSkip = G.aiSkip || new Set()).add(c); ui(); later(aiStep); return true; }
+  if (res){ if (!iaPoder()) s.pwNo = G.tn; ui(); later(aiStep); return true; }
   const amenaza = o.board.reduce((n, u) => n + curAtk(u, o), 0) >= s.hp - 2 && !guards(s).length;
   let m = null;
   for (const u of listas){

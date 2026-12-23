@@ -100,7 +100,7 @@ const CARDS = [
 [21,'Balrog',O,'Unidad','Élite',5,5,6,['ENTRADA'],'[Entrada: hace 2 de daño a un enemigo.]'],
 [22,'Damrod',O,'Unidad','Élite',5,4,7,['GUARDIA','REPRESALIA'],'[Guardia] [Represalia: hace 1 de daño al atacante si sobrevive al golpe.]'],
 [23,'Khamûl',O,'Unidad','Élite',5,5,5,['SINERGIA'],'[Sinergia: +1 DEF si el rival tiene alguna carta herida.]'],
-[24,'Adar',O,'Unidad','Élite',6,5,7,['ENTRADA'],'[Entrada: invoca dos Orcos de Mordor 2/2.]'],
+[24,'Adar',O,'Unidad','Élite',6,5,7,['ENTRADA'],'[Entrada: invoca dos Orcos de Mordor 2/2 con Guardia.]'],
 [25,'El Mago Oscuro',O,'Unidad','Legendaria',6,5,6,['ENTRADA'],'[Entrada: elige una carta del tablero rival. Queda cansada y no puede atacar durante su próximo turno.]'],
 [26,'Sauron',O,'Unidad','Legendaria',7,7,9,['ULTIMO_ALIENTO'],'[Último aliento: invoca un Orco de Mordor 2/2.]']
  ,[27,'Canto a la Montaña',D,'Unidad','Rara',2,1,4,['ENTRADA'],'[Entrada: tus otros Enanos obtienen +0/+1.]'],

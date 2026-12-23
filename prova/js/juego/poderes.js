@@ -1,6 +1,6 @@
 /* ---------- Poderes de líder y modos de duelo ----------
    Con los poderes activados, el personaje elegido importa: cada líder tiene una habilidad propia que cuesta 2 de maná y se usa una vez por turno.
-   El rival también tiene el suyo. En el duelo clásico (por defecto) no existen y la partida es la de siempre. */
+   El rival también tiene el suyo. Vienen activados; con «Sin poderes» no existen y la partida es la clásica. */
 const PODER_COSTE = 2;
 const ficha = (c, a, v) => ({c, atk:a, vid:v, dmg:0, rdy:false, mej:[], id:++uid, nw:true});
 /* obj: a quién apunta ('e' unidad enemiga, 'a' unidad aliada, '' nadie) · ok: si ahora mismo sirve de algo · ia: a quién lo lanzaría la IA */
@@ -21,7 +21,14 @@ const PODERES = {
   durin:{n:'Llamada del clan', d:'Invoca una Guerrera enana 1/1.', obj:'', ok:s => s.board.length < MAXB,
     usa:s => { s.board.push(ficha(DWARF_TOKEN, 1, 1)); snd('summon'); }, ico:'<path d="M6 4h9l3 3v4H6zM10 11v10M13 11v10M10 21h3"/>'},
   pharazon:{n:'Tributo del Rey', d:'Roba 1 carta y tu líder pierde 1 VIDA.', obj:'', ok:s => s.deck.length > 0 && s.hp > 1,
-    usa:(s, o, t, k) => { drawC(s); s.hp -= 1; fx(k, '-1', 'dmg'); }, ico:'<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/>'}
+    usa:(s, o, t, k) => { drawC(s); s.hp -= 1; fx(k, '-1', 'dmg'); }, ico:'<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/>'},
+  /* Solo de rivales de la Senda */
+  uruk:{n:'Grito de guerra', d:'Una unidad aliada gana +1 ATQ hasta el final del turno.', obj:'a', ok:s => s.board.some(u => u.rdy),
+    ia:s => s.board.filter(u => u.rdy).sort((a, b) => b.atk - a.atk)[0], usa:(s, o, t) => { t.tmp = (t.tmp || 0) + 1; fx(t, '+1 ATQ', 'buf'); }, ico:'<path d="M4 9v6l9 4V5zM13 9c3 0 3 6 0 6M17 6c5 3 5 9 0 12M6 15v5h3v-4"/>'},
+  adar:{n:'Padre de los uruks', d:'Cura 2 VIDA a una unidad aliada.', obj:'a', ok:s => s.board.some(u => u.dmg > 0),
+    ia:s => s.board.filter(u => u.dmg > 0).sort((a, b) => Math.min(2, b.dmg) - Math.min(2, a.dmg) || b.atk - a.atk)[0], usa:(s, o, t) => { const h = Math.min(2, t.dmg); t.dmg -= h; fx(t, '+' + h, 'buf'); }, ico:'<path d="M6 21V11a2 2 0 0 1 4 0V5a2 2 0 0 1 4 0v6a2 2 0 0 1 4 0v4c0 4-2 6-5 6z"/>'},
+  balrog:{n:'Látigo de fuego', d:'Inflige 1 de daño a una unidad enemiga.', obj:'e', ok:(s, o) => o.board.length > 0,
+    ia:(s, o) => o.board.slice().sort((a, b) => hp(a, o) - hp(b, o))[0], usa:(s, o, t) => { t.dmg += 1; fx(t, '-1', 'dmg'); }, ico:'<path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-3 1-6 1-10z"/>'}
 };
 let apuntando = false;
 const puedePoder = k => { const s = G[k]; return !!(s.pw && s.mana >= PODER_COSTE && s.pwT !== G.tn && PODERES[s.pw].ok(s, G[foe(k)])); };
@@ -33,7 +40,14 @@ function usarPoder(k, t){
   lg(`${s.n} usa «${P.n}»`); snd('magic');
   P.usa(s, o, t, k); suceso('poder', {k, t}); check(); return true;
 }
-/* La IA lo usa con el maná que le sobra tras jugar sus cartas */
+/* La IA guarda maná para su poder cuando con el resto sigue aprovechando el turno igual de bien */
+function iaReserva(){
+  const s = G.e; if (!s.pw || s.pwT === G.tn || s.pwNo === G.tn || s.mana < PODER_COSTE) return 0;
+  const C = s.hand.filter(c => canPlay(s, c) && !(G.aiSkip && G.aiSkip.has(c))).map(c => costOf(s, c));
+  const gasta = m => { let r = 1; C.forEach(k => { r |= r << k; }); for (let x = m; x > 0; x--) if (r >> x & 1) return x; return 0; };
+  const con = gasta(s.mana - PODER_COSTE) + PODER_COSTE, sin = gasta(s.mana);
+  return con > sin || con === sin && C.length > 1 && s.board.length >= G.p.board.length && s.board.length > 1 ? PODER_COSTE : 0;   // si gasta más maná, siempre; a igualdad, solo si no va por detrás en el tablero
+}
 function iaPoder(){
   if (!G.e.pw || G.over || !puedePoder('e')) return false;
   const P = PODERES[G.e.pw];
@@ -43,14 +57,14 @@ function iaPoder(){
 }
 
 /* ---- Modo de duelo: se elige junto al rival y se recuerda en este dispositivo ---- */
-const MODO = {dif:false, pod:false}, BONUS_DIFICIL = 100;
-try { Object.assign(MODO, JSON.parse(localStorage.getItem('rop_modo') || '{}')); } catch (e) {}
+const MODO = {dif:false, pod:true}, BONUS_DIFICIL = 100;
+try { const m = JSON.parse(localStorage.getItem('rop_modo') || '{}'); MODO.dif = !!m.dif; if (m.v === 2) MODO.pod = !!m.pod; } catch (e) {}
 (() => {
   const bar = document.createElement('div'); bar.className = 'modos';
   bar.innerHTML = `<div role="group" aria-label="Dificultad"><span>Rival</span><button type="button" data-m="dif" data-v="0">Clásico</button><button type="button" data-m="dif" data-v="1" title="La IA planea sus jugadas. Ganarle da +100 puntos">Difícil · +100 🪙</button></div><div role="group" aria-label="Poderes de líder"><span>Poderes de líder</span><button type="button" data-m="pod" data-v="0">Sin poderes</button><button type="button" data-m="pod" data-v="1" title="Tu personaje y el rival tienen una habilidad propia">Con poderes</button></div>`;
   document.querySelector('.opponent-options').after(bar);
   const pinta = () => bar.querySelectorAll('button').forEach(b => { const on = +MODO[b.dataset.m] === +b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  bar.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; MODO[b.dataset.m] = b.dataset.v === '1'; try { localStorage.setItem('rop_modo', JSON.stringify(MODO)); } catch (x) {} pinta(); };
+  bar.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; MODO[b.dataset.m] = b.dataset.v === '1'; try { localStorage.setItem('rop_modo', JSON.stringify({...MODO, v:2})); } catch (x) {} pinta(); };
   pinta();
 })();
 oyentes.push(t => {

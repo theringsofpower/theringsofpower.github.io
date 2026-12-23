@@ -62,5 +62,6 @@
   #coll>.bar{min-height:40px;margin:0 auto 4px!important;padding:3px 10px}#coll>.bar h2{font-size:17px!important}#coll>.bar button{min-height:32px;padding:4px 12px;font-size:12.5px}
   #coll>.sorts{margin:0 auto 4px!important;padding:3px 10px!important;gap:6px;flex-wrap:nowrap}#coll>.sorts button,#coll>.sorts select{min-height:28px;padding:3px 10px;font-size:12px}
 }
+@media(max-height:400px){#rInfo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 18px}#rInfo .rnum{margin:0}#result .rbtn{flex-wrap:nowrap;gap:7px}#result .rbtn button{padding:8px 12px;font-size:13px;white-space:nowrap}#result .rb{padding:10px 14px}}
 @media(max-height:290px){#senda .sendaMapa{flex-basis:60px;min-height:60px}.hito{width:38px}.hito .est{display:none}.sf-txt p:not(.regla){display:none}#senda .sendaFicha{padding:4px 0 0}.opponent-option img{display:block;width:44px;min-width:44px}}
 @media(max-height:330px){#bdCurva p{display:none}.bdLado .bdmsg{font-size:10.5px}.sf-txt h3{font-size:16px}.gesta{padding:2px 9px}}
