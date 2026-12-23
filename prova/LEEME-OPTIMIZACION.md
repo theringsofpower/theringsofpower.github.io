@@ -1,0 +1,52 @@
+# La Forja de los Anillos: versión optimizada
+
+## Cómo publicarla
+1. Haz una copia o una rama del repositorio actual.
+2. Sube el contenido del ZIP a la raíz de `theringsofpower.github.io`, sustituyendo lo que coincida.
+3. No borres nada todavía. `banners/` sigue en uso (imagen al compartir el enlace). Las carpetas antiguas de PNG/JPG ya no las usa el juego.
+4. Abre la web, entra con tu cuenta y juega una partida para comprobar que se guarda.
+
+Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abre `http://localhost:8000`.
+
+## Dónde está cada cosa
+| Quiero cambiar | Archivo |
+|---|---|
+| Cartas, textos, estadísticas, imágenes | `js/juego/cartas.js` |
+| Reglas e IA | `js/juego/partida.js` |
+| Cómo se dibuja el tablero | `js/juego/tablero.js` |
+| Mazos / sobres / álbum / visor | `mazos.js`, `sobres.js`, `album.js`, `visor.js` |
+| Menú de la forja | `js/juego/forja.js` |
+| Móvil | `js/juego/movil.js` |
+| Mejoras añadidas | `js/juego/mejoras.js` y `css/mejoras.css` |
+| Estilos | `css/game.css` |
+
+## Al hacer cambios
+- **Imágenes nuevas:** en WebP, dentro de `img/`, y su nombre en la tabla `RETRATOS` de `cartas.js`.
+- **Código o estilos:** cambia el número `?v=` en `index.html` para que todos reciban la versión nueva.
+- **Quitar las mejoras:** borra de `index.html` las líneas de `mejoras.js` y `mejoras.css`. El juego funciona igual.
+- **Textos nuevos:** añade su par en `js/lang/ca.js` y `js/lang/en.js`.
+
+## La expansión
+| Qué | Archivo |
+|---|---|
+| Poderes de líder y modos de duelo | `js/juego/poderes.js` |
+| IA difícil | `js/juego/ia.js` |
+| La Senda (capítulos, reglas, premios, límites de turnos) | `js/juego/senda.js` |
+| Gestas y encargos del día | `js/juego/gestas.js` |
+| Arrastrar, flecha, previsión y resumen | `js/juego/duelo.js` |
+| Curva de maná y completar mazo | `js/juego/taller.js` |
+| Forja de cartas (costes, mithril) | `js/juego/yunque.js` |
+| Probabilidades de los sobres (`PESO`) | `js/juego/sobres.js` |
+| Tutorial (pasos y textos) | `js/juego/tutorial.js` |
+| Estilos | `css/expansion.css` |
+
+- Añadir un capítulo: copia una línea de la tabla `SENDA`, con un `id` nuevo.
+- Las reglas de siempre siguen en `partida.js`. Los módulos nuevos solo escuchan sus avisos (`suceso(...)`).
+- El progreso se guarda como etiquetas `x:...` dentro de `SAVE.codes` (columna `redeemed_codes`). No hace falta cambiar la base de datos si ya tienes esa columna.
+
+## Salas sin scroll
+Todas las secciones caben enteras en la pantalla. `css/salas.css` da la estructura común y `js/juego/salas.js` reparte el contenido:
+`crearPaginas(caja, opciones, ficha, tras)` busca el tamaño más grande con el que cabe todo y, si quedaría ilegible, lo parte en páginas (flechas, puntos, rueda, teclas ← → o deslizar). Al añadir cartas nuevas no hay que tocar nada.
+
+## Móvil
+`css/movil.css` y `js/juego/movil.js`: la mano está siempre a la vista bajo el tablero (tocar = ver en grande, arrastrar al tablero = jugar). Las reglas siguen en un solo sitio: la mano del móvil solo pulsa la carta de `#gH`.

@@ -1,0 +1,130 @@
+/* ---------- Salas a pantalla completa: una sola estructura para todas las secciones, sin scroll ----------
+   Cabecera fija arriba y el resto se ajusta al hueco (ver js/juego/salas.js). Se carga la última: manda sobre estilos anteriores. */
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque).screen.wing-screen{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,1.6vh,18px);
+  height:100vh!important;height:100dvh!important;overflow:hidden!important;padding:clamp(10px,2.4vh,28px) clamp(12px,3vw,54px)!important;text-align:left}
+.screen.wing-screen::before{inset:clamp(4px,1vh,12px) clamp(4px,1vw,16px)}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar{flex:none;width:100%!important;max-width:var(--sala)!important;min-height:58px;margin:0!important;padding:7px 14px;box-sizing:border-box;flex-wrap:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar h2{margin:0 auto 0 6px;font-size:clamp(19px,2.3vw,30px)!important;white-space:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar button{flex:none;white-space:nowrap}
+
+:root{--sala:1560px}
+.wing-screen .bar .bal{display:inline-flex;align-items:center;gap:.35em}
+#chars.wing-screen .chopt.sel img{outline:0;box-shadow:none!important;border:0!important}
+#chars.wing-screen #btnBack4{position:static}
+
+/* Rejilla paginada */
+.rejilla{flex:1 1 0;min-height:0;min-width:0;width:100%;max-width:none!important;margin:0!important;display:grid!important;justify-content:center;align-content:center;overflow:visible;padding:0!important}
+.paginas{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;height:38px}.paginas[hidden]{display:none}
+.paginas .nav{width:36px;height:36px;min-height:0;padding:0;font-size:22px;line-height:1;border-radius:50%}
+.paginas i{width:11px;height:11px;border-radius:50%;border:1px solid #c9a568;cursor:pointer;transition:background .2s}.paginas i.on{background:#f1c66e;box-shadow:0 0 8px rgba(255,195,95,.8)}
+.paginas span{color:#e8d6ac}.vacio{grid-column:1/-1;text-align:center;color:#c8b99c}
+
+/* ---- Personaje ---- */
+#chars #ropTools{display:flex;align-items:center;gap:10px;margin:0;flex:none}
+.chSala{flex:1 1 0;min-height:0;width:100%;max-width:var(--sala);display:grid;grid-template-columns:minmax(230px,29%) 1fr;gap:clamp(10px,1.6vw,22px)}
+#chars.wing-screen .hero-selection-status{width:auto;margin:0;padding:18px;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:14px;min-height:0;text-align:center;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 30%,rgba(226,177,91,.28),transparent 62%),linear-gradient(150deg,rgba(46,33,18,.97),rgba(10,8,6,.97))}
+#chars.wing-screen .hero-selection-status>img{flex:0 1 auto;min-height:0;width:min(82%,300px,44vh);filter:drop-shadow(0 12px 24px #000b)}
+#chars.wing-screen .hero-selection-status small{display:block;flex:none;color:#d4b77f;font-size:12px;letter-spacing:.14em}
+#chars.wing-screen .hero-selection-status strong{display:block;margin:2px 0 10px;font-size:clamp(24px,2.7vw,38px);font-weight:normal}
+.chPw{display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px;border:1px solid rgba(110,190,225,.45);border-radius:12px;background:rgba(10,30,42,.55);text-align:left}
+.chPw svg{flex:none;width:32px;height:32px;color:#9fe0ff}.chPw b{display:block;color:#9fe0ff;font-weight:normal;font-size:17px}.chPw em{font-style:normal;color:#d8cbb0;font-size:15px;line-height:1.3}
+#chars.wing-screen .chgrid{width:auto;max-width:none;margin:0!important;min-height:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
+#chars.wing-screen .chopt:nth-child(5){grid-column:2/span 2}#chars.wing-screen .chopt{grid-column:span 2;min-width:0;min-height:0;max-width:none;padding:10px 8px;box-sizing:border-box;justify-content:center;gap:5px}
+#chars.wing-screen .chopt img{flex:0 1 auto;min-height:0;width:86%;height:auto;max-width:none;max-height:calc(100% - 62px);aspect-ratio:1;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+#chars.wing-screen .chopt .hero-name{font-size:clamp(14px,1.3vw,19px)}.hero-pw{max-width:none;color:#8fd4ee;font-size:clamp(11px,.95vw,14px)}
+.chPie:empty{display:none}.chPie{flex:none}.chPie #ropProfile{margin:0;padding:6px 16px}
+
+/* ---- Mazos ---- */
+.deckSala{flex:1 1 0;min-height:0;width:100%;max-width:var(--sala);display:flex;flex-direction:column}
+#decklist .deck.dbox{height:100%;min-height:0;box-sizing:border-box;padding:14px 12px;justify-content:center}
+#decklist .deck.dbox,#decklist .newdeck{aspect-ratio:1/1.62;min-height:0;box-sizing:border-box}
+#decklist .dimg{flex:1 1 0;min-height:0;width:auto;display:flex;justify-content:center}#decklist .dimg img{width:auto;height:100%;max-width:100%}
+#decklist .deck.dbox h3{flex:none;margin:9px 0 4px;font-size:clamp(15px,1.3vw,19px);line-height:1.15}#decklist .deck.dbox .sub{flex:none;gap:3px 10px}#decklist .deck.dbox .dfoot{flex:none;min-height:70px;align-content:center;margin-top:9px;gap:6px}#decklist .dfoot button{padding:6px 11px;font-size:13.5px}
+.dpgrid{flex:1 1 0;min-height:0;margin:0!important;max-width:var(--sala)!important;flex-wrap:nowrap!important;align-items:center;align-content:center!important}
+.dpbox{flex:0 1 max(230px,15.5vw);max-height:100%}.dpbox img{max-height:calc(100dvh - 190px)}
+
+/* ---- Taller de mazos ---- */
+#bdFil{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;flex-wrap:nowrap}#bdFil:empty{display:none}#bdFil button{padding:6px 12px;min-height:0}
+.bdSala{flex:1 1 0;min-height:0;width:100%;max-width:var(--sala);display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:clamp(10px,1.4vw,20px)}
+.bdLado{min-height:0;display:flex;flex-direction:column;gap:10px;padding:16px;box-sizing:border-box;border:1px solid rgba(194,157,98,.62);border-radius:16px;background:linear-gradient(160deg,rgba(31,25,18,.95),rgba(9,8,7,.93))}
+.bdLado>*{flex:none}.bdLado #bdName{flex:none;width:100%;max-width:none;box-sizing:border-box}
+.bdLado .bdtop{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;border:0;background:none;box-shadow:none}.bdLado .bdcount{max-width:100%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 12px;font-size:14px}#bdFacTag{color:#f1dfba}
+.bdLado .bdmsg{min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;font-size:14px;line-height:1.3}
+#bdCurva{margin:0;padding:8px 12px;gap:14px;max-width:none;justify-content:space-between}#bdCurva p{font-size:13px;line-height:1.4}#bdCurva .barras{gap:4px}#bdCurva .barras span{width:20px}
+.bdsum{flex:1 1 0!important;min-height:0;margin:0;max-width:none!important;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:3px 12px;align-content:start;text-align:left;font-size:13px;line-height:1.35}
+.bdsum span{display:flex;gap:6px;min-width:0;border-bottom:1px solid rgba(169,133,80,.18)}.bdsum b{color:#8be8c4;font-weight:normal}.bdsum i{flex:1;font-style:normal;color:#e8dcc4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bdsum small{color:#a99b80}
+.bdBot{display:flex;gap:8px}.bdBot button{flex:1;padding:10px 8px;font-size:15px;white-space:nowrap}
+.bdMesa{min-width:0;min-height:0;display:flex;flex-direction:column;padding:14px;box-sizing:border-box;border-radius:16px;background:rgba(8,7,6,.45)}
+.bdMesa .bdgrid{background:none;border-radius:0}.bdMesa .bdc{gap:5px;min-width:0}.bdMesa .bdctl{gap:4px;height:28px}.bdMesa .bdctl button{padding:0 11px;font-size:19px}.bdMesa .bdn{min-width:36px;font-size:15px}
+
+/* ---- Tienda ---- */
+#shop>.shopnote{flex:none;margin:0!important;padding:7px 18px;font-size:15px;max-width:var(--sala)}
+#shop .packs{flex:1 1 0;min-height:0;width:100%;max-width:var(--sala);margin:0;gap:clamp(8px,1.4vw,20px)}
+#shop .packChoice{min-height:0;padding:12px;gap:6px;justify-content:center;text-align:center}
+#shop .packChoice>img{flex:1 1 0;min-height:0;height:auto;width:100%}#shop .packChoice>*:not(img){flex:none}#shop .packChoice small{min-height:0;font-size:13px}#shop .packQtys button{padding:7px 5px}
+.shopPie{flex:none;width:100%;max-width:var(--sala);display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:clamp(10px,1.4vw,20px);align-items:stretch}
+.shopPie .shopbuy,.shopPie .poolbox{margin:0;padding:12px 14px;box-sizing:border-box;border:1px solid rgba(194,157,98,.5);border-radius:14px;background:linear-gradient(145deg,rgba(31,25,18,.93),rgba(9,8,7,.9));max-width:none;min-width:0}
+.shopbuy{justify-content:center;text-align:center}#btnBuy{padding:12px 18px;font-size:17px}#shopMsg{font-size:14px;line-height:1.3}
+.shopPie .pooltit{margin-bottom:6px;text-align:center}.shopPie .pool{flex-wrap:nowrap;gap:7px}.shopPie .pthumb{flex:0 1 58px;width:auto;min-width:0}
+.shopPie .odds{margin:9px 0 0;padding:0;border:0;background:none;box-shadow:none;font-size:13px;text-align:center;line-height:1.35}
+
+/* ---- Senda ---- */
+#senda .sendaMapa{flex:0 1 34%;height:auto;min-height:106px;margin:0;max-width:1240px}.hito{width:min(150px,8.2vw,14vh)}
+#senda .sendaFicha{flex:0 1 auto;min-height:0;margin:auto 0}
+
+@media(min-height:880px) and (min-width:1400px){#senda .sendaFicha{zoom:1.3}}
+
+/* ---- Gestas ---- */
+.gestasCaja{width:100%!important;flex:1 1 0;min-height:0;max-width:var(--sala)}.gestasCaja>*{flex:none}.gestasCaja .rejilla{flex:1 1 0;align-content:start;justify-content:stretch}
+.gesta{box-sizing:border-box;padding:8px 14px;min-height:0;overflow:hidden}.gesta b{font-size:16px}.gesta small{display:block;font-size:13.5px;line-height:1.22}
+#gestasNota{font-size:13px}
+
+/* ---- Forja ---- */
+.fjSala{width:100%;max-width:var(--sala)}.fjPanel .sorts{padding:6px 8px}.fjPanel .fjLista{background:none;overflow:visible}.fjPanel{padding:12px;box-sizing:border-box;border-radius:16px;background:rgba(8,7,6,.45)}
+
+/* ---- Sobres abiertos ---- */
+#opening{align-items:center!important;overflow:hidden!important;padding:10px!important}#opening .ob{gap:14px!important;margin:0!important}
+#opCards,#opCards.batch{display:grid;grid-template-columns:repeat(var(--oc,3),var(--ow,200px));gap:var(--og,14px);max-width:none;justify-content:center}
+#opCards .opc,#opCards.batch .opc{width:auto;min-width:0;gap:4px}#opCards .opcard,#opCards.batch .opcard{width:var(--ow,200px)}
+#opCards[data-n] .oprar{white-space:nowrap}
+#opCards .oprar{box-sizing:border-box;max-width:100%;font-size:14px;padding:2px 10px;text-align:center;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#opCards[data-n=medio] .oprar{font-size:11px;padding:2px 7px;letter-spacing:0}#opCards[data-n=mucho] .oprar{font-size:9.5px;padding:1px 5px;letter-spacing:0}
+#opCards .opsold{grid-column:1/-1;flex-basis:auto;margin:0}
+
+/* Portátiles bajos */
+@media(max-height:760px){
+  #shop>.shopnote:first-of-type{display:none}#shop .packChoice b+small{display:none}
+  .sf-img img{width:min(56%,130px)}.sf-img{min-height:0}.sf-txt p{margin-bottom:7px;font-size:15px}.sf-txt ul{margin-bottom:7px}.sf-txt h3{font-size:22px}.sendaFicha{border-width:34px;border-image-width:46px}
+  .bdLado{padding:12px;gap:7px}#bdCurva .barras{height:62px}#bdCurva .barras i{max-height:30px}
+}
+@media(max-height:660px) and (min-height:521px){.fjYunque{padding:10px!important;gap:6px!important}.fjYunque .card{width:min(100%,24vh)!important}}
+@media(max-height:660px){.bdsum{font-size:12px;gap:1px 10px}.sf-txt{display:flex;flex-direction:column}.sf-txt ul{display:flex;flex-wrap:wrap;gap:0 16px}.gestasCaja{gap:8px}}
+
+/* Móvil apaisado */
+@media(max-height:520px){
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque).screen.wing-screen{padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))!important;gap:6px}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar{min-height:40px;padding:3px 8px;gap:8px;border-radius:12px}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar h2{font-size:16px!important;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar button,.bar .bal{min-height:32px;padding:4px 12px!important;font-size:12.5px!important}
+  .paginas{height:28px;gap:9px}.paginas .nav{width:28px;height:28px;font-size:17px}
+  .chSala{grid-template-columns:210px 1fr;gap:8px}#chars.wing-screen .hero-selection-status{padding:8px;gap:5px}#chars.wing-screen .hero-selection-status>img{width:auto;height:min(30vh,110px)}#chars.wing-screen .hero-selection-status small{font-size:9.5px}#chars.wing-screen .hero-selection-status strong{font-size:19px;margin:0 0 4px}
+  .chPw{padding:5px 8px;gap:7px}.chPw svg{width:22px;height:22px}.chPw b{font-size:13px}.chPw em{font-size:11.5px}
+  #chars.wing-screen .chopt{padding:4px;gap:1px;border-radius:10px}#chars.wing-screen .chopt img{max-height:calc(100% - 34px)}#chars.wing-screen .chopt .hero-name{font-size:12.5px}.hero-pw{font-size:10px;line-height:1.1}#chars.wing-screen .chopt.sel .hero-picked{display:none}
+  .chPie #ropProfile{padding:2px 12px;font-size:12px;flex-wrap:nowrap}#chars #ropTools button{padding:2px 7px!important;min-height:0}
+  #decklist .deck.dbox,#decklist .newdeck{aspect-ratio:1/.62;border-radius:11px}#decklist .deck.dbox{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto auto 1fr;gap:2px 9px;padding:8px;text-align:left;align-items:start}
+  #decklist .dimg{grid-row:1/4;height:100%;align-items:center}#decklist .dimg img{height:auto;max-height:100%;width:100%}#decklist .deck.dbox h3{margin:0;font-size:13px}#decklist .deck.dbox .sub{justify-content:flex-start;font-size:10.5px;gap:1px 7px}#decklist .deck.dbox .lock{display:none}#decklist .deck.dbox .dfoot{justify-content:flex-start;align-self:end;align-content:end;min-height:0;margin:0;gap:4px}#decklist .dfoot button{padding:3px 8px;font-size:11px}
+  #decklist .newdeck{padding:6px;gap:2px}#decklist .newdeck b{font-size:28px}#decklist .newdeck small{font-size:10px}
+  .dpbox{gap:4px;font-size:14px}.dpbox img{max-height:calc(100dvh - 105px)}
+  .bdSala{grid-template-columns:196px 1fr;gap:7px}.bdLado{padding:8px;gap:6px}.bdLado #bdName{padding:6px 10px;font-size:14px}.bdLado .bdcount{padding:2px 7px;font-size:10.5px}.bdLado .bdmsg{font-size:11.5px}.bdsum{display:none}
+  #bdCurva{margin-top:auto;padding:5px 7px;flex-direction:column;align-items:center;gap:2px}#bdCurva .barras{height:56px}#bdCurva p{font-size:11px;text-align:center}#bdCurva p br,#bdCurva p>span:first-child{display:none}.bdBot{flex-direction:column;gap:5px}.bdBot button{flex:none;padding:7px;font-size:13px}
+  .bdMesa{padding:6px}.bdMesa .bdctl{height:24px;gap:2px}.bdMesa .bdctl button{padding:0 9px;font-size:16px}.bdMesa .bdn{min-width:26px;font-size:12px}#bdFil{gap:4px}#bdFil button{padding:3px 8px!important;font-size:11.5px!important}
+  #shop>.shopnote{display:none}#shop .packChoice{padding:6px;gap:3px}#shop .packChoice b{font-size:13px}#shop .packChoice small{display:none}#shop .packQtys button{padding:4px;font-size:12px}
+  .shopPie{grid-template-columns:190px 1fr;gap:7px}.shopPie .shopbuy,.shopPie .poolbox{padding:6px 8px}.shopbuy{gap:4px}#btnBuy{padding:7px 10px;font-size:13px}#shopMsg{font-size:10.5px;min-height:0}.shopPie .pooltit{display:none}.shopPie .pthumb{flex-basis:38px}.shopPie .pool{gap:4px}.shopPie .odds{font-size:9.5px;margin-top:5px}
+  #senda .sendaMapa{flex:0 0 100px;min-height:0;margin:0}.hito{width:54px}.sf-txt h3{font-size:18px}.sf-txt p,.sf-txt ul{font-size:13px;margin-bottom:4px}.sf-txt .regla{padding:3px 9px}#senda .sendaFicha{border-width:18px 46px 16px;border-image-width:26px}
+  .gestasCaja h3{font-size:14px;margin:0}.gestasCaja{gap:5px}#gestasNota{display:none}.encargos{gap:7px}.encargo{padding:4px 9px}.encargo b{font-size:12.5px}.encargo i{margin:3px 0 2px;height:5px}.encargo small{font-size:11px}.encargo>span{font-size:16px}
+  .gesta{padding:3px 9px;gap:8px}.gesta i{font-size:18px}.gesta b{font-size:12.5px}.gesta small{font-size:10.5px}.gesta>span{font-size:11px}
+  .fjPanel{padding:6px}.fjPanel .sorts{margin-bottom:5px}
+  #opening .ob{gap:6px!important}#opCards[data-n] .oprar{font-size:8px;padding:0 3px;line-height:1.3}#opCards[data-n=poco] .oprar{font-size:11px}#opBtns button{padding:5px 14px;font-size:13px}#opCards .opsold{font-size:11px}
+}
+@media(max-width:760px) and (max-height:520px){.chSala{grid-template-columns:170px 1fr}#shopForja{font-size:11px!important}.fjSala{grid-template-columns:215px 1fr!important}.fjCarta{width:88px}.fjPanel .sorts{padding:3px 6px}.fjPanel .sorts>*{min-height:28px!important;padding:3px 10px!important;font-size:12px!important}}
