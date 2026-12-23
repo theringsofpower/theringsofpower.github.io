@@ -2928,5 +2928,105 @@ window.ROP_LANG.en = [
 [
 "Mano",
 "Hand"
+],
+[
+"🔥 Forjar cartas",
+"🔥 Forge cards"
+],
+[
+"Volver al álbum",
+"Back to album"
+],
+[
+"La forja de cartas",
+"The Card Forge"
+],
+[
+"de mithril",
+"mithril"
+],
+[
+"Me faltan",
+"Missing"
+],
+[
+"Repetidas",
+"Duplicates"
+],
+[
+"No hay cartas con este filtro.",
+"No cards match this filter."
+],
+[
+"Elige una carta",
+"Choose a card"
+],
+[
+"Funde tus repetidas para conseguir mithril y forja con él las cartas que te falten.",
+"Melt your duplicates into mithril and use it to forge the cards you are missing."
+],
+[
+"Tienes {n} de {n}",
+"You have {1} of {2}"
+],
+[
+"Forjar",
+"Forge"
+],
+[
+"Fundir una",
+"Melt one"
+],
+[
+"Ya tienes todas las copias que caben en un mazo.",
+"You already have every copy a deck can hold."
+],
+[
+"Te faltan {n} de mithril para forjarla.",
+"You need {1} more mithril to forge it."
+],
+[
+"Tus repetidas están en uso en un mazo.",
+"Your duplicates are in use in a deck."
+],
+[
+" · FUNDIDA +{n}",
+" · MELTED +{1}"
+],
+[
+"🔥 Repetidas fundidas: +{n} de mithril",
+"🔥 Duplicates melted: +{1} mithril"
+],
+[
+"En modo prueba ya tienes todas las cartas: las de los sobres que abras se fundirán en mithril.",
+"In trial mode you already own every card: cards from packs will be melted into mithril."
+],
+[
+"Consigue todas las cartas.",
+"Collect every card."
+],
+[
+"Obra del maestro",
+"Master's Work"
+],
+[
+"Forja tu primera carta.",
+"Forge your first card."
+],
+[
+"Hasta la última veta",
+"To the Last Vein"
+],
+[
+"Forja una carta Legendaria.",
+"Forge a Legendary card."
+],
+[
+" · Al menos una Rara o mejor en cada sobre",
+" · At least one Rare or better in every pack"
+],
+[
+"Todas",
+"All"
 ]
 ];

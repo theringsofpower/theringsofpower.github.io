@@ -19,9 +19,11 @@ const GESTAS = [
   ['ola', '🌊', 'Nadie escapa al mar', 'Destruye 3 unidades enemigas con tu Gran Ola.', 200],
   ['mazo', '🃏', 'Maestro de mazos', 'Crea tu propio mazo.', 100],
   ['mitad', '📖', 'Coleccionista', 'Consigue 27 cartas distintas.', 300],
-  ['todas', '💍', 'Un álbum para gobernarlas a todas', 'Consigue las 54 cartas.', 1000],
+  ['todas', '💍', 'Un álbum para gobernarlas a todas', 'Consigue todas las cartas.', 1000],
   ['senda', '🗺️', 'Fin del camino', 'Completa La Senda de los Anillos.', 500],
   ['senda3', '🌟', 'Leyenda de la Segunda Edad', 'Consigue las 24 estrellas de la Senda.', 1000],
+  ['forja', '⚒️', 'Obra del maestro', 'Forja tu primera carta.', 100],
+  ['mithril', '💠', 'Hasta la última veta', 'Forja una carta Legendaria.', 300],
   ['martillo', '🔨', 'El herrero secreto', 'Enciende las 12 gemas del martillo.', 50]
 ].map(([id, ico, n, d, pts]) => ({id, ico, n, d, pts}));
 const GESTA = Object.fromEntries(GESTAS.map(g => [g.id, g]));
@@ -85,13 +87,16 @@ oyentes.push((t, x) => {
   else if (t === 'senda'){ if (x.c.id === SENDA.length) logra('senda'); if (totalEst() >= SENDA.length * 3) logra('senda3'); }
   else if (t === 'sobre'){ avanza('sobres', x.qty); revisaColeccion(); }
   else if (t === 'mazo') logra('mazo');
+  else if (t === 'forja'){ logra('forja'); if (x.c.rareza === 'Legendaria') logra('mithril'); revisaColeccion(); }
   else if (t === 'martillo') logra('martillo');
 });
+const gestasPag = crearPaginas($('gestasLista'), {get min(){ return bajo() ? 235 : amplio() ? 370 : 300; }, get alto(){ return bajo() ? 48 : amplio() ? 84 : 70; }, get gap(){ return bajo() ? 7 : 11; }},
+  x => { const ok = tieneGesta(x.id); return `<div class="gesta${ok ? ' ok' : ''}"><i>${x.ico}</i><div><b>${esc(x.n)}</b><small>${esc(x.d)}</small></div><span>${ok ? '✓' : x.pts + ' 🪙'}</span></div>`; });
 function renderGestas(){
   const g = Progreso.lista('gestas');
   $('gestasTot').textContent = `${g.length} / ${GESTAS.length}`; $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`;
   $('encargos').innerHTML = encargosHoy().map(e => `<div class="encargo${e.n >= e.meta ? ' ok' : ''}"><span>📜</span><div><b>${esc(e.t)}</b><i><u style="width:${e.n / e.meta * 100}%"></u></i><small>${e.n >= e.meta ? 'Cumplido' : `${e.n} / ${e.meta}`} · ${ENC_PTS} 🪙</small></div></div>`).join('');
-  $('gestasLista').innerHTML = GESTAS.map(x => `<div class="gesta${g.includes(x.id) ? ' ok' : ''}"><i>${x.ico}</i><div><b>${esc(x.n)}</b><small>${esc(x.d)}</small></div><span>${g.includes(x.id) ? '✓' : x.pts + ' 🪙'}</span></div>`).join('');
+  gestasPag.set(GESTAS);
   $('gestasNota').hidden = !!(window.GameBridge && GameBridge.online);
 }
 $('forgeGestas').onclick = () => { revisaColeccion(); renderGestas(); show('gestas'); };

@@ -136,6 +136,33 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
 .gesta.ok,.encargo.ok{border-color:#e5c783;background:linear-gradient(145deg,rgba(84,62,28,.95),rgba(24,18,10,.94))}.gesta.ok i{filter:none}.gesta.ok>span{color:#ffd45e;font-size:20px}
 #gestasNota{margin:0;color:#c8b99c;font-size:14px;text-align:center}
 
+/* ---- La forja de cartas ---- */
+.mth{width:1em;height:1em;vertical-align:-.12em;filter:drop-shadow(0 0 4px rgba(130,210,255,.8))}
+.aForja{margin-left:auto;border-color:#e58a3c!important;background:linear-gradient(#8a4218,#3a1a0a)!important}.aForja:hover{background:linear-gradient(#b25a22,#552710)!important}
+#coll .bar .aForja{margin-left:14px}#shop .bar .bal{margin-left:12px}
+#yunque.wing-screen{display:flex!important;flex-direction:column;align-items:center;overflow:hidden!important}
+#yunque>.bar{flex:none;width:100%}.fjMith b{color:#dff5ff;font-weight:normal}
+.fjSala{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(260px,350px) 1fr;gap:20px;width:min(1240px,100%)}
+.fjYunque{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;border:1px solid rgba(229,138,60,.6);border-radius:18px;text-align:center;
+  background:radial-gradient(ellipse at 50% 104%,rgba(255,140,40,.55),rgba(150,45,10,.28) 38%,transparent 66%),linear-gradient(#1d130c,#120b07);box-shadow:inset 0 0 50px rgba(0,0,0,.6)}
+.fjCarta{position:relative;width:min(100%,250px,38vh);cursor:zoom-in;border-radius:4.5%}
+.fjCarta.no .card{filter:grayscale(1) brightness(.5)}
+.fjCalor{position:absolute;inset:0;border-radius:4.5%;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,#fffbe0,#ffc04a 35%,#ff6a12 70%,#b32c02)}
+.fjCarta.candente .fjCalor{opacity:1;transition:opacity .35s}.fjCarta.candente{box-shadow:0 0 60px 14px rgba(255,130,30,.8)}
+.fjCarta.enfria .fjCalor{opacity:0;transition:opacity .9s ease-in}.fjCarta.enfria{box-shadow:0 0 40px 6px rgba(255,190,90,.6)}
+.fjChispa{position:fixed;z-index:200;width:6px;height:6px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff,#ffc75a 45%,rgba(255,90,20,0) 75%);box-shadow:0 0 9px 2px rgba(255,150,40,.8)}
+.fjDatos{width:100%}.fjN{margin:0 0 10px;color:#c8b99c;font-size:15px;line-height:1.4}.fjN b{color:#f1dfba;font-weight:normal;font-size:21px}
+.fjB{display:flex;flex-direction:column;gap:9px}.fjB button{font-size:17px;padding:11px 14px}#fjForjar:not(:disabled){border-color:#ffb45e;background:linear-gradient(#c4621f,#6b2a0c);box-shadow:0 0 22px rgba(255,130,40,.5)}
+.fjPor{display:block;min-height:20px;margin-top:9px;color:#d9b48a;font-size:14px}
+.fjVacio b{display:block;font-weight:normal;font-size:24px;color:#f1dfba}.fjVacio p{color:#c8b99c;line-height:1.45}
+.fjPanel{display:flex;flex-direction:column;min-width:0;min-height:0}.fjPanel .sorts{margin:0 0 12px;justify-content:flex-start;flex:none}
+#fjFac{padding:7px 14px;font:14px Georgia,serif;border:1px solid #a98550;border-radius:24px;background:#19130d;color:#f1dfba}
+.fjLista{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:18px 14px;align-content:start;padding:10px 10px 20px;border-radius:14px;background:rgba(8,7,6,.45);scrollbar-width:thin;scrollbar-color:#8a6a40 transparent}
+.fjc{all:unset;position:relative;cursor:pointer;border-radius:5%;transition:transform .15s}.fjc:hover{transform:translateY(-4px)}.fjc:focus-visible{outline:2px solid #f1dfba;outline-offset:3px}
+.fjc.no .card{filter:grayscale(1) brightness(.5)}.fjc.sel{box-shadow:0 0 0 3px #ffb45e,0 0 22px rgba(255,140,50,.8)}
+.fjc>span{position:absolute;left:50%;bottom:-9px;translate:-50% 0;z-index:3;padding:1px 10px;border:1px solid #8a6a40;border-radius:12px;background:#1b130c;color:#e8d6ac;font-size:13px}
+.fjc.puede>span{border-color:#ffb45e;background:#8a3d10;color:#fff}.fjNada{grid-column:1/-1;text-align:center;color:#c8b99c}
+
 /* ---- Taller ---- */
 #bdCurva{display:flex;align-items:flex-end;justify-content:center;gap:26px;max-width:640px;margin:0 auto 14px;padding:10px 18px;border:1px solid #b18b5548;border-radius:14px;background:rgba(9,8,7,.68)}
 #bdCurva .barras{display:flex;align-items:flex-end;gap:7px;height:78px}#bdCurva .barras span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:28px;height:100%}
@@ -151,6 +178,7 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
   .sendaFicha{border-width:28px;border-image-width:26px}.sf-txt{padding-left:18px}.sf-txt p,.sf-txt ul{font-size:14px;margin-bottom:6px}.sf-img{min-height:150px}
   #senda.wing-screen,#gestas.wing-screen{padding-top:8px!important}#senda>.bar,#gestas>.bar{margin-bottom:6px;padding:5px 10px}#senda>.bar h2,#gestas>.bar h2{font-size:18px}
   .sendaMapa{height:112px;margin-bottom:4px}.sendaFicha{grid-template-columns:1fr;border-width:20px 48px 18px}.sf-txt>small{display:none}.sf-img{display:none}.sf-txt{padding:0}.sf-txt h3{font-size:20px;margin:0 0 2px}.sf-txt .regla{padding:4px 10px}.sf-txt p{line-height:1.3;max-width:none}.sf-txt ul{display:flex;flex-wrap:wrap;gap:0 16px}.sf-pie button{padding:8px 22px;font-size:16px}
+  #yunque.wing-screen{padding-top:8px!important;padding-bottom:8px!important}#yunque>.bar{margin-bottom:6px;padding:4px 10px}#yunque>.bar h2{font-size:18px}.fjSala{grid-template-columns:290px 1fr;gap:10px}.fjYunque{flex-direction:row;padding:10px;gap:12px}.fjCarta{width:118px;flex:none}.fjN{font-size:12.5px;margin-bottom:6px}.fjN b{font-size:15px}.fjB button{font-size:13px;padding:8px 6px}.fjPor{font-size:11.5px;margin-top:5px}.fjVacio b{font-size:18px}.fjVacio p{font-size:13px;margin:6px 0}.fjPanel .sorts{margin-bottom:6px;padding:4px 8px}.fjLista{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:14px 9px}.aForja{padding:6px 12px!important}
   .encargos{grid-template-columns:repeat(3,1fr)}.encargo{padding:8px 10px;gap:8px}.encargo b,.gesta b{font-size:14px}.encargo>span{font-size:20px}
   .medalla{top:auto;bottom:8px;translate:-50% 200%}
   .orbe{width:9.4cqw;height:9.4cqw}#pwP{left:101%;top:67%}#pwE{left:-2.5%;top:21%}.orbe>b{min-width:15px;height:15px;font-size:11px}.otip{max-width:220px}

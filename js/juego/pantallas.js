@@ -1,6 +1,6 @@
 /* ---------- Pantallas ---------- */
 const $ = id => document.getElementById(id);
-const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',gestas:'right',coll:'right',shop:'right'};
+const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',gestas:'right',yunque:'right',coll:'right',shop:'right'};
 let forgeReturnRunning = false;
 function returnToForge(){
   if(forgeReturnRunning) return;
@@ -68,8 +68,9 @@ function renderChar(){
 }
 function renderChars(){
   const selected = hero();
-  $('heroSelectionStatus').innerHTML = `<span class="hero-status-check">✓</span><span>PERSONAJE ACTUAL</span><strong>${esc(selected.n)}</strong><small>La selección resaltada es la que usarás al jugar.</small>`;
-  $('chgrid').innerHTML = HEROES.map(h => `<button type="button" class="chopt${h.id === heroId ? ' sel' : ''}" data-h="${h.id}" aria-pressed="${h.id === heroId}" aria-label="${esc(h.n)}${h.id === heroId ? ', personaje seleccionado' : ', seleccionar personaje'}"><span class="hero-picked">✓ SELECCIONADO</span><img src="${h.img}" alt="Retrato de ${esc(h.n)}"><span class="hero-name">${esc(h.n)}</span><small class="hero-pw"><b>${esc(PODERES[h.id].n)}</b> ${esc(PODERES[h.id].d)}</small></button>`).join('');
+  const P = PODERES[selected.id];
+  $('heroSelectionStatus').innerHTML = `<img src="${selected.img}" alt=""><div><small>PERSONAJE ACTUAL</small><strong>${esc(selected.n)}</strong><p class="chPw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P.ico}</svg><span><b>${esc(P.n)}</b> <em>${esc(P.d)}</em></span></p></div>`;
+  $('chgrid').innerHTML = HEROES.map(h => `<button type="button" class="chopt${h.id === heroId ? ' sel' : ''}" data-h="${h.id}" aria-pressed="${h.id === heroId}" aria-label="${esc(h.n)}${h.id === heroId ? ', personaje seleccionado' : ', seleccionar personaje'}"><span class="hero-picked">✓ SELECCIONADO</span><img src="${h.img}" alt="Retrato de ${esc(h.n)}"><span class="hero-name">${esc(h.n)}</span><small class="hero-pw">${esc(PODERES[h.id].n)}</small></button>`).join('');
 }
 $('chgrid').onclick = e => {
   const b = e.target.closest('.chopt'); if (!b) return;

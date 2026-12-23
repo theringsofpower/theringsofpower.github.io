@@ -2928,5 +2928,105 @@ window.ROP_LANG.ca = [
 [
 "Mano",
 "Mà"
+],
+[
+"🔥 Forjar cartas",
+"🔥 Forja cartes"
+],
+[
+"Volver al álbum",
+"Torna a l'àlbum"
+],
+[
+"La forja de cartas",
+"La forja de cartes"
+],
+[
+"de mithril",
+"de mithril"
+],
+[
+"Me faltan",
+"Em falten"
+],
+[
+"Repetidas",
+"Repetides"
+],
+[
+"No hay cartas con este filtro.",
+"No hi ha cartes amb aquest filtre."
+],
+[
+"Elige una carta",
+"Tria una carta"
+],
+[
+"Funde tus repetidas para conseguir mithril y forja con él las cartas que te falten.",
+"Fon les repetides per aconseguir mithril i forja-hi les cartes que et faltin."
+],
+[
+"Tienes {n} de {n}",
+"En tens {1} de {2}"
+],
+[
+"Forjar",
+"Forja"
+],
+[
+"Fundir una",
+"Fon-ne una"
+],
+[
+"Ya tienes todas las copias que caben en un mazo.",
+"Ja tens totes les còpies que caben en una baralla."
+],
+[
+"Te faltan {n} de mithril para forjarla.",
+"Et falten {1} de mithril per forjar-la."
+],
+[
+"Tus repetidas están en uso en un mazo.",
+"Les teves repetides es fan servir en una baralla."
+],
+[
+" · FUNDIDA +{n}",
+" · FOSA +{1}"
+],
+[
+"🔥 Repetidas fundidas: +{n} de mithril",
+"🔥 Repetides foses: +{1} de mithril"
+],
+[
+"En modo prueba ya tienes todas las cartas: las de los sobres que abras se fundirán en mithril.",
+"En mode prova ja tens totes les cartes: les dels sobres que obris es fondran en mithril."
+],
+[
+"Consigue todas las cartas.",
+"Aconsegueix totes les cartes."
+],
+[
+"Obra del maestro",
+"Obra del mestre"
+],
+[
+"Forja tu primera carta.",
+"Forja la teva primera carta."
+],
+[
+"Hasta la última veta",
+"Fins a l'última veta"
+],
+[
+"Forja una carta Legendaria.",
+"Forja una carta Llegendària."
+],
+[
+" · Al menos una Rara o mejor en cada sobre",
+" · Almenys una Rara o millor a cada sobre"
+],
+[
+"Todas",
+"Totes"
 ]
 ];

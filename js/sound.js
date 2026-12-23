@@ -111,7 +111,7 @@
   /* ---- Menú visible / oculto ---- */
   const menu = document.getElementById('menu');
   /* El fuego de la forja suena en el menú y en sus salas (personaje, mazos, colección, sobres); solo se apaga al ir a JUGAR */
-  const forgeEls = ['menu', 'chars', 'decks', 'builder', 'coll', 'shop', 'senda', 'gestas'].map(id => document.getElementById(id)).filter(Boolean);
+  const forgeEls = ['menu', 'chars', 'decks', 'builder', 'coll', 'shop', 'senda', 'gestas', 'yunque'].map(id => document.getElementById(id)).filter(Boolean);
   const inForge = () => forgeEls.some(el => el.classList.contains('show'));
   if (menu) {
     let on = inForge(), menuOn = menu.classList.contains('show');
