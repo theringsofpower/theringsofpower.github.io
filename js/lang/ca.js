@@ -3028,5 +3028,125 @@ window.ROP_LANG.ca = [
 [
 "Todas",
 "Totes"
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Arrástrala hasta el tablero, o tócala y pulsa Jugar.",
+"La Mirdania costa 1, just el que tens. Arrossega-la fins al tauler, o toca-la i prem Jugar."
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Arrástrala desde tu mano hasta Mirdania.",
+"La daga de Finrod és una millora: dona +0/+1 a un Elf. Arrossega-la des de la mà fins a la Mirdania."
+],
+[
+"Cartas y probabilidades",
+"Cartes i probabilitats"
+],
+[
+"Cantidad de sobres",
+"Quantitat de sobres"
+],
+[
+"Heraldo del Rey Supremo",
+"Herald del Gran Rei"
+],
+[
+"La Dama de la Luz",
+"La Dama de la Llum"
+],
+[
+"Rey Supremo de los Noldor",
+"Gran Rei dels Noldor"
+],
+[
+"El terror de las profundidades",
+"El terror de les profunditats"
+],
+[
+"La sombra de Rhûn",
+"L'ombra de Rhûn"
+],
+[
+"El Señor Oscuro",
+"El Senyor Fosc"
+],
+[
+"Rey de Khazad-dûm",
+"Rei de Khazad-dûm"
+],
+[
+"Príncipe de Khazad-dûm",
+"Príncep de Khazad-dûm"
+],
+[
+"El reino bajo la montaña",
+"El regne sota la muntanya"
+],
+[
+"Reina de Númenor",
+"Reina de Númenor"
+],
+[
+"El último rey de Númenor",
+"L'últim rei de Númenor"
+],
+[
+"Heredero de Elendil",
+"Hereu d'Elendil"
+],
+[
+"Orgullo de la flota",
+"Orgull de la flota"
+],
+[
+"La espada de Elendil",
+"L'espasa d'Elendil"
+],
+[
+"Hacia la Tierra Media",
+"Cap a la Terra Mitjana"
+],
+[
+"El castigo del mar",
+"El càstig del mar"
+],
+[
+"invoca dos Orcos de Mordor 2/2 con Guardia.",
+"invoca dos Orcs de Mordor 2/2 amb Guàrdia."
+],
+[
+"Adar invoca {n} Orco(s) de Mordor 2/2 con Guardia",
+"Adar invoca {1} Orc(s) de Mordor 2/2 amb Guàrdia"
+],
+[
+"Cada 3 turnos del rival acude un Orco de Mordor 2/2 con Guardia a su lado.",
+"Cada 3 torns del rival acudeix un Orc de Mordor 2/2 amb Guàrdia al seu costat."
+],
+[
+"Adar llama a los suyos: acude un Orco de Mordor 2/2 con Guardia",
+"Adar crida els seus: acudeix un Orc de Mordor 2/2 amb Guàrdia"
+],
+[
+"Grito de guerra",
+"Crit de guerra"
+],
+[
+"Una unidad aliada gana +1 ATQ hasta el final del turno.",
+"Una unitat aliada guanya +1 ATC fins al final del torn."
+],
+[
+"Padre de los uruks",
+"Pare dels uruks"
+],
+[
+"Cura 2 VIDA a una unidad aliada.",
+"Cura 2 VIDA a una unitat aliada."
+],
+[
+"Látigo de fuego",
+"Fuet de foc"
+],
+[
+"Poder del rival",
+"Poder del rival"
 ]
 ];

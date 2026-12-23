@@ -21,7 +21,7 @@ function crearPaginas(box, o, ficha, tras){
     else {
       const todo = encajar(W, H, n, o); 
       if (todo.w >= o.min){ per = Math.max(1, n); c = todo.c; w = todo.w; }
-      else { c = Math.max(1, Math.floor((W + g) / (o.min + g))); per = c * Math.max(1, Math.floor((H + g) / (o.min * (o.ratio || 1116 / 808) + (o.extra || 0) + g))); const e = encajar(W, H, per, o); c = e.c; w = e.w; }
+      else { const q = o.ratio || 1116 / 808, f = Math.max(1, Math.floor((H + g) / (o.min * q + (o.extra || 0) + g))), ideal = bajo() ? Math.max(o.min, Math.min(o.max || 1e9, ((H - g * (f - 1)) / f - (o.extra || 0)) / q) * .64) : o.min; c = Math.max(1, Math.floor((W + g) / (ideal + g))); per = c * f; const e = encajar(W, H, per, o); c = e.c; w = e.w; }
     }
     const N = Math.max(1, Math.ceil(n / per)); pg = Math.max(0, Math.min(N - 1, pg));
     box.style.gap = g + 'px'; box.style.gridTemplateColumns = w ? `repeat(${c},${Math.floor(w)}px)` : `repeat(${c},minmax(0,1fr))`; box.style.gridAutoRows = o.alto ? o.alto + 'px' : '';

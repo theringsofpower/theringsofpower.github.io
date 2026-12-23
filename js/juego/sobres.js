@@ -80,9 +80,9 @@ function updateBal(){ ['menuBal', 'shopBal'].forEach(id => { const el = $(id); i
 
 let packSel = null, opTok = 0;
 function renderShop(){
-  updateBal();
+  updateBal(); if (!packSel) packSel = {faccion:E, qty:1};
   const choices = [{f:E,title:'Elfos',cls:'elf',img:IMG.sobre,desc:'Cartas de los pueblos élficos'},{f:O,title:'Oscuridad',cls:'dark',img:IMG.sobreOscuro,desc:'Cartas de las Fuerzas Oscuras'},{f:D,title:'Enanos',cls:'dwarf',img:IMG.sobreEnanos,desc:'Los clanes y reyes de Khazad-dûm'},{f:N,title:'Númenor',cls:'numenor',img:IMG.sobreNumenor,desc:'Los reyes marinos de Númenor'}];
-  const available = choices.map(x => `<div class="packChoice ${x.cls}"><img draggable="false" src="${x.img}" alt="Sobre ${x.title}"><b>${x.title}</b><small>${x.desc}</small><div class="packQtys">${PACK_BATCHES.map(q => `<button class="${packSel?.faccion===x.f && packSel?.qty===q?'sel':''}" data-faction="${x.f}" data-qty="${q}" aria-pressed="${packSel?.faccion===x.f && packSel?.qty===q}">${q}</button>`).join('')}</div><small>🪙 ${PACK_COST} / sobre</small></div>`).join('');
+  const available = choices.map(x => `<div class="packChoice ${x.cls}${packSel?.faccion===x.f ? ' sel' : ''}" data-f="${x.f}"><img draggable="false" src="${x.img}" alt="Sobre ${x.title}"><b>${x.title}</b><small>${x.desc}</small><div class="packQtys">${PACK_BATCHES.map(q => `<button class="${packSel?.faccion===x.f && packSel?.qty===q?'sel':''}" data-faction="${x.f}" data-qty="${q}" aria-pressed="${packSel?.faccion===x.f && packSel?.qty===q}">${q}</button>`).join('')}</div><small>🪙 ${PACK_COST} / sobre</small></div>`).join('');
   // Por ahora solo se muestran los tres sobres principales.
   $('packs').innerHTML = available;
   const faction = packSel?.faccion || E;
@@ -90,12 +90,16 @@ function renderShop(){
   if (!$('pool').dataset.faction || $('pool').dataset.faction !== faction){ $('pool').dataset.faction = faction; $('pool').innerHTML = poolList(faction).map(c => `<button class="pthumb pr-${RAREZA[c.rareza]}" data-id="${c.id}" aria-label="${esc(c.nombre)} (${esc(c.rareza)})">${cardHTML(c)}</button>`).join(''); }
   $('odds').textContent = 'Probabilidad por carta: ' + oddsDe(faction).map(([n, p]) => `${n} ${Math.round(p)}%`).join(' · ') + ' · Al menos una Rara o mejor en cada sobre' + (faction === N ? ' · La Gran Ola es muy difícil de conseguir (al comprar 10 sobres de Númenor, al menos 1 es segura)' : '');
   const qty = packSel?.qty || 1;
+  $('packCant').innerHTML = PACK_BATCHES.map(q => `<button type="button" data-q="${q}" class="${q === qty ? 'sel' : ''}" aria-pressed="${q === qty}">×${q}</button>`).join('');
   const cost = qty * PACK_COST, falta = cost - SAVE.pts;
   $('btnBuy').textContent = `Comprar ${qty} ${qty === 1 ? 'sobre' : 'sobres'} · 🪙 ${cost}`;
   $('btnBuy').disabled = !packSel || falta > 0;
   $('shopMsg').textContent = falta > 0 ? `Te faltan ${falta} puntos. Juega una partida: +${PUNTOS_PERDER} si pierdes, +${PUNTOS_GANAR} si ganas.` : !packSel ? 'Elige facción y cantidad.' : `Abrirás ${qty} sobres de ${faction} y recibirás ${qty * PACK_CARDS} cartas.`;
 }
-$('packs').onclick = e => { const b = e.target.closest('button[data-faction]'); if (!b) return; packSel = {faccion:b.dataset.faction, qty:+b.dataset.qty}; $('pool').dataset.faction = ''; renderShop(); };
+$('packCant').onclick = e => { const b = e.target.closest('[data-q]'); if (b){ packSel.qty = +b.dataset.q; snd('click'); renderShop(); } };
+$('btnPool').onclick = e => { e.stopPropagation(); $('shop').classList.toggle('hoja'); };
+$('shop').addEventListener('click', e => { if (!e.target.closest('.poolbox') || e.target.closest('.hojaX')) $('shop').classList.remove('hoja'); });
+$('packs').onclick = e => { const b = e.target.closest('button[data-faction]'), c = e.target.closest('.packChoice'); if (!c || !b && c.dataset.f === packSel.faccion) return; packSel = b ? {faccion:b.dataset.faction, qty:+b.dataset.qty} : {faccion:c.dataset.f, qty:packSel.qty}; $('pool').dataset.faction = ''; renderShop(); };
 // Si una imagen del sobre no carga, se ve un icono en su lugar
 $('packs').addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
 

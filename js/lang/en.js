@@ -3028,5 +3028,125 @@ window.ROP_LANG.en = [
 [
 "Todas",
 "All"
+],
+[
+"Mirdania cuesta 1, justo lo que tienes. Arrástrala hasta el tablero, o tócala y pulsa Jugar.",
+"Mirdania costs 1, exactly what you have. Drag her onto the board, or tap her and press Play."
+],
+[
+"La daga de Finrod es una mejora: da +0/+1 a un Elfo. Arrástrala desde tu mano hasta Mirdania.",
+"Finrod's dagger is an upgrade: it gives an Elf +0/+1. Drag it from your hand onto Mirdania."
+],
+[
+"Cartas y probabilidades",
+"Cards and odds"
+],
+[
+"Cantidad de sobres",
+"Number of packs"
+],
+[
+"Heraldo del Rey Supremo",
+"Herald of the High King"
+],
+[
+"La Dama de la Luz",
+"The Lady of Light"
+],
+[
+"Rey Supremo de los Noldor",
+"High King of the Noldor"
+],
+[
+"El terror de las profundidades",
+"Terror of the deep"
+],
+[
+"La sombra de Rhûn",
+"The shadow of Rhûn"
+],
+[
+"El Señor Oscuro",
+"The Dark Lord"
+],
+[
+"Rey de Khazad-dûm",
+"King of Khazad-dûm"
+],
+[
+"Príncipe de Khazad-dûm",
+"Prince of Khazad-dûm"
+],
+[
+"El reino bajo la montaña",
+"The kingdom under the mountain"
+],
+[
+"Reina de Númenor",
+"Queen of Númenor"
+],
+[
+"El último rey de Númenor",
+"The last king of Númenor"
+],
+[
+"Heredero de Elendil",
+"Heir of Elendil"
+],
+[
+"Orgullo de la flota",
+"Pride of the fleet"
+],
+[
+"La espada de Elendil",
+"The sword of Elendil"
+],
+[
+"Hacia la Tierra Media",
+"Bound for Middle-earth"
+],
+[
+"El castigo del mar",
+"The wrath of the sea"
+],
+[
+"invoca dos Orcos de Mordor 2/2 con Guardia.",
+"summon two 2/2 Orcs of Mordor with Guard."
+],
+[
+"Adar invoca {n} Orco(s) de Mordor 2/2 con Guardia",
+"Adar summons {1} 2/2 Orc(s) of Mordor with Guard"
+],
+[
+"Cada 3 turnos del rival acude un Orco de Mordor 2/2 con Guardia a su lado.",
+"Every 3 opponent turns, a 2/2 Orc of Mordor with Guard joins his side."
+],
+[
+"Adar llama a los suyos: acude un Orco de Mordor 2/2 con Guardia",
+"Adar calls his own: a 2/2 Orc of Mordor with Guard arrives"
+],
+[
+"Grito de guerra",
+"War Cry"
+],
+[
+"Una unidad aliada gana +1 ATQ hasta el final del turno.",
+"An allied unit gains +1 ATK until end of turn."
+],
+[
+"Padre de los uruks",
+"Father of the Uruks"
+],
+[
+"Cura 2 VIDA a una unidad aliada.",
+"Restore 2 HEALTH to an allied unit."
+],
+[
+"Látigo de fuego",
+"Whip of Fire"
+],
+[
+"Poder del rival",
+"Opponent's power"
 ]
 ];

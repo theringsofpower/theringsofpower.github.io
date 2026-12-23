@@ -4,6 +4,7 @@
    · [Entrada] se resuelve al jugar · las mejoras se juegan sobre una unidad aliada. */
 const MEJ = {2:[0,1], 6:[0,1], 20:[2,1]}, MAXB = 6;
 const ORCO = {id:'orco', nombre:'Orco de Mordor', bando:'Fuerzas Oscuras', tipo:'Unidad', rareza:'Común', coste:0, atk:2, vid:2, tags:[], detalle:'Invocado por Adar o Sauron.'};
+const ORCO_ADAR = {...ORCO, tags:['GUARDIA'], detalle:'[Guardia]'};   // los que trae Adar protegen
 const DWARF_TOKEN = {id:'dwarf-token', nombre:'Guerrera enana', bando:D, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:1, tags:[], detalle:'Invocada por Guerreras enanas.'};
 // Mazo de la IA: TODAS las cartas oscuras (comunes/raras x2-3, élites/legendarias x1 = 25 cartas)
 const IA_ELFOS = [[1,3],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,3],[12,2],[13,2]];
@@ -262,9 +263,9 @@ function play(k, i, tgt){
     if (c.id === 21) { if (k === 'p'){ G.pendG = 2; G.pendSrc = u; } else golpe(k, 2); }
     if (c.id === 24) {
       let n = 0; while (n < 2 && s.board.length < MAXB) {
-        s.board.push({c:ORCO, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); n++;
+        s.board.push({c:ORCO_ADAR, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); n++;
       }
-      lg(`Adar invoca ${n} Orco(s) de Mordor 2/2`); snd('summon');
+      lg(`Adar invoca ${n} Orco(s) de Mordor 2/2 con Guardia`); snd('summon');
     }
     if (c.id === 25) applyMageExhaustion(k);
     if (c.id === 27) s.board.filter(x => x !== u && x.c.bando === D).forEach(x => { x.vid++; fx(x, '+0/+1', 'buf'); });
@@ -364,8 +365,8 @@ function aiStep(){
   if (!G || G.over || G.turn !== 'e') return ui();
   if (G.guion) return G.guion();   // tutorial: el rival sigue un guion
   if (G.dif){ if (!iaDificil()) endTurn('e'); return; }
-  const s = G.e, o = G.p;
-  const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && !(G.aiSkip && G.aiSkip.has(x.c)) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0))).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));
+  const s = G.e, o = G.p, lim = s.mana - iaReserva();
+  const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && costOf(s, x.c) <= lim && !(G.aiSkip && G.aiSkip.has(x.c)) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0))).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));
   if (opts.length){
     const {c, i} = opts[0];
     const tg = c.tipo === 'Equipamiento' ? s.board.find(u => u.c.id === 42)
@@ -375,6 +376,7 @@ function aiStep(){
     if (!play('e', i, tg)) (G.aiSkip = G.aiSkip || new Set()).add(c);
     ui(); return later(aiStep);
   }
+  if (lim < s.mana){ if (!iaPoder()) s.pwNo = G.tn; ui(); return later(aiStep); }   // guardó maná para su poder: lo usa antes de atacar (o, si no sirve, sigue con sus cartas)
   const u = s.board.find(x => x.rdy);
   if (u){
     const g = guards(o), forced = g.length && !has(u, 'SIGILO');

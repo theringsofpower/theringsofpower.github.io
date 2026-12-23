@@ -4,33 +4,29 @@
 let tuto = null;
 const TUTO_MANO = [1, 4, 7, 6, 5, 8, 9, 3, 10, 4, 5, 7];                      // orden en que se roban
 const enMovil = () => matchMedia('(max-height:520px)').matches;
-const tutoCarta = id => {   // en el móvil la luz va paso a paso: botón Mano, la carta y Jugar
+const tutoCarta = id => {   // en el móvil, la carta en la mano; si está fijada, su botón Jugar
   const i = G.p.hand.findIndex(c => c.id === id); if (i < 0) return null;
   if (!enMovil()) return document.querySelector(`#gH>[data-i="${i}"]`);
-  if (!$('handDrawer').classList.contains('open')) return $('handBtn');
-  const c = document.querySelector(`#hdList [data-i="${i}"]`);
-  if (c && c.classList.contains('sel')) return $('hdPlay');
-  if (c){ const r = c.getBoundingClientRect(), l = $('hdList').getBoundingClientRect(); if (r.left < l.left || r.right > l.right) c.scrollIntoView({inline:'center', block:'nearest', behavior:'instant'}); }   // que la carta que toca siempre se vea
-  return c;
+  return manoMovil.carta(i);
 };
 const tutoUnidad = id => { const u = G.p.board.find(x => x.c.id === id); return u && document.querySelector(`[data-uid="${u.id}"]`); };
 /* foco: qué se ilumina · deja: qué se puede tocar · fin: aviso del motor que da el paso por hecho (sin fin, se avanza con «Siguiente») */
 const TUTO_PASOS = [
   {t:'¡Bienvenido a la Forja!', d:'Cada líder empieza con 20 de vida. Gana quien deje a 0 la del rival. A este uruk le quedan solo 8: vamos a por él.', foco:() => $('hE')},
   {t:'Tu maná', d:'La gema verde es tu maná: lo que gastas para jugar cartas. Cada turno tienes 1 más, hasta 10.', foco:() => document.querySelector('#cP .leader-mana')},
-  {t:'Juega tu primera carta', d:'Mirdania cuesta 1, justo lo que tienes. Arrástrala al tablero o haz clic en ella.', dm:'Mirdania cuesta 1, justo lo que tienes. Abre tu mano, tócala y pulsa Jugar.', foco:() => tutoCarta(1), carta:1, fin:(t, x) => t === 'juega' && x.c.id === 1},
+  {t:'Juega tu primera carta', d:'Mirdania cuesta 1, justo lo que tienes. Arrástrala al tablero o haz clic en ella.', dm:'Mirdania cuesta 1, justo lo que tienes. Arrástrala hasta el tablero, o tócala y pulsa Jugar.', foco:() => tutoCarta(1), carta:1, fin:(t, x) => t === 'juega' && x.c.id === 1},
   {t:'Ataque y vida', d:'Abajo a la izquierda, su ataque. A la derecha, su vida. Las unidades llegan cansadas: podrá atacar el próximo turno.', foco:() => tutoUnidad(1)},
   {t:'Pasa el turno', d:'Ya no te queda maná. Pulsa el botón para que juegue el rival.', foco:() => $('gEnd'), deja:'#gEnd', fin:(t, x) => t === 'turno' && x.k === 'e'},
   {rival:true},
   {t:'¡A la carga!', d:'El borde verde indica que Mirdania ya puede atacar. Arrástrala hasta el retrato del rival, o haz clic en ella y luego en él.', foco:() => sel ? $('oE') : tutoUnidad(1), deja:'#fP [data-z="pu"],#oE', fin:(t, x) => t === 'ataca' && x.k === 'p'},
-  {t:'Mejora a tus unidades', d:'La daga de Finrod es una mejora: da +0/+1 a un Elfo. Suéltala encima de Mirdania.', dm:'La daga de Finrod es una mejora: da +0/+1 a un Elfo. Juégala desde tu mano y luego toca a Mirdania.', foco:() => pend !== null ? tutoUnidad(1) : tutoCarta(6), carta:6, deja:'#fP [data-z="pu"]', fin:(t, x) => t === 'juega' && x.c.id === 6},
+  {t:'Mejora a tus unidades', d:'La daga de Finrod es una mejora: da +0/+1 a un Elfo. Suéltala encima de Mirdania.', dm:'La daga de Finrod es una mejora: da +0/+1 a un Elfo. Arrástrala desde tu mano hasta Mirdania.', foco:() => pend !== null ? tutoUnidad(1) : tutoCarta(6), carta:6, deja:'#fP [data-z="pu"]', fin:(t, x) => t === 'juega' && x.c.id === 6},
   {t:'Pasa el turno', d:'Bien hecho. Veamos qué hace el rival.', foco:() => $('gEnd'), deja:'#gEnd', fin:(t, x) => t === 'turno' && x.k === 'e'},
   {rival:true},
   {t:'Levanta un muro', d:'El uruk te ha golpeado. El Guardia de Lindon tiene Guardia: mientras viva, el rival tendrá que atacarlo a él primero.', foco:() => tutoCarta(4), carta:4, fin:(t, x) => t === 'juega' && x.c.id === 4},
   {t:'Elige bien tus ataques', d:'Si eliges una unidad, cada objetivo muestra lo que pasará antes de atacar. Haz que Mirdania ataque si quieres, y pasa el turno.', foco:() => $('gEnd'), deja:'#gEnd,#fP [data-z="pu"],#fE [data-z="eu"],#oE', fin:(t, x) => t === 'turno' && x.k === 'e'},
   {rival:true},
   {t:'Llega Arondir', d:'La Guardia ha cumplido. Arondir tiene Embestir: puede atacar el mismo turno en que entra. ¡Juégalo!', foco:() => tutoCarta(7), carta:7, fin:(t, x) => t === 'juega' && x.c.id === 7},
-  {t:'¡Remata!', d:'Ataca al líder rival con todas tus unidades y gana el duelo.', arriba:true, foco:() => sel ? $('oE') : [...document.querySelectorAll('#fP .gu.rdy')][0] || $('gEnd'), deja:'#fP [data-z="pu"],#fE [data-z="eu"],#oE,#gEnd,[data-z="h"],#hdPlay'}
+  {t:'¡Remata!', d:'Ataca al líder rival con todas tus unidades y gana el duelo.', arriba:true, foco:() => sel ? $('oE') : [...document.querySelectorAll('#fP .gu.rdy')][0] || $('gEnd'), deja:'#fP [data-z="pu"],#fE [data-z="eu"],#oE,#gEnd,[data-z="h"]'}
 ];
 
 function empezarTutorial(){ reto = null; tuto = {i:0}; selectedOpponent = 'sauron'; show('game'); newGame('sauron'); }
@@ -57,7 +53,7 @@ function empezarTutorial(){ reto = null; tuto = {i:0}; selectedOpponent = 'sauro
       luz.style.cssText = `left:${r.left - m}px;top:${r.top - m}px;width:${r.width + 2 * m}px;height:${b - r.top + 2 * m}px;border-radius:${f.matches('.orb,.lhp b,.leader-mana') ? '50%' : '14px'}`;
       /* La caja va donde haya sitio, sin tapar lo iluminado: derecha, izquierda, debajo o encima */
       const cx = r.left + r.width / 2, y = Math.max(10, Math.min(H - h - 10, r.top + r.height / 2 - h / 2)); let x, yy;
-      if (p.arriba){ x = (W - w) / 2; yy = Math.max(10, H * .2); }
+      if (p.arriba){ x = (W - w) / 2; yy = enMovil() ? 8 : Math.max(10, H * .2); }
       else if (r.right + 24 + w < W - 8){ x = r.right + 24; yy = y; } else if (r.left - 24 - w > 8){ x = r.left - 24 - w; yy = y; }
       else { x = Math.max(8, Math.min(W - w - 8, cx - w / 2)); yy = b + 20 + h < H ? b + 20 : Math.max(8, r.top - h - 20); }
       caja.style.left = x + 'px'; caja.style.top = yy + 'px'; return;
@@ -100,10 +96,9 @@ function empezarTutorial(){ reto = null; tuto = {i:0}; selectedOpponent = 'sauro
   /* Mientras dura, solo responde lo que pide cada paso (y siempre pausa, sonido, salir y ampliar cartas) */
   const permitido = el => {
     const p = paso(); if (!p || tuto.fin) return false;
-    if (el.closest('.bar,#handBtn,#hdClose,#lb')) return true;
+    if (el.closest('.bar,#mano,#manoVe,#lb')) return true;
     const h = el.closest('[data-z="h"]'); if (h && p.carta) return (G.p.hand[+h.dataset.i] || {}).id === p.carta;
-    if (p.carta && el.closest('#hdPlay')) return true;
-    return !!(p.deja && el.closest(p.deja)) || !!el.closest('#handDrawer') && !h && !el.closest('#hdPlay');
+    return !!(p.deja && el.closest(p.deja));
   };
   for (const ev of ['click', 'pointerdown']) $('game').parentNode.addEventListener(ev, e => {
     if (!tuto || !e.target.closest('#game') || permitido(e.target)) return;

@@ -47,3 +47,9 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 ## Salas sin scroll
 Todas las secciones caben enteras en la pantalla. `css/salas.css` da la estructura común y `js/juego/salas.js` reparte el contenido:
 `crearPaginas(caja, opciones, ficha, tras)` busca el tamaño más grande con el que cabe todo y, si quedaría ilegible, lo parte en páginas (flechas, puntos, rueda, teclas ← → o deslizar). Al añadir cartas nuevas no hay que tocar nada.
+
+## Móvil
+`css/movil.css` y `js/juego/movil.js`: la mano está siempre a la vista bajo el tablero (tocar = ver en grande, arrastrar al tablero = jugar). Las reglas siguen en un solo sitio: la mano del móvil solo pulsa la carta de `#gH`.
+
+## Espectáculo
+`js/juego/epica.js` y `css/epica.css`: entradas de legendarias, golpes, muertes y final. Solo adorno: si se quitan, el juego funciona igual. Una legendaria nueva ya tiene su entrada; para darle un título propio, añade su número en `EPITETO` (y la traducción en `js/lang/`).

@@ -48,7 +48,7 @@ function renderDecks(){
     : `<div class="newdeck" aria-disabled="true"><b>✓</b><span>Límite de mazos alcanzado</span><small>${MAX_USER_DECKS}/${MAX_USER_DECKS} MAZOS CREADOS</small><small>Borra uno para crear otro</small></div>`);
   mazosPag.set(fichas);
 }
-const mazosPag = crearPaginas($('decklist'), {get min(){ return bajo() ? 190 : 176; }, get ratio(){ return bajo() ? .62 : 1.62; }, get max(){ return amplio() ? 288 : 262; }, gap:14}, x => x);
+const mazosPag = crearPaginas($('decklist'), {get min(){ return bajo() ? 190 : 176; }, get ratio(){ return bajo() ? .62 : 1.62; }, get max(){ return amplio() ? 288 : bajo() ? 225 : 262; }, gap:14}, x => x);
 $('decklist').onclick = e => {
   const a = e.target.closest('[data-act]');
   if (a){
