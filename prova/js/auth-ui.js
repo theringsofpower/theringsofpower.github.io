@@ -66,7 +66,7 @@ if (!bridge) {
   /* ======================= Insignia de cuenta (menú) ======================= */
   const badge = document.createElement('div');
   badge.id = 'ropBadge'; badge.hidden = true;
-  badge.innerHTML = '<span class="rop-dot" id="ropDot" title=""></span><span class="rop-nick" id="ropNick"></span><button type="button" id="ropVerify" class="rop-mini" hidden title="Tu correo no está verificado. Pulsa para reenviar el enlace.">✉ Verificar</button><button type="button" id="ropLogout" class="rop-mini">Cerrar sesión</button>';
+  badge.innerHTML = '<span class="rop-dot" id="ropDot" title=""></span><span class="rop-nick" id="ropNick"></span><button type="button" id="ropVerify" class="rop-mini" hidden title="Tu correo no está verificado. Pulsa para reenviar el enlace.">✉ Verificar</button><button type="button" id="ropTaller" class="rop-mini" hidden>⚒ Taller</button><button type="button" id="ropLogout" class="rop-mini">Cerrar sesión</button>';
   const menuEl = $('menu'); (menuEl || document.body).appendChild(badge);
 
   /* ---- Perfil (pantalla PERSONAJE): nombre de cuenta + borrar cuenta ---- */
@@ -82,6 +82,8 @@ if (!bridge) {
     prof.hidden = false;
     $('ropNick').textContent = player.profile.nickname;
     $('ropVerify').hidden = !!player.emailVerified;
+    $('ropTaller').hidden = player.profile.nickname.trim().toLowerCase() !== 'markie';   // taller de cartas: solo el creador
+    $('ropTaller').onclick = () => { location.href = 'taller/'; };
     badge.hidden = false;
   }
   function setDot(state, detail) {

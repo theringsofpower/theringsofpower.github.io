@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taller de cartas</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../img/iconos/favicon.png">
+<style>
+:root{color-scheme:dark;--bg:#14100d;--panel:rgba(24,18,13,.93);--linea:#6f5735;--oro:#e6c483;--ink:#f4e8d0;--flojo:#c3b190;--verde:#8be8c4;--rojo:#ffab94}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Palatino Linotype",serif;overflow-x:clip}
+#fondo{position:fixed;inset:0;z-index:-1;background:#14100d center/cover;transition:background-image .5s}#fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,11,8,.5),rgba(16,11,8,.86))}
+.w{max-width:1240px;margin:auto;padding:0 16px}
+h1,h2{font-weight:normal;color:var(--oro);margin:0;line-height:1.1}h1{font-size:34px}h2{font-size:21px;margin-bottom:10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border:1px solid var(--linea);border-radius:999px;background:#33261a;color:var(--ink);cursor:pointer}button:hover{border-color:var(--oro)}
+button.p{background:linear-gradient(#b98840,#7c5324);border-color:#f0d08c;color:#fff6df}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--linea);border-radius:10px;background:#0f0b08}textarea{min-height:74px;resize:vertical;display:block}
+small{color:var(--flojo);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="fondo"></div>
+<style>body:not(.dentro)>:is(header,nav,main,section,#dicho){display:none!important}body.dentro #puerta{display:none}#puerta{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center}#puerta a{color:var(--oro)}</style>
+<div id="puerta"><h1>Taller de cartas</h1><p id="pMsg" role="status">Comprobando tu cuenta…</p><a href="../">Volver al juego</a></div>
+<script type="module">
+/* Entra quien tenga este nick con la sesión del juego iniciada. Es una puerta cómoda, no un candado: aquí no hay nada secreto. */
+const DUENYO = 'markie', msg = t => { document.getElementById('pMsg').textContent = t; };
+try {
+  const { getCurrentPlayer } = await import('../js/auth.js'), p = await getCurrentPlayer().catch(e => { if (/session/i.test(e?.name + e?.message)) return null; throw e; });
+  if (p && p.profile.nickname.trim().toLowerCase() === DUENYO){ document.body.classList.add('dentro'); dispatchEvent(new Event('resize')); }
+  else msg(p ? 'Este apartado es solo para el creador del juego.' : 'Inicia sesión en el juego y vuelve a entrar.');
+} catch (e) { console.warn(e); msg('No se ha podido comprobar la cuenta. Recarga la página.'); }
+</script>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:20px!important}header h1{margin-right:auto}#vuelve{color:var(--oro)}
+#tira{display:flex;gap:12px;overflow-x:auto;padding-block:16px 12px}#tira button{flex:none;width:84px;padding:0;border:0;border-radius:8px;background:none;position:relative;min-height:0}
+#tira .sel{box-shadow:0 0 0 3px var(--oro),0 0 18px rgba(255,200,95,.6)}#tira .mas{height:116px;border:2px dashed var(--linea);font-size:34px;color:var(--oro);background:rgba(20,14,10,.7)}
+#tira i{position:absolute;right:-4px;top:-6px;z-index:9;width:22px;height:22px;border-radius:50%;background:#b0482e;color:#fff;font:bold 14px/22px Georgia;text-align:center}
+</style>
+<header class="w"><a href="../" id="vuelve">↶ Volver al juego</a><h1>Taller de cartas</h1><small id="cuenta"></small><button type="button" class="p" id="zip">Descargar todas (ZIP)</button></header>
+<nav class="w" id="tira" aria-label="Tus cartas"></nav>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:26px!important}
+.mesa{position:sticky;top:14px}.panel{padding:18px;border:1px solid var(--linea);border-radius:16px;background:var(--panel)}
+/* La carta: mismos estilos que en el juego */
+.card{width:100%;aspect-ratio:808/1116;container-type:inline-size;position:relative;border-radius:4.5%;overflow:hidden;--v:#3b5d4a,#1d2c25;text-align:center;user-select:none;-webkit-user-select:none}
+.card.o{--v:#6b2a22,#1c1010}.card.d{--v:#6d5128,#20160b}.card.n{--v:#2c5f80,#0f1e2c}.card::before{content:"";position:absolute;left:9%;top:21%;width:82%;height:43%;background:linear-gradient(160deg,var(--v))}
+.card img{position:absolute;pointer-events:none;-webkit-user-drag:none;max-width:none}.card .arte{z-index:1}.card .acab{z-index:1;left:7.9208%;top:19.8925%;width:84.1584%;height:45.2509%}.card .marco{z-index:2;inset:0;width:100%;height:100%}
+.name{position:absolute;z-index:3;left:50%;top:17.2%;transform:translate(-50%,-50%);width:72%;color:#4b2e19;font-weight:bold;letter-spacing:.13em;text-shadow:0 1px 0 #fff0d3;white-space:nowrap}
+.stat{position:absolute;z-index:4;transform:translate(-50%,-50%);width:12%;color:#4b2c18;font-weight:bold;font-size:7.2cqw;line-height:1;text-shadow:0 1px 0 rgba(255,246,218,.8)}
+.cost{left:50%;top:calc(7.35% + .7cqw)}.attack{left:12.75%;top:calc(91.55% + .9cqw)}.health{left:87.25%;top:calc(91.55% + .9cqw)}
+.meta{position:absolute;z-index:4;left:0;right:0;top:66.8%;color:#74502d;font-size:2.9cqw;letter-spacing:.16em;font-weight:bold;line-height:1.5}
+.ability{position:absolute;z-index:4;left:14%;top:68%;width:72%;height:23%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#4d3524;line-height:1.22;padding:1cqw 2cqw;overflow:hidden}
+.ability div{width:100%;margin:.45cqw 0}.ability strong{display:block;font-size:1.08em;letter-spacing:.035em;line-height:1.12;margin-bottom:.25cqw;font-weight:800}.ability span{display:block;line-height:1.16;overflow-wrap:anywhere}
+#hueco{position:absolute;z-index:6;left:12.25%;top:23%;width:75.5%;height:39%;cursor:grab;touch-action:none;display:grid;place-items:center;padding:0;border:0;border-radius:6px;background:none;color:#fff3d6;min-height:0;font-size:17px}
+#hueco:active{cursor:grabbing}#hueco.vacio{cursor:pointer;background:rgba(10,8,6,.45);border:2px dashed rgba(255,230,170,.6)}#hueco.suelta{background:rgba(255,200,95,.35)}
+#grande{position:relative;filter:drop-shadow(0 14px 22px #000)}
+.zoom{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:14px}.zoom input{padding:0;accent-color:var(--oro)}
+.aca{display:grid;grid-template-columns:1fr 150px;align-items:center;margin-top:10px}
+.mini{display:flex;gap:16px;align-items:end;margin-top:14px}.mini figure{flex:none;margin:0;display:grid;gap:4px;justify-items:center}.mini .card{filter:drop-shadow(0 4px 6px #000)}
+#aviso{margin:10px 0 0;color:var(--rojo);font-size:15px}
+</style>
+<main class="w">
+<section class="mesa" aria-label="Vista previa">
+  <div id="grande"><div id="carta"></div><button type="button" id="hueco" class="vacio">Toca o suelta aquí tu imagen</button></div>
+  <input type="file" id="fichero" accept="image/*" multiple hidden>
+  <div class="zoom"><label for="zoom">Zoom</label><input type="range" id="zoom" min="0" max="100" value="0"><button type="button" id="cambia">Cambiar imagen</button></div>
+  <div class="aca" id="filaAca"><span>Brillo y textura</span><div class="seg" id="aca"></div></div>
+  <p id="aviso" role="status" hidden></p>
+  <div class="mini"><figure><div id="m1" style="width:104px"></div><small>En el PC</small></figure><figure><div id="m2" style="width:62px"></div><small>En el móvil</small></figure><small>Arrastra la imagen para encuadrarla. También puedes pegarla con Ctrl+V. El brillo y la textura son los de tus cartas.</small></div>
+</section>
+
+<style>
+.campos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.campos>*{grid-column:span 6}.c3{grid-column:span 3!important}.c2{grid-column:span 2!important}
+.campos label>span,.tit{display:block;margin-bottom:4px;color:var(--oro);font-size:15px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{padding:6px 4px;border-radius:10px;font-size:15px}.seg [aria-pressed=true]{background:#8a6530;border-color:#ffe0a0;color:#fff8e6}
+.num{display:grid;grid-template-columns:44px 1fr 44px;gap:4px}.num button{padding:0;border-radius:10px;font-size:20px}.num input{text-align:center;padding:4px;font-size:20px}
+.fx{display:grid;gap:8px}.fx .seg{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.fx label{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:8px}.fx textarea{min-height:50px}
+#nivel{padding:10px 14px;border-radius:10px;background:#0f0b08;font-size:15px}#nivel b{color:var(--verde)}#nivel.mal b{color:var(--rojo)}
+.fila{display:flex;flex-wrap:wrap;gap:10px}#borra{margin-left:auto;background:none;color:var(--rojo)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.mesa{position:static;max-width:400px;width:100%;margin:auto}}
+@media(max-width:520px){.panel{padding:14px 12px}.seg button{font-size:13px}.num{grid-template-columns:36px 1fr 36px}.fx label{grid-template-columns:1fr}h1{font-size:28px}#bando{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+</style>
+<section class="panel" aria-label="Datos de la carta">
+  <div class="campos">
+    <label><span>Nombre</span><input id="nombre" maxlength="32" autocomplete="off" placeholder="Nombre de la carta"></label>
+    <div><span class="tit">Facción</span><div class="seg" id="bando"></div></div>
+    <div><span class="tit">Rareza</span><div class="seg" id="rareza"></div></div>
+    <label id="lTipo"><span>Tipo</span><select id="tipo"><option>Unidad</option><option>Hechizo</option><option>Mejora</option><option>Equipamiento</option><option>Lugar</option><option>Cataclismo</option></select></label>
+    <div class="c3" id="esBarco"><span class="tit">¿Es un barco?</span><div class="seg" id="barco"></div></div>
+    <div class="c2"><span class="tit">Coste</span><div class="num" data-n="coste"><button type="button" aria-label="Menos coste">−</button><input id="coste" inputmode="numeric" aria-label="Coste"><button type="button" aria-label="Más coste">+</button></div></div>
+    <div class="c2 uni"><span class="tit">Ataque</span><div class="num" data-n="atk"><button type="button" aria-label="Menos ataque">−</button><input id="atk" inputmode="numeric" aria-label="Ataque"><button type="button" aria-label="Más ataque">+</button></div></div>
+    <div class="c2 uni"><span class="tit">Vida</span><div class="num" data-n="vid"><button type="button" aria-label="Menos vida">−</button><input id="vid" inputmode="numeric" aria-label="Vida"><button type="button" aria-label="Más vida">+</button></div></div>
+    <div id="nivel" class="uni"></div>
+    <div class="fx"><span class="tit">Efectos</span><div class="seg" id="claves"></div><div id="textos" class="fx"></div>
+      <label><span>Sin palabra clave</span><textarea id="libre" maxlength="190" placeholder="Por ejemplo: Al final de tu turno, cura 1 VIDA a tus demás aliados."></textarea></label></div>
+    <label id="lTitulo"><span>Título al entrar en juego (solo legendarias)</span><input id="titulo" maxlength="40" autocomplete="off" placeholder="Por ejemplo: La Dama de la Luz"></label>
+    <label><span>Nota para programarla (no sale en la carta)</span><textarea id="nota" maxlength="500" placeholder="Si el efecto es nuevo, explica aquí cómo debería funcionar."></textarea></label>
+    <div class="fila"><button type="button" id="copia">Copiar texto</button><button type="button" id="dup">Duplicar</button><button type="button" id="borra">Borrar carta</button></div>
+  </div>
+</section>
+</main>
+
+<style>
+#falta{padding-bottom:50px!important}#falta table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#falta th,#falta td{padding:9px 6px;text-align:center;border-top:1px solid #4a3a25}#falta th{font-weight:normal;color:var(--flojo)}#falta tbody th{text-align:left;color:var(--ink)}#falta thead th{border:0}
+#falta td{font-size:20px}#falta .poco{color:var(--rojo)}#falta td b{color:var(--verde);font-weight:normal}
+@media(max-width:520px){#falta th{font-size:13px}#falta td,#falta th{padding:8px 3px}}
+#dicho{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:14px;max-width:92vw;padding:10px 20px;border:1px solid var(--oro);border-radius:999px;background:#1c140d;box-shadow:0 8px 26px #000}
+</style>
+<section class="w" id="falta"><div class="panel"><h2>Qué le falta a cada facción</h2><table><thead><tr><th></th><th>Común</th><th>Rara</th><th>Élite</th><th>Legendaria</th></tr></thead><tbody id="tabla"></tbody></table><p style="margin:10px 0 0"><small>Cartas que ya están en el juego. En verde, las que has hecho aquí. En rojo, donde hay 2 o menos.</small></p></div></section>
+<div id="dicho" role="status" hidden><span></span><button type="button" hidden>Deshacer</button></div>
+
+<script src="../js/juego/cartas.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const YA = CARDS.map(c => [c.nombre, c.bando, c.tipo, c.rareza, c.coste, c.atk, c.vid]);   // las cartas del juego, siempre al día
+const BANDOS = {'Elfos':['', 'ELFOS', 'valinor'], 'Fuerzas Oscuras':['o', 'FUERZAS OSCURAS', 'sauron'], 'Enanos':['d', 'ENANOS', 'khazad'], 'Númenor':['n', 'NÚMENOR', 'numenor']};
+const RAREZAS = {'Común':'comun', 'Rara':'rara', 'Élite':'elite', 'Legendaria':'legendaria'};
+const CLAVES = {ENTRADA:['Entrada', 'Al entrar en el campo'], ULTIMO_ALIENTO:['Último aliento', 'Al morir'], REPRESALIA:['Represalia', 'Al recibir un golpe y sobrevivir'], SINERGIA:['Sinergia', 'Si se cumple una condición'], GUARDIA:['Guardia', 'Hay que atacarla primero'], EMBESTIR:['Embestir', 'Ataca el turno en que entra']};
+const FIJAS = {GUARDIA:'', EMBESTIR:'puede atacar el turno en que entra.'};
+const CW = 808, CH = 1116, H = {x:64, y:222, w:680, h:505};   // zona de la ilustración: la ventana del marco y un poco más, oculto debajo
+let L = [], act = null, urls = new Map(), db = null;
+const nueva = (o = {}) => ({id:Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), nombre:'', bando:'Elfos', tipo:'Unidad', rareza:'Común', coste:2, atk:2, vid:3, barco:false, fx:{}, libre:'', titulo:'', nota:'', img:null, iw:0, ih:0, ac:true, z:0, x:0, y:0, t:Date.now(), ...o});
+
+/* ---- Guardado en este navegador ---- */
+const abre = () => new Promise(ok => { try { const r = indexedDB.open('taller-forja', 1); r.onupgradeneeded = () => r.result.createObjectStore('cartas', {keyPath:'id'}); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ok(null); } catch (e) { ok(null); } });
+const tx = (m, f) => new Promise(ok => { if (!db) return ok(null); try { const q = f(db.transaction('cartas', m).objectStore('cartas')); q.onsuccess = () => ok(q.result); q.onerror = () => ok(null); } catch (e) { ok(null); } });
+let tg = 0; const pend = new Set();
+const guarda = c => { pend.add(c); clearTimeout(tg); tg = setTimeout(vacia, 250); };
+const vacia = () => { pend.forEach(c => { if (L.includes(c)) tx('readwrite', s => s.put(c)); }); pend.clear(); };
+addEventListener('pagehide', vacia); document.addEventListener('visibilitychange', () => document.hidden && vacia());
+
+/* ---- Pintar la carta como en el juego ---- */
+const url = c => { if (!c.img) return ''; if (!urls.has(c.id)) urls.set(c.id, URL.createObjectURL(c.img)); return urls.get(c.id); };
+const caja = c => { const b = Math.max(H.w / c.iw, H.h / c.ih), s = b * (1 + c.z / 100 * 3), w = c.iw * s, h = c.ih * s, mx = (w - H.w) / 2, my = (h - H.h) / 2; c.x = Math.max(-mx, Math.min(mx, c.x)); c.y = Math.max(-my, Math.min(my, c.y)); return {s, w, h, l:H.x + H.w / 2 + c.x - w / 2, t:H.y + H.h / 2 + c.y - h / 2}; };
+const estilo = c => { const k = caja(c); return `left:${k.l / CW * 100}%;top:${k.t / CH * 100}%;width:${k.w / CW * 100}%;height:${k.h / CH * 100}%;clip-path:inset(${(H.y - k.t) / k.h * 100}% ${(k.l + k.w - H.x - H.w) / k.w * 100}% ${(k.t + k.h - H.y - H.h) / k.h * 100}% ${(H.x - k.l) / k.w * 100}%)`; };
+const partes = c => { const p = Object.keys(CLAVES).filter(k => k in c.fx).map(k => [CLAVES[k][0], c.fx[k].trim()]); if (c.libre.trim() || !p.length) p.push(['', c.libre.trim()]); return p; };
+const pinta = c => {
+  const n = c.nombre || 'Sin nombre', p = partes(c), tot = p.reduce((a, x) => a + x[1].length, 0), ab = p.length > 1 ? (tot > 105 ? 3.45 : tot > 65 ? 3.8 : 4.15) : (tot > 105 ? 3.7 : tot > 65 ? 4 : 4.35), u = c.tipo === 'Unidad';
+  return `<div class="card ${BANDOS[c.bando][0]}">${c.img ? `<img class="arte" src="${url(c)}" alt="" style="${estilo(c)}">${c.ac !== false ? '<img class="acab" src="acabado.webp" alt="">' : ''}` : ''}<img class="marco" src="../img/frames/marco_carta_${RAREZAS[c.rareza]}.webp" alt=""><div class="name" style="font-size:${Math.min(5.6, 72 / (n.length * .85)).toFixed(2)}cqw">${esc(n.toUpperCase())}</div><div class="stat cost">${c.coste}</div>${u ? `<div class="stat attack">${c.atk}</div><div class="stat health">${c.vid}</div>` : ''}<div class="meta">${BANDOS[c.bando][1]} · ${esc(c.tipo.toUpperCase())}${c.barco && c.bando === 'Númenor' ? ' · BARCO' : ''}</div><div class="ability" style="font-size:${ab}cqw">${p.map(([k, t]) => `<div>${k ? `<strong>[${k}]</strong>` : ''}${t ? `<span>${esc(t)}</span>` : ''}</div>`).join('')}</div></div>`;
+};
+const cabe = () => { const a = $('carta').querySelector('.ability'); return a.scrollHeight <= a.clientHeight + 2; };
+const vista = () => {
+  const c = act; $('carta').innerHTML = $('m1').innerHTML = $('m2').innerHTML = pinta(c);
+  $('hueco').className = c.img ? '' : 'vacio'; $('hueco').textContent = c.img ? '' : 'Toca o suelta aquí tu imagen'; $('hueco').setAttribute('aria-label', c.img ? 'Encuadre: arrastra, o usa las flechas' : 'Añadir imagen'); $('cambia').hidden = $('filaAca').hidden = !c.img; $('zoom').disabled = !c.img; $('zoom').value = c.z;
+  const bg = `url("../img/fondos/fondo_${BANDOS[c.bando][2]}.webp")`; if ($('fondo').dataset.b !== bg){ $('fondo').dataset.b = bg; $('fondo').style.backgroundImage = bg; }
+  const av = []; if (c.img && caja(c).s > 1.2) av.push('La imagen es pequeña para este zoom y se verá algo borrosa.'); if (!cabe()) av.push('El texto no cabe en la carta: acórtalo un poco.');
+  const igual = YA.some(y => y[0].toLowerCase() === c.nombre.trim().toLowerCase()) || L.some(o => o !== c && o.nombre && o.nombre.toLowerCase() === c.nombre.toLowerCase()); if (c.nombre.trim() && igual) av.push('Ya hay una carta con ese nombre.');
+  $('aviso').hidden = !av.length; $('aviso').textContent = av.join(' '); nivel();
+};
+const nivel = () => {
+  const c = act, v = YA.filter(y => y[2] === 'Unidad' && y[4] === c.coste).map(y => y[5] + y[6]), e = $('nivel'), s = c.atk + c.vid; if (c.tipo !== 'Unidad') return; e.className = 'uni';
+  if (!v.length) return e.textContent = `Todavía no hay unidades de coste ${c.coste} para comparar.`;
+  const a = Math.min(...v), b = Math.max(...v), t = s > b ? 'más fuerte que todas' : s < a ? 'más floja que todas' : 'en línea con las demás'; if (s > b || s < a) e.classList.add('mal');
+  e.innerHTML = `Ataque + vida = ${s}: <b>${t}</b>. Las de coste ${c.coste} suman ${a === b ? a : `entre ${a} y ${b}`}.`;
+};
+const falta = c => !c.nombre.trim() || !c.img;
+addEventListener('resize', () => act && vista());
+const tira = () => { $('tira').innerHTML = L.map(c => `<button type="button" data-id="${c.id}" class="${c === act ? 'sel' : ''}" aria-label="${esc(c.nombre || 'Sin nombre')}${falta(c) ? ', incompleta' : ''}">${pinta(c)}${falta(c) ? '<i title="Falta la imagen o el nombre">!</i>' : ''}</button>`).join('') + '<button type="button" class="mas" aria-label="Nueva carta">+</button>';
+  const f = L.filter(c => !falta(c)).length; $('cuenta').textContent = `${L.length === 1 ? '1 carta' : L.length + ' cartas'}, ${f} ${f === 1 ? 'lista' : 'listas'}`; $('zip').disabled = !L.some(c => c.img || c.nombre.trim());
+  $('tabla').innerHTML = Object.keys(BANDOS).map(b => `<tr><th scope="row">${b}</th>${Object.keys(RAREZAS).map(r => { const y = YA.filter(k => k[1] === b && k[3] === r).length, m = L.filter(k => k.bando === b && k.rareza === r && k.nombre.trim()).length; return `<td class="${y + m <= 2 ? 'poco' : ''}">${y}${m ? ` <b>+${m}</b>` : ''}</td>`; }).join('')}</tr>`).join(''); };
+
+/* ---- Formulario ---- */
+const segs = (id, ops, val, pon) => { $(id).innerHTML = ops.map(o => `<button type="button" data-v="${esc(o)}" aria-pressed="${o === val()}">${esc(o)}</button>`).join(''); $(id).onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; pon(b.dataset.v); [...$(id).children].forEach(x => x.setAttribute('aria-pressed', x.dataset.v === val())); cambio(true); }; };
+const cambio = lista => { act.t = Date.now(); visibles(); vista(); guarda(act); clearTimeout(cambio.t); cambio.t = setTimeout(tira, lista ? 0 : 350); };
+const visibles = () => { const u = act.tipo === 'Unidad'; document.querySelectorAll('.uni').forEach(e => { e.hidden = !u; }); $('esBarco').hidden = !(u && act.bando === 'Númenor'); $('lTipo').className = $('esBarco').hidden ? '' : 'c3'; $('lTitulo').hidden = act.rareza !== 'Legendaria'; };
+const textos = () => { $('claves').innerHTML = Object.entries(CLAVES).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k in act.fx}" title="${v[1]}">${v[0]}</button>`).join('');
+  $('textos').innerHTML = Object.keys(CLAVES).filter(k => k in act.fx).map(k => `<label><span>${CLAVES[k][0]}</span><textarea id="fx-${k}" data-k="${k}" maxlength="170" placeholder="${CLAVES[k][1]}…">${esc(act.fx[k])}</textarea></label>`).join(''); };
+const carga = c => { act = c; ['nombre', 'coste', 'atk', 'vid', 'libre', 'titulo', 'nota', 'tipo'].forEach(k => { $(k).value = c[k]; });
+  segs('bando', Object.keys(BANDOS), () => act.bando, v => { act.bando = v; }); segs('rareza', Object.keys(RAREZAS), () => act.rareza, v => { act.rareza = v; }); segs('barco', ['No', 'Sí'], () => act.barco ? 'Sí' : 'No', v => { act.barco = v === 'Sí'; }); segs('aca', ['Sí', 'No'], () => act.ac !== false ? 'Sí' : 'No', v => { act.ac = v === 'Sí'; }); textos(); visibles(); vista(); tira(); const s = $('tira').querySelector('.sel'); if (s) $('tira').scrollLeft = Math.max(0, s.offsetLeft - 120); };
+['nombre', 'libre', 'titulo', 'nota', 'tipo'].forEach(k => $(k).addEventListener('input', () => { act[k] = $(k).value; cambio(); }));
+document.querySelectorAll('.num').forEach(d => { const k = d.dataset.n, i = $(k), pon = v => { act[k] = Math.max(0, Math.min(20, v)); cambio(); };
+  d.children[0].onclick = () => { pon(act[k] - 1); i.value = act[k]; }; d.children[2].onclick = () => { pon(act[k] + 1); i.value = act[k]; }; i.oninput = () => { if (/^\d+$/.test(i.value)) pon(+i.value); }; i.onblur = () => { i.value = act[k]; }; });
+$('claves').onclick = e => { const k = e.target.dataset.k; if (!k) return; if (k in act.fx) delete act.fx[k]; else act.fx[k] = FIJAS[k] || ''; textos(); cambio(); const t = $('fx-' + k); if (t) t.focus(); };
+$('textos').addEventListener('input', e => { act.fx[e.target.dataset.k] = e.target.value; cambio(); });
+$('tira').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('mas')){ const c = nueva({bando:act.bando, rareza:act.rareza}); L.push(c); guarda(c); carga(c); $('tira').scrollLeft = 1e6; } else carga(L.find(c => c.id === b.dataset.id)); };
+$('dup').onclick = () => { const c = nueva({...act, id:undefined, fx:{...act.fx}, nombre:act.nombre ? (act.nombre + ' 2').slice(0, 32) : ''}); c.id = nueva().id; L.splice(L.indexOf(act) + 1, 0, c); guarda(c); carga(c); dicho('Carta duplicada'); };
+$('borra').onclick = () => { const c = act, i = L.indexOf(c); L.splice(i, 1); tx('readwrite', s => s.delete(c.id)); if (!L.length) L.push(nueva()); carga(L[Math.min(i, L.length - 1)]); dicho(`${c.nombre || 'Carta'} borrada`, () => { L.splice(i, 0, c); guarda(c); carga(c); }); };
+let td = 0; const dicho = (t, deshacer) => { const [s, b] = $('dicho').children; s.textContent = t; b.hidden = !deshacer; b.onclick = () => { $('dicho').hidden = true; deshacer(); }; $('dicho').hidden = false; clearTimeout(td); td = setTimeout(() => { $('dicho').hidden = true; }, deshacer ? 8000 : 3200); };
+
+/* ---- Imagen: elegir, soltar, pegar, encuadrar ---- */
+const mete = async fs => {
+  fs = [...fs].filter(f => f.type.startsWith('image/')); if (!fs.length) return dicho('Eso no es una imagen');
+  for (const [i, f] of fs.entries()){
+    let c = act; if (i){ c = nueva({bando:act.bando, rareza:act.rareza}); L.push(c); }
+    const u = URL.createObjectURL(f), im = new Image(); im.src = u; try { await im.decode(); } catch (e) { dicho('No se puede abrir esa imagen. Prueba con PNG o JPG.'); URL.revokeObjectURL(u); if (i) L.pop(); continue; }
+    if (urls.has(c.id)) URL.revokeObjectURL(urls.get(c.id)); urls.set(c.id, u); Object.assign(c, {img:new Blob([await f.arrayBuffer()], {type:f.type}), iw:im.naturalWidth, ih:im.naturalHeight, z:0, x:0, y:0, ac:true});
+    if (c.iw === CW && c.ih === CH){ const b = Math.max(H.w / CW, H.h / CH); Object.assign(c, {z:(1 / b - 1) / 3 * 100, x:0, y:CH / 2 - H.y - H.h / 2, ac:false}); if (fs.length === 1) dicho('Tiene la medida de tu plantilla: se usa tal cual, sin añadir brillo'); }
+    if (!c.nombre && f.name && !/^(image|img|dsc|foto|captura|pasted|screenshot)[\W_\d]*/i.test(f.name)) c.nombre = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 32); guarda(c);
+  }
+  carga(act); if (fs.length > 1) dicho(`${fs.length} imágenes: una carta para cada una`);
+};
+$('fichero').onchange = e => { mete(e.target.files); e.target.value = ''; }; $('cambia').onclick = () => $('fichero').click();
+addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if (f.length){ e.preventDefault(); mete(f); } });
+addEventListener('dragover', e => { e.preventDefault(); $('hueco').classList.add('suelta'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) $('hueco').classList.remove('suelta'); });
+addEventListener('drop', e => { e.preventDefault(); $('hueco').classList.remove('suelta'); if (e.dataTransfer.files.length) mete(e.dataTransfer.files); });
+const mueve = () => { const s = estilo(act); ['carta', 'm1', 'm2'].forEach(i => { const a = $(i).querySelector('.arte'); if (a) a.style.cssText = s; }); $('zoom').value = act.z; guarda(act); };
+const zoom = z => { const a = caja(act).s; act.z = Math.max(0, Math.min(100, z)); const k = Math.max(H.w / act.iw, H.h / act.ih) * (1 + act.z / 100 * 3) / a; act.x *= k; act.y *= k; mueve(); };
+const D = new Map(); let sep = 0, z0 = 0, movio = false;
+const h = $('hueco'), dist = () => { const [a, b] = [...D.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+h.addEventListener('pointerdown', e => { movio = false; if (!act.img) return; e.preventDefault(); h.focus({preventScroll:true}); h.setPointerCapture(e.pointerId); D.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (D.size === 2){ sep = dist(); z0 = act.z; } });
+h.addEventListener('pointermove', e => { const p = D.get(e.pointerId); if (!p) return; const k = CW / $('carta').clientWidth, dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; movio = true; if (D.size === 2) zoom(((1 + z0 / 100 * 3) * dist() / sep - 1) / 3 * 100); else { act.x += dx * k; act.y += dy * k; mueve(); } });
+['pointerup', 'pointercancel'].forEach(n => h.addEventListener(n, e => { if (D.delete(e.pointerId) && !D.size){ vista(); tira(); } }));
+h.onclick = () => { if (!act.img) $('fichero').click(); };
+h.addEventListener('wheel', e => { if (!act.img) return; e.preventDefault(); zoom(act.z - Math.sign(e.deltaY) * 3); clearTimeout(h.t); h.t = setTimeout(() => { vista(); tira(); }, 250); }, {passive:false});
+h.addEventListener('keydown', e => { const m = {ArrowLeft:[-8, 0], ArrowRight:[8, 0], ArrowUp:[0, -8], ArrowDown:[0, 8]}[e.key]; if (m && act.img){ e.preventDefault(); act.x += m[0]; act.y += m[1]; mueve(); } });
+$('zoom').oninput = e => { if (act.img) zoom(+e.target.value); }; $('zoom').onchange = () => { vista(); tira(); };
+
+/* ---- Entrega: PNG de 808×1116 con el encuadre hecho, más los datos ---- */
+const png = async c => { const v = document.createElement('canvas'); v.width = CW; v.height = CH; const g = v.getContext('2d'), k = caja(c), im = new Image(); im.src = url(c); await im.decode(); g.imageSmoothingQuality = 'high'; g.beginPath(); g.rect(H.x, H.y, H.w, H.h); g.clip(); g.drawImage(im, k.l, k.t, k.w, k.h); if (c.ac !== false){ const f = new Image(); f.src = 'capas.webp'; await f.decode(); const q = document.createElement('canvas'); q.width = H.w; q.height = H.h; const qg = q.getContext('2d'); qg.drawImage(f, 0, 0);
+    const F = qg.getImageData(0, 0, H.w, H.h).data, I = g.getImageData(H.x, H.y, H.w, H.h), d = I.data;   // rojo: grano · verde: brillo
+    for (let i = 0; i < d.length; i += 4){ const n = (F[i] - 128) / 6, a = F[i + 1] / 510; for (let j = 0; j < 3; j++) d[i + j] = Math.max(0, Math.min(255, d[i + j] + n)) * (1 - a) + 255 * a; } g.putImageData(I, H.x, H.y); } return new Uint8Array(await (await new Promise(r => v.toBlob(r, 'image/png'))).arrayBuffer()); };
+const limpio = s => s.normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'sin nombre';
+const datos = c => ({nombre:c.nombre.trim(), faccion:c.bando, tipo:c.tipo, barco:c.barco && c.bando === 'Númenor' && c.tipo === 'Unidad', rareza:c.rareza, coste:c.coste, ataque:c.tipo === 'Unidad' ? c.atk : null, vida:c.tipo === 'Unidad' ? c.vid : null, efectos:partes(c).filter(p => p[0] || p[1]).map(([k, t]) => ({clave:k, texto:t})), titulo:c.rareza === 'Legendaria' ? c.titulo.trim() : '', nota:c.nota.trim()});
+const texto = c => { const d = datos(c); return [`${(d.nombre || 'Sin nombre').toUpperCase()}`, `${d.faccion} · ${d.tipo}${d.barco ? ' (barco)' : ''} · ${d.rareza}`, `Coste ${d.coste}${d.ataque === null ? '' : ` · Ataque ${d.ataque} · Vida ${d.vida}`}`, ...d.efectos.map(e => e.clave ? `[${e.clave}]${e.texto ? ' ' + e.texto : ''}` : e.texto), d.titulo && `Título: ${d.titulo}`, d.nota && `Nota: ${d.nota}`].filter(Boolean).join('\n'); };
+const TC = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+const crc = b => { let c = ~0; for (const x of b) c = TC[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };
+const zip = fs => { const out = [], dir = []; let o = 0, nd = 0; const enc = new TextEncoder();
+  for (const [n, b] of fs){ const nm = enc.encode(n), cab = (sig, ext) => { const d = new DataView(new ArrayBuffer(ext ? 46 : 30)); let p = 0; const w = (v, s) => { s === 4 ? d.setUint32(p, v, true) : d.setUint16(p, v, true); p += s; }; w(sig, 4); if (ext) w(20, 2); w(20, 2); w(0x800, 2); w(0, 2); w(0, 2); w(0x5C21, 2); const c = b._c ??= crc(b); w(c, 4); w(b.length, 4); w(b.length, 4); w(nm.length, 2); w(0, 2); if (ext){ w(0, 2); w(0, 2); w(0, 2); w(0, 4); w(o, 4); } return new Uint8Array(d.buffer); };
+    dir.push(cab(0x02014b50, true), nm); nd += 46 + nm.length; const l = cab(0x04034b50); out.push(l, nm, b); o += l.length + nm.length + b.length; }
+  const f = new DataView(new ArrayBuffer(22)); f.setUint32(0, 0x06054b50, true); f.setUint16(8, fs.length, true); f.setUint16(10, fs.length, true); f.setUint32(12, nd, true); f.setUint32(16, o, true); return new Blob([...out, ...dir, new Uint8Array(f.buffer)], {type:'application/zip'}); };
+$('zip').onclick = async () => {
+  const b = $('zip'), T = L.filter(c => c.img || c.nombre.trim()); b.disabled = true; b.textContent = 'Preparando…';
+  try {
+    const fs = [], usa = new Set(), J = []; for (const c of T){ let n = limpio(`${c.bando} - ${c.nombre || 'sin nombre'}`), k = n, i = 2; while (usa.has(k)) k = `${n} ${i++}`; usa.add(k); if (c.img) fs.push([k + '.png', await png(c)]); J.push({...datos(c), imagen:c.img ? k + '.png' : null}); }
+    const e = new TextEncoder(); fs.push(['cartas.txt', e.encode(T.map(texto).join('\n\n---\n\n'))], ['cartas.json', e.encode(JSON.stringify(J, null, 1))]); const data = zip(fs), filename = 'Cartas nuevas.zip';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); dicho('ZIP descargado');
+  } catch (x) { console.warn(x); dicho('No se ha guardado el ZIP. Vuelve a probar.'); } finally { b.textContent = 'Descargar todas (ZIP)'; b.disabled = false; }
+};
+$('copia').onclick = async () => { try { await navigator.clipboard.writeText(texto(act)); dicho('Texto copiado'); } catch (e) { dicho('No se ha podido copiar'); } };
+
+(async () => { L = [nueva()]; carga(L[0]); db = await abre(); const g = await tx('readonly', s => s.getAll()); if (g && g.length){ const mia = L[0], tocada = mia.nombre || mia.img; L = g.sort((a, b) => a.id < b.id ? -1 : 1); if (tocada) L.push(mia); carga(tocada ? mia : L.slice().sort((a, b) => b.t - a.t)[0]); } if (!db) dicho('Este navegador no guarda las cartas: descarga el ZIP antes de cerrar.'); })();
+}
+</script>
+</body>
+</html>
