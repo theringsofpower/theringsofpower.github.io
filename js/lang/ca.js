@@ -3148,5 +3148,29 @@ window.ROP_LANG.ca = [
 [
 "Poder del rival",
 "Poder del rival"
+],
+[
+"Cementerio",
+"Cementiri"
+],
+[
+"Tu cementerio",
+"El teu cementiri"
+],
+[
+"Cementerio del rival",
+"Cementiri del rival"
+],
+[
+"Mío",
+"Meu"
+],
+[
+"Del rival",
+"Del rival"
+],
+[
+"Aquí todavía no ha caído nadie.",
+"Aquí encara no hi ha caigut ningú."
 ]
 ];

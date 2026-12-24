@@ -3276,5 +3276,29 @@ window.ROP_LANG.en = [
 [
 "Empieza tu rival: a cambio tienes 1 carta más.",
 "Your opponent goes first: you get 1 extra card."
+],
+[
+"Cementerio",
+"Graveyard"
+],
+[
+"Tu cementerio",
+"Your graveyard"
+],
+[
+"Cementerio del rival",
+"Opponent's graveyard"
+],
+[
+"Mío",
+"Mine"
+],
+[
+"Del rival",
+"Opponent's"
+],
+[
+"Aquí todavía no ha caído nadie.",
+"No one has fallen here yet."
 ]
 ];

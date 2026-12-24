@@ -66,6 +66,8 @@ const canPlay = (s, c) => costOf(s, c) <= s.mana && !(c.lockedUntil && c.lockedU
   : (s.board.length < MAXB && (c.id !== 24 || s.board.length <= 2)));
 const costView = (s, c) => { const k = costOf(s, c); return k === c.coste ? c : {...c, coste:k, _c:'buf'}; };
 const lg = t => G.log.unshift(t);
+/* Cementerio: el número de cada carta que sale de la partida. Las fichas invocadas (sin número) no entran. */
+const alCem = (s, ...ids) => { s.cem = s.cem || []; ids.forEach(id => { if (typeof id === 'number') s.cem.push(id); }); };
 /* Lo que está programado espera mientras el menú de pausa está abierto (el rival no juega a tus espaldas). */
 let enPausa = false;
 const later = (f, ms = 700) => { const id = gid, run = () => { if (id !== gid) return; if (enPausa) setTimeout(run, 150); else f(); }; setTimeout(run, ms); };
@@ -81,7 +83,7 @@ function newGame(opponent = selectedOpponent){
   const arenaFaction = opponent === 'pharazon' ? 'numenor' : opponent === 'durin' ? 'dwarf' : opponent === 'sauron' ? 'dark' : activeDeck().clase;
   $('game').classList.toggle('dark-zone', arenaFaction === 'dark'); $('game').classList.toggle('dwarf-zone', arenaFaction === 'dwarf'); $('game').classList.toggle('numenor-zone', arenaFaction === 'numenor');
   gid++; sel = pend = null; note = ''; ow('reset');
-  const side = (m, n) => ({n, hp:20, f:0, max:0, mana:0, board:[], hand:[], lugares:[], olas:[],
+  const side = (m, n) => ({n, hp:20, f:0, max:0, mana:0, board:[], hand:[], lugares:[], olas:[], cem:[],
     deck: rnd(m.cartas.flatMap(([id, q]) => Array(q).fill(byId(id))))});
   const esNumenor = opponent === 'pharazon';
   const esGaladriel = opponent === 'galadriel';
@@ -116,7 +118,7 @@ function startTurn(k){
   // Lugares (Puerto de Armenelos): duran 4 turnos de su dueño
   if (s.lugares && s.lugares.length){
     s.lugares.forEach(x => x.n--);
-    s.lugares.filter(x => x.n <= 0).forEach(x => lg(`${x.nombre} de ${s.n} desaparece`));
+    s.lugares.filter(x => x.n <= 0).forEach(x => { lg(`${x.nombre} de ${s.n} desaparece`); alCem(s, x.id); });
     s.lugares = s.lugares.filter(x => x.n > 0);
   }
   // La Gran Ola: cuenta atrás de 5 turnos de su dueño; al llegar a 0 destruye todas las unidades enemigas.
@@ -124,7 +126,7 @@ function startTurn(k){
     s.olas.forEach(o => o.n--);
     const hechas = s.olas.filter(o => o.n <= 0); s.olas = s.olas.filter(o => o.n > 0);
     hechas.forEach(() => {
-      const f = G[foe(k)];
+      const f = G[foe(k)]; alCem(s, 53);
       suceso('ola', {k}); showPlayed(byId(53)); snd('waveHit'); ow('hit');
       lg(`¡La Gran Ola de ${s.n} arrasa el campo! Todos los barcos resisten con 1 VIDA`);
       // Destruye TODAS las unidades del campo; con la Sinergia, todos los barcos (aliados y enemigos) sobreviven con 1 de vida.
@@ -151,6 +153,7 @@ function caidos(){
     n += dead.length;
     for (const u of dead) {
       lg(`${u.c.nombre} (${s.n}) muere`); snd('death'); suceso('muere', {k, u});
+      alCem(s, ...u.mej, u.c.id === 12 && !u.c._galadrielReturned ? null : u.c.id);   // Galadriel, la primera vez, vuelve a la mano
       if (u.c.id === 12 && !u.c._galadrielReturned) {
         s.hand.push({...u.c, _galadrielReturned:true});
         lg('Último aliento de Galadriel: vuelve a la mano (una vez por partida)');
@@ -201,10 +204,11 @@ function play(k, i, tgt){
   if (c.tipo === 'Lugar'){
     s.mana -= cost; s.hand.splice(i, 1); window.GameSound && GameSound.card(k, 'Hechizo');
     const ya = s.lugares.find(x => x.id === c.id);   // si ya hay uno activo, se renueva la duración (no se acumulan)
-    if (ya) ya.n = 4; else s.lugares.push({...c, n:4});
+    if (ya){ ya.n = 4; alCem(s, c.id); } else s.lugares.push({...c, n:4});
     lg(`${s.n} activa ${c.nombre}: sus barcos cuestan 1 menos durante 4 turnos`);
   } else if (isSpell(c)){
     s.mana -= cost; s.hand.splice(i, 1); window.GameSound && GameSound.card(k, c.tipo, c.rareza); /* [SOUND-HOOK 3] */
+    if (c.id !== 53) alCem(s, c.id);   // La Gran Ola va al cementerio cuando rompe
     if (c.id === 3) {
       let healed = 0;
       s.board.filter(x => x.c.bando === E && x.dmg > 0).forEach(x => { x.dmg -= 1; healed++; fx(x, '+1', 'buf'); });

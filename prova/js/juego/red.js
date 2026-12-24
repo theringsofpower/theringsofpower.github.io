@@ -4,7 +4,7 @@
    junto con lo que ha pasado (golpes, cartas, muertes…) para que el rival lo vea animado. Cada jugada se confirma y, si se pierde, se repite hasta que llega.
    Es amistoso: no da puntos, ni gestas, ni cuenta como victoria. */
 const Red = (() => {
-  const PROTO = '1.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO];
+  const PROTO = '2.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO];
   const yoId = Math.floor(performance.now() * 1000 % 1e6).toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36)).join('');
   const LATIDO = 4000, PERDIDO = 13000;
   let R = null;   // sala actual
@@ -13,12 +13,12 @@ const Red = (() => {
   const EXTRA = ['lockedUntil', 'bonusAtk', 'bonusVid', '_galadrielReturned'];
   const encC = c => { const t = TOK.indexOf(c); if (t >= 0) return 't' + t; if (byId(c.id) === c) return c.id; const o = {i:c.id}; EXTRA.forEach(k => { if (c[k] !== undefined) o[k] = c[k]; }); return o; };
   const decC = x => { if (typeof x === 'string') return TOK[+x.slice(1)] || ORCO; if (typeof x === 'number') return byId(x); const o = {...byId(+x.i)}; EXTRA.forEach(k => { if (x[k] !== undefined) o[k] = k[0] === '_' ? !!x[k] : +x[k]; }); return o; };
-  const encS = s => ({hp:s.hp, f:s.f, max:s.max, mana:s.mana, pw:s.pw, pwT:s.pwT, hand:s.hand.map(encC), deck:s.deck.map(encC), lugares:s.lugares.map(x => [x.id, x.n]), olas:s.olas.map(o => o.n),
+  const encS = s => ({hp:s.hp, f:s.f, max:s.max, mana:s.mana, pw:s.pw, pwT:s.pwT, hand:s.hand.map(encC), deck:s.deck.map(encC), lugares:s.lugares.map(x => [x.id, x.n]), olas:s.olas.map(o => o.n), cem:s.cem || [],
     board:s.board.map(u => ({i:u.id, c:encC(u.c), a:u.atk, v:u.vid, d:u.dmg, r:+!!u.rdy, e:+!!u.emb, m:u.mej, s:+!!u.shield, l:u.lockedUntil, t:u.tmp || 0}))});
   const encG = () => ({p:encS(G.p), e:encS(G.e), turn:G.turn, tn:G.tn, over:G.over, uid, log:G.log.slice(0, 80)});
   const gira = k => k === 'p' ? 'e' : k === 'e' ? 'p' : k;
   const decS = (x, s, viejas) => {
-    ['hp', 'f', 'max', 'mana'].forEach(k => { s[k] = +x[k] || 0; }); s.pw = PODERES[x.pw] ? x.pw : undefined; s.pwT = x.pwT;
+    ['hp', 'f', 'max', 'mana'].forEach(k => { s[k] = +x[k] || 0; }); s.pw = PODERES[x.pw] ? x.pw : undefined; s.pwT = x.pwT; s.cem = (x.cem || []).map(Number).filter(byId).slice(-200);
     s.hand = x.hand.map(decC).filter(Boolean); s.deck = x.deck.map(decC).filter(Boolean);
     s.lugares = x.lugares.map(([id, n]) => { const o = s.lugares.find(y => y.id === id) || {...byId(id)}; o.n = +n; return o; });
     const libres = s.olas.slice(); s.olas = x.olas.map(n => { const j = libres.findIndex(o => o.n === n || o.n === n + 1), o = j >= 0 ? libres.splice(j, 1)[0] : {}; o.n = +n; return o; });

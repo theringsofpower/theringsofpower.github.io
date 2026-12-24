@@ -3148,5 +3148,29 @@ window.ROP_LANG.en = [
 [
 "Poder del rival",
 "Opponent's power"
+],
+[
+"Cementerio",
+"Graveyard"
+],
+[
+"Tu cementerio",
+"Your graveyard"
+],
+[
+"Cementerio del rival",
+"Opponent's graveyard"
+],
+[
+"Mío",
+"Mine"
+],
+[
+"Del rival",
+"Opponent's"
+],
+[
+"Aquí todavía no ha caído nadie.",
+"No one has fallen here yet."
 ]
 ];
