@@ -1,6 +1,6 @@
 /* Service worker de La Forja de los Anillos.
    · Imágenes y sonidos: se sirven al instante desde la caché y se revisan por detrás; si cambias un archivo, se verá en la siguiente visita.
-   · Página, código y estilos: siempre primero la red (nunca se queda una versión vieja); sin conexión se usa la copia guardada.
+   · Página, código y estilos: siempre primero la red, preguntando al servidor si hay algo más nuevo (nunca se queda una versión vieja); sin conexión se usa la copia guardada.
    · Supabase y cualquier otro dominio: no se tocan. */
 const CACHE = 'forja-v1';
 self.addEventListener('install', () => self.skipWaiting());
@@ -16,6 +16,6 @@ self.addEventListener('fetch', e => {
       e.waitUntil(red.catch(() => {})); return c;
     }));
   } else {
-    e.respondWith(fetch(r).then(guardar).catch(async () => (await caches.match(r)) || (r.mode === 'navigate' && await caches.match('./', {ignoreSearch:true})) || Response.error()));
+    e.respondWith(fetch(r, {cache:'no-cache'}).then(guardar).catch(async () => (await caches.match(r)) || (r.mode === 'navigate' && await caches.match('./', {ignoreSearch:true})) || Response.error()));
   }
 });
