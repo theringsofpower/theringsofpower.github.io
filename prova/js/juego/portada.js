@@ -6,11 +6,6 @@
   const r = Math.random, brasas = (n, cls, f) => { const b = document.createElement('div'); b.className = 'embers ' + cls; b.setAttribute('aria-hidden', 'true'); for (let i = 0; i < n; i++){ const e = document.createElement('i'); e.style.cssText = f(); b.appendChild(e); } return b; };
   esc.querySelector('.pLava').appendChild(brasas(34, 'lejos', () => `--x:${(r() * 100).toFixed(1)}%;--s:${(2 + r() * 4).toFixed(1)}px;--d:${(5 + r() * 7).toFixed(1)}s;--dl:${(-r() * 12).toFixed(1)}s;--dx:${((r() - .5) * 120).toFixed(0)}px`));
   ph.appendChild(brasas(8, 'near', () => `--x:${(20 + r() * 60).toFixed(1)}%;--s:${(7 + r() * 11).toFixed(1)}px;--b:${(1.5 + r() * 2.5).toFixed(1)}px;--d:${(13 + r() * 12).toFixed(1)}s;--dl:${(-r() * 22).toFixed(1)}s;--dx:${((r() - .5) * 260).toFixed(0)}px`));
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches){
-    let raf = 0, mx = 0, my = 0;
-    ph.addEventListener('mousemove', ev => { mx = ev.clientX / innerWidth * 2 - 1; my = ev.clientY / innerHeight * 2 - 1;
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; ph.style.setProperty('--mx', mx.toFixed(3)); ph.style.setProperty('--my', my.toFixed(3)); }); });
-  }
 
   /* Los dos papeles */
   const dlg = document.createElement('dialog'); dlg.className = 'pergamino'; dlg.id = 'pergamino'; document.body.appendChild(dlg);

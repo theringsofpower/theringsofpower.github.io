@@ -9,7 +9,7 @@
 .pLava i+i:not(.embers i){mix-blend-mode:multiply;background:radial-gradient(ellipse 24% 30% at 62% 38%,rgba(150,10,0,.6),transparent 72%),radial-gradient(ellipse 28% 26% at 30% 46%,rgba(170,20,0,.5),transparent 72%);animation:pLava 11s ease-in-out infinite alternate-reverse}
 @keyframes pLava{0%{transform:translate(-5%,3%) scale(1)}50%{transform:translate(4%,-3%) scale(1.12)}100%{transform:translate(7%,2%) scale(.98)}}
 #prehome .embers.lejos{z-index:auto}#prehome .embers.near{z-index:3}
-.pValla{position:absolute;top:calc(332*var(--p));translate:calc(var(--mx,0)*-3px) 0;will-change:transform}
+.pValla{position:absolute;top:calc(332*var(--p));will-change:transform}
 #portEsc .pValla.izq{left:calc(526*var(--p));width:calc(754*var(--p));height:calc(904*var(--p))}#portEsc .pValla.dch{left:calc(1280*var(--p));width:calc(755*var(--p));height:calc(905*var(--p))}
 .pPiedra{position:absolute;inset:0;pointer-events:none}
 .pLuz{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;background:radial-gradient(ellipse 41% 47% at 50% 58%,rgba(255,110,30,.42),rgba(255,80,20,.16) 72%,transparent);animation:pLuz 5s ease-in-out infinite;-webkit-mask:linear-gradient(#000,#000);mask:linear-gradient(#000,#000)}
