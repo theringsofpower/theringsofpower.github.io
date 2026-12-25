@@ -3300,5 +3300,33 @@ window.ROP_LANG.ca = [
 [
 "Aquí todavía no ha caído nadie.",
 "Aquí encara no hi ha caigut ningú."
+],
+[
+"Sobre este proyecto",
+"Sobre aquest projecte"
+],
+[
+"Novedades",
+"Novetats"
+],
+[
+"Un juego hecho por fans",
+"Un joc fet per fans"
+],
+[
+"Sin ánimo de lucro",
+"Sense ànim de lucre"
+],
+[
+"No es oficial",
+"No és oficial"
+],
+[
+"No se recauda dinero ni se realizan compras con dinero real. Todos los puntos y monedas son ficticios y se consiguen jugando.",
+"No es recapten diners ni es fan compres amb diners reals. Tots els punts i monedes són ficticis i s'aconsegueixen jugant."
+],
+[
+"Es un proyecto de fans, sin finalidad comercial. No está afiliado ni respaldado por los titulares de los derechos, a quienes pertenecen los nombres, personajes e imágenes.",
+"És un projecte de fans, sense finalitat comercial. No està afiliat ni avalat pels titulars dels drets, a qui pertanyen els noms, personatges i imatges."
 ]
 ];

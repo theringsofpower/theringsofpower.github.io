@@ -636,27 +636,6 @@ body.wing-right::before{background-image:linear-gradient(90deg,rgba(5,4,3,.58),r
 @supports (height:100dvh){
   :root{--vh:100dvh}
 }
-#prehome.show{display:flex;position:fixed;inset:0;min-height:calc(100*var(--uvh));align-items:center;justify-content:center;overflow:auto;padding:24px 16px;background:linear-gradient(180deg,rgba(5,5,4,.2),rgba(5,5,4,.58)),url("../img/landing/fondo_pre-home.webp") center/cover no-repeat}
-#prehome.show::before,#prehome.show::after{content:"";position:absolute;inset:-4%;pointer-events:none}
-#prehome.show::before{z-index:0;background:radial-gradient(ellipse 25% 19% at 17% 72%,rgba(255,66,20,.30),transparent 74%), radial-gradient(ellipse 22% 17% at 83% 70%,rgba(255,76,24,.27),transparent 74%), radial-gradient(ellipse 34% 20% at 50% 88%,rgba(183,42,12,.18),transparent 78%);mix-blend-mode:screen;animation:prehomeForgeGlow 5.5s ease-in-out infinite alternate}
-#prehome.show::after{z-index:1;opacity:.24;filter:blur(19px);background:radial-gradient(ellipse 34% 18% at 24% 76%,rgba(205,205,190,.34),transparent 72%), radial-gradient(ellipse 42% 20% at 70% 66%,rgba(190,190,180,.25),transparent 74%), radial-gradient(ellipse 28% 16% at 48% 91%,rgba(220,205,185,.22),transparent 75%);animation:prehomeSmoke 17s ease-in-out infinite alternate}
-@keyframes prehomeForgeGlow{0%{opacity:.55;transform:scale(.98)}100%{opacity:1;transform:scale(1.035)}}
-@keyframes prehomeSmoke{0%{transform:translate(-2%,1%) scale(.96);opacity:.13}50%{opacity:.27}100%{transform:translate(2%,-2%) scale(1.06);opacity:.2}}
-#prehome .prehome-content{position:relative;z-index:2}
-.prehome-content{width:min(1040px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.prehome-logo{display:block;width:min(90vw,980px);max-height:calc(31*var(--uvh));object-fit:contain;filter:drop-shadow(0 5px 20px #000)}
-.prehome-subtitle{display:block;width:min(48vw,390px);max-height:80px;object-fit:contain;filter:drop-shadow(0 3px 12px #000)}
-.prehome-actions{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);width:min(850px,100%);margin-top:12px}
-.image-action{all:unset;position:relative;display:flex;align-items:center;justify-content:center;flex:1;max-width:250px;min-width:0;aspect-ratio:3.1/1;cursor:pointer;color:#f5e7c6;font:bold clamp(13px,1.8vw,20px) Georgia,serif;letter-spacing:.08em;text-shadow:0 2px 5px #160d06}
-.image-action img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 5px 8px #0009)}
-.image-action span{position:relative;z-index:1}
-.image-action:hover,.image-action:focus,.image-action:active{background:transparent!important;box-shadow:none!important}
-.image-action:focus-visible{outline:2px solid #f1dfba;outline-offset:4px}
-.prehome-note{min-height:18px;color:#e4cfaa;font-size:13px;text-shadow:0 2px 5px #000}
-#prehome .fan-disclaimer{width:min(500px,92vw);color:#cbbfa7;line-height:1.35;text-align:center}
-#prehome .fan-disclaimer strong{display:block;color:#d8bd86;font-size:12px;letter-spacing:.06em;margin-bottom:3px}
-#prehome .fan-disclaimer p{margin:3px 0;font-size:11px}
-#prehome .fan-disclaimer small{display:block;margin-top:3px;color:#a99b80;font-size:10px}
 #menu.forge-menu.show{display:block;position:fixed;inset:0;min-height:calc(100*var(--uvh));padding:0;overflow:hidden;background:#050302}
 #forgeViewport{position:absolute;inset:0;overflow:hidden;opacity:0}
 #forgeViewport.ready{opacity:1}
@@ -724,7 +703,6 @@ body.wing-right::before{background-image:linear-gradient(90deg,rgba(5,4,3,.58),r
 
 /* Entrada cinematográfica desde Invitado */
 #prehome{transition:opacity .9s ease,transform 1.15s cubic-bezier(.22,.68,.18,1),filter .9s ease}
-#prehome.cinematic-exit{opacity:0;transform:scale(1.025);filter:blur(3px);pointer-events:none}
 #menu.forge-menu.show{transition:opacity .1s}
 #menu.forge-menu.arriving #forgeViewport{opacity:0!important;transform:scale(1.035);filter:blur(3px)}
 #forgeViewport{transform:scale(1);filter:blur(0);transition:opacity 1.35s ease,transform 1.65s cubic-bezier(.22,.68,.18,1),filter 1.2s ease}
@@ -738,11 +716,6 @@ body.wing-right::before{background-image:linear-gradient(90deg,rgba(5,4,3,.58),r
 .forge-hidden-controls{display:none!important}
 #menu .forge-hidden-controls{display:none!important}
 @media (max-width:700px){
-  .prehome-content{gap:10px}
-  .prehome-logo{width:min(92vw,600px);max-height:calc(26*var(--uvh))}
-  .prehome-subtitle{width:min(70vw,340px)}
-  .prehome-actions{gap:5px;margin-top:5px}
-  .image-action{font-size:clamp(10px,2.6vw,15px);letter-spacing:.02em}
   #logoWrap{--L:min(88vw,620px)}
   .forge-nav-btn{width:clamp(112px,30vw,155px);min-height:46px;padding:8px 6px;font-size:10.5px;letter-spacing:.035em}
   .forge-nav-btn.left{left:2%}
@@ -752,10 +725,6 @@ body.wing-right::before{background-image:linear-gradient(90deg,rgba(5,4,3,.58),r
   #hint{bottom:12px}
 }
 @media (max-height:520px){
-  .prehome-content{gap:6px}
-  .prehome-logo{max-height:calc(22*var(--uvh))}
-  .prehome-subtitle{max-height:44px}
-  .prehome-actions{margin-top:2px}
   .fan-disclaimer{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1273,30 +1242,11 @@ body:has(#game.show){overflow:hidden!important}
 #result p{font-size:min(22px,4.2cqw)!important}
 
 /* PORTADA V2 · entrada cinematográfica, brasas, resplandor del logo y botones con calor de forja */
-#prehome.show{box-shadow:inset 0 0 18vmin rgba(0,0,0,.78)}
-#prehome .prehome-content::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:-4%;height:48%;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(255,120,32,.30),rgba(255,80,20,.10) 45%,transparent 70%);mix-blend-mode:screen;translate:calc(var(--mx,0) * 10px) calc(var(--my,0) * 6px);animation:phHalo 4.8s ease-in-out infinite alternate}
 @keyframes phHalo{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
-#prehome.show .prehome-logo{translate:calc(var(--mx,0) * -7px) calc(var(--my,0) * -4px);animation:phIn 1.7s cubic-bezier(.2,.7,.2,1) backwards,phGlow 4.8s ease-in-out 1.7s infinite alternate}
-@keyframes phGlow{from{filter:drop-shadow(0 5px 20px #000) drop-shadow(0 0 10px rgba(255,110,30,.12))}to{filter:drop-shadow(0 5px 20px #000) drop-shadow(0 0 26px rgba(255,120,35,.45))}}
-@keyframes phIn{0%{opacity:0;transform:scale(.93);filter:blur(8px) brightness(1.8)}60%{opacity:1}100%{transform:none;filter:blur(0) brightness(1)}}
-#prehome.show .prehome-subtitle{animation:phUp 1s cubic-bezier(.2,.7,.2,1) .7s backwards}
-#prehome.show .image-action{animation:phUp .8s cubic-bezier(.2,.7,.2,1) backwards}
-#prehome.show .image-action:nth-child(1){animation-delay:1.0s}
-#prehome.show .image-action:nth-child(2){animation-delay:1.12s}
-#prehome.show .image-action:nth-child(3){animation-delay:1.24s}
-#prehome.show .fan-disclaimer,#prehome.show .prehome-note{animation:phFade 1.2s ease 1.6s backwards}
-@keyframes phUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes phFade{from{opacity:0}to{opacity:1}}
 
 /* Botones: se calientan como metal en la fragua */
-.image-action{transition:transform .2s cubic-bezier(.2,.8,.25,1),filter .25s}
-.image-action:hover{transform:translateY(-4px) scale(1.03);filter:brightness(1.22) drop-shadow(0 0 16px rgba(255,140,40,.6))}
-.image-action:active{transform:translateY(0) scale(.98);filter:brightness(1.1) drop-shadow(0 0 8px rgba(255,140,40,.5))}
-.image-action span{transition:letter-spacing .25s,color .25s}
-.image-action:hover span{letter-spacing:.13em;color:#fff1cf}
 
 /* Aviso legal: más fino y elegante (el texto es el mismo) */
-#prehome .fan-disclaimer{border:0;border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(190,150,85,.75),transparent) 1;border-radius:0;background:linear-gradient(rgba(10,8,6,0),rgba(10,8,6,.55) 30%);padding:10px 14px 6px}
 
 /* Brasas que suben */
 #prehome .embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -1310,7 +1260,6 @@ body:has(#game.show){overflow:hidden!important}
 #prehome .embers.near i{animation-name:phEmberNear}
 @media (prefers-reduced-motion:reduce){
   #prehome .embers{display:none}
-  #prehome.show .prehome-logo,#prehome.show .prehome-subtitle,#prehome.show .image-action,#prehome.show .fan-disclaimer,#prehome .prehome-content::before{animation:none}
 }
 @media (max-width:700px){
   #prehome .embers:not(.near) i:nth-child(n+16),#prehome .embers.near i:nth-child(n+5){display:none}

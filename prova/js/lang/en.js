@@ -3300,5 +3300,33 @@ window.ROP_LANG.en = [
 [
 "Aquí todavía no ha caído nadie.",
 "No one has fallen here yet."
+],
+[
+"Sobre este proyecto",
+"About this project"
+],
+[
+"Novedades",
+"What's new"
+],
+[
+"Un juego hecho por fans",
+"A game made by fans"
+],
+[
+"Sin ánimo de lucro",
+"Non-profit"
+],
+[
+"No es oficial",
+"Not official"
+],
+[
+"No se recauda dinero ni se realizan compras con dinero real. Todos los puntos y monedas son ficticios y se consiguen jugando.",
+"No money is collected and there are no real-money purchases. All points and coins are fictional and earned by playing."
+],
+[
+"Es un proyecto de fans, sin finalidad comercial. No está afiliado ni respaldado por los titulares de los derechos, a quienes pertenecen los nombres, personajes e imágenes.",
+"This is a fan project with no commercial purpose. It is not affiliated with or endorsed by the rights holders, who own the names, characters and images."
 ]
 ];
