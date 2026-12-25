@@ -5,7 +5,9 @@
   const ph = document.getElementById('prehome'), esc = document.getElementById('portEsc'); if (!ph || !esc) return;
   const r = Math.random, brasas = (n, cls, f) => { const b = document.createElement('div'); b.className = 'embers ' + cls; b.setAttribute('aria-hidden', 'true'); for (let i = 0; i < n; i++){ const e = document.createElement('i'); e.style.cssText = f(); b.appendChild(e); } return b; };
   esc.querySelector('.pLava').appendChild(brasas(34, 'lejos', () => `--x:${(r() * 100).toFixed(1)}%;--s:${(2 + r() * 4).toFixed(1)}px;--d:${(5 + r() * 7).toFixed(1)}s;--dl:${(-r() * 12).toFixed(1)}s;--dx:${((r() - .5) * 120).toFixed(0)}px`));
-  ph.appendChild(brasas(8, 'near', () => `--x:${(20 + r() * 60).toFixed(1)}%;--s:${(7 + r() * 11).toFixed(1)}px;--b:${(1.5 + r() * 2.5).toFixed(1)}px;--d:${(13 + r() * 12).toFixed(1)}s;--dl:${(-r() * 22).toFixed(1)}s;--dx:${((r() - .5) * 260).toFixed(0)}px`));
+  const fuego = esc.querySelector('.pChispas');   // entre la verja y el muro: nada pasa por encima de la piedra
+  fuego.appendChild(brasas(8, 'near', () => `--x:${(20 + r() * 60).toFixed(1)}%;--s:${(7 + r() * 11).toFixed(1)}px;--b:${(1.5 + r() * 2.5).toFixed(1)}px;--d:${(13 + r() * 12).toFixed(1)}s;--dl:${(-r() * 22).toFixed(1)}s;--dx:${((r() - .5) * 260).toFixed(0)}px`));
+  fuego.appendChild(brasas(22, 'chispa', () => { const dx = (r() - .5) * 260; return `--x:${(r() * 100).toFixed(1)}%;--s:${(1.6 + r() * 2.2).toFixed(1)}px;--d:${(1.8 + r() * 2.6).toFixed(1)}s;--dl:${(-r() * 5).toFixed(1)}s;--dx:${dx.toFixed(0)}px;--r:${(dx / 8).toFixed(0)}deg`; }));
 
   /* Los dos papeles */
   const dlg = document.createElement('dialog'); dlg.className = 'pergamino'; dlg.id = 'pergamino'; document.body.appendChild(dlg);
