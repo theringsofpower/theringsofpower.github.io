@@ -1,11 +1,11 @@
 /* ---------- Espectáculo (js/juego/epica.js) ---------- */
 #epica{position:fixed;inset:0;width:100%;height:100%;z-index:92;pointer-events:none;display:none}
 .ep-rot{position:fixed;z-index:93;translate:-50% 0;pointer-events:none;text-align:center;white-space:nowrap;padding:3px 22px 5px;background:linear-gradient(90deg,transparent,rgba(10,7,5,.86) 22%,rgba(10,7,5,.86) 78%,transparent);animation:epRot 1.35s .16s ease-out backwards}
-.ep-rot b{display:block;font:normal clamp(15px,2.5vh,25px)/1.1 Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#fff3d6;text-shadow:0 0 12px var(--c),0 0 3px #000}
-.ep-rot small{display:block;font:italic clamp(10.5px,1.6vh,15px)/1.2 Georgia,serif;color:var(--c);text-shadow:0 1px 2px #000}
+.ep-rot b{display:block;font:normal clamp(15px,calc(2.5*var(--uvh)),25px)/1.1 Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#fff3d6;text-shadow:0 0 12px var(--c),0 0 3px #000}
+.ep-rot small{display:block;font:italic clamp(10.5px,calc(1.6*var(--uvh)),15px)/1.2 Georgia,serif;color:var(--c);text-shadow:0 1px 2px #000}
 @keyframes epRot{0%{opacity:0;transform:translateY(9px)}16%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7px)}}
 .pop.dmg.gordo{color:#ff3b2a;font-size:84px;text-shadow:0 0 4px #000,0 4px 8px #000,0 0 26px #ff7a3a}
-.ep-herida{position:fixed;inset:0;z-index:91;pointer-events:none;box-shadow:inset 0 0 16vh rgba(200,20,10,.62);animation:epHer .5s ease-out forwards}
+.ep-herida{position:fixed;inset:0;z-index:91;pointer-events:none;box-shadow:inset 0 0 calc(16*var(--uvh)) rgba(200,20,10,.62);animation:epHer .5s ease-out forwards}
 @keyframes epHer{to{opacity:0}}
 /* El resultado espera a que caiga el líder */
 .fin-epico #result.show{animation:epFin .4s 1.15s backwards}

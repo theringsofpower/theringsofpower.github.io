@@ -1,0 +1,17 @@
+/* ---------- Duelo con un amigo (js/juego/red.js) ---------- */
+#btnRed{padding:9px 20px;border-color:#e5c783;background:linear-gradient(#8a6a40,#4c3a27);color:#fff0ce;font-size:15px;border-radius:999px}
+#salaRed{width:min(620px,92vw);text-align:center}
+#salaRed p{margin:8px 0}
+.sr-yo{display:flex;align-items:center;justify-content:center;gap:12px}.sr-yo img{width:54px;height:54px;object-fit:contain}.sr-yo span{display:grid;text-align:left}.sr-yo b{font-weight:normal;font-size:18px;color:#ffe3a0}.sr-yo small{color:#c9b88f}
+.sr-dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sr-dos>*{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;border:1px solid rgba(201,165,104,.45);border-radius:14px;background:rgba(10,8,6,.5)}
+.sr-dos p{min-height:2.6em}.sr-dos button{width:100%}
+#salaRed input{width:100%;box-sizing:border-box;padding:9px;text-align:center;font:22px/1.2 Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:#fff3d6;background:#120d09;border:1px solid #a98550;border-radius:10px}#salaRed input::placeholder{letter-spacing:.12em;color:#7d6d55;font-size:16px}
+.sr-cod{margin:4px auto 6px;font:clamp(40px,9vw,64px)/1.1 Georgia,serif;letter-spacing:.2em;text-indent:.2em;color:#ffe3a0;text-shadow:0 0 22px rgba(255,170,60,.55);user-select:all}
+.sr-esp{animation:srEsp 1.8s ease-in-out infinite}@keyframes srEsp{50%{opacity:.5}}
+.sr-nota{font-size:14px;color:#b9a985}.sr-mal{color:#ffb3a0}
+#redPil{position:fixed;z-index:95;left:50%;top:50%;translate:-50% -50%;max-width:80vw;padding:9px 20px;border:1px solid #c9a568;border-radius:999px;background:rgba(14,10,7,.94);color:#f0dfba;font-size:15px;text-align:center;box-shadow:0 6px 22px #000;pointer-events:none}
+.en-red [data-p=otra]{display:none}
+@media(max-height:520px){#btnRed{padding:5px 12px;font-size:12px}#salaRed{padding:10px 16px}#salaRed h2{font-size:18px;margin:0 0 4px}#salaRed p{margin:3px 0;font-size:13px}.sr-yo img{width:34px;height:34px}.sr-yo b{font-size:15px}.sr-dos>*{padding:8px 12px;gap:5px}.sr-dos p{min-height:0}#salaRed input{padding:5px;font-size:18px}.sr-cod{font-size:42px}.sr-nota{font-size:11.5px!important}#redPil{font-size:12.5px;padding:6px 14px}}
+@media(max-height:520px) and (max-width:800px){.modos{flex-wrap:nowrap;gap:5px}.modos>div{padding:2px 3px 2px 5px;gap:1px}.modos>div>span{display:none}.modos button,#btnRed{padding:4px 7px!important;font-size:11px!important;white-space:nowrap}}
+body:not(.es-admin) #btnRed{display:none!important}
+#salaRed .sr-dos.uno{grid-template-columns:minmax(0,340px);justify-content:center}

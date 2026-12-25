@@ -53,3 +53,12 @@ Todas las secciones caben enteras en la pantalla. `css/salas.css` da la estructu
 
 ## Espectáculo
 `js/juego/epica.js` y `css/epica.css`: entradas de legendarias, golpes, muertes y final. Solo adorno: si se quitan, el juego funciona igual. Una legendaria nueva ya tiene su entrada; para darle un título propio, añade su número en `EPITETO` (y la traducción en `js/lang/`).
+
+## Duelo con un amigo
+`js/juego/red.js` y `css/red.css`. Une dos navegadores con un código sobre un canal público de Supabase Realtime (Realtime › Settings › «Allow public access», activado de serie). No usa tablas. Quien tiene el turno calcula y envía el estado; cada jugada se confirma y se repite hasta que llega. No da puntos, gestas ni victorias.
+Si se añade una carta que invoque una ficha nueva, hay que añadir la ficha a `TOK`.
+
+## Portada nueva (25-12-2026)
+- Imágenes en `img/portada/`, estilo en `css/portada.css`, comportamiento en `js/juego/portada.js`; la entrada animada está en `enterMenuCinematic()` (`js/juego/sobres.js`).
+- Las novedades del papel derecho se editan en `js/novedades.js` (la más nueva arriba, en los tres idiomas).
+- Duelo con un amigo: solo lo crea el administrador (`es-admin`, ver `js/juego/red.js`); los demás se unen con el enlace.

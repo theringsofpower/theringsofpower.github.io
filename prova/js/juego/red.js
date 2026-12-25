@@ -189,9 +189,12 @@ const Red = (() => {
   const dlg = document.createElement('dialog'); dlg.className = 'forja-dlg'; dlg.id = 'salaRed'; dlg.setAttribute('aria-label', 'Duelo con un amigo'); document.body.appendChild(dlg);
   const enlace = () => location.origin + location.pathname + '?duelo=' + R.code;
   let previo = '';
+  /* De momento solo el administrador (clase es-admin, la pone auth-ui.js) crea duelos; los demás entran con su enlace.
+     Para abrirlo a todos: que admin() devuelva siempre true y quitar la regla de #btnRed en red.css. */
+  const admin = () => document.body.classList.contains('es-admin');
   const pinta = () => {
     const h = hero(), d = activeDeck(), pie = `<p class="sr-yo"><img src="${h.img}" alt=""><span><b>${esc(h.n)}</b><small>${esc(d.nombre || '')}</small></span></p>`;
-    dlg.innerHTML = '<h2>Duelo con un amigo</h2>' + (!R ? `${pie}<div class="sr-dos"><div><p>Crea la sala y pásale el código a tu amigo.</p><button type="button" data-s="crea">Crear duelo</button></div><form><p>¿Te han pasado un código?</p><input name="c" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código del duelo" value="${esc(previo)}"><button>Unirme</button></form></div><p class="sr-nota">Cada uno juega con su mazo y su personaje. Es amistoso: no da puntos.</p><div class="fd-btns"><button type="button" data-s="cierra">Cerrar</button></div>`
+    dlg.innerHTML = '<h2>Duelo con un amigo</h2>' + (!R ? `${pie}<div class="sr-dos${admin() ? '' : ' uno'}">${admin() ? '<div><p>Crea la sala y pásale el enlace a tu amigo.</p><button type="button" data-s="crea">Crear duelo</button></div>' : ''}<form><p>¿Te han pasado un código?</p><input name="c" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código del duelo" value="${esc(previo)}"><button>Unirme</button></form></div><p class="sr-nota">Cada uno juega con su mazo y su personaje. Es amistoso: no da puntos.</p><div class="fd-btns"><button type="button" data-s="cierra">Cerrar</button></div>`
       : R.error ? `<p class="sr-mal">${esc(R.error)}</p><div class="fd-btns"><button type="button" data-s="vuelve">Volver</button></div>`
       : R.rol === 'h' ? `<p>Código del duelo</p><div class="sr-cod">${R.code}</div><p class="sr-esp">${R.lista ? 'Esperando a tu amigo…' : 'Abriendo la sala…'}</p><div class="fd-btns"><button type="button" data-s="comparte">${navigator.share ? 'Compartir enlace' : 'Copiar enlace'}</button><button type="button" data-s="vuelve">Cancelar</button></div><p class="sr-nota">No cierres esta ventana. ${MODO.pod ? 'Jugaréis con poderes de líder.' : 'Jugaréis sin poderes de líder.'}</p>`
       : `<p>Buscando el duelo</p><div class="sr-cod">${esc(R.code)}</div><p class="sr-esp">${(R.intentos || 0) >= 5 ? 'Todavía no lo encuentro. Comprueba el código y que tu amigo tenga la sala abierta.' : 'Conectando…'}</p><div class="fd-btns"><button type="button" data-s="vuelve">Cancelar</button></div>`);
@@ -200,7 +203,7 @@ const Red = (() => {
   const norma = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
   dlg.addEventListener('click', async e => {
     const k = e.target.dataset && e.target.dataset.s; if (!k) return; _snd('click');
-    if (k === 'crea') abre('h', [...crypto.getRandomValues(new Uint8Array(5))].map(x => LETRAS[x % LETRAS.length]).join(''));
+    if (k === 'crea') admin() && abre('h', [...crypto.getRandomValues(new Uint8Array(5))].map(x => LETRAS[x % LETRAS.length]).join(''));
     else if (k === 'vuelve'){ sal(); pinta(); }
     else if (k === 'cierra') dlg.close();
     else if (k === 'comparte'){
@@ -225,5 +228,5 @@ const Red = (() => {
   if (inv.length === 5){
     previo = inv; const ob = new MutationObserver(() => { if ($('menu').classList.contains('show')){ ob.disconnect(); setTimeout(() => { if (!R && !dlg.open) pinta(); }, 900); } }); ob.observe($('menu'), {attributes:true, attributeFilter:['class']});
   }
-  return {get sala(){ return R; }, abre, sal, encG, recibe};
+  return {get sala(){ return R; }, ventana: pinta, abre, sal, encG, recibe};
 })();

@@ -26,23 +26,24 @@ function enterMenuCinematic(note){
   try { updateBal(); }
   catch (err) { console.warn('No se pudo actualizar el HUD inicial:', err); }
 
-  // Primero se desvanece el pre-home; después aparece la forja con un fundido,
-  // un pequeño acercamiento de cámara y una llamarada de transición.
-  $('prehome').classList.add('cinematic-exit');
-  const veil = $('cinematicVeil');
-  veil.classList.remove('play'); void veil.offsetWidth; veil.classList.add('play');
+  // La verja se abre hacia los lados, la cámara cruza el arco y, tras una llamarada, aparece la forja.
+  const ph = $('prehome'), veil = $('cinematicVeil'), corto = matchMedia('(prefers-reduced-motion:reduce)').matches || document.documentElement.classList.contains('ligero') || !ph.classList.contains('show');
+  const T = corto ? 0 : 1500;   // lo que tarda la verja
+  document.querySelectorAll('dialog.pergamino[open]').forEach(d => d.close());
+  if (corto) ph.classList.add('cinematic-exit'); else { ph.classList.add('abre'); snd('shield'); setTimeout(() => snd('slide'), 260); }
+  setTimeout(() => { veil.classList.remove('play'); void veil.offsetWidth; veil.classList.add('play'); }, T);
   setTimeout(() => {
     show('menu');
     const menu = $('menu');
     menu.classList.add('arriving');
     requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove('arriving')));
     if (note) $('welcomeNote').textContent = note;
-  }, 640);
+  }, T + 640);
   setTimeout(() => {
     veil.classList.remove('play');
-    $('prehome').classList.remove('cinematic-exit');
+    ph.classList.remove('cinematic-exit', 'abre');
     guestEntryRunning = false;
-  }, 1900);
+  }, T + 1900);
 }
 function startGuestGame(){
   if (guestEntryRunning) return;

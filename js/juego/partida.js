@@ -305,7 +305,7 @@ const pendOK = t => !G.pendMode || (t !== 'L' && (G.pendMode === 'unit' || SHIPS
 function palantirPick(k, top, idx){
   const s = G[k], el = top.splice(idx, 1)[0];
   s.hand.push(el); s.deck.unshift(...top);   // el fondo del mazo es el principio de la lista
-  lg(`${s.n} usa el Palantír: ${k === 'p' ? 'se queda con ' + el.nombre : 'elige una carta'} y deja ${top.length} al fondo del mazo`);
+  lg(`${s.n} usa el Palantír: ${k === 'p' && !G.red ? 'se queda con ' + el.nombre : 'elige una carta'} y deja ${top.length} al fondo del mazo`);
 }
 function renderPalantir(){
   const box = $('magePick');
@@ -363,10 +363,10 @@ function endTurn(k){
     if (x !== e && x.dmg > 0){ const h = Math.min(1, x.dmg); x.dmg -= h; fx(x, '+' + h, 'buf'); lg(`Elrond cura ${h} VIDA a ${x.c.nombre}`); } }));
   s.board.forEach(u => { u.tmp = 0; });
   startTurn(foe(k)); ui();
-  if (!G.over && G.turn === 'e') later(aiStep);
+  if (!G.over && G.turn === 'e' && !G.red) later(aiStep);   // en red, el rival es una persona
 }
 function aiStep(){
-  if (!G || G.over || G.turn !== 'e') return ui();
+  if (!G || G.over || G.turn !== 'e' || G.red) return ui();
   if (G.guion) return G.guion();   // tutorial: el rival sigue un guion
   if (G.dif){ if (!iaDificil()) endTurn('e'); return; }
   const s = G.e, o = G.p, lim = s.mana - iaReserva();

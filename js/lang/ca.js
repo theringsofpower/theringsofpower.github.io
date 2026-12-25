@@ -3150,6 +3150,134 @@ window.ROP_LANG.ca = [
 "Poder del rival"
 ],
 [
+"⚔ Duelo con un amigo",
+"⚔ Duel amb un amic"
+],
+[
+"Duelo con un amigo",
+"Duel amb un amic"
+],
+[
+"Crea la sala y pásale el código a tu amigo.",
+"Crea la sala i passa el codi al teu amic."
+],
+[
+"Crear duelo",
+"Crear duel"
+],
+[
+"¿Te han pasado un código?",
+"T'han passat un codi?"
+],
+[
+"CÓDIGO",
+"CODI"
+],
+[
+"Código del duelo",
+"Codi del duel"
+],
+[
+"Unirme",
+"Unir-m'hi"
+],
+[
+"Cada uno juega con su mazo y su personaje. Es amistoso: no da puntos.",
+"Cadascú juga amb la seva baralla i el seu personatge. És amistós: no dona punts."
+],
+[
+"Esperando a tu amigo…",
+"Esperant el teu amic…"
+],
+[
+"Abriendo la sala…",
+"Obrint la sala…"
+],
+[
+"Compartir enlace",
+"Compartir enllaç"
+],
+[
+"Copiar enlace",
+"Copiar enllaç"
+],
+[
+"✓ Copiado",
+"✓ Copiat"
+],
+[
+"Copia este enlace:",
+"Copia aquest enllaç:"
+],
+[
+"No cierres esta ventana.",
+"No tanquis aquesta finestra."
+],
+[
+"Jugaréis con poderes de líder.",
+"Jugareu amb poders de líder."
+],
+[
+"Jugaréis sin poderes de líder.",
+"Jugareu sense poders de líder."
+],
+[
+"Buscando el duelo",
+"Buscant el duel"
+],
+[
+"Todavía no lo encuentro. Comprueba el código y que tu amigo tenga la sala abierta.",
+"Encara no el trobo. Comprova el codi i que el teu amic tingui la sala oberta."
+],
+[
+"Conectando…",
+"Connectant…"
+],
+[
+"No se ha podido conectar. Comprueba tu conexión y vuelve a probar.",
+"No s'ha pogut connectar. Comprova la connexió i torna-ho a provar."
+],
+[
+"Ese duelo ya está completo.",
+"Aquest duel ja està complet."
+],
+[
+"Tenéis versiones distintas del juego. Recargad la página los dos y volved a probar.",
+"Teniu versions diferents del joc. Recarregueu la pàgina tots dos i torneu-ho a provar."
+],
+[
+"Tu amigo ha salido",
+"El teu amic ha sortit"
+],
+[
+"Tu amigo se ha desconectado. Esperando a que vuelva…",
+"El teu amic s'ha desconnectat. Esperant que torni…"
+],
+[
+"Tu rival está eligiendo su mano…",
+"El teu rival està triant la seva mà…"
+],
+[
+"Tu rival ha salido del duelo.",
+"El teu rival ha sortit del duel."
+],
+[
+"Revancha",
+"Revenja"
+],
+[
+"Duelo amistoso: no da puntos",
+"Duel amistós: no dona punts"
+],
+[
+"Empiezas tú.",
+"Comences tu."
+],
+[
+"Empieza tu rival: a cambio tienes 1 carta más.",
+"Comença el teu rival: a canvi tens 1 carta més."
+],
+[
 "Cementerio",
 "Cementiri"
 ],
@@ -3172,5 +3300,37 @@ window.ROP_LANG.ca = [
 [
 "Aquí todavía no ha caído nadie.",
 "Aquí encara no hi ha caigut ningú."
+],
+[
+"Sobre este proyecto",
+"Sobre aquest projecte"
+],
+[
+"Novedades",
+"Novetats"
+],
+[
+"Un juego hecho por fans",
+"Un joc fet per fans"
+],
+[
+"Sin ánimo de lucro",
+"Sense ànim de lucre"
+],
+[
+"No es oficial",
+"No és oficial"
+],
+[
+"No se recauda dinero ni se realizan compras con dinero real. Todos los puntos y monedas son ficticios y se consiguen jugando.",
+"No es recapten diners ni es fan compres amb diners reals. Tots els punts i monedes són ficticis i s'aconsegueixen jugant."
+],
+[
+"Es un proyecto de fans, sin finalidad comercial. No está afiliado ni respaldado por los titulares de los derechos, a quienes pertenecen los nombres, personajes e imágenes.",
+"És un projecte de fans, sense finalitat comercial. No està afiliat ni avalat pels titulars dels drets, a qui pertanyen els noms, personatges i imatges."
+],
+[
+"Crea la sala y pásale el enlace a tu amigo.",
+"Crea la sala i passa l'enllaç al teu amic."
 ]
 ];

@@ -3150,6 +3150,134 @@ window.ROP_LANG.en = [
 "Opponent's power"
 ],
 [
+"⚔ Duelo con un amigo",
+"⚔ Duel a friend"
+],
+[
+"Duelo con un amigo",
+"Duel a friend"
+],
+[
+"Crea la sala y pásale el código a tu amigo.",
+"Create a room and send the code to your friend."
+],
+[
+"Crear duelo",
+"Create duel"
+],
+[
+"¿Te han pasado un código?",
+"Got a code?"
+],
+[
+"CÓDIGO",
+"CODE"
+],
+[
+"Código del duelo",
+"Duel code"
+],
+[
+"Unirme",
+"Join"
+],
+[
+"Cada uno juega con su mazo y su personaje. Es amistoso: no da puntos.",
+"Each of you plays with your own deck and character. It's friendly: no points."
+],
+[
+"Esperando a tu amigo…",
+"Waiting for your friend…"
+],
+[
+"Abriendo la sala…",
+"Opening the room…"
+],
+[
+"Compartir enlace",
+"Share link"
+],
+[
+"Copiar enlace",
+"Copy link"
+],
+[
+"✓ Copiado",
+"✓ Copied"
+],
+[
+"Copia este enlace:",
+"Copy this link:"
+],
+[
+"No cierres esta ventana.",
+"Keep this window open."
+],
+[
+"Jugaréis con poderes de líder.",
+"You will play with leader powers."
+],
+[
+"Jugaréis sin poderes de líder.",
+"You will play without leader powers."
+],
+[
+"Buscando el duelo",
+"Looking for the duel"
+],
+[
+"Todavía no lo encuentro. Comprueba el código y que tu amigo tenga la sala abierta.",
+"Not found yet. Check the code and that your friend has the room open."
+],
+[
+"Conectando…",
+"Connecting…"
+],
+[
+"No se ha podido conectar. Comprueba tu conexión y vuelve a probar.",
+"Could not connect. Check your connection and try again."
+],
+[
+"Ese duelo ya está completo.",
+"That duel is already full."
+],
+[
+"Tenéis versiones distintas del juego. Recargad la página los dos y volved a probar.",
+"You have different versions of the game. Both reload the page and try again."
+],
+[
+"Tu amigo ha salido",
+"Your friend has left"
+],
+[
+"Tu amigo se ha desconectado. Esperando a que vuelva…",
+"Your friend lost connection. Waiting for them to return…"
+],
+[
+"Tu rival está eligiendo su mano…",
+"Your opponent is choosing their hand…"
+],
+[
+"Tu rival ha salido del duelo.",
+"Your opponent left the duel."
+],
+[
+"Revancha",
+"Rematch"
+],
+[
+"Duelo amistoso: no da puntos",
+"Friendly duel: no points"
+],
+[
+"Empiezas tú.",
+"You go first."
+],
+[
+"Empieza tu rival: a cambio tienes 1 carta más.",
+"Your opponent goes first: you get 1 extra card."
+],
+[
 "Cementerio",
 "Graveyard"
 ],
@@ -3172,5 +3300,37 @@ window.ROP_LANG.en = [
 [
 "Aquí todavía no ha caído nadie.",
 "No one has fallen here yet."
+],
+[
+"Sobre este proyecto",
+"About this project"
+],
+[
+"Novedades",
+"What's new"
+],
+[
+"Un juego hecho por fans",
+"A game made by fans"
+],
+[
+"Sin ánimo de lucro",
+"Non-profit"
+],
+[
+"No es oficial",
+"Not official"
+],
+[
+"No se recauda dinero ni se realizan compras con dinero real. Todos los puntos y monedas son ficticios y se consiguen jugando.",
+"No money is collected and there are no real-money purchases. All points and coins are fictional and earned by playing."
+],
+[
+"Es un proyecto de fans, sin finalidad comercial. No está afiliado ni respaldado por los titulares de los derechos, a quienes pertenecen los nombres, personajes e imágenes.",
+"This is a fan project with no commercial purpose. It is not affiliated with or endorsed by the rights holders, who own the names, characters and images."
+],
+[
+"Crea la sala y pásale el enlace a tu amigo.",
+"Create the room and send your friend the link."
 ]
 ];

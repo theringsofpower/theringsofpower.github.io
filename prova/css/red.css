@@ -13,3 +13,5 @@
 .en-red [data-p=otra]{display:none}
 @media(max-height:520px){#btnRed{padding:5px 12px;font-size:12px}#salaRed{padding:10px 16px}#salaRed h2{font-size:18px;margin:0 0 4px}#salaRed p{margin:3px 0;font-size:13px}.sr-yo img{width:34px;height:34px}.sr-yo b{font-size:15px}.sr-dos>*{padding:8px 12px;gap:5px}.sr-dos p{min-height:0}#salaRed input{padding:5px;font-size:18px}.sr-cod{font-size:42px}.sr-nota{font-size:11.5px!important}#redPil{font-size:12.5px;padding:6px 14px}}
 @media(max-height:520px) and (max-width:800px){.modos{flex-wrap:nowrap;gap:5px}.modos>div{padding:2px 3px 2px 5px;gap:1px}.modos>div>span{display:none}.modos button,#btnRed{padding:4px 7px!important;font-size:11px!important;white-space:nowrap}}
+body:not(.es-admin) #btnRed{display:none!important}
+#salaRed .sr-dos.uno{grid-template-columns:minmax(0,340px);justify-content:center}

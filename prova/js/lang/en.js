@@ -3328,5 +3328,9 @@ window.ROP_LANG.en = [
 [
 "Es un proyecto de fans, sin finalidad comercial. No está afiliado ni respaldado por los titulares de los derechos, a quienes pertenecen los nombres, personajes e imágenes.",
 "This is a fan project with no commercial purpose. It is not affiliated with or endorsed by the rights holders, who own the names, characters and images."
+],
+[
+"Crea la sala y pásale el enlace a tu amigo.",
+"Create the room and send your friend the link."
 ]
 ];

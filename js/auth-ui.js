@@ -82,7 +82,8 @@ if (!bridge) {
     prof.hidden = false;
     $('ropNick').textContent = player.profile.nickname;
     $('ropVerify').hidden = !!player.emailVerified;
-    $('ropTaller').hidden = player.profile.nickname.trim().toLowerCase() !== 'markie';   // taller de cartas: solo el creador
+    const admin = player.profile.nickname.trim().toLowerCase() === 'markie';   // el creador: taller de cartas y crear duelos con amigos
+    $('ropTaller').hidden = !admin; document.body.classList.toggle('es-admin', admin);
     $('ropTaller').onclick = () => { location.href = 'taller/'; };
     badge.hidden = false;
   }
@@ -258,7 +259,7 @@ if (!bridge) {
     persistence && persistence.detach(); currentUser = null;
     bridge.online = false; bridge.stats = { wins: 0, losses: 0 };
     bridge.applySave(bridge.defaultSave());
-    badge.hidden = true; prof.hidden = true; closeModal();
+    badge.hidden = true; prof.hidden = true; document.body.classList.remove('es-admin'); closeModal();
     bridge.returnToStart(note);
   }
 

@@ -214,11 +214,12 @@ function ui(){
   pintarMano(p);
   $('gst').classList.toggle('fin', !!G.over);
   setTxt($('gst'), G.over ? ({p:'¡Felicidades, has ganado!', e:'Has perdido... ¡inténtalo de nuevo!', draw:'Empate: los dos líderes caen.'}[G.over])
-    : my ? (note || (G.pendG ? (G.pendMode === 'ship' ? `🎯 [Entrada]: elige un BARCO enemigo para infligirle ${G.pendG} de daño` : G.pendMode === 'unit' ? `🎯 [Entrada]: elige una unidad enemiga para infligirle ${G.pendG} de daño` : `🎯 [Entrada]: elige un enemigo (unidad o líder) para infligirle ${G.pendG} de daño`) : '') || 'Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · 🛡 = guardia') : 'Turno de la IA...');
+    : my ? (note || (G.pendG ? (G.pendMode === 'ship' ? `🎯 [Entrada]: elige un BARCO enemigo para infligirle ${G.pendG} de daño` : G.pendMode === 'unit' ? `🎯 [Entrada]: elige una unidad enemiga para infligirle ${G.pendG} de daño` : `🎯 [Entrada]: elige un enemigo (unidad o líder) para infligirle ${G.pendG} de daño`) : '') || 'Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · 🛡 = guardia') : G.red ? 'Turno del rival' : 'Turno de la IA...');
+  if (G.over && !G.paid && G.red){ G.paid = true; G.gain = 0; suceso('fin', {r:G.over}); }   // duelo amistoso: ni puntos ni victorias
   if (G.over && !G.paid){ G.paid = true; G.gain = G.over === 'p' ? PUNTOS_GANAR + (G.bonus || 0) : PUNTOS_PERDER; SAVE.pts += G.gain; saveGame(); updateBal(); window.GameBridge && GameBridge.onGameEnd(G.over); suceso('fin', {r:G.over}); }   // una sola vez por partida  [SUPABASE-HOOK 5] victorias/derrotas
   const R = {p:['¡VICTORIA!','¡Felicidades, has ganado la partida!','win'], e:['DERROTA','Esta vez no ha podido ser. ¡Suerte en la próxima!','lose'], draw:['EMPATE','Los dos líderes caen a la vez.','draw']}[G.over];
   const rs = $('result'); rs.className = (R && !G.resHide) ? 'show ' + R[2] : '';
-  if (R){ $('rTitle').textContent = R[0]; $('rSub').textContent = R[1]; $('rGain').textContent = `+${G.gain} puntos · Total: 🪙 ${SAVE.pts}`; }
+  if (R){ $('rTitle').textContent = R[0]; $('rSub').textContent = R[1]; $('rGain').textContent = G.red ? 'Duelo amistoso: no da puntos' : `+${G.gain} puntos · Total: 🪙 ${SAVE.pts}`; }
   // Bucle de La Gran Ola: suena mientras haya una cuenta atrás en marcha, en cualquiera de los dos bandos
   try { window.GameSound && GameSound.waveLoop && GameSound.waveLoop(!G.over && !!$('game').classList.contains('show') && (G.p.olas.length + G.e.olas.length > 0)); } catch (e) {}
   try { const ns = [...G.p.olas, ...G.e.olas].map(o => o.n); ow('set', (!G.over && $('game').classList.contains('show') && ns.length) ? (OLA_NIVEL[Math.max(1, Math.min(5, Math.min(...ns)))] || 0) : 0); } catch (e) {}

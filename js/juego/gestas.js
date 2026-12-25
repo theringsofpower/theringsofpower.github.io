@@ -60,7 +60,7 @@ function revisaColeccion(){
 
 let olaP = null;   // bajas de tu Gran Ola en el turno en que golpea
 oyentes.push((t, x) => {
-  if (tuto) return;   // el tutorial no cuenta para gestas ni encargos
+  if (tuto || (G && G.red)) return;   // el tutorial y los duelos con amigos no cuentan para gestas ni encargos
   if (t === 'prepara'){ G.misT = 0; olaP = null; }
   else if (t === 'turno'){ if (x.k === 'p') G.misT++; olaP = null; }
   else if (t === 'juega' && x.k === 'p'){

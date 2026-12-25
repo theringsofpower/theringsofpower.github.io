@@ -3328,5 +3328,9 @@ window.ROP_LANG.ca = [
 [
 "Es un proyecto de fans, sin finalidad comercial. No está afiliado ni respaldado por los titulares de los derechos, a quienes pertenecen los nombres, personajes e imágenes.",
 "És un projecte de fans, sense finalitat comercial. No està afiliat ni avalat pels titulars dels drets, a qui pertanyen els noms, personatges i imatges."
+],
+[
+"Crea la sala y pásale el enlace a tu amigo.",
+"Crea la sala i passa l'enllaç al teu amic."
 ]
 ];

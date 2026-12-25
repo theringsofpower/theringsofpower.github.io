@@ -99,7 +99,7 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
 /* ---- La Senda ---- */
 #senda.wing-screen,#gestas.wing-screen{display:flex!important;flex-direction:column;align-items:center}
 #senda>.bar,#gestas>.bar{flex:none;width:100%}
-.sendaMapa{position:relative;flex:none;width:min(1180px,100%);height:clamp(190px,31vh,320px);margin-bottom:14px}
+.sendaMapa{position:relative;flex:none;width:min(1180px,100%);height:clamp(190px,calc(31*var(--uvh)),320px);margin-bottom:14px}
 .sendaMapa svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sendaMapa path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .sendaMapa .s0{stroke:rgba(210,180,120,.28);stroke-width:5}.sendaMapa .s1{stroke:#f0bf5c;stroke-width:5;filter:drop-shadow(0 0 6px rgba(255,180,60,.9))}
@@ -145,7 +145,7 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
 .fjSala{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(260px,350px) 1fr;gap:20px;width:min(1240px,100%)}
 .fjYunque{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;border:1px solid rgba(229,138,60,.6);border-radius:18px;text-align:center;
   background:radial-gradient(ellipse at 50% 104%,rgba(255,140,40,.55),rgba(150,45,10,.28) 38%,transparent 66%),linear-gradient(#1d130c,#120b07);box-shadow:inset 0 0 50px rgba(0,0,0,.6)}
-.fjCarta{position:relative;width:min(100%,250px,38vh);cursor:zoom-in;border-radius:4.5%}
+.fjCarta{position:relative;width:min(100%,250px,calc(38*var(--uvh)));cursor:zoom-in;border-radius:4.5%}
 .fjCarta.no .card{filter:grayscale(1) brightness(.5)}
 .fjCalor{position:absolute;inset:0;border-radius:4.5%;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,#fffbe0,#ffc04a 35%,#ff6a12 70%,#b32c02)}
 .fjCarta.candente .fjCalor{opacity:1;transition:opacity .35s}.fjCarta.candente{box-shadow:0 0 60px 14px rgba(255,130,30,.8)}
@@ -173,7 +173,7 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
 @media(max-height:560px){
   #btnTuto{padding:4px 12px;font-size:12px}.tuto-caja{width:min(300px,46vw);padding:9px 13px;font-size:13.5px;line-height:1.35}.tuto-caja b{font-size:16px}.tuto-caja p{margin-bottom:7px}.tuto-caja button{padding:5px 14px;font-size:13px}
   .modos{gap:6px 8px}.modos>div{padding:2px 3px 2px 10px;font-size:12px}.modos button{padding:4px 9px;font-size:12px}
-  .opponent-option{height:calc(100vh - 128px);min-height:130px}.opponent-option img{width:min(56%,calc(100vh - 262px));min-width:70px}
+  .opponent-option{height:calc(calc(100*var(--uvh)) - 128px);min-height:130px}.opponent-option img{width:min(56%,calc(calc(100*var(--uvh)) - 262px));min-width:70px}
   .sendaMapa{height:150px;margin-bottom:12px}.hito{width:64px}.hito b{width:20px;height:20px;font-size:11px}.hito .est{font-size:12px}
   .sendaFicha{border-width:28px;border-image-width:26px}.sf-txt{padding-left:18px}.sf-txt p,.sf-txt ul{font-size:14px;margin-bottom:6px}.sf-img{min-height:150px}
   #senda.wing-screen,#gestas.wing-screen{padding-top:8px!important}#senda>.bar,#gestas>.bar{margin-bottom:6px;padding:5px 10px}#senda>.bar h2,#gestas>.bar h2{font-size:18px}

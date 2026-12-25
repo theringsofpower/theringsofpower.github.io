@@ -1,0 +1,81 @@
+/* ---------- Portada: las puertas de la forja ----------
+   Todo cuelga de #portEsc, un lienzo 2560×1440 que cubre la ventana: 1 px del diseño = var(--p). */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#prehome.show{display:block;position:fixed;inset:0;min-height:0;padding:0;margin:0;overflow:hidden;background:#0b0908;perspective:none}
+#portEsc{--w:min(max(100vw,calc(177.78*var(--uvh))),132.5vw);--p:calc(var(--w)/2560);position:absolute;left:50%;top:50%;width:var(--w);height:calc(1440*var(--p));margin:calc(-720*var(--p)) 0 0 calc(var(--w)/-2);transform-origin:50% 55%}
+#portEsc img{display:block;width:100%;height:100%}
+.pLava{position:absolute;left:calc(500*var(--p));top:calc(280*var(--p));width:calc(1560*var(--p));height:calc(1000*var(--p));overflow:hidden;isolation:isolate}
+.pLava i:not(.embers i){position:absolute;inset:-20%;mix-blend-mode:screen;background:radial-gradient(ellipse 30% 34% at 26% 84%,rgba(255,177,0,.8),transparent 70%),radial-gradient(ellipse 26% 28% at 74% 80%,rgba(255,177,0,.7),transparent 70%);animation:pLava 7s ease-in-out infinite alternate}
+.pLava i+i:not(.embers i){mix-blend-mode:multiply;background:radial-gradient(ellipse 24% 30% at 62% 38%,rgba(150,10,0,.6),transparent 72%),radial-gradient(ellipse 28% 26% at 30% 46%,rgba(170,20,0,.5),transparent 72%);animation:pLava 11s ease-in-out infinite alternate-reverse}
+@keyframes pLava{0%{transform:translate(-5%,3%) scale(1)}50%{transform:translate(4%,-3%) scale(1.12)}100%{transform:translate(7%,2%) scale(.98)}}
+/* Fuego: dos capas de llamas (color #FFB100) que suben sin fin; todo queda detrás del muro */
+.pLava b{position:absolute;left:-15%;right:-15%;top:0;height:200%;background:url("../img/portada/llamas.webp") 0 0/50% 50%;opacity:.62;animation:pLlama 7s linear infinite;will-change:transform}
+.pLava b+b{left:-40%;right:-20%;background-size:33.33% 50%;opacity:.5;animation-duration:4.4s}
+.pLava::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,10,14,.92),rgba(255,30,10,.6) 28%,rgba(255,90,0,.12) 62%,transparent)}
+@keyframes pLlama{to{transform:translateY(-50%)}}
+.pChispas{position:absolute;z-index:0;left:calc(500*var(--p));top:calc(280*var(--p));width:calc(1560*var(--p));height:calc(1000*var(--p));overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+#prehome .embers.lejos{z-index:auto}#prehome .embers.near{z-index:auto}
+#prehome .embers.chispa i{height:calc(var(--s)*3.4);border-radius:50%;background:linear-gradient(#fff3c4,#ffb100 45%,rgba(255,90,0,0));box-shadow:0 0 calc(var(--s)*2) rgba(255,177,0,.8);animation-name:pChispa}
+@keyframes pChispa{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}40%{transform:translate(calc(var(--dx)*.65),calc(-420*var(--p))) rotate(var(--r));opacity:1}100%{transform:translate(var(--dx),calc(-880*var(--p))) scale(.3);opacity:0}}
+.pValla{position:absolute;top:calc(332*var(--p));will-change:transform}
+#portEsc .pValla.izq{left:calc(526*var(--p));width:calc(762*var(--p));height:calc(905*var(--p))}#portEsc .pValla.dch{left:calc(1280*var(--p));width:calc(755*var(--p));height:calc(905*var(--p))}
+.pPiedra{position:absolute;inset:0;pointer-events:none}
+.pLuz{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 44% 52% at 50% 57%,rgba(255,96,24,.34) 60%,rgba(255,80,20,.12) 82%,transparent);animation:pLuz 5s ease-in-out infinite;-webkit-mask:url("../img/portada/piedra_m.webp") 0 0/100% 100%;mask:url("../img/portada/piedra_m.webp") 0 0/100% 100%;mix-blend-mode:soft-light}
+@keyframes pLuz{0%,100%{opacity:.62}18%{opacity:.85}34%{opacity:.6}57%{opacity:1}73%{opacity:.72}}
+/* Logo en la viga; su sombra se recorta con la forma del muro, así cae en la piedra y no en la lava */
+.pLogo{--L:calc(1180*var(--p));position:absolute;left:50%;top:max(calc(62*var(--p)),calc(720*var(--p) - 50*var(--uvh) + 26*var(--p)));width:var(--L);translate:-50% 0;pointer-events:none}
+#portEsc .pLogo img{height:auto}
+.pSombra{position:absolute;inset:0;pointer-events:none;-webkit-mask:url("../img/portada/piedra_m.webp") 0 0/100% 100%;mask:url("../img/portada/piedra_m.webp") 0 0/100% 100%}
+.pLogo .sh{position:absolute;left:0;top:0}
+.pLogo .core{filter:brightness(0) blur(calc(var(--L)*.0055));opacity:.92;transform:translateY(calc(var(--L)*.075)) scale(.9)}
+.pLogo .halo{filter:brightness(0) blur(calc(var(--L)*.02));opacity:.6;transform:translateY(calc(var(--L)*.085)) scale(.94)}
+#prehome button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Papeles: se balancean de su clavo */
+#prehome .papel{--k:1;position:absolute;top:calc(649*var(--p));width:calc(151*var(--p)*var(--k));height:calc(225*var(--p)*var(--k));transform-origin:50% 6%;transition:scale .25s,filter .25s;filter:drop-shadow(0 calc(5*var(--p)) calc(6*var(--p)) rgba(0,0,0,.7))}
+#prehome .papel.izq{left:calc((407.5 - 75.5*var(--k))*var(--p))}#prehome .papel.dch{left:calc((2163.5 - 75.5*var(--k))*var(--p))}
+#prehome .papel:hover,#prehome .papel:focus-visible{scale:1.12;filter:brightness(1.13) drop-shadow(0 0 calc(16*var(--p)) rgba(255,190,100,.75));animation:papel .9s ease-in-out}
+@keyframes papel{0%,100%{rotate:0deg}25%{rotate:3.2deg}55%{rotate:-2.2deg}80%{rotate:1deg}}
+#prehome .papel.nuevo::after{content:"";position:absolute;right:2%;top:7%;width:max(11px,calc(26*var(--p)));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff9a5e,#b51f0c 70%);box-shadow:0 0 calc(18*var(--p)) #ff5a22;animation:pLuz 2.4s ease-in-out infinite}
+/* Botones de piedra y cobre */
+.pBotones{--k:1;position:absolute;left:50%;top:calc(787.5*var(--p));translate:-50% -50%;display:grid;gap:calc(24*var(--p)*var(--k))}
+#prehome .pBotones button{position:relative;display:grid;place-items:center;width:calc(432*var(--p)*var(--k));height:calc(119*var(--p)*var(--k));background:url("../img/portada/boton.webp") center/100% 100% no-repeat;filter:drop-shadow(0 calc(8*var(--p)) calc(10*var(--p)) rgba(0,0,0,.65));transition:transform .2s cubic-bezier(.2,.8,.25,1),filter .25s;animation:pSube .7s cubic-bezier(.2,.7,.2,1) backwards}
+#prehome .pBotones button:nth-child(2){animation-delay:.1s}#prehome .pBotones button:nth-child(3){animation-delay:.2s}
+@keyframes pSube{from{opacity:0;transform:translateY(calc(30*var(--p)))}}
+.pBotones span{font:bold calc(37*var(--p)*var(--k))/1 Georgia,serif;letter-spacing:.13em;text-indent:.13em;white-space:nowrap;color:#e2a765;text-shadow:0 1px 0 #ffdca3,0 -1px 1px #2a1206,0 calc(4*var(--p)) calc(7*var(--p)) #000;transition:color .2s,text-shadow .2s}
+#prehome .pBotones button:hover{transform:translateY(-2px) scale(1.035);filter:brightness(1.25) drop-shadow(0 0 calc(22*var(--p)) rgba(255,150,50,.85))}
+#prehome .pBotones button:hover span{color:#ffe6b4;text-shadow:0 0 calc(18*var(--p)) #ff8a2a,0 1px 2px #000}
+#prehome .pBotones button:active{transform:scale(.98)}
+#prehome .pBotones button:focus-visible{outline:2px solid #ffe3a0;outline-offset:3px;border-radius:4px}
+.prehome-note{position:absolute;z-index:4;left:50%;bottom:34px;translate:-50% 0;width:max-content;max-width:86vw;color:#f1dcb2;font:14px/1.35 Georgia,serif;text-align:center;text-shadow:0 1px 3px #000}.prehome-note:not(:empty){padding:5px 16px;border-radius:99px;background:rgba(10,8,6,.78)}
+
+/* ---- Se abre la verja ---- */
+#prehome.abre{pointer-events:none}
+#prehome.abre .pBotones,#prehome.abre .papel{transition:opacity .28s,scale .28s;opacity:0}#prehome.abre .pBotones{scale:.94}
+#prehome.abre #ropLegal,#prehome.abre .prehome-note{opacity:0;transition:opacity .2s}
+#prehome.abre .pValla{animation:pIzq 1.5s .1s both}#prehome.abre .pValla.dch{animation-name:pDch}
+@keyframes pIzq{0%{transform:none;animation-timing-function:ease-out}7%{transform:translateX(-1.6%)}11%{transform:translateX(-.6%)}16%{transform:translateX(-2%);animation-timing-function:cubic-bezier(.55,.02,.3,1)}100%{transform:translateX(-99%)}}
+@keyframes pDch{0%{transform:none;animation-timing-function:ease-out}7%{transform:translateX(1.6%)}11%{transform:translateX(.6%)}16%{transform:translateX(2%);animation-timing-function:cubic-bezier(.55,.02,.3,1)}100%{transform:translateX(99%)}}
+#prehome.abre #portEsc{animation:pTiembla .34s .1s,pCruza 1.75s .7s cubic-bezier(.6,0,.75,.4) forwards}
+@keyframes pTiembla{20%{translate:3px -2px}45%{translate:-3px 2px}70%{translate:2px 1px}}
+@keyframes pCruza{to{transform:scale(2.5)}}
+#prehome.abre .pLuz{animation:none;opacity:1;transition:opacity .8s}
+
+/* ---- Ventanas de pergamino ---- */
+dialog.pergamino{width:min(680px,94vw);height:fit-content;max-height:min(760px,calc(94*var(--uvh)));box-sizing:border-box;margin:auto;padding:0;border:0;background:none;color:#33200f;overflow:visible;filter:drop-shadow(0 18px 40px #000)}
+dialog.pergamino[open]{display:flex;flex-direction:column;animation:pAbre .32s cubic-bezier(.2,.8,.25,1)}
+dialog.pergamino::before{content:"";position:absolute;inset:0;z-index:-1;border:46px solid transparent;border-image:url("../img/portada/pergamino.webp") 70 fill/46px stretch}
+dialog.pergamino::backdrop{background:rgba(8,5,3,.72);backdrop-filter:blur(3px)}
+@keyframes pAbre{from{opacity:0;transform:translateY(-18px) rotate(-1.2deg) scale(.95)}}
+.pgTexto{min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;margin:30px 34px 0;padding:0 8px;font:17px/1.5 Georgia,serif;outline-offset:4px;scrollbar-width:thin;scrollbar-color:#8a6a3e transparent;-webkit-mask:linear-gradient(#000 calc(100% - 18px),transparent);mask:linear-gradient(#000 calc(100% - 18px),transparent);padding-bottom:16px}
+.pgTexto h2{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid rgba(80,48,18,.45);font:normal 29px/1.15 Georgia,serif;text-align:center;color:#42240c}
+.pgTexto h3{margin:16px 0 2px;font:bold 19px/1.25 Georgia,serif;color:#6b2d0c}.pgTexto p{margin:0 0 10px}.pgTexto time{font-size:14.5px;font-style:italic;color:#6a4c2a}
+.pgTexto ul{margin:4px 0 0;padding-left:20px}.pgTexto li{margin:2px 0}.pgTexto a{color:#6b2d0c}.pgPie{text-align:center;margin-top:16px!important}
+dialog.pergamino .pgX{all:unset;flex:none;align-self:center;margin:12px 0 24px;padding:9px 30px;border:1px solid #5b3513;border-radius:999px;background:linear-gradient(#7c4a1e,#4c2a0e);color:#ffeccb;font:16px Georgia,serif;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.4)}dialog.pergamino .pgX:hover{filter:brightness(1.2)}dialog.pergamino .pgX:focus-visible{outline:2px solid #6b2d0c;outline-offset:3px}
+
+/* Pantallas muy anchas: el logo, más pequeño, cabe en la piedra que queda sobre el arco */
+@media(min-aspect-ratio:2/1){#portEsc{top:calc(50% + 22*var(--p))}.pLogo{--L:calc(900*var(--p));top:calc(706*var(--p) - 50*var(--uvh))}#prehome #ropLegal{bottom:0;width:max-content;left:50%;right:auto;translate:-50% 0;padding:3px 14px;border-radius:9px 9px 0 0;background:rgba(10,8,6,.78);font-size:12px}}
+/* Móvil apaisado: botones y papeles algo mayores para el dedo */
+@media(max-height:520px){.pBotones{--k:1.32}#prehome .papel{--k:1.4;top:calc(622*var(--p))}.prehome-note{bottom:22px;font-size:12px}#prehome #ropLegal{bottom:0;width:max-content;left:50%;right:auto;translate:-50% 0;padding:3px 14px;border-radius:9px 9px 0 0;background:rgba(10,8,6,.78);font-size:10.5px}
+  .pgTexto{margin:20px 28px 0;font-size:14.5px;line-height:1.4}.pgTexto h2{font-size:21px;margin-bottom:8px;padding-bottom:6px}.pgTexto h3{font-size:16px;margin-top:10px}dialog.pergamino .pgX{margin:7px 0 15px;padding:6px 24px;font-size:14px}dialog.pergamino::before{border-width:30px;border-image-width:30px}}
+.ligero #prehome *{animation:none!important}.ligero .pLava b+b{display:none}
+@media(prefers-reduced-motion:reduce){#prehome *,dialog.pergamino[open]{animation:none!important}}

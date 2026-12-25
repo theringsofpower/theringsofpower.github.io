@@ -5,7 +5,7 @@
 @keyframes ropFade{from{opacity:0}to{opacity:1}}
 @keyframes ropIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 /* Placa forjada: marco dorado doble, interior oscuro con viñeta y un anillo grabado sobre el título */
-#ropOverlay .rop-box{position:relative;box-sizing:border-box;width:min(440px,94vw);max-height:92vh;overflow:auto;padding:30px 30px 24px;border:1px solid #9a7740;border-radius:20px;
+#ropOverlay .rop-box{position:relative;box-sizing:border-box;width:min(440px,94vw);max-height:calc(92*var(--uvh));overflow:auto;padding:30px 30px 24px;border:1px solid #9a7740;border-radius:20px;
   background:radial-gradient(ellipse at 50% 0%,rgba(120,80,30,.22),transparent 60%),linear-gradient(#2a2017,#130e0a);
   box-shadow:0 0 0 1px #000,0 0 0 5px #1b140d,0 0 0 6px rgba(201,162,77,.6),0 34px 90px rgba(0,0,0,.9),inset 0 0 70px rgba(0,0,0,.6);
   color:var(--ink,#ead9b5);font-family:Georgia,serif;text-align:left;animation:ropIn .38s cubic-bezier(.2,.8,.25,1)}
