@@ -6,6 +6,7 @@ function valorCarta(c, s, o){
   const base = costOf(s, c) + .5, aliados = f => s.board.filter(x => x.c.bando === f).length, cae = d => o.board.some(x => hp(x, o) <= d);
   const herida = Math.max(0, ...s.board.map(u => u.dmg)), mesa = b => b.board.reduce((n, u) => n + valorU(u, b), 0);
   if (c.bando === Z) return valorNaz(c, s, o, base);
+  if (c.bando === H) return valorH(c, s, o, base);
   switch (c.id){
     case 1: return base + s.board.filter(x => x.c.bando === E && has(x, 'GUARDIA')).length * 1.6 - .4;
     case 8: case 12: return base + aliados(E) * .9;
@@ -35,7 +36,7 @@ function planMana(s, o, tope = s.mana){   // el grupo de cartas que mejor aprove
     if (!mejor || v > mejor.v) mejor = {v, g};
   }
   if (!mejor) return null;
-  const orden = c => c.id === 76 ? 4 : [64, 68, 77, 78, 14, 16, 21, 25, 44, 47].includes(c.id) ? 0 : c.id === 48 ? 0 : [1, 8, 12, 27, 29].includes(c.id) ? 2 : c.tipo === 'Unidad' ? 1 : 3;   // los refuerzos, cuando ya hay a quién reforzar
+  const orden = c => c.id === 76 || c.id === 93 || c.id === 97 ? 4 : [98, 101, 102, 103, 104, 107, 64, 68, 77, 78, 14, 16, 21, 25, 44, 47].includes(c.id) ? 0 : c.id === 48 ? 0 : [1, 8, 12, 27, 29].includes(c.id) ? 2 : c.tipo === 'Unidad' ? 1 : 3;   // los refuerzos, cuando ya hay a quién reforzar
   return mejor.g.sort((a, b) => orden(a) - orden(b) || b.coste - a.coste)[0];
 }
 function objetivoAliado(c, s){
@@ -49,7 +50,7 @@ function objetivoAliado(c, s){
 }
 /* Devuelve true si ha hecho algo (y ya ha programado el siguiente paso); false si el turno puede terminar */
 function iaDificil(){
-  const s = G.e, o = G.p, listas = s.board.filter(u => u.rdy), cara = listas.filter(u => canHit('e', u, 'L')), fuerza = cara.reduce((n, u) => n + curAtk(u, s), 0);
+  const s = G.e, o = G.p, listas = s.board.filter(u => u.rdy), cara = listas.filter(u => canHit('e', u, 'L')), fuerza = cara.reduce((n, u) => n + danoA(u, s, 'L'), 0);
   const ataca = (u, t) => { doAttack('e', u, t, () => later(aiStep, 350)); return true; };
   if (fuerza >= o.hp && cara.length) return ataca(cara.sort((a, b) => curAtk(b, s) - curAtk(a, s))[0], 'L');   // remate
   const res = iaReserva(), c = planMana(s, o, s.mana - res);
@@ -58,10 +59,10 @@ function iaDificil(){
   const amenaza = o.board.reduce((n, u) => n + curAtk(u, o), 0) >= s.hp - 2 && !guards(s).length;
   let m = null;
   for (const u of listas){
-    const a = curAtk(u, s), vu = valorU(u, s); if (!a) continue;
-    const g = guards(o).filter(t => !teme(u, s, t)), cara = g.length ? null : a * (o.hp <= 8 ? 1.9 : 1.15) * (amenaza ? .5 : 1);
+    const a = danoA(u, s, 'L'), vu = valorU(u, s); if (!a || aguarda(u, s, o)) continue;
+    const g = guards(o).filter(t => !teme(u, s, t)), cara = g.length ? null : (u.esc ? .75 : 1) * a * (o.hp <= 8 ? 1.9 : 1.15) * (amenaza ? .5 : 1);
     if (cara !== null && (!m || cara > m.v)) m = {u, t:'L', v:cara};
-    for (const t of (g.length ? g : o.board.filter(t => !teme(u, s, t)))){
+    for (const t of (g.length ? g : o.board.filter(t => !teme(u, s, t) && !intocable(t)))){
       const d = danoA(u, s, t), h = hp(t, o), mata = d >= h, rec = vuelta(u, t, o, !mata), cae = rec >= hp(u, s), vt = valorU(t, o) * (t.esp ? .45 : 1) * (amenaza ? 1.4 : 1);
       const v = (mata ? vt - (d - h) * .15 : vt * .4 * d / h) - (cae ? vu * (u.esp ? .35 : .9) : vu * .3 * rec / hp(u, s)) + (g.length ? 2 : 0);
       if (!m || v > m.v) m = {u, t, v};

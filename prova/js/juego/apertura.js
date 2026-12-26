@@ -3,7 +3,7 @@
    desde dentro, vuelan a su sitio y se giran una a una. Estilo en css/apertura.css.
    Todas las parejas cerrado/abierto (740×1141) comparten la misma línea de rasgado: RASGADO. */
 const RASGADO = [[268,30],[285,34],[315,63],[345,97],[375,132],[405,154],[435,157],[465,156],[495,160],[525,162],[555,164],[585,168],[615,173],[645,181],[675,188],[706,197],[740,204]];
-const SOBRES = () => ({[O]:[IMG.sobreOscuro, IMG.sobreAbiertoOscuro], [D]:[IMG.sobreEnanos, IMG.sobreAbiertoEnanos], [N]:[IMG.sobreNumenor, IMG.sobreAbiertoNumenor], [Z]:[IMG.sobreNazgul, IMG.sobreAbiertoNazgul]}[packSel?.faccion] || [IMG.sobre, IMG.sobreAbierto]);
+const SOBRES = () => ({[O]:[IMG.sobreOscuro, IMG.sobreAbiertoOscuro], [D]:[IMG.sobreEnanos, IMG.sobreAbiertoEnanos], [N]:[IMG.sobreNumenor, IMG.sobreAbiertoNumenor], [Z]:[IMG.sobreNazgul, IMG.sobreAbiertoNazgul], [H]:[IMG.sobreHarfoot, IMG.sobreAbiertoHarfoot]}[packSel?.faccion] || [IMG.sobre, IMG.sobreAbierto]);
 const LUZ = {Legendaria:'255,206,84', 'Élite':'186,130,255', Rara:'112,184,255', 'Común':'255,226,180'};
 const sinShow = () => matchMedia('(prefers-reduced-motion:reduce)').matches || document.documentElement.classList.contains('ligero');
 
