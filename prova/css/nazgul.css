@@ -50,3 +50,13 @@
 .ligero .efx-miedo .m3,.ligero #game .field .gu.asustada,.ligero #game .field .gu.terror::after{animation:none}.ligero #game .field .gu.terror::after{display:none}
 @media(prefers-reduced-motion:reduce){.efx-miedo .m3{animation:none}#game .field .gu.asustada{animation:none}#game .field .gu.terror::after{display:none}.efx-esp::before,.efx-esp::after,.efx-mej i{animation:none}}.ligero .efx-esp::before,.ligero .efx-esp::after{animation:none}
 @media(max-height:520px){.efx-miedo{width:40%;right:-9%;top:6%;border-width:1px;padding:4%}.efx-miedo .m1{stroke-width:3}}
+
+/* Símbolos dibujados del tablero */
+.gli{display:inline-block;width:1.35em;height:1.35em;vertical-align:-.3em;margin-right:.35em;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.gli .ll{fill:currentColor;stroke:none}
+.g-zzz{color:#9fc0ff;stroke-width:2.3;filter:drop-shadow(0 0 3px rgba(110,150,255,.8))}
+.g-zzz path{stroke-dasharray:80;animation:zzz 3.2s ease-in-out infinite}
+@keyframes zzz{0%,100%{opacity:.6;transform:translateY(.6px)}50%{opacity:1;transform:translateY(-.8px)}}
+.placecard .g-ancla{color:#a9d6ee}.placecard .g-ola{color:#6fd0f0}.placecard .g-calavera{color:#e3bf90}
+.ligero .g-zzz path{animation:none}@media(prefers-reduced-motion:reduce){.g-zzz path{animation:none}}
+@media(max-height:520px){.prev .gli{display:none}#game .zz .gli{margin-right:.2em}}

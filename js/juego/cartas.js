@@ -47,11 +47,37 @@ const RETRATOS = {
  51:'mazo_numenor/favor_earendil.webp',
  52:'mazo_numenor/gran_expedicion.webp',
  53:'mazo_numenor/gran_ola_lenticular_1.webp',
- 54:'mazo_numenor/barco_explorador.webp'
+ 54:'mazo_numenor/barco_explorador.webp',
+ 55:'mazo_nazgul/nazganol_exploradores.webp',
+ 56:'mazo_nazgul/nazganol-messenger.webp',
+ 57:'mazo_nazgul/nazganol-hunter.webp',
+ 58:'mazo_nazgul/nazganol_caballero.webp',
+ 59:'mazo_nazgul/nazganol-rogue.webp',
+ 60:'mazo_nazgul/nazganol-threat.webp',
+ 61:'mazo_nazgul/nazganol_bruto.webp',
+ 62:'mazo_nazgul/nazganol-knight.webp',
+ 63:'mazo_nazgul/nazganol_lord_seeker.webp',
+ 64:'mazo_nazgul/naznagol_killer.webp',
+ 65:'mazo_nazgul/nazganol_sword_master.webp',
+ 66:'mazo_nazgul/nazganol_group.webp',
+ 67:'mazo_nazgul/masked.webp',
+ 68:'mazo_nazgul/fell_beast.webp',
+ 69:'mazo_nazgul/nazganol_trio.webp',
+ 70:'mazo_nazgul/naznanol_mask_1.webp',
+ 71:'mazo_nazgul/naznanol_mask_2.webp',
+ 72:'mazo_nazgul/naznanol_mask_3.webp',
+ 73:'mazo_nazgul/naznanol_mask_4.webp',
+ 74:'mazo_nazgul/nine_ring_1.webp',
+ 75:'mazo_nazgul/regeneracion_anillo.webp',
+ 76:'mazo_nazgul/sacrifice.webp',
+ 77:'mazo_nazgul/nazganol_visita.webp',
+ 78:'mazo_nazgul/the_trial.webp',
+ 79:'mazo_nazgul/gundabad-fortress.webp'
 };
 // Marcos (carpeta frames): uno por rareza, delante y detrás
 const RAREZA = {'Común':'comun','Rara':'rara','Élite':'elite','Legendaria':'legendaria'};
 RETRATOS['dwarf-token'] = RETRATOS[36];
+RETRATOS['sombra'] = RETRATOS[66];
 RETRATOS['marinero'] = 'mazo_numenor/marinero_invoc.webp';   // Token Marinero 1/2 (solo aparece al ser invocado; no está en la colección)
 /* Carta lenticular: tres imágenes que se mezclan según el ángulo (arrastrando en la vista ampliada) o solas, en bucle lento. */
 const LENTICULAR = {53:[1,2,3].map(n => IMG_DIR + 'mazo_numenor/gran_ola_lenticular_' + n + '.webp')};
@@ -70,11 +96,13 @@ const IMG = {
   sobreEnanos:        IMG_DIR + 'sobres/sobre_cerrado_enanos.webp',
   sobreAbiertoEnanos: IMG_DIR + 'sobres/sobre_abierto_enanos.webp',
   sobreNumenor:       IMG_DIR + 'sobres/sobre_cerrado_numenor.webp',
-  sobreAbiertoNumenor:IMG_DIR + 'sobres/sobre_abierto_numenor.webp'
+  sobreAbiertoNumenor:IMG_DIR + 'sobres/sobre_abierto_numenor.webp',
+  sobreNazgul:        IMG_DIR + 'sobres/sobre_cerrado_nueve.webp',
+  sobreAbiertoNazgul: IMG_DIR + 'sobres/sobre_abierto_nueve.webp'
 };
 
 /* id, nombre, bando, tipo, rareza, coste, atk, vid, etiquetas, detalle */
-const E = 'Elfos', O = 'Fuerzas Oscuras', D = 'Enanos', N = 'Númenor';
+const E = 'Elfos', O = 'Fuerzas Oscuras', D = 'Enanos', N = 'Númenor', Z = 'Nazgûl';
 const SHIPS = new Set([44, 45, 54]);   // Barcos: Barcos de Combate, Galera Númenóreana y Barco Explorador
 const CARDS = [
 [1,'Mirdania',E,'Unidad','Común',1,1,2,['ENTRADA'],'[Entrada: tus Guardias aliados obtienen +2 ATQ (+2/0).'],
@@ -130,7 +158,32 @@ const CARDS = [
 [51,'Favor de Eärendil',N,'Hechizo','Rara',2,'','',[],'Cura 3 VIDA a una unidad aliada, o 5 si es un barco.'],
 [52,'Gran Expedición',N,'Hechizo','Legendaria',5,'','',[],'Invoca 2 Marineros 1/2, o 3 si controlas un barco.'],
 [54,'Barco Explorador',N,'Unidad','Común',2,1,3,['ENTRADA'],'[Entrada: busca un barco en tu mazo y añádelo a tu mano.]'],
-[53,'La Gran Ola',N,'Cataclismo','Legendaria',6,'','',['SINERGIA'],'[Sinergia: cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.]']
+[53,'La Gran Ola',N,'Cataclismo','Legendaria',6,'','',['SINERGIA'],'[Sinergia: cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.]'],
+[55,"Exploradores Nazgûl",Z,"Unidad","Común",2,3,2,["ESPECTRO"],"[Espectro]"],
+[56,"Mensajero Nazgûl",Z,"Unidad","Común",2,2,3,["ENTRADA"],"[Entrada: si hay un Nazgûl en tu cementerio, roba 1 carta.]"],
+[57,"Cazador Nazgûl",Z,"Unidad","Común",3,3,4,[],"Hace 2 de daño más a las unidades heridas."],
+[58,"Jinete Nazgûl",Z,"Unidad","Común",3,3,2,["EMBESTIR"],"[Embestir]"],
+[59,"Pícaro Nazgûl",Z,"Unidad","Rara",3,4,2,[],"Cuando ataca a una unidad, no recibe daño."],
+[60,"Amenaza Nazgûl",Z,"Unidad","Rara",3,3,4,["TERROR"],"[Terror]"],
+[61,"Bruto Nazgûl",Z,"Unidad","Rara",4,3,6,["GUARDIA"],"[Guardia]"],
+[62,"Caballero Nazgûl",Z,"Unidad","Rara",4,4,3,["EMBESTIR", "TERROR"],"[Embestir] [Terror]"],
+[63,"Señor Buscador",Z,"Unidad","Élite",4,4,4,["ENTRADA"],"[Entrada: elige un Nazgûl de tu cementerio y devuélvelo a tu mano.]"],
+[64,"Asesino Nazgûl",Z,"Unidad","Élite",5,5,4,["ENTRADA"],"[Entrada: destruye una unidad enemiga con 2 de ATQ o menos.]"],
+[65,"Maestro de la Espada",Z,"Unidad","Élite",5,4,4,["REPRESALIA", "ESPECTRO"],"[Represalia: hace 2 de daño al atacante si sobrevive al golpe.] [Espectro]"],
+[66,"Grupo Nazgûl",Z,"Unidad","Élite",5,4,4,["ENTRADA"],"[Entrada: invoca dos Sombras 1/1 con Espectro.]"],
+[67,"El Enmascarado",Z,"Unidad","Legendaria",5,5,5,["SINERGIA", "ESPECTRO"],"[Sinergia: con una máscara puesta gana +2/+2 y Terror.] [Espectro]"],
+[68,"Bestia alada",Z,"Unidad","Legendaria",6,5,5,["EMBESTIR", "ENTRADA"],"[Embestir] [Entrada: hace 1 de daño a todas las unidades enemigas.]"],
+[69,"Trío Nazgûl",Z,"Unidad","Legendaria",7,5,6,["ENTRADA"],"[Entrada: revive a tus dos últimos Nazgûl caídos que cuesten 3 o menos.]"],
+[70,"Máscara Nazgûl I",Z,"Mejora","Común",2,"","",["GUARDIA"],"Solo para un Nazgûl: +0/+2 y gana Guardia."],
+[71,"Máscara Nazgûl II",Z,"Mejora","Común",2,"","",["EMBESTIR"],"Solo para un Nazgûl: +2/+0 y gana Embestir."],
+[72,"Máscara Nazgûl III",Z,"Mejora","Rara",2,"","",["TERROR"],"Solo para un Nazgûl: +1/+1 y gana Terror."],
+[73,"Máscara Nazgûl IV",Z,"Mejora","Rara",2,"","",["REPRESALIA"],"Solo para un Nazgûl: +1/+1 y gana Represalia."],
+[74,"Anillo de los Nueve",Z,"Mejora","Legendaria",3,"","",[],"+2/+2. Cuando muere quien lo lleva, el Anillo vuelve a tu mano."],
+[75,"Regeneración del Anillo",Z,"Hechizo","Común",2,"","",["ESPECTRO"],"Cura del todo a un Nazgûl aliado, que recupera Espectro."],
+[76,"Sacrificio",Z,"Hechizo","Rara",1,"","",[],"Destruye una unidad aliada y roba 2 cartas."],
+[77,"Visita Nazgûl",Z,"Hechizo","Rara",2,"","",[],"La carta más cara de la mano rival cuesta 2 más."],
+[78,"La Prueba",Z,"Hechizo","Élite",3,"","",[],"Baja a 1 la VIDA de una unidad enemiga."],
+[79,"Fortaleza de Gundabad",Z,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído."]
 ].map(([id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle]) => ({id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle}));
 CARDS.find(c => c.id === 53).especial = true;   // La Gran Ola: marco delantero/posterior especial de Númenor y retrato lenticular
 
@@ -142,25 +195,27 @@ const EFECTOS = {
   REPRESALIA:'Se activa cuando recibe daño de un ataque y sobrevive.',
   SINERGIA:'Mejora los valores si se cumple la condición indicada de aliados u objetos clave.',
   GUARDIA:'Mientras esté activa, los enemigos deben atacar primero a esta unidad.',
+  ESPECTRO:'La primera vez que muere, vuelve al campo con 1 VIDA.',
+  TERROR:'Las unidades enemigas con 2 de ATQ o menos no pueden atacarla.',
   EMBESTIR:'Puede atacar el mismo turno en que entra en el campo; no entra cansada.'
 };
 
 /* ---------- Render de carta ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const TAG_LABEL = {ENTRADA:'Entrada', ULTIMO_ALIENTO:'Último aliento', REPRESALIA:'Represalia', SINERGIA:'Sinergia', GUARDIA:'Guardia', EMBESTIR:'Embestir'};
+const TAG_LABEL = {ENTRADA:'Entrada', ULTIMO_ALIENTO:'Último aliento', REPRESALIA:'Represalia', SINERGIA:'Sinergia', GUARDIA:'Guardia', EMBESTIR:'Embestir', ESPECTRO:'Espectro', TERROR:'Terror'};
 /* El HTML de una carta solo depende de su id y de los valores que se pintan: se calcula una vez y se reutiliza. */
 const cardCache = new Map();
 function cardHTML(c){
-  const k = [c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || ''].join('|');
+  const k = [c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || '', c._f || ''].join('|');
   let h = cardCache.get(k);
   if (h === undefined){ if (cardCache.size > 1500) cardCache.clear(); cardCache.set(k, h = buildCardHTML(c)); }
   return h;
 }
 function buildCardHTML(c){
   const nameSize = Math.min(5.6, 72 / (c.nombre.length * 0.85));
-  const effectNames = {Entrada:'ENTRADA', 'Último aliento':'ULTIMO_ALIENTO', Represalia:'REPRESALIA', Sinergia:'SINERGIA', Guardia:'GUARDIA', Embestir:'EMBESTIR'};
-  const parsed = [...c.detalle.matchAll(/\[(Entrada|Último aliento|Represalia|Sinergia|Guardia|Embestir)(?::\s*([^\]]*))?\]/gi)];
+  const effectNames = {Entrada:'ENTRADA', 'Último aliento':'ULTIMO_ALIENTO', Represalia:'REPRESALIA', Sinergia:'SINERGIA', Guardia:'GUARDIA', Embestir:'EMBESTIR', Espectro:'ESPECTRO', Terror:'TERROR'};
+  const parsed = [...c.detalle.matchAll(/\[(Entrada|Último aliento|Represalia|Sinergia|Guardia|Embestir|Espectro|Terror)(?::\s*([^\]]*))?\]/gi)];
   let sections = [];
   if (parsed.length) {
     for (const m of parsed) sections.push({tag:effectNames[m[1][0].toUpperCase()+m[1].slice(1)] || effectNames[m[1]], body:(m[2]||'').trim()});
@@ -174,8 +229,8 @@ function buildCardHTML(c){
   const totalText = sections.reduce((n,x)=>n+x.body.length,0);
   const abSize = sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
-  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : 'FUERZAS OSCURAS';
-  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : 'dark') + (c.especial ? ' especial' : '');
+  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : 'FUERZAS OSCURAS';
+  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`
     : `<img class="portrait" draggable="false" src="${IMG.retrato(c.id)}" alt="" onerror="this.style.display='none';this.closest('.card').classList.add('noportrait')">`;
   return `<div class="card ${cls}"><div class="flip">

@@ -2,9 +2,9 @@
    Entradas de legendarias, golpes, muertes y final de partida. Solo adorna: escucha los avisos del motor, no bloquea ningún toque,
    no hace esperar a nadie y no usa Math.random ni temporizadores del juego. Con «Gráficos ligeros» o movimiento reducido no aparece. */
 (() => {
-  const TEMA = {[E]:['#fff6d8', '#9fdcff', '#7fe6b4'], [O]:['#ffd08a', '#ff5a2a', '#b3122a'], [D]:['#fff0b8', '#ffb23e', '#e0701c'], [N]:['#eafcff', '#58d3e6', '#2a86c8']};
+  const TEMA = {[E]:['#fff6d8', '#9fdcff', '#7fe6b4'], [O]:['#ffd08a', '#ff5a2a', '#b3122a'], [D]:['#fff0b8', '#ffb23e', '#e0701c'], [N]:['#eafcff', '#58d3e6', '#2a86c8'], [Z]:['#e9fff6', '#6fd6b4', '#1f6b5c']};
   const EPITETO = {11:'Heraldo del Rey Supremo', 12:'La Dama de la Luz', 13:'Rey Supremo de los Noldor', 21:'El terror de las profundidades', 25:'La sombra de Rhûn', 26:'El Señor Oscuro', 28:'Rey de Khazad-dûm',
-    29:'Príncipe de Khazad-dûm', 37:'El reino bajo la montaña', 40:'Reina de Númenor', 41:'El último rey de Númenor', 42:'Heredero de Elendil', 45:'Orgullo de la flota', 50:'La espada de Elendil', 52:'Hacia la Tierra Media', 53:'El castigo del mar'};
+    29:'Príncipe de Khazad-dûm', 37:'El reino bajo la montaña', 40:'Reina de Númenor', 41:'El último rey de Númenor', 42:'Heredero de Elendil', 45:'Orgullo de la flota', 50:'La espada de Elendil', 52:'Hacia la Tierra Media', 53:'El castigo del mar', 67:'El rey sin rostro', 68:'Alas de Mordor', 69:'Tres de los Nueve', 74:'Un regalo de Sauron'};
   const lienzo = document.createElement('canvas'); lienzo.id = 'epica'; lienzo.setAttribute('aria-hidden', 'true'); document.body.appendChild(lienzo);
   const cx = lienzo.getContext('2d'); let P = [], raf = 0, antes = 0, esc = 1;
   let sem = 7; const az = () => (sem = (sem * 16807) % 2147483647) / 2147483647, entre = (a, b) => a + (b - a) * az();   // azar propio: no toca el de las reglas

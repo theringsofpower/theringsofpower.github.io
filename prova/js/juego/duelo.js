@@ -66,9 +66,9 @@
     document.querySelectorAll('#fE .gu.gtgt').forEach(el => {
       const t = G.e.board[+el.dataset.i]; if (!t) return;
       const d = danoA(sel, G.p, t), mata = d >= hp(t, G.e), rec = vuelta(sel, t, G.e, !mata);
-      pone(el, `<b>${mata ? (t.esp ? '☠ Queda a 1' : '☠ Cae') : '−' + d}</b>${rec >= hp(sel, G.p) ? `<em>${sel.esp ? 'La tuya, a 1' : 'La tuya cae'}</em>` : rec ? `<small>Recibes ${rec}</small>` : ''}`, mata ? ' mata' : '');
+      pone(el, `<b>${mata ? GLIFO.calavera + `<span>${t.esp ? 'Queda a 1' : 'Cae'}</span>` : '−' + d}</b>${rec >= hp(sel, G.p) ? `<em>${sel.esp ? 'La tuya, a 1' : 'La tuya cae'}</em>` : rec ? `<small>Recibes ${rec}</small>` : ''}`, mata ? ' mata' : '');
     });
-    const L = document.querySelector('#oE.tgt'); if (L) pone(L, `<b>${a >= G.e.hp ? '☠ Victoria' : '−' + a}</b>`, a >= G.e.hp ? ' mata' : '');
+    const L = document.querySelector('#oE.tgt'); if (L) pone(L, `<b>${a >= G.e.hp ? GLIFO.calavera + '<span>Victoria</span>' : '−' + a}</b>`, a >= G.e.hp ? ' mata' : '');
   });
 
   /* Resumen: la carta decisiva y los números del duelo */

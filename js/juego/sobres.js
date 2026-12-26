@@ -82,7 +82,7 @@ function updateBal(){ ['menuBal', 'shopBal'].forEach(id => { const el = $(id); i
 let packSel = null, opTok = 0;
 function renderShop(){
   updateBal(); if (!packSel) packSel = {faccion:E, qty:1};
-  const choices = [{f:E,title:'Elfos',cls:'elf',img:IMG.sobre,desc:'Cartas de los pueblos élficos'},{f:O,title:'Oscuridad',cls:'dark',img:IMG.sobreOscuro,desc:'Cartas de las Fuerzas Oscuras'},{f:D,title:'Enanos',cls:'dwarf',img:IMG.sobreEnanos,desc:'Los clanes y reyes de Khazad-dûm'},{f:N,title:'Númenor',cls:'numenor',img:IMG.sobreNumenor,desc:'Los reyes marinos de Númenor'}];
+  const choices = [{f:E,title:'Elfos',cls:'elf',img:IMG.sobre,desc:'Cartas de los pueblos élficos'},{f:O,title:'Oscuridad',cls:'dark',img:IMG.sobreOscuro,desc:'Cartas de las Fuerzas Oscuras'},{f:D,title:'Enanos',cls:'dwarf',img:IMG.sobreEnanos,desc:'Los clanes y reyes de Khazad-dûm'},{f:N,title:'Númenor',cls:'numenor',img:IMG.sobreNumenor,desc:'Los reyes marinos de Númenor'},{f:Z,title:'Nazgûl',cls:'nazgul',img:IMG.sobreNazgul,desc:'Los Nueve, esclavos de los anillos'}];
   const available = choices.map(x => `<div class="packChoice ${x.cls}${packSel?.faccion===x.f ? ' sel' : ''}" data-f="${x.f}"><img draggable="false" src="${x.img}" alt="Sobre ${x.title}"><b>${x.title}</b><small>${x.desc}</small><div class="packQtys">${PACK_BATCHES.map(q => `<button class="${packSel?.faccion===x.f && packSel?.qty===q?'sel':''}" data-faction="${x.f}" data-qty="${q}" aria-pressed="${packSel?.faccion===x.f && packSel?.qty===q}">${q}</button>`).join('')}</div><small>🪙 ${PACK_COST} / sobre</small></div>`).join('');
   // Por ahora solo se muestran los tres sobres principales.
   $('packs').innerHTML = available;
@@ -162,8 +162,8 @@ function openPack(cards, news, mithrilGanado = 0){
   const tok = ++opTok, ov = $('opening'), ok = () => tok === opTok;
   ov.classList.add('show'); $('opCards').innerHTML = ''; $('opCards').classList.toggle('batch', cards.length > 4); $('opBtns').style.visibility = 'hidden'; $('opSkip').hidden = false;
   const fb = "this.outerHTML='<div class=opk-fb>🎴</div>'";
-  const packClosed = packSel?.faccion === O ? IMG.sobreOscuro : packSel?.faccion === D ? IMG.sobreEnanos : packSel?.faccion === N ? IMG.sobreNumenor : IMG.sobre;
-  const packOpened = packSel?.faccion === O ? IMG.sobreAbiertoOscuro : packSel?.faccion === D ? IMG.sobreAbiertoEnanos : packSel?.faccion === N ? IMG.sobreAbiertoNumenor : IMG.sobreAbierto;
+  const packClosed = packSel?.faccion === O ? IMG.sobreOscuro : packSel?.faccion === D ? IMG.sobreEnanos : packSel?.faccion === N ? IMG.sobreNumenor : packSel?.faccion === Z ? IMG.sobreNazgul : IMG.sobre;
+  const packOpened = packSel?.faccion === O ? IMG.sobreAbiertoOscuro : packSel?.faccion === D ? IMG.sobreAbiertoEnanos : packSel?.faccion === N ? IMG.sobreAbiertoNumenor : packSel?.faccion === Z ? IMG.sobreAbiertoNazgul : IMG.sobreAbierto;
   $('opStage').style.display = 'flex';
   $('opStage').innerHTML = `<img class="opk shake" draggable="false" src="${packClosed}" alt="" onerror="${fb}">`;
   setTimeout(() => { if (ok()) snd('packOpen'); if (ok()) $('opStage').innerHTML = `<img class="opk openp" draggable="false" src="${packOpened}" alt="" onerror="${fb}">`; }, 900);

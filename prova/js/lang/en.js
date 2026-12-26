@@ -738,8 +738,8 @@ window.ROP_LANG.en = [
 "Summoned by Dwarf Warriors."
 ],
 [
-"Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · 🛡 = guardia",
-"Your turn · hold a card to enlarge it · green = can attack · 🛡 = guard"
+"Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · escudo = guardia",
+"Your turn · hold a card to enlarge it · green = can attack · shield = guard"
 ],
 [
 "Turno de la IA...",
@@ -846,8 +846,8 @@ window.ROP_LANG.en = [
 "[Entry] {1} damage to {2}"
 ],
 [
-"🎯 [Entrada]: elige un enemigo (unidad o líder) para infligirle {n} de daño",
-"🎯 [Entry]: choose an enemy (unit or leader) to deal it {1} damage"
+"[Entrada]: elige un enemigo (unidad o líder) para infligirle {n} de daño",
+"[Entry]: choose an enemy (unit or leader) to deal it {1} damage"
 ],
 [
 "Primero elige a quién infligir el daño del [Entrada]",
@@ -906,8 +906,8 @@ window.ROP_LANG.en = [
 "Sauron's Last Breath: summons an Orc of Mordor 2/2"
 ],
 [
-"Debes atacar primero a una unidad con GUARDIA (🛡)",
-"You must attack a unit with GUARD (🛡) first"
+"Debes atacar primero a una unidad con GUARDIA",
+"You must attack a unit with GUARD first"
 ],
 [
 "Esa unidad aún no puede atacar",
@@ -954,16 +954,16 @@ window.ROP_LANG.en = [
 "Opponent card"
 ],
 [
-"⚔ ATACAR",
-"⚔ ATTACK"
+"ATACAR",
+"ATTACK"
 ],
 [
-"🎯 ELEGIR",
-"🎯 CHOOSE"
+"ELEGIR",
+"CHOOSE"
 ],
 [
-"🛡 BLOQUEADO",
-"🛡 BLOCKED"
+"BLOQUEADO",
+"BLOCKED"
 ],
 [
 "Tu mano",
@@ -1946,12 +1946,12 @@ window.ROP_LANG.en = [
 "You must choose an enemy ship"
 ],
 [
-"🎯 [Entrada]: elige un BARCO enemigo para infligirle {n} de daño",
-"🎯 [Entrada]: choose an enemy SHIP to deal {1} damage to"
+"[Entrada]: elige un BARCO enemigo para infligirle {n} de daño",
+"[Entrada]: choose an enemy SHIP to deal {1} damage to"
 ],
 [
-"🎯 [Entrada]: elige una unidad enemiga para infligirle {n} de daño",
-"🎯 [Entrada]: choose an enemy unit to deal {1} damage to"
+"[Entrada]: elige una unidad enemiga para infligirle {n} de daño",
+"[Entrada]: choose an enemy unit to deal {1} damage to"
 ],
 [
 "Elige a Isildur para equiparle Narsil",
@@ -2702,12 +2702,12 @@ window.ROP_LANG.en = [
 "Done · {1} 🪙"
 ],
 [
-"☠ Cae",
-"☠ Dies"
+"Cae",
+"Dies"
 ],
 [
-"☠ Victoria",
-"☠ Victory"
+"Victoria",
+"Victory"
 ],
 [
 "La tuya cae",
@@ -3586,8 +3586,8 @@ window.ROP_LANG.en = [
 "It returns to your hand."
 ],
 [
-"☠ Queda a 1",
-"☠ Left at 1"
+"Queda a 1",
+"Left at 1"
 ],
 [
 "La tuya, a 1",
@@ -3720,5 +3720,9 @@ window.ROP_LANG.en = [
 [
 "Le da miedo atacar a las unidades con Terror",
 "Too scared to attack units with Terror"
+],
+[
+"Cansada",
+"Tired"
 ]
 ];

@@ -30,7 +30,7 @@
 .chPw{display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px;border:1px solid rgba(110,190,225,.45);border-radius:12px;background:rgba(10,30,42,.55);text-align:left}
 .chPw svg{flex:none;width:32px;height:32px;color:#9fe0ff}.chPw b{display:block;color:#9fe0ff;font-weight:normal;font-size:17px}.chPw em{font-style:normal;color:#d8cbb0;font-size:15px;line-height:1.3}
 #chars.wing-screen .chgrid{width:auto;max-width:none;margin:0!important;min-height:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
-#chars.wing-screen .chopt:nth-child(5){grid-column:2/span 2}#chars.wing-screen .chopt{grid-column:span 2;min-width:0;min-height:0;max-width:none;padding:10px 8px;box-sizing:border-box;justify-content:center;gap:5px}
+#chars.wing-screen .chopt{grid-column:span 2;min-width:0;min-height:0;max-width:none;padding:10px 8px;box-sizing:border-box;justify-content:center;gap:5px}
 #chars.wing-screen .chopt img{flex:0 1 auto;min-height:0;width:86%;height:auto;max-width:none;max-height:calc(100% - 62px);aspect-ratio:1;border:0;border-radius:0;box-shadow:none;object-fit:contain}
 #chars.wing-screen .chopt .hero-name{font-size:clamp(14px,1.3vw,19px)}.hero-pw{max-width:none;color:#8fd4ee;font-size:clamp(11px,.95vw,14px)}
 .chPie:empty{display:none}.chPie{flex:none}.chPie #ropProfile{margin:0;padding:6px 16px}

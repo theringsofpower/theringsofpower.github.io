@@ -50,7 +50,7 @@ main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;a
 .mesa{position:sticky;top:14px}.panel{padding:18px;border:1px solid var(--linea);border-radius:16px;background:var(--panel)}
 /* La carta: mismos estilos que en el juego */
 .card{width:100%;aspect-ratio:808/1116;container-type:inline-size;position:relative;border-radius:4.5%;overflow:hidden;--v:#3b5d4a,#1d2c25;text-align:center;user-select:none;-webkit-user-select:none}
-.card.o{--v:#6b2a22,#1c1010}.card.d{--v:#6d5128,#20160b}.card.n{--v:#2c5f80,#0f1e2c}.card::before{content:"";position:absolute;left:9%;top:21%;width:82%;height:43%;background:linear-gradient(160deg,var(--v))}
+.card.o{--v:#6b2a22,#1c1010}.card.d{--v:#6d5128,#20160b}.card.n{--v:#2c5f80,#0f1e2c}.card.z{--v:#4d3a28,#0c0908}.card::before{content:"";position:absolute;left:9%;top:21%;width:82%;height:43%;background:linear-gradient(160deg,var(--v))}
 .card img{position:absolute;pointer-events:none;-webkit-user-drag:none;max-width:none}.card .arte{z-index:1}.card .acab{z-index:1;left:7.9208%;top:19.8925%;width:84.1584%;height:45.2509%}.card .marco{z-index:2;inset:0;width:100%;height:100%}
 .name{position:absolute;z-index:3;left:50%;top:17.2%;transform:translate(-50%,-50%);width:72%;color:#4b2e19;font-weight:bold;letter-spacing:.13em;text-shadow:0 1px 0 #fff0d3;white-space:nowrap}
 .stat{position:absolute;z-index:4;transform:translate(-50%,-50%);width:12%;color:#4b2c18;font-weight:bold;font-size:7.2cqw;line-height:1;text-shadow:0 1px 0 rgba(255,246,218,.8)}
@@ -121,10 +121,10 @@ main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;a
 {
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const YA = CARDS.map(c => [c.nombre, c.bando, c.tipo, c.rareza, c.coste, c.atk, c.vid]);   // las cartas del juego, siempre al día
-const BANDOS = {'Elfos':['', 'ELFOS', 'valinor'], 'Fuerzas Oscuras':['o', 'FUERZAS OSCURAS', 'sauron'], 'Enanos':['d', 'ENANOS', 'khazad'], 'Númenor':['n', 'NÚMENOR', 'numenor']};
+const BANDOS = {'Elfos':['', 'ELFOS', 'valinor'], 'Fuerzas Oscuras':['o', 'FUERZAS OSCURAS', 'sauron'], 'Enanos':['d', 'ENANOS', 'khazad'], 'Númenor':['n', 'NÚMENOR', 'numenor'], 'Nazgûl':['z', 'NAZGÛL', 'gundabad']};
 const RAREZAS = {'Común':'comun', 'Rara':'rara', 'Élite':'elite', 'Legendaria':'legendaria'};
-const CLAVES = {ENTRADA:['Entrada', 'Al entrar en el campo'], ULTIMO_ALIENTO:['Último aliento', 'Al morir'], REPRESALIA:['Represalia', 'Al recibir un golpe y sobrevivir'], SINERGIA:['Sinergia', 'Si se cumple una condición'], GUARDIA:['Guardia', 'Hay que atacarla primero'], EMBESTIR:['Embestir', 'Ataca el turno en que entra']};
-const FIJAS = {GUARDIA:'', EMBESTIR:'puede atacar el turno en que entra.'};
+const CLAVES = {ENTRADA:['Entrada', 'Al entrar en el campo'], ULTIMO_ALIENTO:['Último aliento', 'Al morir'], REPRESALIA:['Represalia', 'Al recibir un golpe y sobrevivir'], SINERGIA:['Sinergia', 'Si se cumple una condición'], GUARDIA:['Guardia', 'Hay que atacarla primero'], EMBESTIR:['Embestir', 'Ataca el turno en que entra'], ESPECTRO:['Espectro', 'Vuelve una vez con 1 VIDA'], TERROR:['Terror', 'Los débiles no pueden atacarla']};
+const FIJAS = {GUARDIA:'', EMBESTIR:'puede atacar el turno en que entra.', ESPECTRO:'', TERROR:''};
 const CW = 808, CH = 1116, H = {x:64, y:222, w:680, h:505};   // zona de la ilustración: la ventana del marco y un poco más, oculto debajo
 let L = [], act = null, urls = new Map(), db = null;
 const nueva = (o = {}) => ({id:Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), nombre:'', bando:'Elfos', tipo:'Unidad', rareza:'Común', coste:2, atk:2, vid:3, barco:false, fx:{}, libre:'', titulo:'', nota:'', img:null, iw:0, ih:0, ac:true, z:0, x:0, y:0, t:Date.now(), ...o});

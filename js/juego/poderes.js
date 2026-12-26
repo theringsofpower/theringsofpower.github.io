@@ -2,7 +2,7 @@
    Con los poderes activados, el personaje elegido importa: cada líder tiene una habilidad propia que cuesta 2 de maná y se usa una vez por turno.
    El rival también tiene el suyo. Vienen activados; con «Sin poderes» no existen y la partida es la clásica. */
 const PODER_COSTE = 2;
-const ficha = (c, a, v) => ({c, atk:a, vid:v, dmg:0, rdy:false, mej:[], id:++uid, nw:true});
+const ficha = (c, a, v) => ({c, atk:a, vid:v, dmg:0, rdy:false, mej:[], id:++uid, nw:true, ...(c.tags.includes('ESPECTRO') && {esp:true})});
 /* obj: a quién apunta ('e' unidad enemiga, 'a' unidad aliada, '' nadie) · ok: si ahora mismo sirve de algo · ia: a quién lo lanzaría la IA */
 const PODERES = {
   arondir:{n:'Flecha certera', d:'Inflige 1 de daño a una unidad enemiga.', obj:'e', ok:(s, o) => o.board.length > 0,
@@ -22,6 +22,9 @@ const PODERES = {
     usa:s => { s.board.push(ficha(DWARF_TOKEN, 1, 1)); snd('summon'); }, ico:'<path d="M6 4h9l3 3v4H6zM10 11v10M13 11v10M10 21h3"/>'},
   pharazon:{n:'Tributo del Rey', d:'Roba 1 carta y tu líder pierde 1 VIDA.', obj:'', ok:s => s.deck.length > 0 && s.hp > 1,
     usa:(s, o, t, k) => { drawC(s); s.hp -= 1; fx(k, '-1', 'dmg'); }, ico:'<path d="M3 18h18M4 18 3 7l5 4 4-7 4 7 5-4-1 11"/>'},
+  brujo:{n:'Aliento negro', d:'Una unidad enemiga pierde 1 ATQ.', obj:'e', ok:(s, o) => o.board.some(u => curAtk(u, o) > 0),
+    ia:(s, o) => o.board.filter(u => curAtk(u, o) > 0).sort((a, b) => (curAtk(b, o) === 3 && s.board.some(x => has(x, 'TERROR'))) - (curAtk(a, o) === 3 && s.board.some(x => has(x, 'TERROR'))) || curAtk(b, o) - curAtk(a, o))[0], usa:(s, o, t) => { t.atk -= 1; fx(t, '-1 ATQ', 'dmg'); },
+    ico:'<path d="M5 9 7 4l2 4 3-6 3 6 2-4 2 5v5c0 4-3 7-7 7s-7-3-7-7zM8.500 13l2.500 1M15.500 13l-2.500 1M10 17v2M12 17v3M14 17v2"/>'},
   /* Solo de rivales de la Senda */
   uruk:{n:'Grito de guerra', d:'Una unidad aliada gana +1 ATQ hasta el final del turno.', obj:'a', ok:s => s.board.some(u => u.rdy),
     ia:s => s.board.filter(u => u.rdy).sort((a, b) => b.atk - a.atk)[0], usa:(s, o, t) => { t.tmp = (t.tmp || 0) + 1; fx(t, '+1 ATQ', 'buf'); }, ico:'<path d="M4 9v6l9 4V5zM13 9c3 0 3 6 0 6M17 6c5 3 5 9 0 12M6 15v5h3v-4"/>'},

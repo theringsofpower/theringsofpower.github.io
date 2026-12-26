@@ -62,3 +62,7 @@ Si se añade una carta que invoque una ficha nueva, hay que añadir la ficha a `
 - Imágenes en `img/portada/`, estilo en `css/portada.css`, comportamiento en `js/juego/portada.js`; la entrada animada está en `enterMenuCinematic()` (`js/juego/sobres.js`).
 - Las novedades del papel derecho se editan en `js/novedades.js` (la más nueva arriba, en los tres idiomas).
 - Duelo con un amigo: solo lo crea el administrador (`es-admin`, ver `js/juego/red.js`); los demás se unen con el enlace.
+
+## Nazgûl (26-12-2026)
+- Cartas 55-79 en `js/juego/cartas.js`; reglas, objetivos e IA de la facción en `js/juego/nazgul.js`; efectos visuales en `css/nazgul.css`.
+- Sobres (`img/sobres/sobre_*_nueve.webp`) y retrato (`img/pfps/pfp_nazgul.webp`): del autor. Montados con sus cartas: `img/creamazo/mazo_nueve.webp`, `img/fondos/fondo_gundabad.webp`.

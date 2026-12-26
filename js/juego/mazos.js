@@ -14,9 +14,9 @@ const DECK_SIZE = 25, MIN_DECK_SIZE = 25, MAX_COPIES = 3, MAX_USER_DECKS = 4;
 // Límites especiales por carta: Mirdania x5, Guardias de Lindon x4 y Elrond x2.
 const maxCopiesFor = id => ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
-const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === 'Mixto' ? 'mixed' : 'elf';
+const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === Z ? 'nazgul' : f === 'Mixto' ? 'mixed' : 'elf';
 /* En modo prueba, el invitado tiene además un mazo completo de cada facción (los mismos que usa la IA) */
-const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR]]
+const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL]]
   .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})) : [];
 const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, clase:factionClass(d.faccion || E), user:true}))];
 const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
@@ -26,7 +26,7 @@ const LEGACY_TAG = 'legacy-base-v1';
 const legacyBase = () => Array.isArray(SAVE.codes) && SAVE.codes.includes(LEGACY_TAG);
 const copiesOf = id => { const c = byId(id); if (!c) return 0; const base = (legacyBase() && c.bando === E) ? MAZOS.find(m => m.id === 'elfos') : null; return (base?.cartas.find(([x]) => x === id)?.[1] || 0) + (SAVE.inv[id] || 0); };
 let delArm = null;
-const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',mixed:'mixto'}).map(([k,v]) => [k, `${IMG_DIR}creamazo/mazo_${v}.webp`]));
+const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',nazgul:'nueve',mixed:'mixto'}).map(([k,v]) => [k, `${IMG_DIR}creamazo/mazo_${v}.webp`]));
 function renderDecks(){
   const act = activeDeck().id;
   const fichas = allDecks().map(m => {
@@ -105,7 +105,7 @@ function openBuilder(id, fac){
 }
 function renderBuilderPool(){
   const pool = CARDS.filter(c => bd.faccion === 'Mixto' || c.bando === bd.faccion).sort((x, y) => x.id - y.id);
-  const F = bd.faccion === 'Mixto' ? ['', E, O, D, N] : [];
+  const F = bd.faccion === 'Mixto' ? ['', E, O, D, N, Z] : [];
   $('bdFil').innerHTML = F.map(f => `<button type="button" data-f="${f}"${(bd.fil || '') === f ? ' class="on"' : ''}>${f || 'Todas'}</button>`).join('');
   bdPag.set(pool.filter(c => !bd.fil || c.bando === bd.fil), true);
 }

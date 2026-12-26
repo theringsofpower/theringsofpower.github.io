@@ -738,8 +738,8 @@ window.ROP_LANG.ca = [
 "Invocada per Guerreres nanes."
 ],
 [
-"Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · 🛡 = guardia",
-"El teu torn · mantén premuda una carta per ampliar-la · verd = pot atacar · 🛡 = guàrdia"
+"Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · escudo = guardia",
+"El teu torn · mantén premuda una carta per ampliar-la · verd = pot atacar · escut = guàrdia"
 ],
 [
 "Turno de la IA...",
@@ -846,8 +846,8 @@ window.ROP_LANG.ca = [
 "[Entrada] {1} de dany a {2}"
 ],
 [
-"🎯 [Entrada]: elige un enemigo (unidad o líder) para infligirle {n} de daño",
-"🎯 [Entrada]: tria un enemic (unitat o líder) per infligir-li {1} de dany"
+"[Entrada]: elige un enemigo (unidad o líder) para infligirle {n} de daño",
+"[Entrada]: tria un enemic (unitat o líder) per infligir-li {1} de dany"
 ],
 [
 "Primero elige a quién infligir el daño del [Entrada]",
@@ -906,8 +906,8 @@ window.ROP_LANG.ca = [
 "Últim alè de Sauron: invoca un Orc de Mordor 2/2"
 ],
 [
-"Debes atacar primero a una unidad con GUARDIA (🛡)",
-"Has d'atacar primer una unitat amb GUÀRDIA (🛡)"
+"Debes atacar primero a una unidad con GUARDIA",
+"Has d'atacar primer una unitat amb GUÀRDIA"
 ],
 [
 "Esa unidad aún no puede atacar",
@@ -954,16 +954,16 @@ window.ROP_LANG.ca = [
 "Carta rival"
 ],
 [
-"⚔ ATACAR",
-"⚔ ATACAR"
+"ATACAR",
+"ATACAR"
 ],
 [
-"🎯 ELEGIR",
-"🎯 TRIA"
+"ELEGIR",
+"TRIA"
 ],
 [
-"🛡 BLOQUEADO",
-"🛡 BLOQUEJAT"
+"BLOQUEADO",
+"BLOQUEJAT"
 ],
 [
 "Tu mano",
@@ -1946,12 +1946,12 @@ window.ROP_LANG.ca = [
 "Has de triar un vaixell enemic"
 ],
 [
-"🎯 [Entrada]: elige un BARCO enemigo para infligirle {n} de daño",
-"🎯 [Entrada]: tria un VAIXELL enemic per infligir-li {1} de dany"
+"[Entrada]: elige un BARCO enemigo para infligirle {n} de daño",
+"[Entrada]: tria un VAIXELL enemic per infligir-li {1} de dany"
 ],
 [
-"🎯 [Entrada]: elige una unidad enemiga para infligirle {n} de daño",
-"🎯 [Entrada]: tria una unitat enemiga per infligir-li {1} de dany"
+"[Entrada]: elige una unidad enemiga para infligirle {n} de daño",
+"[Entrada]: tria una unitat enemiga per infligir-li {1} de dany"
 ],
 [
 "Elige a Isildur para equiparle Narsil",
@@ -2702,12 +2702,12 @@ window.ROP_LANG.ca = [
 "Complert · {1} 🪙"
 ],
 [
-"☠ Cae",
-"☠ Cau"
+"Cae",
+"Cau"
 ],
 [
-"☠ Victoria",
-"☠ Victòria"
+"Victoria",
+"Victòria"
 ],
 [
 "La tuya cae",
@@ -3586,8 +3586,8 @@ window.ROP_LANG.ca = [
 "Torna a la teva mà."
 ],
 [
-"☠ Queda a 1",
-"☠ Queda a 1"
+"Queda a 1",
+"Queda a 1"
 ],
 [
 "La tuya, a 1",
@@ -3720,5 +3720,9 @@ window.ROP_LANG.ca = [
 [
 "Le da miedo atacar a las unidades con Terror",
 "Li fa por atacar les unitats amb Terror"
+],
+[
+"Cansada",
+"Cansada"
 ]
 ];

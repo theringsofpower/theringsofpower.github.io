@@ -4,17 +4,17 @@
    junto con lo que ha pasado (golpes, cartas, muertes…) para que el rival lo vea animado. Cada jugada se confirma y, si se pierde, se repite hasta que llega.
    Es amistoso: no da puntos, ni gestas, ni cuenta como victoria. */
 const Red = (() => {
-  const PROTO = '2.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO];
+  const PROTO = '2.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA];
   const yoId = Math.floor(performance.now() * 1000 % 1e6).toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36)).join('');
   const LATIDO = 4000, PERDIDO = 13000;
   let R = null;   // sala actual
 
   /* ---- Estado <-> mensaje. Las cartas viajan como número; del otro lado nunca se aceptan textos de carta, solo números ---- */
-  const EXTRA = ['lockedUntil', 'bonusAtk', 'bonusVid', '_galadrielReturned'];
+  const EXTRA = ['lockedUntil', 'bonusAtk', 'bonusVid', '_galadrielReturned', 'extra'];
   const encC = c => { const t = TOK.indexOf(c); if (t >= 0) return 't' + t; if (byId(c.id) === c) return c.id; const o = {i:c.id}; EXTRA.forEach(k => { if (c[k] !== undefined) o[k] = c[k]; }); return o; };
   const decC = x => { if (typeof x === 'string') return TOK[+x.slice(1)] || ORCO; if (typeof x === 'number') return byId(x); const o = {...byId(+x.i)}; EXTRA.forEach(k => { if (x[k] !== undefined) o[k] = k[0] === '_' ? !!x[k] : +x[k]; }); return o; };
   const encS = s => ({hp:s.hp, f:s.f, max:s.max, mana:s.mana, pw:s.pw, pwT:s.pwT, hand:s.hand.map(encC), deck:s.deck.map(encC), lugares:s.lugares.map(x => [x.id, x.n]), olas:s.olas.map(o => o.n), cem:s.cem || [],
-    board:s.board.map(u => ({i:u.id, c:encC(u.c), a:u.atk, v:u.vid, d:u.dmg, r:+!!u.rdy, e:+!!u.emb, m:u.mej, s:+!!u.shield, l:u.lockedUntil, t:u.tmp || 0}))});
+    board:s.board.map(u => ({i:u.id, c:encC(u.c), a:u.atk, v:u.vid, d:u.dmg, r:+!!u.rdy, e:+!!u.emb, m:u.mej, s:+!!u.shield, l:u.lockedUntil, t:u.tmp || 0, sp:+!!u.esp, fa:+!!u.fan}))});
   const encG = () => ({p:encS(G.p), e:encS(G.e), turn:G.turn, tn:G.tn, over:G.over, uid, log:G.log.slice(0, 80)});
   const gira = k => k === 'p' ? 'e' : k === 'e' ? 'p' : k;
   const decS = (x, s, viejas) => {
@@ -23,7 +23,7 @@ const Red = (() => {
     s.lugares = x.lugares.map(([id, n]) => { const o = s.lugares.find(y => y.id === id) || {...byId(id)}; o.n = +n; return o; });
     const libres = s.olas.slice(); s.olas = x.olas.map(n => { const j = libres.findIndex(o => o.n === n || o.n === n + 1), o = j >= 0 ? libres.splice(j, 1)[0] : {}; o.n = +n; return o; });
     s.board = x.board.map(u => { const o = viejas.get(+u.i) || {id:+u.i, c:decC(u.c), nw:true};   // la misma unidad conserva su objeto (y su carta en pantalla)
-      return Object.assign(o, {atk:+u.a, vid:+u.v, dmg:+u.d, rdy:!!u.r, emb:!!u.e, mej:(u.m || []).map(Number), shield:!!u.s, lockedUntil:u.l == null ? undefined : +u.l, tmp:+u.t || 0}); });
+      return Object.assign(o, {atk:+u.a, vid:+u.v, dmg:+u.d, rdy:!!u.r, emb:!!u.e, mej:(u.m || []).map(Number), shield:!!u.s, lockedUntil:u.l == null ? undefined : +u.l, tmp:+u.t || 0, esp:!!u.sp, fan:!!u.fa}); });
   };
   const pon = x => {   // el mensaje viene desde el punto de vista del rival: se le da la vuelta
     const viejas = new Map([...G.p.board, ...G.e.board].map(u => [u.id, u]));
@@ -101,7 +101,7 @@ const Red = (() => {
   const lado = (y, otro) => ({n:y.n === otro.n && y === R.el ? y.n + ' (rival)' : y.n, hp:20, f:0, max:0, mana:0, board:[], hand:[], lugares:[], olas:[], deck:[]});
   const tablero = () => {
     dlg.close(); $('magePick').classList.remove('show'); $('result').className = ''; $('endpop').classList.remove('show'); document.body.classList.remove('fighting');
-    const z = activeDeck().clase; $('game').classList.toggle('dark-zone', z === 'dark'); $('game').classList.toggle('dwarf-zone', z === 'dwarf'); $('game').classList.toggle('numenor-zone', z === 'numenor');
+    const z = activeDeck().clase; $('game').classList.toggle('dark-zone', z === 'dark'); $('game').classList.toggle('dwarf-zone', z === 'dwarf'); $('game').classList.toggle('numenor-zone', z === 'numenor'); $('game').classList.toggle('nazgul-zone', z === 'nazgul');
     gid++; sel = pend = null; note = ''; ow('reset'); reto = null; tuto = null; pistas = [];
     G = {p:lado(R.yo, R.el), e:lado(R.el, R.yo), turn:'p', over:null, log:[], mull:true, red:true}; show('game'); suceso('prepara', {opponent:'red'});
     G.dif = false; G.bonus = 0; G.p.pw = G.e.pw = undefined; G.rivalImg = HEROES.find(h => h.id === R.el.h).img;

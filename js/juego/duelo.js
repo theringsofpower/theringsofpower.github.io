@@ -34,7 +34,7 @@
       }
       if (gh) gh.style.transform = `translate(${e.clientX - ox}px,${e.clientY - oy}px) rotate(${Math.max(-10, Math.min(10, e.movementX || 0))}deg)`;
       else apunta(ox, oy, e.clientX, e.clientY);
-      const t = en(e.clientX, e.clientY, mano ? '#fP .gu' : '.gtgt,.orb.tgt'); document.querySelectorAll('.encima').forEach(q => q !== t && q.classList.remove('encima')); if (t) t.classList.add('encima');
+      const t = en(e.clientX, e.clientY, mano ? '#fP .gu,#fE .gu.gtgt' : '.gtgt,.orb.tgt'); document.querySelectorAll('.encima').forEach(q => q !== t && q.classList.remove('encima')); if (t) t.classList.add('encima');
     };
     const suelta = e => {
       if (e.pointerId !== ev.pointerId) return;
@@ -42,8 +42,8 @@
         const x = e.clientX, y = e.clientY;
         if (mano){
           if (y < $('gH').getBoundingClientRect().top - 4){
-            const u = en(x, y, '#fP [data-z="pu"]'), k = u && u.dataset.i, el = document.querySelector(`#gH>[data-i="${i}"]`);
-            window.__handGo = true; el && el.click(); if (pend !== null && u){ const d = document.querySelector(`#fP [data-z="pu"][data-i="${k}"]`); d && d.click(); } window.__handGo = false;
+            const u = en(x, y, '#fP [data-z="pu"],#fE [data-z="eu"]'), k = u && u.dataset.i, el = document.querySelector(`#gH>[data-i="${i}"]`);
+            window.__handGo = true; el && el.click(); if (pend !== null && u){ const d = document.querySelector(`.field [data-z="${u.dataset.z}"][data-i="${k}"]`); d && d.click(); } window.__handGo = false;
           }
         } else { const t = en(x, y, '#fE [data-z="eu"],#oE'); if (t) t.click(); else { sel = null; ui(); } }
       }
@@ -65,10 +65,10 @@
     const a = curAtk(sel, G.p), pone = (el, h, cls) => { const d = document.createElement('span'); d.className = 'prev' + cls; d.innerHTML = h; el.appendChild(d); };
     document.querySelectorAll('#fE .gu.gtgt').forEach(el => {
       const t = G.e.board[+el.dataset.i]; if (!t) return;
-      const d = a * (sel.c.id === 47 && SHIPS.has(t.c.id) ? 2 : 1), mata = d >= hp(t, G.e), rec = curAtk(t, G.e) + (has(t, 'REPRESALIA') && !mata ? 1 : 0);
-      pone(el, `<b>${mata ? '☠ Cae' : '−' + d}</b>${rec >= hp(sel, G.p) ? '<em>La tuya cae</em>' : rec ? `<small>Recibes ${rec}</small>` : ''}`, mata ? ' mata' : '');
+      const d = danoA(sel, G.p, t), mata = d >= hp(t, G.e), rec = vuelta(sel, t, G.e, !mata);
+      pone(el, `<b>${mata ? GLIFO.calavera + `<span>${t.esp ? 'Queda a 1' : 'Cae'}</span>` : '−' + d}</b>${rec >= hp(sel, G.p) ? `<em>${sel.esp ? 'La tuya, a 1' : 'La tuya cae'}</em>` : rec ? `<small>Recibes ${rec}</small>` : ''}`, mata ? ' mata' : '');
     });
-    const L = document.querySelector('#oE.tgt'); if (L) pone(L, `<b>${a >= G.e.hp ? '☠ Victoria' : '−' + a}</b>`, a >= G.e.hp ? ' mata' : '');
+    const L = document.querySelector('#oE.tgt'); if (L) pone(L, `<b>${a >= G.e.hp ? GLIFO.calavera + '<span>Victoria</span>' : '−' + a}</b>`, a >= G.e.hp ? ' mata' : '');
   });
 
   /* Resumen: la carta decisiva y los números del duelo */
