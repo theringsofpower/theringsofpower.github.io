@@ -4014,12 +4014,12 @@ window.ROP_LANG.ca = [
 "Sadoc: tria una carta"
 ],
 [
-"Mazo completo: El Extraño",
-"Baralla completa: L'Estrany"
+"Mazo completo: Pelosos",
+"Baralla completa: Peu-pilosos"
 ],
 [
-"Mazo completo de El Extraño",
-"Baralla completa de l'Estrany"
+"Mazo completo de los Pelosos",
+"Baralla completa dels Peu-pilosos"
 ],
 [
 "El que cayó del cielo",
@@ -4164,5 +4164,13 @@ window.ROP_LANG.ca = [
 [
 "{x} usa a Sadoc: elige una carta y deja {n} al fondo del mazo",
 "{1} fa servir en Sadoc: tria una carta i en deixa {2} al fons de la baralla"
+],
+[
+"Pelosos",
+"Peu-pilosos"
+],
+[
+"PELOSOS",
+"PEU-PILOSOS"
 ]
 ];

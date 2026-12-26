@@ -16,7 +16,7 @@ const maxCopiesFor = id => ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
 const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === Z ? 'nazgul' : f === H ? 'harfoot' : f === 'Mixto' ? 'mixed' : 'elf';
 /* En modo prueba, el invitado tiene además un mazo completo de cada facción (los mismos que usa la IA) */
-const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'El Extraño', H, IA_HARFOOT]]
+const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
   .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})) : [];
 const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, clase:factionClass(d.faccion || E), user:true}))];
 const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
@@ -98,7 +98,7 @@ function openBuilder(id, fac){
   if (d) d.cartas.forEach(([cid, n]) => { bd.q[cid] = n; });
   $('bdName').value = d ? d.nombre : '';
   $('bdFaction').value = bd.faccion;
-  $('bdFacTag').textContent = bd.faccion;
+  $('bdFacTag').textContent = nomBando(bd.faccion);
   $('bdTitle').textContent = d ? 'Editar mazo' : 'Crear mazo';
   renderBuilderPool();
   updateBd(); show('builder'); window.scrollTo(0, 0);
@@ -117,7 +117,7 @@ $('bdFil').onclick = e => { const b = e.target.closest('[data-f]'); if (b && bd)
 function updateBd(){
   const t = bdTotal();
   $('bdCount').textContent = `${t} / ${DECK_SIZE} cartas`; $('bdCount').classList.toggle('ok', t >= MIN_DECK_SIZE);
-  $('bdBoxCount').textContent = `En la caja · ${bd.faccion === 'Mixto' ? 'Todas las facciones' : bd.faccion}: ${bdBoxTotal()} cartas`;
+  $('bdBoxCount').textContent = `En la caja · ${bd.faccion === 'Mixto' ? 'Todas las facciones' : nomBando(bd.faccion)}: ${bdBoxTotal()} cartas`;
   document.querySelectorAll('#bdPool .bdc').forEach(el => {
     const id = +el.dataset.id, q = bd.q[id] || 0, cp = Math.min(copiesOf(id), maxCopiesFor(id)), ok = cp > 0;
     el.querySelector('.bdn').textContent = ok ? `${q}/${cp}` : '–';
@@ -127,7 +127,7 @@ function updateBd(){
   });
 $('bdSum').innerHTML = Object.keys(bd.q).map(Number).sort((x, y) => byId(x).coste - byId(y).coste || x - y).map(id => `<span><b>${bd.q[id]}</b><i>${esc(byId(id).nombre)}</i><small>${byId(id).coste}</small></span>`).join('');
   $('bdSave').disabled = t < MIN_DECK_SIZE || !$('bdName').value.trim();
-  $('bdMsg').textContent = t < MIN_DECK_SIZE ? `Necesitas al menos ${MIN_DECK_SIZE} cartas para guardarlo. Te faltan ${MIN_DECK_SIZE - t}.` : !$('bdName').value.trim() ? 'Escribe un nombre para el mazo.' : `Mazo válido · ${t} cartas · ${bd.faccion === 'Mixto' ? 'multifacción' : bd.faccion}. ¡Ya puedes guardarlo!`;
+  $('bdMsg').textContent = t < MIN_DECK_SIZE ? `Necesitas al menos ${MIN_DECK_SIZE} cartas para guardarlo. Te faltan ${MIN_DECK_SIZE - t}.` : !$('bdName').value.trim() ? 'Escribe un nombre para el mazo.' : `Mazo válido · ${t} cartas · ${bd.faccion === 'Mixto' ? 'multifacción' : nomBando(bd.faccion)}. ¡Ya puedes guardarlo!`;
   pintarCurva();
 }
 $('bdPool').onclick = e => {

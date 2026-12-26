@@ -39,7 +39,7 @@
   /* Una legendaria cae en su sitio: baja con peso, onda y chispas de su facción, y su nombre asoma un momento junto a ella */
   const rotulo = (c, x, y, col, bajo) => {
     document.querySelectorAll('.ep-rot').forEach(e => e.remove());
-    const d = document.createElement('div'); d.className = 'ep-rot'; d.style.setProperty('--c', col); d.innerHTML = `<b>${esc2(c.nombre)}</b><small>${esc2(EPITETO[c.id] || c.bando)}</small>`; document.body.appendChild(d);
+    const d = document.createElement('div'); d.className = 'ep-rot'; d.style.setProperty('--c', col); d.innerHTML = `<b>${esc2(c.nombre)}</b><small>${esc2(EPITETO[c.id] || nomBando(c.bando))}</small>`; document.body.appendChild(d);
     d.style.left = Math.max(d.offsetWidth / 2 + 6, Math.min(innerWidth - d.offsetWidth / 2 - 6, x)) + 'px'; d.style.top = (bajo || Math.max(4, y - d.offsetHeight)) + 'px'; d.addEventListener('animationend', () => d.remove());
   };
   const esc2 = window.esc || (s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[m])));
