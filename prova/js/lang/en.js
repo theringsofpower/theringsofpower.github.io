@@ -3332,5 +3332,393 @@ window.ROP_LANG.en = [
 [
 "Crea la sala y pásale el enlace a tu amigo.",
 "Create the room and send your friend the link."
+],
+[
+"Nazgûl",
+"Nazgûl"
+],
+[
+"Rey Brujo",
+"Witch-king"
+],
+[
+"Exploradores Nazgûl",
+"Nazgûl Scouts"
+],
+[
+"Mensajero Nazgûl",
+"Nazgûl Messenger"
+],
+[
+"Cazador Nazgûl",
+"Nazgûl Hunter"
+],
+[
+"Jinete Nazgûl",
+"Nazgûl Rider"
+],
+[
+"Pícaro Nazgûl",
+"Nazgûl Rogue"
+],
+[
+"Amenaza Nazgûl",
+"Nazgûl Threat"
+],
+[
+"Bruto Nazgûl",
+"Nazgûl Brute"
+],
+[
+"Caballero Nazgûl",
+"Nazgûl Knight"
+],
+[
+"Señor Buscador",
+"Lord Seeker"
+],
+[
+"Asesino Nazgûl",
+"Nazgûl Killer"
+],
+[
+"Maestro de la Espada",
+"Sword Master"
+],
+[
+"Grupo Nazgûl",
+"Nazgûl Group"
+],
+[
+"El Enmascarado",
+"The Masked One"
+],
+[
+"Bestia alada",
+"Fell Beast"
+],
+[
+"Trío Nazgûl",
+"Nazgûl Trio"
+],
+[
+"Máscara Nazgûl",
+"Nazgûl Mask"
+],
+[
+"Anillo de los Nueve",
+"Ring of the Nine"
+],
+[
+"Regeneración del Anillo",
+"Ring Regeneration"
+],
+[
+"Sacrificio",
+"Sacrifice"
+],
+[
+"Visita Nazgûl",
+"Nazgûl Visit"
+],
+[
+"La Prueba",
+"The Trial"
+],
+[
+"Fortaleza de Gundabad",
+"Gundabad Fortress"
+],
+[
+"Sombra",
+"Shade"
+],
+[
+"Espectro",
+"Wraith"
+],
+[
+"Terror",
+"Terror"
+],
+[
+"La primera vez que muere, vuelve al campo con 1 VIDA.",
+"The first time it dies, it returns to the field with 1 HP."
+],
+[
+"Las unidades enemigas con 2 de ATQ o menos no pueden atacarla.",
+"Enemy units with 2 ATK or less cannot attack it."
+],
+[
+"si hay un Nazgûl en tu cementerio, roba 1 carta.",
+"if there is a Nazgûl in your graveyard, draw 1 card."
+],
+[
+"Hace 2 de daño más a las unidades heridas.",
+"Deals 2 extra damage to wounded units."
+],
+[
+"Cuando ataca a una unidad, no recibe daño.",
+"When it attacks a unit, it takes no damage."
+],
+[
+"elige un Nazgûl de tu cementerio y devuélvelo a tu mano.",
+"choose a Nazgûl in your graveyard and return it to your hand."
+],
+[
+"destruye una unidad enemiga con 2 de ATQ o menos.",
+"destroy an enemy unit with 2 ATK or less."
+],
+[
+"hace 2 de daño al atacante si sobrevive al golpe.",
+"deals 2 damage to the attacker if it survives the hit."
+],
+[
+"invoca dos Sombras 1/1 con Espectro.",
+"summon two 1/1 Shades with Wraith."
+],
+[
+"con una máscara puesta gana +2/+2 y Terror.",
+"while wearing a mask it gains +2/+2 and Terror."
+],
+[
+"hace 1 de daño a todas las unidades enemigas.",
+"deal 1 damage to all enemy units."
+],
+[
+"revive a tus dos últimos Nazgûl caídos que cuesten 3 o menos.",
+"revive your last two fallen Nazgûl that cost 3 or less."
+],
+[
+"Solo para un Nazgûl: +0/+2 y gana Guardia.",
+"Nazgûl only: +0/+2 and gains Guard."
+],
+[
+"Solo para un Nazgûl: +2/+0 y gana Embestir.",
+"Nazgûl only: +2/+0 and gains Charge."
+],
+[
+"Solo para un Nazgûl: +1/+1 y gana Terror.",
+"Nazgûl only: +1/+1 and gains Terror."
+],
+[
+"Solo para un Nazgûl: +1/+1 y gana Represalia.",
+"Nazgûl only: +1/+1 and gains Retaliation."
+],
+[
+"+2/+2. Cuando muere quien lo lleva, el Anillo vuelve a tu mano.",
+"+2/+2. When its bearer dies, the Ring returns to your hand."
+],
+[
+"Cura del todo a un Nazgûl aliado, que recupera Espectro.",
+"Fully heal an allied Nazgûl; it regains Wraith."
+],
+[
+"Destruye una unidad aliada y roba 2 cartas.",
+"Destroy an allied unit and draw 2 cards."
+],
+[
+"La carta más cara de la mano rival cuesta 2 más.",
+"The most expensive card in your opponent's hand costs 2 more."
+],
+[
+"Destruye una unidad enemiga con 4 de ATQ o más.",
+"Destroy an enemy unit with 4 ATK or more."
+],
+[
+"Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído.",
+"For 3 turns, at the start of your turn your last fallen Nazgûl returns to your hand."
+],
+[
+"Aliento negro",
+"Black Breath"
+],
+[
+"Una unidad enemiga pierde 1 ATQ.",
+"An enemy unit loses 1 ATK."
+],
+[
+"Elige al Nazgûl que llevará la máscara",
+"Choose the Nazgûl who will wear the mask"
+],
+[
+"Necesitas un Nazgûl que no la lleve ya",
+"You need a Nazgûl not already wearing it"
+],
+[
+"Elige al Nazgûl que se regenera",
+"Choose the Nazgûl to regenerate"
+],
+[
+"Necesitas un Nazgûl herido o sin Espectro",
+"You need a Nazgûl that is wounded or has lost Wraith"
+],
+[
+"Elige la unidad que sacrificas",
+"Choose the unit to sacrifice"
+],
+[
+"Elige una unidad enemiga con 4 de ATQ o más",
+"Choose an enemy unit with 4 ATK or more"
+],
+[
+"El rival no tiene unidades con 4 de ATQ o más",
+"Your opponent has no units with 4 ATK or more"
+],
+[
+"El rival no tiene cartas en la mano",
+"Your opponent has no cards in hand"
+],
+[
+"Elige una unidad enemiga con 2 de ATQ o menos para destruirla",
+"Choose an enemy unit with 2 ATK or less to destroy it"
+],
+[
+"Elige una unidad enemiga con 2 de ATQ o menos",
+"Choose an enemy unit with 2 ATK or less"
+],
+[
+"Con 2 de ATQ o menos no se atreve a atacar a una unidad con Terror",
+"With 2 ATK or less it dares not attack a unit with Terror"
+],
+[
+"Elige un Nazgûl de tu cementerio",
+"Choose a Nazgûl from your graveyard"
+],
+[
+"Vuelve a tu mano.",
+"It returns to your hand."
+],
+[
+"☠ Queda a 1",
+"☠ Left at 1"
+],
+[
+"La tuya, a 1",
+"Yours: 1 left"
+],
+[
+"Coste +2",
+"Cost +2"
+],
+[
+"{x}: recupera al último Nazgûl caído durante {n} turno(s)",
+"{1}: recovers the last fallen Nazgûl for {2} turn(s)"
+],
+[
+"Los Nueve, esclavos de los anillos",
+"The Nine, slaves to the rings"
+],
+[
+"Mazo completo: Nazgûl",
+"Full deck: Nazgûl"
+],
+[
+"Mazo completo de los Nazgûl",
+"Full Nazgûl deck"
+],
+[
+"El rey sin rostro",
+"The faceless king"
+],
+[
+"Alas de Mordor",
+"Wings of Mordor"
+],
+[
+"Tres de los Nueve",
+"Three of the Nine"
+],
+[
+"Un regalo de Sauron",
+"A gift from Sauron"
+],
+[
+"Los Nueve de rodillas",
+"The Nine on their knees"
+],
+[
+"Vence al Rey Brujo.",
+"Defeat the Witch-king."
+],
+[
+"{x} ({x}) vuelve de entre los muertos con 1 VIDA",
+"{1} ({2}) returns from the dead with 1 HP"
+],
+[
+"El Anillo de los Nueve vuelve a la mano de su dueño",
+"The Ring of the Nine returns to its owner's hand"
+],
+[
+"Regeneración del Anillo: {x} se cura y recupera Espectro",
+"Ring Regeneration: {1} heals and regains Wraith"
+],
+[
+"Sacrificio: {x} entrega a {x} y roba 2 cartas",
+"Sacrifice: {1} gives up {2} and draws 2 cards"
+],
+[
+"Visita Nazgûl: la carta más cara de {x} cuesta 2 más",
+"Nazgûl Visit: {1}'s most expensive card costs 2 more"
+],
+[
+"La Prueba: {x} es destruido",
+"The Trial: {1} is destroyed"
+],
+[
+"Mensajero Nazgûl: roba 1 carta",
+"Nazgûl Messenger: draws 1 card"
+],
+[
+"Señor Buscador: no hay ningún Nazgûl en el cementerio",
+"Lord Seeker: there is no Nazgûl in the graveyard"
+],
+[
+"Señor Buscador: {x} vuelve a la mano de {x}",
+"Lord Seeker: {1} returns to {2}'s hand"
+],
+[
+"Asesino Nazgûl: no hay unidades con 2 de ATQ o menos",
+"Nazgûl Killer: there are no units with 2 ATK or less"
+],
+[
+"Asesino Nazgûl destruye a {x}",
+"Nazgûl Killer destroys {1}"
+],
+[
+"Grupo Nazgûl invoca {n} Sombra(s) 1/1 con Espectro",
+"Nazgûl Group summons {1} 1/1 Shade(s) with Wraith"
+],
+[
+"Bestia alada: 1 de daño a todas las unidades enemigas",
+"Fell Beast: 1 damage to all enemy units"
+],
+[
+"Trío Nazgûl revive a {x}",
+"Nazgûl Trio revives {1}"
+],
+[
+"Trío Nazgûl: nadie a quien revivir",
+"Nazgûl Trio: no one to revive"
+],
+[
+"Fortaleza de Gundabad: {x} vuelve a la mano de {x}",
+"Gundabad Fortress: {1} returns to {2}'s hand"
+],
+[
+"{x} activa {x}: durante 3 turnos recupera al último Nazgûl caído",
+"{1} activates {2}: for 3 turns it recovers the last fallen Nazgûl"
+],
+[
+"{x} activa Represalia: {n} de daño a {x}",
+"{1} triggers Retaliation: {2} damage to {3}"
+],
+[
+"Fortaleza de Gundabad de {x} desaparece",
+"{1}'s Gundabad Fortress disappears"
+],
+[
+"Puerto de Armenelos de {x} desaparece",
+"{1}'s Port of Armenelos disappears"
 ]
 ];

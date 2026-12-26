@@ -1,0 +1,19 @@
+/* ---------- Nazgûl: lo que se ve sobre las cartas ---------- */
+/* Espectro: mientras le queda la vuelta, la envuelve una niebla verde */
+.efx-esp{position:absolute;inset:-2%;z-index:2;border-radius:7%;pointer-events:none;overflow:hidden;box-shadow:0 0 15px 2px rgba(190,255,235,.6)}
+.efx-esp::before,.efx-esp::after{content:"";position:absolute;left:-60%;right:-60%;bottom:12%;height:56%;background:radial-gradient(ellipse 20% 46% at 22% 78%,rgba(214,255,243,.85),transparent 72%),radial-gradient(ellipse 24% 38% at 50% 88%,rgba(150,240,212,.8),transparent 72%),radial-gradient(ellipse 18% 52% at 74% 76%,rgba(224,255,247,.75),transparent 72%);-webkit-mask:linear-gradient(transparent,#000 45%,#000 70%,transparent);mask:linear-gradient(transparent,#000 45%,#000 70%,transparent);mix-blend-mode:screen;animation:niebla 7s ease-in-out infinite alternate}
+.efx-esp::after{animation-duration:5s;animation-direction:alternate-reverse;opacity:.75;scale:-1 1.15}
+@keyframes niebla{from{transform:translateX(-13%)}to{transform:translateX(13%)}}
+/* Terror */
+#game .field .gu.terror::before{content:"";position:absolute;inset:0;z-index:2;border-radius:6%;pointer-events:none;background:radial-gradient(ellipse 58% 34% at 50% 40%,transparent 60%,rgba(4,6,10,.8) 135%);-webkit-mask:linear-gradient(#000 48%,transparent 68%);mask:linear-gradient(#000 48%,transparent 68%)}
+#game .field .gu.terror .card{filter:drop-shadow(0 0 7px #000) drop-shadow(0 -3px 9px rgba(38,10,52,.95))}
+/* Máscaras y anillo puestos */
+.efx-mej{position:absolute;z-index:4;left:-5%;top:15%;width:32%;display:grid;gap:4%;pointer-events:none}
+.efx-mej i{position:relative;overflow:hidden;width:100%;aspect-ratio:1;box-sizing:border-box;border-radius:50%;border:2px solid #8fd8c2;box-shadow:0 2px 7px #000,0 0 9px rgba(120,235,200,.65);animation:ponse .45s cubic-bezier(.2,1.5,.4,1)}
+.efx-mej img{position:absolute;width:158%;left:-29%;top:-46%;filter:brightness(1.5)}
+.efx-mej i+i{margin-top:-38%}
+@keyframes ponse{from{transform:translateY(-90%) scale(1.9);opacity:0}}
+/* Elegir a un caído */
+.cemElige{max-width:min(920px,94vw)!important}.cemCartas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;max-height:calc(62*var(--uvh));overflow:auto;padding:6px}
+.mage-panel .cemCartas button{all:unset;cursor:pointer;width:clamp(74px,min(14vw,calc(27*var(--uvh))),150px);transition:transform .18s,filter .18s}.mage-panel .cemCartas button:hover,.mage-panel .cemCartas button:focus-visible{transform:translateY(-5px) scale(1.05);filter:brightness(1.12) drop-shadow(0 0 12px rgba(110,235,195,.8))}
+@media(prefers-reduced-motion:reduce){.efx-esp::before,.efx-esp::after,.efx-mej i{animation:none}}.ligero .efx-esp::before,.ligero .efx-esp::after{animation:none}

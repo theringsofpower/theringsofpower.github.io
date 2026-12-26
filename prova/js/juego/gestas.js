@@ -8,6 +8,7 @@ const GESTAS = [
   ['sau', '👁️', 'El ojo parpadea', 'Vence a Sauron.', 100],
   ['dur', '⛏️', 'Más duro que la piedra', 'Vence a Durin IV.', 100],
   ['pha', '⚓', 'Motín en la flota', 'Vence a Ar-Pharazôn.', 100],
+  ['bru', '👑', 'Los Nueve de rodillas', 'Vence al Rey Brujo.', 100],
   ['dificil', '🧠', 'Estratega', 'Vence a la IA difícil.', 300],
   ['intacto', '🛡️', 'Ni un rasguño', 'Gana con 20 de VIDA o más.', 200],
   ['filo', '🕯️', 'Al filo', 'Gana con 3 de VIDA o menos.', 200],
@@ -79,7 +80,7 @@ oyentes.push((t, x) => {
     avanza('ganar'); logra('primera');
     const v = Math.max(+Progreso.lee('victorias') || 0, (window.GameBridge && GameBridge.online ? GameBridge.stats.wins : 0) - 1) + 1; Progreso.pon('victorias', v);
     if (v >= 10) logra('diez');
-    if (!reto) logra({galadriel:'gal', sauron:'sau', durin:'dur', pharazon:'pha'}[selectedOpponent]);
+    if (!reto) logra({galadriel:'gal', sauron:'sau', durin:'dur', pharazon:'pha', brujo:'bru'}[selectedOpponent]);
     if (G.dif) logra('dificil');
     if (G.p.hp >= 20) logra('intacto'); if (G.p.hp <= 3) logra('filo'); if (G.misT <= 7) logra('rapida');
     revisaColeccion(); saveGame();

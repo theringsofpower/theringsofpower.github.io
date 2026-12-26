@@ -91,13 +91,16 @@ function unitNode(u, s, z, i){
   const el = n.el, my = G.turn === 'p', live = !G.over, mine = z === 'pu', guard = has(u, 'GUARDIA'), tired = mine && !u.rdy && my && live;
   setCls(el, 'thumb gu' + (mine && u.rdy && my ? ' rdy' : '') + (tired && G.pendSrc !== u ? ' tired' : '') + (G.pendSrc === u ? ' casting' : '')
     + (z === 'eu' && live && ((G.pendG && pendOK(u)) || (!G.pendG && sel && my && canHit('p', sel, u))) ? ' gtgt' : '')
-    + (sel === u ? ' sel' : '') + (guard ? ' grd' : '') + (n.ent ? ' ent' : '') + (el.classList.contains('hit') ? ' hit' : '') + (n.fb ? ' grd-fb' : ''));
+    + (pend !== null && my && live && G.p.hand[pend] && OBJETIVO[G.p.hand[pend].id] && valeObj(G.p, G.p.hand[pend], u) ? ' gtgt' : '') + (sel === u ? ' sel' : '') + (guard ? ' grd' : '') + (n.ent ? ' ent' : '') + (el.classList.contains('hit') ? ' hit' : '') + (n.fb ? ' grd-fb' : ''));
   setAttr(el, 'data-z', z); setAttr(el, 'data-i', String(i));
   const mh = maxhp(u, s);
-  setTxt(n.atk, v.atk); n.atk.classList.toggle('buf', v.atk > +u.c.atk); latido(n.atk, u.pa, v.atk); u.pa = v.atk;
+  setTxt(n.atk, v.atk); n.atk.classList.toggle('buf', v.atk > +u.c.atk); n.atk.classList.toggle('hurt', v.atk < +u.c.atk); latido(n.atk, u.pa, v.atk); u.pa = v.atk;
   setTxt(n.vid, v.vid); n.vid.classList.toggle('hurt', v.vid < mh); n.vid.classList.toggle('buf', v.vid >= mh && mh > +u.c.vid); latido(n.vid, u.ph, v.vid); u.ph = v.vid;
   capa(n, 'zz', tired, () => elDe('<span class="zz">💤 Cansada</span>'));
   capa(n, 'emb', u.emb && u.rdy && live, () => { const im = elDe(`<img class="efx-emb" draggable="false" src="${IMG.embestida}" alt="">`); im.onerror = () => im.remove(); return im; });
+  capa(n, 'esp', !!u.esp && live, () => elDe('<span class="efx-esp" title="Espectro"></span>'));
+  el.classList.toggle('terror', has(u, 'TERROR'));
+  const puestas = u.mej.filter(id => id >= 70 && id <= 74); if (n._mj !== puestas.join()){ n._mj = puestas.join(); if (n.mj) n.mj.remove(); n.mj = puestas.length ? elDe(`<span class="efx-mej">${puestas.map(id => `<i><img draggable="false" src="${IMG.retrato(id)}" alt="${esc(byId(id).nombre)}"></i>`).join('')}</span>`) : null; if (n.mj) el.appendChild(n.mj); }
   capa(n, 'gfx', guard, () => { const im = elDe(`<img class="gfx" draggable="false" src="${IMG.efecto}" alt="">`); im.onerror = () => { n.fb = true; el.classList.add('grd-fb'); im.remove(); }; return im; });
   return el;
 }
@@ -110,7 +113,7 @@ function capa(n, k, on, crear){
 /* Lugares y Grandes Olas en marcha: miniaturas al margen izquierdo de cada bando, fuera del carril de las unidades.
    Se reutiliza cada miniatura y solo cambia su contador. Con tres o más, se solapan para no ocupar más sitio. */
 function pintarFichas(box, s){
-  const L = [...s.lugares.map(x => ({c:x, n:x.n, ico:'⚓', t:`${x.nombre}: tus barcos cuestan 1 menos durante ${x.n > 50 ? '∞' : x.n} turno(s)`})),
+  const L = [...s.lugares.map(x => ({c:x, n:x.n, ico:x.id === 79 ? '☠' : '⚓', t:x.id === 79 ? `${x.nombre}: recupera al último Nazgûl caído durante ${x.n} turno(s)` : `${x.nombre}: tus barcos cuestan 1 menos durante ${x.n > 50 ? '∞' : x.n} turno(s)`})),
     ...s.olas.map(o => ({c:byId(53), n:o.n, ico:'🌊', ola:true, t:`La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)`}))];
   if (box._g !== gid){ box._g = gid; box._m = new Map(); box.innerHTML = ''; }
   const vistos = new Set();
@@ -157,7 +160,7 @@ function pintarMano(p){
     }
     setCls(n.el, 'thumb gu' + (costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : '') + (pend === i ? ' pend' : ''));
     setAttr(n.el, 'data-i', String(i)); if (n.i !== i){ n.i = i; n.el.style.setProperty('--i', i); }
-    setTxt(n.cost, v.coste); n.cost.classList.toggle('buf', v._c === 'buf');
+    setTxt(n.cost, v.coste); n.cost.classList.toggle('buf', v._c === 'buf'); n.cost.classList.toggle('hurt', v._c === 'hurt');
     return n;
   });
   if (handNodes.length) colocar(box, handNodes.map(n => n.el));
@@ -179,7 +182,7 @@ function pintarManoRival(e){
 }
 
 const RETRATO_ALT = {   // si el medallón no carga, se usa la carta del personaje
-  sauron:RETRATOS[26], durin:RETRATOS[29], galadriel:RETRATOS[12], arondir:RETRATOS[7], elrond:RETRATOS[11], gilgalad:RETRATOS[13], pharazon:RETRATOS[41]
+  sauron:RETRATOS[26], durin:RETRATOS[29], galadriel:RETRATOS[12], arondir:RETRATOS[7], elrond:RETRATOS[11], gilgalad:RETRATOS[13], pharazon:RETRATOS[41], brujo:RETRATOS[60]
 };
 function pintarLider(k, cls){
   const box = $(k === 'e' ? 'cE' : 'cP'), s = G[k], K = k.toUpperCase();
@@ -214,7 +217,7 @@ function ui(){
   pintarMano(p);
   $('gst').classList.toggle('fin', !!G.over);
   setTxt($('gst'), G.over ? ({p:'¡Felicidades, has ganado!', e:'Has perdido... ¡inténtalo de nuevo!', draw:'Empate: los dos líderes caen.'}[G.over])
-    : my ? (note || (G.pendG ? (G.pendMode === 'ship' ? `🎯 [Entrada]: elige un BARCO enemigo para infligirle ${G.pendG} de daño` : G.pendMode === 'unit' ? `🎯 [Entrada]: elige una unidad enemiga para infligirle ${G.pendG} de daño` : `🎯 [Entrada]: elige un enemigo (unidad o líder) para infligirle ${G.pendG} de daño`) : '') || 'Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · 🛡 = guardia') : G.red ? 'Turno del rival' : 'Turno de la IA...');
+    : my ? (note || (G.pendG ? (G.pendMode === 'caza' ? '🎯 [Entrada]: elige una unidad enemiga con 2 de ATQ o menos para destruirla' : G.pendMode === 'ship' ? `🎯 [Entrada]: elige un BARCO enemigo para infligirle ${G.pendG} de daño` : G.pendMode === 'unit' ? `🎯 [Entrada]: elige una unidad enemiga para infligirle ${G.pendG} de daño` : `🎯 [Entrada]: elige un enemigo (unidad o líder) para infligirle ${G.pendG} de daño`) : '') || 'Tu turno · mantén pulsada una carta para ampliarla · verde = puede atacar · 🛡 = guardia') : G.red ? 'Turno del rival' : 'Turno de la IA...');
   if (G.over && !G.paid && G.red){ G.paid = true; G.gain = 0; suceso('fin', {r:G.over}); }   // duelo amistoso: ni puntos ni victorias
   if (G.over && !G.paid){ G.paid = true; G.gain = G.over === 'p' ? PUNTOS_GANAR + (G.bonus || 0) : PUNTOS_PERDER; SAVE.pts += G.gain; saveGame(); updateBal(); window.GameBridge && GameBridge.onGameEnd(G.over); suceso('fin', {r:G.over}); }   // una sola vez por partida  [SUPABASE-HOOK 5] victorias/derrotas
   const R = {p:['¡VICTORIA!','¡Felicidades, has ganado la partida!','win'], e:['DERROTA','Esta vez no ha podido ser. ¡Suerte en la próxima!','lose'], draw:['EMPATE','Los dos líderes caen a la vez.','draw']}[G.over];
@@ -260,7 +263,7 @@ $('game').onclick = ev => {
   if (!b || !G || G.over || G.mull || G.turn !== 'p' || G.busy || G.pendP || G.pendM) return;
   const z = b.dataset.z, i = +b.dataset.i; note = '';
   if (G.pendG){
-    if (z === 'eu' || z === 'eL'){ const t = z === 'eL' ? 'L' : G.e.board[i]; if (t && !pendOK(t)){ note = G.pendMode === 'ship' ? 'Debes elegir un barco enemigo' : 'Elige una unidad enemiga'; return ui(); } const d = G.pendG; G.pendG = 0; G.pendMode = null; G.pendSrc = null; if (t) golpeA('p', d, t); }
+    if (z === 'eu' || z === 'eL'){ const t = z === 'eL' ? 'L' : G.e.board[i]; if (t && !pendOK(t)){ note = G.pendMode === 'caza' ? 'Elige una unidad enemiga con 2 de ATQ o menos' : G.pendMode === 'ship' ? 'Debes elegir un barco enemigo' : 'Elige una unidad enemiga'; return ui(); } const d = G.pendG, m = G.pendMode; G.pendG = 0; G.pendMode = null; G.pendSrc = null; if (t) m === 'caza' ? caza('p', t) : golpeA('p', d, t); }
     else note = 'Primero elige a quién infligir el daño del [Entrada]';
     return ui();
   }
@@ -269,6 +272,8 @@ $('game').onclick = ev => {
     const c = G.p.hand[i]; sel = null; pend = null;
     if (c.lockedUntil && c.lockedUntil >= G.tn) note = 'Esta carta está cansada y no puedes jugarla durante este turno';
     else if (costOf(G.p, c) > G.p.mana) note = 'No tienes maná suficiente';
+    else if (OBJETIVO[c.id]){ if (hayObj(G.p, c)){ pend = i; note = OBJETIVO[c.id].pide; } else note = OBJETIVO[c.id].falta; }
+    else if (c.id === 77 && !G.e.hand.length) note = 'El rival no tiene cartas en la mano';
     else if (c.tipo === 'Equipamiento'){ if (G.p.board.some(u => u.c.id === 42 && !u.mej.includes(50))){ pend = i; note = 'Elige a Isildur para equiparle Narsil'; } else note = 'Narsil solo puede equiparse a Isildur'; }
     else if (c.id === 51){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para curarla'; } else note = 'Necesitas una unidad'; }
     else if (c.tipo === 'Mejora'){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para la mejora'; } else note = 'Necesitas una unidad'; }
@@ -279,9 +284,12 @@ $('game').onclick = ev => {
     if (pend !== null){ if (!play('p', pend, u)) note = 'Esa carta no se puede usar sobre esa unidad'; pend = null; }
     else if (!u.rdy){ sel = null; note = 'Esa unidad aún no puede atacar'; }
     else sel = sel === u ? null : u;
+  } else if (pend !== null && z === 'eu' && OBJETIVO[G.p.hand[pend].id]){
+    const c = G.p.hand[pend]; if (!play('p', pend, G.e.board[i])) note = OBJETIVO[c.id].de === 'e' ? OBJETIVO[c.id].pide : 'Esa carta no se puede usar sobre esa unidad'; pend = null;
   } else if (sel){
     const u = sel, t = z === 'eL' ? 'L' : G.e.board[i]; sel = null;
-    if (!canHit('p', u, t)) note = 'Debes atacar primero a una unidad con GUARDIA (🛡)';
+    if (teme(u, G.p, t)) note = 'Con 2 de ATQ o menos no se atreve a atacar a una unidad con Terror';
+    else if (!canHit('p', u, t)) note = 'Debes atacar primero a una unidad con GUARDIA (🛡)';
     else { ui(); return doAttack('p', u, t); }
   }
   ui();

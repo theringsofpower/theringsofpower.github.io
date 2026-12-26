@@ -65,12 +65,12 @@
   const jugar = (i, u) => {
     const b = real(i), k = u && u.dataset.i; suelta(); if (!b) return;
     window.__handGo = true; b.click();
-    if (pend !== null && u){ const d = document.querySelector(`#fP [data-z="pu"][data-i="${k}"]`); d && d.click(); }
+    if (pend !== null && u){ const d = document.querySelector(`.field [data-z="${u.dataset.z}"][data-i="${k}"]`); d && d.click(); }
     window.__handGo = false;
   };
   /* La carta que se ve bajo el dedo (están en abanico y se solapan); fuera de ellas, la más cercana */
   const cual = (x, y) => { const m = mano.getBoundingClientRect(), e = document.elementsFromPoint(x, Math.max(m.top + 14, Math.min(innerHeight - 4, y))).find(e => e.classList.contains('mc')); return e ? +e.dataset.i : Math.max(0, Math.min(n - 1, Math.floor((x - m.left) / Math.max(1, paso)))); };
-  const enUnidad = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('#fP [data-z="pu"]')).find(Boolean);
+  const enUnidad = (x, y) => document.elementsFromPoint(x, y).map(e => e.closest('#fP [data-z="pu"],#fE [data-z="eu"]')).find(Boolean);
 
   mano.addEventListener('pointerdown', ev => {
     if (ev.button > 0 || !n || !phone()) return; ev.preventDefault(); ev.stopPropagation();
@@ -89,7 +89,7 @@
       document.querySelectorAll('.encima').forEach(q => q.classList.remove('encima'));
       if (gh){
         gh.style.transform = `translate(${x - gh.offsetWidth / 2}px,${y - gh.offsetHeight * .8}px)`;
-        const c = G.p.hand[gh._i], u = c && (c.tipo === 'Mejora' || c.tipo === 'Equipamiento' || c.id === 51) && enUnidad(x, y); if (u) u.classList.add('encima');
+        const c = G.p.hand[gh._i], q = c && (c.tipo === 'Mejora' || c.tipo === 'Equipamiento' || c.id === 51 || OBJETIVO[c.id]) && enUnidad(x, y), u = q && q.dataset.z === (OBJETIVO[c.id] && OBJETIVO[c.id].de === 'e' ? 'eu' : 'pu') && q; if (u) u.classList.add('encima');
       } else if (dx > 12 && dy <= dx * .2){ xa = x; ya = y; const k = cual(x, y); if (k !== act){ if (Date.now() - tAct >= 170) asent = act; tAct = Date.now(); snd('hover'); ver(k); } }
       else if (!gran.classList.contains('ve')) ver(act);
     };

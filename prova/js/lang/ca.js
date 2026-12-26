@@ -3332,5 +3332,393 @@ window.ROP_LANG.ca = [
 [
 "Crea la sala y pásale el enlace a tu amigo.",
 "Crea la sala i passa l'enllaç al teu amic."
+],
+[
+"Nazgûl",
+"Nazgûl"
+],
+[
+"Rey Brujo",
+"Rei Bruixot"
+],
+[
+"Exploradores Nazgûl",
+"Exploradors Nazgûl"
+],
+[
+"Mensajero Nazgûl",
+"Missatger Nazgûl"
+],
+[
+"Cazador Nazgûl",
+"Caçador Nazgûl"
+],
+[
+"Jinete Nazgûl",
+"Genet Nazgûl"
+],
+[
+"Pícaro Nazgûl",
+"Murri Nazgûl"
+],
+[
+"Amenaza Nazgûl",
+"Amenaça Nazgûl"
+],
+[
+"Bruto Nazgûl",
+"Brètol Nazgûl"
+],
+[
+"Caballero Nazgûl",
+"Cavaller Nazgûl"
+],
+[
+"Señor Buscador",
+"Senyor Cercador"
+],
+[
+"Asesino Nazgûl",
+"Assassí Nazgûl"
+],
+[
+"Maestro de la Espada",
+"Mestre de l'Espasa"
+],
+[
+"Grupo Nazgûl",
+"Grup Nazgûl"
+],
+[
+"El Enmascarado",
+"L'Emmascarat"
+],
+[
+"Bestia alada",
+"Bèstia alada"
+],
+[
+"Trío Nazgûl",
+"Trio Nazgûl"
+],
+[
+"Máscara Nazgûl",
+"Màscara Nazgûl"
+],
+[
+"Anillo de los Nueve",
+"Anell dels Nou"
+],
+[
+"Regeneración del Anillo",
+"Regeneració de l'Anell"
+],
+[
+"Sacrificio",
+"Sacrifici"
+],
+[
+"Visita Nazgûl",
+"Visita Nazgûl"
+],
+[
+"La Prueba",
+"La Prova"
+],
+[
+"Fortaleza de Gundabad",
+"Fortalesa de Gundabad"
+],
+[
+"Sombra",
+"Ombra"
+],
+[
+"Espectro",
+"Espectre"
+],
+[
+"Terror",
+"Terror"
+],
+[
+"La primera vez que muere, vuelve al campo con 1 VIDA.",
+"La primera vegada que mor, torna al camp amb 1 VIDA."
+],
+[
+"Las unidades enemigas con 2 de ATQ o menos no pueden atacarla.",
+"Les unitats enemigues amb 2 d'ATC o menys no la poden atacar."
+],
+[
+"si hay un Nazgûl en tu cementerio, roba 1 carta.",
+"si hi ha un Nazgûl al teu cementiri, roba 1 carta."
+],
+[
+"Hace 2 de daño más a las unidades heridas.",
+"Fa 2 de dany més a les unitats ferides."
+],
+[
+"Cuando ataca a una unidad, no recibe daño.",
+"Quan ataca una unitat, no rep dany."
+],
+[
+"elige un Nazgûl de tu cementerio y devuélvelo a tu mano.",
+"tria un Nazgûl del teu cementiri i torna'l a la teva mà."
+],
+[
+"destruye una unidad enemiga con 2 de ATQ o menos.",
+"destrueix una unitat enemiga amb 2 d'ATC o menys."
+],
+[
+"hace 2 de daño al atacante si sobrevive al golpe.",
+"fa 2 de dany a l'atacant si sobreviu al cop."
+],
+[
+"invoca dos Sombras 1/1 con Espectro.",
+"invoca dues Ombres 1/1 amb Espectre."
+],
+[
+"con una máscara puesta gana +2/+2 y Terror.",
+"amb una màscara posada guanya +2/+2 i Terror."
+],
+[
+"hace 1 de daño a todas las unidades enemigas.",
+"fa 1 de dany a totes les unitats enemigues."
+],
+[
+"revive a tus dos últimos Nazgûl caídos que cuesten 3 o menos.",
+"reviu els teus dos últims Nazgûl caiguts que costin 3 o menys."
+],
+[
+"Solo para un Nazgûl: +0/+2 y gana Guardia.",
+"Només per a un Nazgûl: +0/+2 i guanya Guàrdia."
+],
+[
+"Solo para un Nazgûl: +2/+0 y gana Embestir.",
+"Només per a un Nazgûl: +2/+0 i guanya Envestir."
+],
+[
+"Solo para un Nazgûl: +1/+1 y gana Terror.",
+"Només per a un Nazgûl: +1/+1 i guanya Terror."
+],
+[
+"Solo para un Nazgûl: +1/+1 y gana Represalia.",
+"Només per a un Nazgûl: +1/+1 i guanya Represàlia."
+],
+[
+"+2/+2. Cuando muere quien lo lleva, el Anillo vuelve a tu mano.",
+"+2/+2. Quan mor qui el porta, l'Anell torna a la teva mà."
+],
+[
+"Cura del todo a un Nazgûl aliado, que recupera Espectro.",
+"Cura del tot un Nazgûl aliat, que recupera Espectre."
+],
+[
+"Destruye una unidad aliada y roba 2 cartas.",
+"Destrueix una unitat aliada i roba 2 cartes."
+],
+[
+"La carta más cara de la mano rival cuesta 2 más.",
+"La carta més cara de la mà rival costa 2 més."
+],
+[
+"Destruye una unidad enemiga con 4 de ATQ o más.",
+"Destrueix una unitat enemiga amb 4 d'ATC o més."
+],
+[
+"Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído.",
+"Durant 3 torns, en començar el teu torn torna a la teva mà l'últim Nazgûl caigut."
+],
+[
+"Aliento negro",
+"Alè negre"
+],
+[
+"Una unidad enemiga pierde 1 ATQ.",
+"Una unitat enemiga perd 1 ATC."
+],
+[
+"Elige al Nazgûl que llevará la máscara",
+"Tria el Nazgûl que portarà la màscara"
+],
+[
+"Necesitas un Nazgûl que no la lleve ya",
+"Necessites un Nazgûl que no la porti ja"
+],
+[
+"Elige al Nazgûl que se regenera",
+"Tria el Nazgûl que es regenera"
+],
+[
+"Necesitas un Nazgûl herido o sin Espectro",
+"Necessites un Nazgûl ferit o sense Espectre"
+],
+[
+"Elige la unidad que sacrificas",
+"Tria la unitat que sacrifiques"
+],
+[
+"Elige una unidad enemiga con 4 de ATQ o más",
+"Tria una unitat enemiga amb 4 d'ATC o més"
+],
+[
+"El rival no tiene unidades con 4 de ATQ o más",
+"El rival no té unitats amb 4 d'ATC o més"
+],
+[
+"El rival no tiene cartas en la mano",
+"El rival no té cartes a la mà"
+],
+[
+"Elige una unidad enemiga con 2 de ATQ o menos para destruirla",
+"Tria una unitat enemiga amb 2 d'ATC o menys per destruir-la"
+],
+[
+"Elige una unidad enemiga con 2 de ATQ o menos",
+"Tria una unitat enemiga amb 2 d'ATC o menys"
+],
+[
+"Con 2 de ATQ o menos no se atreve a atacar a una unidad con Terror",
+"Amb 2 d'ATC o menys no gosa atacar una unitat amb Terror"
+],
+[
+"Elige un Nazgûl de tu cementerio",
+"Tria un Nazgûl del teu cementiri"
+],
+[
+"Vuelve a tu mano.",
+"Torna a la teva mà."
+],
+[
+"☠ Queda a 1",
+"☠ Queda a 1"
+],
+[
+"La tuya, a 1",
+"La teva, a 1"
+],
+[
+"Coste +2",
+"Cost +2"
+],
+[
+"{x}: recupera al último Nazgûl caído durante {n} turno(s)",
+"{1}: recupera l'últim Nazgûl caigut durant {2} torn(s)"
+],
+[
+"Los Nueve, esclavos de los anillos",
+"Els Nou, esclaus dels anells"
+],
+[
+"Mazo completo: Nazgûl",
+"Baralla completa: Nazgûl"
+],
+[
+"Mazo completo de los Nazgûl",
+"Baralla completa dels Nazgûl"
+],
+[
+"El rey sin rostro",
+"El rei sense rostre"
+],
+[
+"Alas de Mordor",
+"Ales de Mordor"
+],
+[
+"Tres de los Nueve",
+"Tres dels Nou"
+],
+[
+"Un regalo de Sauron",
+"Un regal de Sauron"
+],
+[
+"Los Nueve de rodillas",
+"Els Nou de genolls"
+],
+[
+"Vence al Rey Brujo.",
+"Venç el Rei Bruixot."
+],
+[
+"{x} ({x}) vuelve de entre los muertos con 1 VIDA",
+"{1} ({2}) torna d'entre els morts amb 1 VIDA"
+],
+[
+"El Anillo de los Nueve vuelve a la mano de su dueño",
+"L'Anell dels Nou torna a la mà del seu amo"
+],
+[
+"Regeneración del Anillo: {x} se cura y recupera Espectro",
+"Regeneració de l'Anell: {1} es cura i recupera Espectre"
+],
+[
+"Sacrificio: {x} entrega a {x} y roba 2 cartas",
+"Sacrifici: {1} entrega {2} i roba 2 cartes"
+],
+[
+"Visita Nazgûl: la carta más cara de {x} cuesta 2 más",
+"Visita Nazgûl: la carta més cara de {1} costa 2 més"
+],
+[
+"La Prueba: {x} es destruido",
+"La Prova: {1} és destruït"
+],
+[
+"Mensajero Nazgûl: roba 1 carta",
+"Missatger Nazgûl: roba 1 carta"
+],
+[
+"Señor Buscador: no hay ningún Nazgûl en el cementerio",
+"Senyor Cercador: no hi ha cap Nazgûl al cementiri"
+],
+[
+"Señor Buscador: {x} vuelve a la mano de {x}",
+"Senyor Cercador: {1} torna a la mà de {2}"
+],
+[
+"Asesino Nazgûl: no hay unidades con 2 de ATQ o menos",
+"Assassí Nazgûl: no hi ha unitats amb 2 d'ATC o menys"
+],
+[
+"Asesino Nazgûl destruye a {x}",
+"Assassí Nazgûl destrueix {1}"
+],
+[
+"Grupo Nazgûl invoca {n} Sombra(s) 1/1 con Espectro",
+"Grup Nazgûl invoca {1} Ombra(es) 1/1 amb Espectre"
+],
+[
+"Bestia alada: 1 de daño a todas las unidades enemigas",
+"Bèstia alada: 1 de dany a totes les unitats enemigues"
+],
+[
+"Trío Nazgûl revive a {x}",
+"Trio Nazgûl reviu {1}"
+],
+[
+"Trío Nazgûl: nadie a quien revivir",
+"Trio Nazgûl: ningú a qui reviure"
+],
+[
+"Fortaleza de Gundabad: {x} vuelve a la mano de {x}",
+"Fortalesa de Gundabad: {1} torna a la mà de {2}"
+],
+[
+"{x} activa {x}: durante 3 turnos recupera al último Nazgûl caído",
+"{1} activa {2}: durant 3 torns recupera l'últim Nazgûl caigut"
+],
+[
+"{x} activa Represalia: {n} de daño a {x}",
+"{1} activa Represàlia: {2} de dany a {3}"
+],
+[
+"Fortaleza de Gundabad de {x} desaparece",
+"Fortalesa de Gundabad de {1} desapareix"
+],
+[
+"Puerto de Armenelos de {x} desaparece",
+"Port d'Armenelos de {1} desapareix"
 ]
 ];
