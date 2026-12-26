@@ -59,7 +59,7 @@ const HEROES = [
   {id:'sauron', n:'Sauron', img:SAURON},
   {id:'durin', n:'Durin', img:DURIN},
   {id:'pharazon', n:'Ar-Pharazôn', img:PHARAZON},
-  {id:'brujo', n:'Rey Brujo', img:BRUJO}
+  {id:'brujo', n:'Nazganol', img:BRUJO}
 ];
 let heroId = 'galadriel';
 try { const h = localStorage.getItem('heroe'); if (HEROES.some(x => x.id === h)) heroId = h; } catch (e) {}

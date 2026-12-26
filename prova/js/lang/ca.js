@@ -3338,10 +3338,6 @@ window.ROP_LANG.ca = [
 "Nazgûl"
 ],
 [
-"Rey Brujo",
-"Rei Bruixot"
-],
-[
 "Exploradores Nazgûl",
 "Exploradors Nazgûl"
 ],
@@ -3638,8 +3634,8 @@ window.ROP_LANG.ca = [
 "Els Nou de genolls"
 ],
 [
-"Vence al Rey Brujo.",
-"Venç el Rei Bruixot."
+"Vence a Nazganol.",
+"Venç Nazganol."
 ],
 [
 "{x} ({x}) vuelve de entre los muertos con 1 VIDA",

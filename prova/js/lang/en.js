@@ -3338,10 +3338,6 @@ window.ROP_LANG.en = [
 "Nazgûl"
 ],
 [
-"Rey Brujo",
-"Witch-king"
-],
-[
 "Exploradores Nazgûl",
 "Nazgûl Scouts"
 ],
@@ -3638,8 +3634,8 @@ window.ROP_LANG.en = [
 "The Nine on their knees"
 ],
 [
-"Vence al Rey Brujo.",
-"Defeat the Witch-king."
+"Vence a Nazganol.",
+"Defeat Nazganol."
 ],
 [
 "{x} ({x}) vuelve de entre los muertos con 1 VIDA",

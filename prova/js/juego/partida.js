@@ -94,7 +94,7 @@ function newGame(opponent = selectedOpponent){
   const esGaladriel = opponent === 'galadriel';
   const esDurin = opponent === 'durin';
   const mazoIA = esNumenor ? IA_NUMENOR : esGaladriel ? IA_ELFOS : esDurin ? IA_ENANOS : opponent === 'brujo' ? IA_NAZGUL : IA_OSCURO;
-  const rival = esNumenor ? 'Ar-Pharazôn' : esGaladriel ? 'Galadriel' : esDurin ? 'Durin IV' : opponent === 'brujo' ? 'Rey Brujo' : 'Sauron';
+  const rival = esNumenor ? 'Ar-Pharazôn' : esGaladriel ? 'Galadriel' : esDurin ? 'Durin IV' : opponent === 'brujo' ? 'Nazganol' : 'Sauron';
   G = {p:side(activeDeck(), hero().n + ' (Tú)'), e:side({cartas:mazoIA}, rival + ' (IA)'), turn:'p', over:null, log:[], mull:true};
   suceso('prepara', {opponent});
   for (let i = 0; i < 3; i++){ drawC(G.p); drawC(G.e); }
