@@ -66,3 +66,6 @@ Si se añade una carta que invoque una ficha nueva, hay que añadir la ficha a `
 ## Nazgûl (26-12-2026)
 - Cartas 55-79 en `js/juego/cartas.js`; reglas, objetivos e IA de la facción en `js/juego/nazgul.js`; efectos visuales en `css/nazgul.css`.
 - Sobres (`img/sobres/sobre_*_nueve.webp`) y retrato (`img/pfps/pfp_nazgul.webp`): del autor. Montados con sus cartas: `img/creamazo/mazo_nueve.webp`, `img/fondos/fondo_gundabad.webp`.
+
+## Apertura de sobres (26-12-2026)
+- `js/juego/apertura.js` y `css/apertura.css`. La línea por donde se rasga (`RASGADO`) es la misma en todos los sobres de 740×1141: si uno nuevo se rasga por otro sitio, hay que ajustarla.

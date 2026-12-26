@@ -11,7 +11,7 @@
 
   /* Los dos papeles */
   const dlg = document.createElement('dialog'); dlg.className = 'pergamino'; dlg.id = 'pergamino'; document.body.appendChild(dlg);
-  const lang = () => window.GameI18n ? GameI18n.lang() : 'es', VISTO = 'rop_novedad', clave = n => n.f + n.es.t;
+  const lang = () => window.GameI18n ? GameI18n.lang() : 'es', VISTO = 'rop_novedad', clave = n => n.f + n.es.t + n.es.l.length;
   const abre = (titulo, html) => { dlg.setAttribute('aria-label', titulo); dlg.innerHTML = `<div class="pgTexto" tabindex="0"><h2>${titulo}</h2>${html}</div><button type="button" class="pgX">Cerrar</button>`; dlg.showModal(); dlg.firstChild.scrollTop = 0; snd('flip'); };
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.pgX')) dlg.close(); });
   document.getElementById('papelInfo').onclick = () => abre('Un juego hecho por fans', `

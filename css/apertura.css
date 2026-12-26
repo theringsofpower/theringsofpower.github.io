@@ -1,0 +1,34 @@
+/* ---------- Apertura de sobres (js/juego/apertura.js) ---------- */
+#opening{--luz:255,206,84;background:radial-gradient(circle at 50% 45%,rgba(30,22,16,.9),rgba(6,5,4,.96) 70%)}
+#opening .ob{position:relative;z-index:1}
+#opening.abriendo #opStage{position:fixed;inset:0;z-index:3;display:grid;place-items:center;width:auto;pointer-events:none}
+#opChispas{position:fixed;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+#opSkip{z-index:105}
+.apSobre{position:relative;--aw:min(58vw,310px,calc(60*var(--uvh)*.6486));width:var(--aw);aspect-ratio:740/1141;margin-top:calc(var(--aw)*.12);filter:drop-shadow(0 14px 26px rgba(0,0,0,.75))}
+.apSobre img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.apAbierto,.apTira{opacity:0}.apTira{will-change:transform,clip-path;filter:drop-shadow(-2px 5px 5px rgba(0,0,0,.6)) brightness(1.08)}
+.apOtro.o1{transform:translate(5%,-1.5%) rotate(4deg);filter:brightness(.62)}.apOtro.o2{transform:translate(-5%,-1%) rotate(-4.5deg);filter:brightness(.5)}
+/* El punto por donde se va rasgando */
+.apFilo{position:absolute;opacity:0;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0 5%,rgba(var(--luz),.95) 13%,rgba(var(--luz),.35) 32%,transparent 66%);mix-blend-mode:screen}
+/* Luz que sale de dentro, por detrás de las cartas */
+#opRayos{position:fixed;left:50%;top:50%;z-index:0;width:0;height:0;pointer-events:none}
+#opRayos i,#opRayos b{position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%;opacity:0;transition:opacity .45s}
+#opRayos b{width:min(120vw,900px);aspect-ratio:1;background:radial-gradient(circle,rgba(var(--luz),.55),rgba(var(--luz),.16) 38%,transparent 66%);scale:.55;transition:opacity .45s,scale .6s cubic-bezier(.2,.8,.3,1)}
+#opRayos i{width:max(120vw,170vh);aspect-ratio:1;background:repeating-conic-gradient(rgba(var(--luz),.34) 0 5deg,transparent 9deg 17deg,rgba(var(--luz),.16) 21deg 23deg,transparent 28deg 36deg);-webkit-mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.45) 26%,transparent 60%);mask:radial-gradient(circle,#000 4%,rgba(0,0,0,.45) 26%,transparent 60%);animation:apGira 40s linear infinite}
+#opRayos.carga b{opacity:.5}#opRayos.abre b{opacity:1;scale:1}#opRayos.abre i{opacity:1}#opRayos.fin i{opacity:.32;transition-duration:1.2s}#opRayos.fin b{opacity:.42;transition-duration:1.2s}
+@keyframes apGira{to{transform:rotate(360deg)}}
+/* Cartas: siempre por detrás del sobre, para que parezca que salen de dentro */
+#opCards{position:relative;z-index:1}
+#opCards .opc.reveal-legendaria.rarity-hit,#opCards .opc.reveal-elite.rarity-hit{animation:none}
+#opCards .opc.dentro{opacity:0}
+#opCards .opc.tapada{cursor:default}#opCards .oprar{transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}#opCards .opc.tapada .oprar{opacity:0;transform:translateY(-60%)}
+#opCards .opsold{transition:opacity .4s}#opCards .opsold.espera{opacity:0}
+#opCards .opc .opcard{border-radius:5%}
+#opCards .opc.late .opcard{animation:apLate .2s ease-in-out infinite alternate;box-shadow:0 0 34px 9px rgba(186,130,255,.85),0 0 80px 20px rgba(186,130,255,.4)}
+#opCards .opc.late.reveal-legendaria .opcard{animation-duration:.13s;box-shadow:0 0 40px 12px rgba(255,206,84,.95),0 0 110px 34px rgba(255,180,50,.5)}
+@keyframes apLate{from{transform:rotate(-.9deg) scale(1.03)}to{transform:rotate(.9deg) scale(1.055)}}
+/* Legendaria: un sol detrás de la carta */
+#opCards .opc.reveal-legendaria.rarity-hit::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:260%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(rgba(255,214,110,.6) 0 6deg,transparent 11deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:apGira 26s linear infinite,apSol 1s ease-out}
+@keyframes apSol{from{opacity:0;scale:.3}}
+@media(prefers-reduced-motion:reduce){#opRayos{display:none}#opCards .opc.reveal-legendaria.rarity-hit::before{animation:none}}
+.ligero #opRayos{display:none}.ligero #opCards .opc.reveal-legendaria.rarity-hit::before{animation:none}
