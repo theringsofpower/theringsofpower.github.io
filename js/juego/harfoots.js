@@ -3,6 +3,7 @@
    · Escondida (u.esc): el rival no puede atacarla ni elegirla con hechizos, Entradas o poderes hasta que ella ataque. El daño a todas sí le llega.
    · El Extraño (87) empieza siempre en la mano inicial. Con HECHIZOS_GANDALF hechizos lanzados en la partida (s.hz), o con bastón y sombrero puestos, se convierte en Gandalf.
    · Gandalf no es una carta de la colección: solo aparece así (como las fichas), aunque puede volver a la mano y jugarse. */
+const nomBando = f => f === H ? 'Pelosos' : f;   // la facción se guarda como «Harfoots» y se enseña como Pelosos / Peu-pilosos / Harfoots según el idioma
 const HARFOOT = {id:'harfoot', nombre:'Harfoot', bando:H, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:1, tags:['ESCONDIDA'], detalle:'[Escondida]'};
 const GANDALF = {id:'gandalf', nombre:'Gandalf', bando:H, tipo:'Unidad', rareza:'Legendaria', coste:8, atk:6, vid:6, tags:[], detalle:'Al aparecer, tus otras unidades ganan +1/+1. Tus hechizos hacen 1 de daño más.'};
 const HECHIZOS_GANDALF = 2, TOM = 89, H_MEJ = {90:[2,1], 91:[1,2], 92:[1,1]};

@@ -8,8 +8,10 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const box = document.createElement('div'); box.id = 'hammer'; box.setAttribute('aria-hidden', 'true');
   const base = document.createElement('img'); base.src = BASE; base.alt = ''; base.draggable = false; box.appendChild(base);
+  /* Cada gema es una imagen pequeña colocada en su sitio (x, y, x2, y2 sobre el martillo de 885×1481): así no gasta memoria de más */
+  const CAJA = [[170,176,189,196],[220,155,237,185],[211,83,235,104],[269,96,291,128],[301,45,317,70],[344,102,362,126],[397,83,415,108],[305,179,327,208],[294,227,313,248],[350,200,366,228],[333,244,355,274],[363,314,382,343],[413,435,433,465],[449,526,466,551]];
   const gems = [];
-  for (let i = 1; i <= N; i++){ const g = document.createElement('img'); g.className = 'gem'; g.src = R + 'luz_' + i + '.webp'; g.alt = ''; g.draggable = false; box.appendChild(g); gems.push(g); }
+  for (let i = 1; i <= N; i++){ const g = document.createElement('img'), [x, y, x2, y2] = CAJA[i - 1]; g.className = 'gem'; g.src = R + 'gema_' + i + '.webp'; g.style.cssText = `left:${x / 8.85}%;top:${y / 14.81}%;width:${(x2 - x) / 8.85}%;height:${(y2 - y) / 14.81}%`; g.alt = ''; g.draggable = false; box.appendChild(g); gems.push(g); }
   const GC = [[179.5,186],[228.5,170],[223,93.5],[280,112],[309,57.5],[353,114],[406,95.5],[316,193.5],[303.5,237.5],[358,214],[344,259],[372.5,328.5],[423,450],[457.5,538.5]];
   const spark = (i, big) => { if (reduce) return;
     const e = document.createElement('i'); e.className = 'spark'; e.style.left = (GC[i][0] / 885 * 100) + '%'; e.style.top = (GC[i][1] / 1481 * 100) + '%'; box.appendChild(e);

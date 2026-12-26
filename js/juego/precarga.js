@@ -1,3 +1,12 @@
+/* Una imagen grande no se enseña a medias: espera a estar descodificada del todo y aparece de golpe con un fundido corto */
+const imgEnteras = new Set();
+function enteras(caja){
+  caja.querySelectorAll('img').forEach(i => {
+    if (imgEnteras.has(i.src) || !i.decode) return;
+    i.style.opacity = 0; const ver = () => { imgEnteras.add(i.src); i.style.transition = 'opacity .2s'; i.style.opacity = ''; setTimeout(() => { i.style.transition = ''; }, 250); };
+    const tope = setTimeout(ver, 4000); i.decode().catch(() => {}).then(() => { clearTimeout(tope); ver(); });
+  });
+}
 /* ---------- Precarga inteligente ----------
    Adelanta imágenes en segundo plano, de dos en dos y con prioridad baja, en el orden en que el jugador las va a necesitar.
    Con "ahorro de datos" activado en el móvil solo se carga lo que se ve. */

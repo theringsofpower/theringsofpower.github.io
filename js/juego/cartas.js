@@ -129,8 +129,8 @@ const IMG = {
   sobreAbiertoNumenor:IMG_DIR + 'sobres/sobre_abierto_numenor.webp',
   sobreNazgul:        IMG_DIR + 'sobres/sobre_cerrado_nueve.webp',
   sobreAbiertoNazgul: IMG_DIR + 'sobres/sobre_abierto_nueve.webp',
-  sobreHarfoot:        IMG_DIR + 'sobres/sobre_cerrado_harfoot.webp',
-  sobreAbiertoHarfoot: IMG_DIR + 'sobres/sobre_abierto_harfoot.webp'
+  sobreHarfoot:        IMG_DIR + 'sobres/sobre_cerrado_pelosos.webp',
+  sobreAbiertoHarfoot: IMG_DIR + 'sobres/sobre_abierto_pelosos.webp'
 };
 
 /* id, nombre, bando, tipo, rareza, coste, atk, vid, etiquetas, detalle */
@@ -292,7 +292,7 @@ function buildCardHTML(c){
   const totalText = sections.reduce((n,x)=>n+x.body.length,0);
   const abSize = sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
-  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'HARFOOTS' : 'FUERZAS OSCURAS';
+  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'PELOSOS' : 'FUERZAS OSCURAS';
   const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`
     : `<img class="portrait" draggable="false" src="${IMG.retrato(c.id)}" alt="" onerror="this.style.display='none';this.closest('.card').classList.add('noportrait')">`;

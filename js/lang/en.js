@@ -4014,12 +4014,12 @@ window.ROP_LANG.en = [
 "Sadoc: choose a card"
 ],
 [
-"Mazo completo: El Extraño",
-"Full deck: The Stranger"
+"Mazo completo: Pelosos",
+"Full deck: Harfoots"
 ],
 [
-"Mazo completo de El Extraño",
-"Full Stranger deck"
+"Mazo completo de los Pelosos",
+"Full Harfoot deck"
 ],
 [
 "El que cayó del cielo",
@@ -4164,5 +4164,13 @@ window.ROP_LANG.en = [
 [
 "{x} usa a Sadoc: elige una carta y deja {n} al fondo del mazo",
 "{1} uses Sadoc: picks a card and puts {2} on the bottom of the deck"
+],
+[
+"Pelosos",
+"Harfoots"
+],
+[
+"PELOSOS",
+"HARFOOTS"
 ]
 ];
