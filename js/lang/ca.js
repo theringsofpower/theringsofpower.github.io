@@ -2654,8 +2654,8 @@ window.ROP_LANG.ca = [
 "El ferrer secret"
 ],
 [
-"Enciende las 12 gemas del martillo.",
-"Encén les 12 gemmes del martell."
+"Enciende las 14 gemas del martillo.",
+"Encén les 14 gemmes del martell."
 ],
 [
 "Gana 2 duelos",
@@ -3724,5 +3724,445 @@ window.ROP_LANG.ca = [
 [
 "Cansada",
 "Cansada"
+],
+[
+"Harfoots",
+"Harfoots"
+],
+[
+"Harfoot",
+"Harfoot"
+],
+[
+"Polilla de luz",
+"Arna de llum"
+],
+[
+"El Extraño",
+"L'Estrany"
+],
+[
+"Familia Harfoot",
+"Família Harfoot"
+],
+[
+"Bastón de Gandalf",
+"Bastó d'en Gandalf"
+],
+[
+"Sombrero de Gandalf",
+"Barret d'en Gandalf"
+],
+[
+"Caracoles",
+"Cargols"
+],
+[
+"Esconderse",
+"Amagar-se"
+],
+[
+"Nadie se queda atrás",
+"Ningú es queda enrere"
+],
+[
+"La manzana del Extraño",
+"La poma de l'Estrany"
+],
+[
+"Comida para el camino",
+"Menjar per al camí"
+],
+[
+"Recolecta Harfoot",
+"Recol·lecta Harfoot"
+],
+[
+"Mensaje de Ilúvatar",
+"Missatge d'Ilúvatar"
+],
+[
+"Poder del Árbol",
+"Poder de l'Arbre"
+],
+[
+"Amansar bestias",
+"Amansir bèsties"
+],
+[
+"Meteorito",
+"Meteorit"
+],
+[
+"El Extraño caído",
+"L'Estrany caigut"
+],
+[
+"Servidor del Fuego Secreto",
+"Servidor del Foc Secret"
+],
+[
+"Poder mágico",
+"Poder màgic"
+],
+[
+"Vendaval",
+"Ventada"
+],
+[
+"Los cinco magos",
+"Els cinc mags"
+],
+[
+"La Caravana",
+"La Caravana"
+],
+[
+"Comunidad",
+"Comunitat"
+],
+[
+"Casa de Tom Bombadil",
+"Casa d'en Tom Bombadil"
+],
+[
+"Escondida",
+"Amagada"
+],
+[
+"El rival no puede atacarla ni elegirla con hechizos o poderes hasta que ella ataque. Ese ataque por sorpresa hace 2 de daño más.",
+"El rival no la pot atacar ni triar amb encanteris o poders fins que ella ataqui. Aquest atac per sorpresa fa 2 de dany més."
+],
+[
+"Al empezar tu turno, cura 1 VIDA a tus otras unidades.",
+"En començar el teu torn, cura 1 VIDA a les teves altres unitats."
+],
+[
+"mira las 3 cartas de arriba de tu mazo y quédate una.",
+"mira les 3 cartes de dalt de la teva baralla i queda-te'n una."
+],
+[
+"cura 2 VIDA a tu unidad más herida. Si tienes al Extraño, roba 1 carta.",
+"cura 2 VIDA a la teva unitat més ferida. Si tens l'Estrany, roba 1 carta."
+],
+[
+"invoca dos Harfoots 1/1 con Escondida.",
+"invoca dos Harfoots 1/1 amb Amagada."
+],
+[
+"Empieza siempre en tu mano. Se convierte en Gandalf si has lanzado 2 hechizos en la partida, o si lleva el bastón y el sombrero.",
+"Comença sempre a la teva mà. Es converteix en Gandalf si has llançat 2 encanteris a la partida, o si porta el bastó i el barret."
+],
+[
+"Al aparecer, tus otras unidades ganan +1/+1. Tus hechizos hacen 1 de daño más.",
+"En aparèixer, les teves altres unitats guanyen +1/+1. Els teus encanteris fan 1 de dany més."
+],
+[
+"No ataca y nada puede hacerle daño. Al aparecer y al empezar tu turno, cura del todo a tus otras unidades y 2 VIDA a tu líder.",
+"No ataca i res no li pot fer dany. En aparèixer i en començar el teu torn, cura del tot les teves altres unitats i 2 VIDA al teu líder."
+],
+[
+"+2/+1. Mientras esté en juego, tus hechizos hacen 1 de daño más.",
+"+2/+1. Mentre sigui en joc, els teus encanteris fan 1 de dany més."
+],
+[
+"+1/+2. Mientras esté en juego, tu primer hechizo de cada turno cuesta 1 menos.",
+"+1/+2. Mentre sigui en joc, el teu primer encanteri de cada torn costa 1 menys."
+],
+[
+"Todas tus unidades ganan Escondida.",
+"Totes les teves unitats guanyen Amagada."
+],
+[
+"Una unidad aliada vuelve a tu mano y cuesta 2 menos.",
+"Una unitat aliada torna a la teva mà i costa 2 menys."
+],
+[
+"Cura 3 VIDA a una unidad aliada. Si es El Extraño, gana además +1/+1.",
+"Cura 3 VIDA a una unitat aliada. Si és l'Estrany, a més guanya +1/+1."
+],
+[
+"Cura 2 VIDA a todas tus unidades y a tu líder.",
+"Cura 2 VIDA a totes les teves unitats i al teu líder."
+],
+[
+"Roba 1 carta por cada unidad tuya con Escondida (máximo 3).",
+"Roba 1 carta per cada unitat teva amb Amagada (màxim 3)."
+],
+[
+"Roba 2 cartas.",
+"Roba 2 cartes."
+],
+[
+"Cura del todo a una unidad aliada y le da +2/+2.",
+"Cura del tot una unitat aliada i li dona +2/+2."
+],
+[
+"Baja a 1 el ATQ de una unidad enemiga.",
+"Baixa a 1 l'ATC d'una unitat enemiga."
+],
+[
+"Hace 4 de daño a una unidad enemiga.",
+"Fa 4 de dany a una unitat enemiga."
+],
+[
+"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
+"Torna l'Estrany del teu cementiri a la teva mà. Si no ha caigut, roba 1 carta."
+],
+[
+"Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno.",
+"Fa 2 de dany a una unitat enemiga, que no pot atacar en el seu pròxim torn."
+],
+[
+"Hace 2 de daño a todas las unidades enemigas.",
+"Fa 2 de dany a totes les unitats enemigues."
+],
+[
+"Devuelve una unidad enemiga a la mano del rival.",
+"Torna una unitat enemiga a la mà del rival."
+],
+[
+"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas.",
+"Fa 2 de dany a les unitats enemigues, cura 2 VIDA a les teves i roba 2 cartes."
+],
+[
+"Durante 3 turnos, tus unidades entran en juego con Escondida.",
+"Durant 3 torns, les teves unitats entren en joc amb Amagada."
+],
+[
+"Durante 3 turnos, al empezar tu turno invoca un Harfoot 1/1 con Escondida.",
+"Durant 3 torns, en començar el teu torn invoca un Harfoot 1/1 amb Amagada."
+],
+[
+"Durante 3 turnos, al empezar tu turno cura 2 VIDA a tu líder y 1 a tus unidades.",
+"Durant 3 torns, en començar el teu torn cura 2 VIDA al teu líder i 1 a les teves unitats."
+],
+[
+"Luciérnagas",
+"Cuques de llum"
+],
+[
+"Una unidad aliada gana Escondida y se cura 1 VIDA.",
+"Una unitat aliada guanya Amagada i es cura 1 VIDA."
+],
+[
+"Necesitas una unidad que no lo lleve ya",
+"Necessites una unitat que no ho porti ja"
+],
+[
+"No hay unidades enemigas a las que elegir",
+"No hi ha unitats enemigues per triar"
+],
+[
+"Elige la unidad que vuelve a tu mano",
+"Tria la unitat que torna a la teva mà"
+],
+[
+"Elige la unidad que se come la manzana",
+"Tria la unitat que es menja la poma"
+],
+[
+"Necesitas una unidad herida o a El Extraño",
+"Necessites una unitat ferida o l'Estrany"
+],
+[
+"Elige una unidad aliada",
+"Tria una unitat aliada"
+],
+[
+"Elige una unidad enemiga con más de 1 de ATQ",
+"Tria una unitat enemiga amb més d'1 d'ATC"
+],
+[
+"No hay unidades enemigas con más de 1 de ATQ a las que elegir",
+"No hi ha unitats enemigues amb més d'1 d'ATC per triar"
+],
+[
+"Necesitas una unidad que no esté escondida",
+"Necessites una unitat que no estigui amagada"
+],
+[
+"Necesitas alguna unidad con Escondida",
+"Necessites alguna unitat amb Amagada"
+],
+[
+"No hay nadie a quien curar",
+"No hi ha ningú per curar"
+],
+[
+"Tom Bombadil no ataca: se queda cantando",
+"En Tom Bombadil no ataca: es queda cantant"
+],
+[
+"Nada puede hacerle daño a Tom Bombadil",
+"Res no pot fer dany a en Tom Bombadil"
+],
+[
+"Está escondida: no puedes atacarla ni elegirla hasta que ataque",
+"Està amagada: no la pots atacar ni triar fins que ataqui"
+],
+[
+"Hechizos para despertar a Gandalf",
+"Encanteris per despertar en Gandalf"
+],
+[
+"{x}: quedan {n} turno(s)",
+"{1}: queden {2} torn(s)"
+],
+[
+"Sadoc: elige una carta",
+"Sadoc: tria una carta"
+],
+[
+"Mazo completo: El Extraño",
+"Baralla completa: L'Estrany"
+],
+[
+"Mazo completo de El Extraño",
+"Baralla completa de l'Estrany"
+],
+[
+"El que cayó del cielo",
+"El que va caure del cel"
+],
+[
+"Es el Señor",
+"És el Senyor"
+],
+[
+"Los enviados de Valinor",
+"Els enviats de Valinor"
+],
+[
+"Lejos de casa",
+"Lluny de casa"
+],
+[
+"Vence a El Extraño.",
+"Venç l'Estrany."
+],
+[
+"Tú eres el amigo",
+"Tu ets l'amic"
+],
+[
+"Convierte a El Extraño en Gandalf.",
+"Converteix l'Estrany en Gandalf."
+],
+[
+"¡El Extraño recuerda quién es! Gandalf entra en la batalla de {x}",
+"L'Estrany recorda qui és! En Gandalf entra a la batalla de {1}"
+],
+[
+"Gandalf inspira a los suyos: +1/+1",
+"En Gandalf inspira els seus: +1/+1"
+],
+[
+"Poder mágico: {n} de daño a todas las unidades enemigas",
+"Poder màgic: {1} de dany a totes les unitats enemigues"
+],
+[
+"Los cinco magos: {n} de daño a todas las unidades enemigas",
+"Els cinc mags: {1} de dany a totes les unitats enemigues"
+],
+[
+"Esconderse: {n} unidad(es) de {x} se esconden",
+"Amagar-se: {1} unitat(s) de {2} s'amaguen"
+],
+[
+"Nadie se queda atrás: {x} vuelve a la mano de {x} y cuesta 2 menos",
+"Ningú es queda enrere: {1} torna a la mà de {2} i costa 2 menys"
+],
+[
+"La manzana del Extraño: {x} se recupera",
+"La poma de l'Estrany: {1} es recupera"
+],
+[
+"Comida para el camino: {x} cura 2 VIDA a sus unidades y a su líder",
+"Menjar per al camí: {1} cura 2 VIDA a les seves unitats i al seu líder"
+],
+[
+"Recolecta Harfoot: {x} roba {n} carta(s)",
+"Recol·lecta Harfoot: {1} roba {2} carta(es)"
+],
+[
+"Mensaje de Ilúvatar: {x} roba 2 cartas",
+"Missatge d'Ilúvatar: {1} roba 2 cartes"
+],
+[
+"Poder del Árbol: {x} se cura del todo y gana +2/+2",
+"Poder de l'Arbre: {1} es cura del tot i guanya +2/+2"
+],
+[
+"Amansar bestias: {x} se queda con 1 de ATQ",
+"Amansir bèsties: {1} es queda amb 1 d'ATC"
+],
+[
+"Meteorito: {n} de daño a {x}",
+"Meteorit: {1} de dany a {2}"
+],
+[
+"El Extraño caído: El Extraño vuelve a la mano de {x}",
+"L'Estrany caigut: L'Estrany torna a la mà de {1}"
+],
+[
+"El Extraño caído: {x} roba 1 carta",
+"L'Estrany caigut: {1} roba 1 carta"
+],
+[
+"Servidor del Fuego Secreto: {n} de daño a {x}, que no podrá atacar en su próximo turno",
+"Servidor del Foc Secret: {1} de dany a {2}, que no podrà atacar en el seu pròxim torn"
+],
+[
+"Vendaval: {x} vuelve a la mano de {x}",
+"Ventada: {1} torna a la mà de {2}"
+],
+[
+"Vendaval: {x} sale volando",
+"Ventada: {1} surt volant"
+],
+[
+"Tom Bombadil canta y {x} se recupera",
+"En Tom Bombadil canta i {1} es recupera"
+],
+[
+"Poppy: roba 1 carta",
+"Poppy: roba 1 carta"
+],
+[
+"Nori cura a {x}",
+"La Nori cura {1}"
+],
+[
+"Nori encuentra a su amigo: roba 1 carta",
+"La Nori troba el seu amic: roba 1 carta"
+],
+[
+"Familia Harfoot: llegan {n} Harfoot(s) 1/1 escondidos",
+"Família Harfoot: arriben {1} Harfoot(s) 1/1 amagats"
+],
+[
+"Comunidad: un Harfoot se une a {x}",
+"Comunitat: un Harfoot s'uneix a {1}"
+],
+[
+"Casa de Tom Bombadil: {x} descansa y se cura",
+"Casa d'en Tom Bombadil: {1} descansa i es cura"
+],
+[
+"Marigold cuida de los suyos: cura 1 VIDA",
+"La Marigold cuida dels seus: cura 1 VIDA"
+],
+[
+"{x} llega a {x}: durante 3 turnos",
+"{1} arriba a {2}: durant 3 torns"
+],
+[
+"{x} usa a Sadoc: se queda con {x} y deja {n} al fondo del mazo",
+"{1} fa servir en Sadoc: es queda amb {2} i en deixa {3} al fons de la baralla"
+],
+[
+"{x} usa a Sadoc: elige una carta y deja {n} al fondo del mazo",
+"{1} fa servir en Sadoc: tria una carta i en deixa {2} al fons de la baralla"
 ]
 ];

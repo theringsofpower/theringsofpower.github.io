@@ -1,16 +1,16 @@
-/* ===== Martillo: un clic = un cristal. Al 12.º, sacudida con brillo y vuelta a empezar ===== */
+/* ===== Martillo: un clic = un cristal. Al 14.º, sacudida con brillo y vuelta a empezar ===== */
 (function(){
   /* Pon aquí la ruta de los sonidos cuando los tengas (déjalos vacíos para silencio) */
   const HAMMER_SND = { click: '', final: '' };
   const R = IMG_DIR + 'hammer/';
-  const BASE = R + 'hammer-feanor_nd.webp', N = 12;
+  const BASE = R + 'hammer-feanor_nd.webp', N = 14;
   const layer = document.getElementById('gameLayer'); if (!layer) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const box = document.createElement('div'); box.id = 'hammer'; box.setAttribute('aria-hidden', 'true');
   const base = document.createElement('img'); base.src = BASE; base.alt = ''; base.draggable = false; box.appendChild(base);
   const gems = [];
   for (let i = 1; i <= N; i++){ const g = document.createElement('img'); g.className = 'gem'; g.src = R + 'luz_' + i + '.webp'; g.alt = ''; g.draggable = false; box.appendChild(g); gems.push(g); }
-  const GC = [[179.5,186],[228.5,170],[223,93.5],[280,112],[309,57.5],[353,114],[406,95.5],[316,193.5],[303.5,237.5],[358,214],[344,259],[372.5,328.5]];
+  const GC = [[179.5,186],[228.5,170],[223,93.5],[280,112],[309,57.5],[353,114],[406,95.5],[316,193.5],[303.5,237.5],[358,214],[344,259],[372.5,328.5],[423,450],[457.5,538.5]];
   const spark = (i, big) => { if (reduce) return;
     const e = document.createElement('i'); e.className = 'spark'; e.style.left = (GC[i][0] / 885 * 100) + '%'; e.style.top = (GC[i][1] / 1481 * 100) + '%'; box.appendChild(e);
     const k = big ? 1.5 : 1;

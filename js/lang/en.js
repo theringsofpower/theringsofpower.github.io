@@ -2654,8 +2654,8 @@ window.ROP_LANG.en = [
 "The Secret Smith"
 ],
 [
-"Enciende las 12 gemas del martillo.",
-"Light the hammer's 12 gems."
+"Enciende las 14 gemas del martillo.",
+"Light the hammer's 14 gems."
 ],
 [
 "Gana 2 duelos",
@@ -3724,5 +3724,445 @@ window.ROP_LANG.en = [
 [
 "Cansada",
 "Tired"
+],
+[
+"Harfoots",
+"Harfoots"
+],
+[
+"Harfoot",
+"Harfoot"
+],
+[
+"Polilla de luz",
+"Moth of Light"
+],
+[
+"El Extraño",
+"The Stranger"
+],
+[
+"Familia Harfoot",
+"Harfoot Family"
+],
+[
+"Bastón de Gandalf",
+"Gandalf's Staff"
+],
+[
+"Sombrero de Gandalf",
+"Gandalf's Hat"
+],
+[
+"Caracoles",
+"Snails"
+],
+[
+"Esconderse",
+"Hide"
+],
+[
+"Nadie se queda atrás",
+"Nobody Walks Alone"
+],
+[
+"La manzana del Extraño",
+"The Stranger's Apple"
+],
+[
+"Comida para el camino",
+"Food for the Road"
+],
+[
+"Recolecta Harfoot",
+"Harfoot Harvest"
+],
+[
+"Mensaje de Ilúvatar",
+"Message from Ilúvatar"
+],
+[
+"Poder del Árbol",
+"Power of the Tree"
+],
+[
+"Amansar bestias",
+"Tame Beasts"
+],
+[
+"Meteorito",
+"Meteor"
+],
+[
+"El Extraño caído",
+"The Fallen Stranger"
+],
+[
+"Servidor del Fuego Secreto",
+"Servant of the Secret Fire"
+],
+[
+"Poder mágico",
+"Magic Power"
+],
+[
+"Vendaval",
+"Gale"
+],
+[
+"Los cinco magos",
+"The Five Wizards"
+],
+[
+"La Caravana",
+"The Caravan"
+],
+[
+"Comunidad",
+"Community"
+],
+[
+"Casa de Tom Bombadil",
+"Tom Bombadil's House"
+],
+[
+"Escondida",
+"Hidden"
+],
+[
+"El rival no puede atacarla ni elegirla con hechizos o poderes hasta que ella ataque. Ese ataque por sorpresa hace 2 de daño más.",
+"Your opponent can't attack it or target it with spells or powers until it attacks. That surprise attack deals 2 extra damage."
+],
+[
+"Al empezar tu turno, cura 1 VIDA a tus otras unidades.",
+"At the start of your turn, restore 1 HP to your other units."
+],
+[
+"mira las 3 cartas de arriba de tu mazo y quédate una.",
+"look at the top 3 cards of your deck and keep one."
+],
+[
+"cura 2 VIDA a tu unidad más herida. Si tienes al Extraño, roba 1 carta.",
+"restore 2 HP to your most wounded unit. If you have the Stranger, draw 1 card."
+],
+[
+"invoca dos Harfoots 1/1 con Escondida.",
+"summon two 1/1 Harfoots with Hidden."
+],
+[
+"Empieza siempre en tu mano. Se convierte en Gandalf si has lanzado 2 hechizos en la partida, o si lleva el bastón y el sombrero.",
+"Always starts in your hand. Becomes Gandalf if you have cast 2 spells this match, or if he has both the staff and the hat."
+],
+[
+"Al aparecer, tus otras unidades ganan +1/+1. Tus hechizos hacen 1 de daño más.",
+"When he appears, your other units gain +1/+1. Your spells deal 1 extra damage."
+],
+[
+"No ataca y nada puede hacerle daño. Al aparecer y al empezar tu turno, cura del todo a tus otras unidades y 2 VIDA a tu líder.",
+"He never attacks and nothing can harm him. When he appears and at the start of your turn, he fully heals your other units and restores 2 HP to your leader."
+],
+[
+"+2/+1. Mientras esté en juego, tus hechizos hacen 1 de daño más.",
+"+2/+1. While in play, your spells deal 1 extra damage."
+],
+[
+"+1/+2. Mientras esté en juego, tu primer hechizo de cada turno cuesta 1 menos.",
+"+1/+2. While in play, your first spell each turn costs 1 less."
+],
+[
+"Todas tus unidades ganan Escondida.",
+"All your units gain Hidden."
+],
+[
+"Una unidad aliada vuelve a tu mano y cuesta 2 menos.",
+"Return an allied unit to your hand; it costs 2 less."
+],
+[
+"Cura 3 VIDA a una unidad aliada. Si es El Extraño, gana además +1/+1.",
+"Restore 3 HP to an allied unit. If it is the Stranger, he also gains +1/+1."
+],
+[
+"Cura 2 VIDA a todas tus unidades y a tu líder.",
+"Restore 2 HP to all your units and your leader."
+],
+[
+"Roba 1 carta por cada unidad tuya con Escondida (máximo 3).",
+"Draw 1 card for each of your units with Hidden (up to 3)."
+],
+[
+"Roba 2 cartas.",
+"Draw 2 cards."
+],
+[
+"Cura del todo a una unidad aliada y le da +2/+2.",
+"Fully heal an allied unit and give it +2/+2."
+],
+[
+"Baja a 1 el ATQ de una unidad enemiga.",
+"Set an enemy unit's ATK to 1."
+],
+[
+"Hace 4 de daño a una unidad enemiga.",
+"Deal 4 damage to an enemy unit."
+],
+[
+"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
+"Return the Stranger from your graveyard to your hand. If he hasn't fallen, draw 1 card."
+],
+[
+"Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno.",
+"Deal 2 damage to an enemy unit; it can't attack on its next turn."
+],
+[
+"Hace 2 de daño a todas las unidades enemigas.",
+"Deal 2 damage to all enemy units."
+],
+[
+"Devuelve una unidad enemiga a la mano del rival.",
+"Return an enemy unit to your opponent's hand."
+],
+[
+"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas.",
+"Deal 2 damage to enemy units, restore 2 HP to yours and draw 2 cards."
+],
+[
+"Durante 3 turnos, tus unidades entran en juego con Escondida.",
+"For 3 turns, your units enter play with Hidden."
+],
+[
+"Durante 3 turnos, al empezar tu turno invoca un Harfoot 1/1 con Escondida.",
+"For 3 turns, at the start of your turn summon a 1/1 Harfoot with Hidden."
+],
+[
+"Durante 3 turnos, al empezar tu turno cura 2 VIDA a tu líder y 1 a tus unidades.",
+"For 3 turns, at the start of your turn restore 2 HP to your leader and 1 to your units."
+],
+[
+"Luciérnagas",
+"Fireflies"
+],
+[
+"Una unidad aliada gana Escondida y se cura 1 VIDA.",
+"An allied unit gains Hidden and restores 1 HP."
+],
+[
+"Necesitas una unidad que no lo lleve ya",
+"You need a unit not already wearing it"
+],
+[
+"No hay unidades enemigas a las que elegir",
+"There are no enemy units to choose"
+],
+[
+"Elige la unidad que vuelve a tu mano",
+"Choose the unit that returns to your hand"
+],
+[
+"Elige la unidad que se come la manzana",
+"Choose the unit that eats the apple"
+],
+[
+"Necesitas una unidad herida o a El Extraño",
+"You need a wounded unit or the Stranger"
+],
+[
+"Elige una unidad aliada",
+"Choose an allied unit"
+],
+[
+"Elige una unidad enemiga con más de 1 de ATQ",
+"Choose an enemy unit with more than 1 ATK"
+],
+[
+"No hay unidades enemigas con más de 1 de ATQ a las que elegir",
+"There are no enemy units with more than 1 ATK to choose"
+],
+[
+"Necesitas una unidad que no esté escondida",
+"You need a unit that isn't hidden"
+],
+[
+"Necesitas alguna unidad con Escondida",
+"You need a unit with Hidden"
+],
+[
+"No hay nadie a quien curar",
+"There is no one to heal"
+],
+[
+"Tom Bombadil no ataca: se queda cantando",
+"Tom Bombadil doesn't attack: he'd rather sing"
+],
+[
+"Nada puede hacerle daño a Tom Bombadil",
+"Nothing can harm Tom Bombadil"
+],
+[
+"Está escondida: no puedes atacarla ni elegirla hasta que ataque",
+"It is hidden: you can't attack or target it until it attacks"
+],
+[
+"Hechizos para despertar a Gandalf",
+"Spells to awaken Gandalf"
+],
+[
+"{x}: quedan {n} turno(s)",
+"{1}: {2} turn(s) left"
+],
+[
+"Sadoc: elige una carta",
+"Sadoc: choose a card"
+],
+[
+"Mazo completo: El Extraño",
+"Full deck: The Stranger"
+],
+[
+"Mazo completo de El Extraño",
+"Full Stranger deck"
+],
+[
+"El que cayó del cielo",
+"He who fell from the sky"
+],
+[
+"Es el Señor",
+"He is the Master"
+],
+[
+"Los enviados de Valinor",
+"The envoys of Valinor"
+],
+[
+"Lejos de casa",
+"Far from home"
+],
+[
+"Vence a El Extraño.",
+"Defeat the Stranger."
+],
+[
+"Tú eres el amigo",
+"You are a friend"
+],
+[
+"Convierte a El Extraño en Gandalf.",
+"Turn the Stranger into Gandalf."
+],
+[
+"¡El Extraño recuerda quién es! Gandalf entra en la batalla de {x}",
+"The Stranger remembers who he is! Gandalf joins {1}'s battle"
+],
+[
+"Gandalf inspira a los suyos: +1/+1",
+"Gandalf inspires his own: +1/+1"
+],
+[
+"Poder mágico: {n} de daño a todas las unidades enemigas",
+"Magic Power: {1} damage to all enemy units"
+],
+[
+"Los cinco magos: {n} de daño a todas las unidades enemigas",
+"The Five Wizards: {1} damage to all enemy units"
+],
+[
+"Esconderse: {n} unidad(es) de {x} se esconden",
+"Hide: {1} of {2}'s unit(s) hide"
+],
+[
+"Nadie se queda atrás: {x} vuelve a la mano de {x} y cuesta 2 menos",
+"Nobody Walks Alone: {1} returns to {2}'s hand and costs 2 less"
+],
+[
+"La manzana del Extraño: {x} se recupera",
+"The Stranger's Apple: {1} recovers"
+],
+[
+"Comida para el camino: {x} cura 2 VIDA a sus unidades y a su líder",
+"Food for the Road: {1} restores 2 HP to their units and leader"
+],
+[
+"Recolecta Harfoot: {x} roba {n} carta(s)",
+"Harfoot Harvest: {1} draws {2} card(s)"
+],
+[
+"Mensaje de Ilúvatar: {x} roba 2 cartas",
+"Message from Ilúvatar: {1} draws 2 cards"
+],
+[
+"Poder del Árbol: {x} se cura del todo y gana +2/+2",
+"Power of the Tree: {1} fully heals and gains +2/+2"
+],
+[
+"Amansar bestias: {x} se queda con 1 de ATQ",
+"Tame Beasts: {1} is left with 1 ATK"
+],
+[
+"Meteorito: {n} de daño a {x}",
+"Meteor: {1} damage to {2}"
+],
+[
+"El Extraño caído: El Extraño vuelve a la mano de {x}",
+"The Fallen Stranger: the Stranger returns to {1}'s hand"
+],
+[
+"El Extraño caído: {x} roba 1 carta",
+"The Fallen Stranger: {1} draws 1 card"
+],
+[
+"Servidor del Fuego Secreto: {n} de daño a {x}, que no podrá atacar en su próximo turno",
+"Servant of the Secret Fire: {1} damage to {2}, which can't attack on its next turn"
+],
+[
+"Vendaval: {x} vuelve a la mano de {x}",
+"Gale: {1} returns to {2}'s hand"
+],
+[
+"Vendaval: {x} sale volando",
+"Gale: {1} is blown away"
+],
+[
+"Tom Bombadil canta y {x} se recupera",
+"Tom Bombadil sings and {1} recovers"
+],
+[
+"Poppy: roba 1 carta",
+"Poppy: draws 1 card"
+],
+[
+"Nori cura a {x}",
+"Nori heals {1}"
+],
+[
+"Nori encuentra a su amigo: roba 1 carta",
+"Nori finds her friend: draws 1 card"
+],
+[
+"Familia Harfoot: llegan {n} Harfoot(s) 1/1 escondidos",
+"Harfoot Family: {1} hidden 1/1 Harfoot(s) arrive"
+],
+[
+"Comunidad: un Harfoot se une a {x}",
+"Community: a Harfoot joins {1}"
+],
+[
+"Casa de Tom Bombadil: {x} descansa y se cura",
+"Tom Bombadil's House: {1} rests and heals"
+],
+[
+"Marigold cuida de los suyos: cura 1 VIDA",
+"Marigold looks after her own: restores 1 HP"
+],
+[
+"{x} llega a {x}: durante 3 turnos",
+"{1} reaches {2}: for 3 turns"
+],
+[
+"{x} usa a Sadoc: se queda con {x} y deja {n} al fondo del mazo",
+"{1} uses Sadoc: keeps {2} and puts {3} on the bottom of the deck"
+],
+[
+"{x} usa a Sadoc: elige una carta y deja {n} al fondo del mazo",
+"{1} uses Sadoc: picks a card and puts {2} on the bottom of the deck"
 ]
 ];

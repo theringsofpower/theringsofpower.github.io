@@ -76,10 +76,13 @@ lbc.addEventListener('keydown', e => {
 $('prev').onclick = () => open(cur - 1);
 $('next').onclick = () => open(cur + 1);
 $('close').onclick = close;
-$('lb').onclick = e => { if (e.target === $('lb')) close(); else if (!e.target.closest('.tag, #tip')) hideTip(); };
+/* Un toque o clic en cualquier sitio que no sea la carta (ni las flechas) la cierra */
+let lbFuera = false;
+$('lb').addEventListener('pointerdown', e => { lbFuera = !e.target.closest('.card, .nav, #tip'); });
+$('lb').onclick = e => { if (lbFuera && !e.target.closest('.card, .nav, #tip')) close(); else if (!e.target.closest('.tag, #tip')) hideTip(); lbFuera = false; };
 document.addEventListener('keydown', e => {
   if (!$('lb').classList.contains('show')) return;
-  if (e.key === 'Escape') { if ($('tip').style.display === 'block') hideTip(); else close(); }
+  if (e.key === 'Escape') { close(); }
   else if (e.key === 'ArrowLeft') open(cur - 1);
   else if (e.key === 'ArrowRight') open(cur + 1);
   else if (e.key === ' ') { e.preventDefault(); hideTip(); turn(); }

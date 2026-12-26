@@ -4014,12 +4014,12 @@ window.ROP_LANG.ca = [
 "Sadoc: tria una carta"
 ],
 [
-"Mazo completo: Harfoots",
-"Baralla completa: Harfoots"
+"Mazo completo: El Extraño",
+"Baralla completa: L'Estrany"
 ],
 [
-"Mazo completo de los Harfoots",
-"Baralla completa dels Harfoots"
+"Mazo completo de El Extraño",
+"Baralla completa de l'Estrany"
 ],
 [
 "El que cayó del cielo",

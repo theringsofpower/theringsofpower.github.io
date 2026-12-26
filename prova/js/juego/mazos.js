@@ -16,7 +16,7 @@ const maxCopiesFor = id => ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
 const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === Z ? 'nazgul' : f === H ? 'harfoot' : f === 'Mixto' ? 'mixed' : 'elf';
 /* En modo prueba, el invitado tiene además un mazo completo de cada facción (los mismos que usa la IA) */
-const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Harfoots', H, IA_HARFOOT]]
+const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'El Extraño', H, IA_HARFOOT]]
   .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})) : [];
 const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, clase:factionClass(d.faccion || E), user:true}))];
 const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];

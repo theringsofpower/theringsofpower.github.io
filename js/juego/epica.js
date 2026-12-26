@@ -2,9 +2,9 @@
    Entradas de legendarias, golpes, muertes y final de partida. Solo adorna: escucha los avisos del motor, no bloquea ningún toque,
    no hace esperar a nadie y no usa Math.random ni temporizadores del juego. Con «Gráficos ligeros» o movimiento reducido no aparece. */
 (() => {
-  const TEMA = {[E]:['#fff6d8', '#9fdcff', '#7fe6b4'], [O]:['#ffd08a', '#ff5a2a', '#b3122a'], [D]:['#fff0b8', '#ffb23e', '#e0701c'], [N]:['#eafcff', '#58d3e6', '#2a86c8'], [Z]:['#e9fff6', '#6fd6b4', '#1f6b5c']};
+  const TEMA = {[E]:['#fff6d8', '#9fdcff', '#7fe6b4'], [O]:['#ffd08a', '#ff5a2a', '#b3122a'], [D]:['#fff0b8', '#ffb23e', '#e0701c'], [N]:['#eafcff', '#58d3e6', '#2a86c8'], [Z]:['#e9fff6', '#6fd6b4', '#1f6b5c'], [H]:['#fff7cf', '#ffd76a', '#8fbf4a']};
   const EPITETO = {11:'Heraldo del Rey Supremo', 12:'La Dama de la Luz', 13:'Rey Supremo de los Noldor', 21:'El terror de las profundidades', 25:'La sombra de Rhûn', 26:'El Señor Oscuro', 28:'Rey de Khazad-dûm',
-    29:'Príncipe de Khazad-dûm', 37:'El reino bajo la montaña', 40:'Reina de Númenor', 41:'El último rey de Númenor', 42:'Heredero de Elendil', 45:'Orgullo de la flota', 50:'La espada de Elendil', 52:'Hacia la Tierra Media', 53:'El castigo del mar', 67:'El rey sin rostro', 68:'Alas de Mordor', 69:'Tres de los Nueve', 74:'Un regalo de Sauron'};
+    29:'Príncipe de Khazad-dûm', 37:'El reino bajo la montaña', 40:'Reina de Númenor', 41:'El último rey de Númenor', 42:'Heredero de Elendil', 45:'Orgullo de la flota', 50:'La espada de Elendil', 52:'Hacia la Tierra Media', 53:'El castigo del mar', 67:'El rey sin rostro', 68:'Alas de Mordor', 69:'Tres de los Nueve', 74:'Un regalo de Sauron', 87:'El que cayó del cielo', 89:'Es el Señor', 106:'Los enviados de Valinor', gandalf:'Servidor del Fuego Secreto'};
   const lienzo = document.createElement('canvas'); lienzo.id = 'epica'; lienzo.setAttribute('aria-hidden', 'true'); document.body.appendChild(lienzo);
   const cx = lienzo.getContext('2d'); let P = [], raf = 0, antes = 0, esc = 1;
   let sem = 7; const az = () => (sem = (sem * 16807) % 2147483647) / 2147483647, entre = (a, b) => a + (b - a) * az();   // azar propio: no toca el de las reglas
@@ -46,15 +46,29 @@
   let llegan = [], caidos = [];
   const entra = (c, u, k) => {
     const T = TEMA[c.bando] || TEMA[E], el = u && unidad(u); if (!el){ const p = centro($(k === 'p' ? 'fP' : 'fE')); luz(p.x, p.y, p.h * 1.3, T[1], {a:.5, d:.7}); onda(p.x, p.y, p.w * .5, T[1], {a:.3, d:.7}); return; }
-    const p = centro(el), cae = .24, y = p.y + p.h * .42;
-    el.style.zIndex = 40; const im = el.querySelector('.card').animate([{transform:'translateY(-55%) scale(1.55)', filter:'brightness(1.8)'}, {transform:'translateY(0) scale(.96)', filter:'brightness(1.5)', offset:.45, easing:'ease-out'}, {transform:'none', filter:'brightness(1)'}], {duration:cae * 1000 / .45, easing:'cubic-bezier(.6,0,.9,.6)'});
+    const p = centro(el), movil = innerHeight <= 520, cae = movil ? .62 : .24, y = p.y + p.h * .42;
+    /* En el teléfono las cartas son pequeñas: la legendaria se presenta grande en el centro un instante y luego cae en su sitio */
+    const g = innerHeight * .8 / Math.max(p.h, el.querySelector('.card').offsetHeight), dx = innerWidth / 2 - p.x, dy = innerHeight / 2 - p.y;
+    el.style.zIndex = 60; const im = movil ? el.querySelector('.card').animate([{transform:`translate(${dx}px,${dy}px) scale(${g * .8})`, filter:'brightness(2)', opacity:0}, {transform:`translate(${dx}px,${dy}px) scale(${g})`, filter:'brightness(1.15)', opacity:1, offset:.16, easing:'linear'}, {transform:`translate(${dx}px,${dy}px) scale(${g * 1.03})`, filter:'brightness(1.1)', offset:.56, easing:'cubic-bezier(.6,0,.9,.6)'}, {transform:'translateY(0) scale(.96)', filter:'brightness(1.5)', offset:.8, easing:'ease-out'}, {transform:'none', filter:'brightness(1)'}], {duration:1150}) : el.querySelector('.card').animate([{transform:'translateY(-55%) scale(1.55)', filter:'brightness(1.8)'}, {transform:'translateY(0) scale(.96)', filter:'brightness(1.5)', offset:.45, easing:'ease-out'}, {transform:'none', filter:'brightness(1)'}], {duration:cae * 1000 / .45, easing:'cubic-bezier(.6,0,.9,.6)'});
     im.onfinish = im.oncancel = () => { el.style.zIndex = ''; };
-    luz(p.x, p.y, p.h * 1.5, T[1], {a:.75, d:.6, t:cae}); onda(p.x, y, p.w * 1.9, T[0], {a:.34, d:.5, t:cae}); onda(p.x, y, p.w * 2.7, T[1], {a:.34, d:.7, g:4, t:cae + .07});
-    chispas(p.x, y, 34, T, {f:430, ang:-Math.PI / 2, ap:2.6, g:c.bando === N ? 900 : c.bando === E ? 90 : 420, d:.75, t:cae, an:p.w * .4});
-    tiembla(6, 260, cae * 1000); rotulo(c, p.x, p.y - p.h * .56, T[1]);
+    if (movil){ luz(innerWidth / 2, innerHeight / 2, innerHeight * .85, T[1], {a:.8, d:.75}); chispas(innerWidth / 2, innerHeight / 2, 40, T, {f:620, d:.8, g:120}); }
+    const cae2 = movil ? .92 : cae;
+    luz(p.x, p.y, p.h * 1.5, T[1], {a:.75, d:.6, t:cae2}); onda(p.x, y, p.w * 1.9, T[0], {a:.34, d:.5, t:cae2}); onda(p.x, y, p.w * 2.7, T[1], {a:.34, d:.7, g:4, t:cae2 + .07});
+    chispas(p.x, y, 34, T, {f:430, ang:-Math.PI / 2, ap:2.6, g:c.bando === N ? 900 : c.bando === E ? 90 : 420, d:.75, t:cae2, an:p.w * .4});
+    tiembla(6, 260, cae2 * 1000); movil ? rotulo(c, innerWidth / 2, 0, T[1], innerHeight * .8) : rotulo(c, p.x, p.y - p.h * .56, T[1]);
   };
 
+  /* El Extraño despierta: columna de luz blanca y dorada, y Gandalf en su sitio */
+  const despiertaEp = (u, k) => setTimeout(() => {
+    const el = unidad(u); if (!el || !activo()) return; const p = centro(el);
+    el.style.zIndex = 45; const im = el.querySelector('.card').animate([{transform:'scale(.9)', filter:'brightness(6) saturate(0)'}, {transform:'scale(1.42)', filter:'brightness(3.2) saturate(.4)', offset:.3}, {transform:'scale(1.3)', filter:'brightness(1.5)', offset:.62}, {transform:'none', filter:'brightness(1)'}], {duration:1500, easing:'ease-in-out'}); im.onfinish = im.oncancel = () => { el.style.zIndex = ''; };
+    luz(p.x, p.y, p.h * 3.4, '#fffbe6', {a:1, d:1.3}); luz(p.x, p.y, p.h * 1.8, '#ffd76a', {a:.9, d:1.7, t:.2}); for (let i = 0; i < 4; i++) onda(p.x, p.y, p.w * (1.8 + i * 1.3), i % 2 ? '#ffd76a' : '#ffffff', {a:.8, d:1, g:6, t:.12 * i});
+    chispas(p.x, p.y, 110, ['#ffffff', '#fff3b0', '#ffd76a'], {f:760, g:60, d:1.5, r:3}); chispas(p.x, p.y + p.h * .5, 70, ['#ffffff', '#ffe58a'], {f:900, ang:-Math.PI / 2, ap:.35, g:-60, d:1.6, an:p.w * .35, t:.25});
+    tiembla(9, 420, 120); rotulo(GANDALF, p.x, p.y - p.h * .62, '#ffd76a'); snd('legendReveal');
+  }, 40);
+
   oyentes.push((t, x) => {
+    if (t === 'despierta') return despiertaEp(x.u, x.k);
     if (t === 'prepara'){ llegan = []; caidos.forEach(a => a.cancel()); caidos = []; document.body.classList.remove('fin-epico'); P = []; document.querySelectorAll('.ep-rot').forEach(e => e.remove()); return; }
     if (t === 'poder' && $('game').classList.contains('show')){   // que se note quién usa su poder y cuál es
       const b = $(x.k === 'p' ? 'pwP' : 'pwE'), W = PODERES[G[x.k].pw]; if (!b || b.hidden) return; const p = centro(b);

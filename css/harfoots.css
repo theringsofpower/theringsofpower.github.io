@@ -1,0 +1,22 @@
+/* ---------- Harfoots: lo que se ve sobre las cartas ---------- */
+/* Escondida: la carta se agacha entre la hierba. Al atacar, la hierba se aparta. */
+#game .field .gu.escondida .card{transition:filter .4s}
+#game .field .gu.escondida:not(.tired,.hit,.casting) .card{filter:brightness(.8) saturate(.8)}
+.efx-esc{position:absolute;inset:-4% -9% -5%;z-index:4;pointer-events:none;animation:brota .55s cubic-bezier(.2,1.35,.4,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.75));-webkit-mask:radial-gradient(ellipse 11% 8% at 13.5% 89.500%,transparent 88%,#000),radial-gradient(ellipse 11% 8% at 86.500% 89.500%,transparent 88%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse 11% 8% at 13.5% 89.500%,transparent 88%,#000),radial-gradient(ellipse 11% 8% at 86.500% 89.500%,transparent 88%,#000);mask-composite:intersect}
+.efx-esc::before,.efx-esc::after{content:"";position:absolute;inset:0;background:url("../img/effects/hierba_harfoot.webp") 50% 100%/100% 100% no-repeat;transform-origin:50% 100%;animation:mece 4.6s ease-in-out infinite alternate}
+.efx-esc::after{scale:-1 .82;opacity:.9;animation-duration:3.7s;animation-direction:alternate-reverse;filter:brightness(.72)}
+@keyframes brota{from{transform:translateY(24%) scaleY(.3);opacity:0}}
+@keyframes mece{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}
+#game .field .gu.escondida .stat,#game .field .gu.escondida .hpbar{z-index:6}
+/* El Extraño: los hechizos que le faltan para despertar */
+.efx-hz{position:absolute;z-index:7;right:-6%;top:20%;width:21%;display:grid;gap:7%;pointer-events:none}
+.efx-hz i{display:block;width:100%;aspect-ratio:1;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 40% 32%,#3b3324,#14100a 75%);border:1.5px solid #9d8a57;box-shadow:0 2px 6px #000}
+.efx-hz i.on{background:radial-gradient(circle at 42% 36%,#fff,#ffe58a 38%,#d99a24 78%);border-color:#fff0b4;box-shadow:0 0 11px 3px rgba(255,214,106,.85);animation:enciende .6s ease-out}
+@keyframes enciende{from{transform:scale(2.6);filter:brightness(3)}}
+/* Gandalf: luz blanca alrededor */
+#game .field .gu .efx-gan{position:absolute;inset:-3%;z-index:0;border-radius:8%;pointer-events:none;box-shadow:0 0 16px 4px rgba(255,244,196,.75),0 0 34px 8px rgba(255,214,106,.4)}
+.placecard .g-hoja{color:#c9d47a}
+.ligero .efx-esc::before,.ligero .efx-esc::after{animation:none}
+@media(prefers-reduced-motion:reduce){.efx-esc,.efx-esc::before,.efx-esc::after,.efx-hz i{animation:none!important}}
+@media(max-height:520px){.efx-hz{width:30%;right:-9%;top:10%}.efx-hz i{border-width:1px}}
+@media(max-height:520px){.efx-esc{-webkit-mask-image:radial-gradient(ellipse 18% 13% at 14% 87%,transparent 88%,#000),radial-gradient(ellipse 18% 13% at 86% 87%,transparent 88%,#000);mask-image:radial-gradient(ellipse 18% 13% at 14% 87%,transparent 88%,#000),radial-gradient(ellipse 18% 13% at 86% 87%,transparent 88%,#000)}}

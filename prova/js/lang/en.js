@@ -4014,12 +4014,12 @@ window.ROP_LANG.en = [
 "Sadoc: choose a card"
 ],
 [
-"Mazo completo: Harfoots",
-"Full deck: Harfoots"
+"Mazo completo: El Extraño",
+"Full deck: The Stranger"
 ],
 [
-"Mazo completo de los Harfoots",
-"Full Harfoot deck"
+"Mazo completo de El Extraño",
+"Full Stranger deck"
 ],
 [
 "El que cayó del cielo",

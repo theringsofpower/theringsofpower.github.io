@@ -67,3 +67,26 @@
 @media(max-height:330px){#bdCurva p{display:none}.bdLado .bdmsg{font-size:10.5px}.sf-txt h3{font-size:16px}.gesta{padding:2px 9px}}
 /* Entrar / registrarse: sin el adorno, para que quepa todo lo posible */
 @media(max-height:520px){.rop-box h2::before{display:none!important}.rop-box{padding-top:12px!important;padding-bottom:10px!important}.rop-box h2{margin-top:0!important}}
+
+/* ---------- Móvil: tablero más grande y centrado ----------
+   Más ancho que alto (17:8), porque la mano vive fuera; así las cartas crecen casi un 20 %. El martillo asoma solo por el borde. */
+@media(max-height:520px){
+  #game.show #gameLayer{--layer-w:min(calc(100vw - 118px),calc(177*var(--uvh)),177dvh)!important;height:calc(var(--layer-w)*.47)!important;left:calc(50% - 26px)!important}
+  #game.show #gameLayer #hammer{right:calc(-13cqw - 112px);height:112%;top:-4%}
+  #game.show #gameLayer #pwP{left:103%;top:84%}
+  #game.show #gameLayer .field .gu{flex-basis:11.4cqw!important;width:11.4cqw!important}
+  #coll.phone-list .album{align-items:stretch!important;justify-content:flex-start}#coll.phone-list #strip{width:100%;box-sizing:border-box;margin:0;justify-content:flex-start;touch-action:pan-x}#coll.phone-list #strip *{touch-action:pan-x}
+  #game.show #gameLayer .sidechips{--w:5.8cqw;--tot:12cqw;left:-7.4cqw}
+}
+
+/* Móvil: adornos que se mueven sin parar cuestan batería y tirones; se quedan quietos (los de los golpes y las entradas siguen igual) */
+@media(max-height:520px){
+  .efx-esc{filter:none}.efx-esc::before,.efx-esc::after{animation:none!important}.efx-esc::after{filter:none;opacity:.75}
+  .efx-miedo .m3{animation:none!important;filter:none!important;opacity:1}
+  #game .field .gu.asustada{animation-duration:5.8s}
+  .efx-esp::after,.card.espectral .front::after{display:none!important}.card.espectral .front::before{animation:none!important}
+  #game .field .gu.terror::after{display:none!important}
+  #game .gfx,.efx-emb{filter:none!important}
+  #game.show #gameLayer .gu::after,#pwP.lista::before{animation-duration:4s!important;animation-timing-function:steps(8)!important}
+  #game.show #gameLayer::before{filter:none!important}
+}

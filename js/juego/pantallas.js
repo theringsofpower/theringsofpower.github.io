@@ -49,8 +49,8 @@ const show = id => {
 };
 
 const PFP = IMG_DIR + 'pfps/pfp_';
-const SAURON = PFP + 'sauron_1.webp', DURIN = PFP + 'durin_1.webp', GALADRIEL = PFP + 'galadriel.webp', PHARAZON = PFP + 'pharazon.webp', BRUJO = PFP + 'nazgul.webp';
-const opponentPortrait = () => selectedOpponent === 'brujo' ? BRUJO : selectedOpponent === 'pharazon' ? PHARAZON : selectedOpponent === 'durin' ? DURIN : selectedOpponent === 'galadriel' ? GALADRIEL : SAURON;
+const SAURON = PFP + 'sauron_1.webp', DURIN = PFP + 'durin_1.webp', GALADRIEL = PFP + 'galadriel.webp', PHARAZON = PFP + 'pharazon.webp', BRUJO = PFP + 'nazgul.webp', EXTRANO = PFP + 'stranger.webp';
+const opponentPortrait = () => selectedOpponent === 'extrano' ? EXTRANO : selectedOpponent === 'brujo' ? BRUJO : selectedOpponent === 'pharazon' ? PHARAZON : selectedOpponent === 'durin' ? DURIN : selectedOpponent === 'galadriel' ? GALADRIEL : SAURON;
 const HEROES = [
   {id:'arondir',  n:'Arondir',   img:PFP + 'arondir.webp'},
   {id:'elrond',   n:'Elrond',    img:PFP + 'elrond.webp'},
@@ -59,7 +59,8 @@ const HEROES = [
   {id:'sauron', n:'Sauron', img:SAURON},
   {id:'durin', n:'Durin', img:DURIN},
   {id:'pharazon', n:'Ar-Pharazôn', img:PHARAZON},
-  {id:'brujo', n:'Nazganol', img:BRUJO}
+  {id:'brujo', n:'Nazganol', img:BRUJO},
+  {id:'extrano', n:'El Extraño', img:EXTRANO}
 ];
 let heroId = 'galadriel';
 try { const h = localStorage.getItem('heroe'); if (HEROES.some(x => x.id === h)) heroId = h; } catch (e) {}

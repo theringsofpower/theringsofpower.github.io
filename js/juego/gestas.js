@@ -9,6 +9,8 @@ const GESTAS = [
   ['dur', '⛏️', 'Más duro que la piedra', 'Vence a Durin IV.', 100],
   ['pha', '⚓', 'Motín en la flota', 'Vence a Ar-Pharazôn.', 100],
   ['bru', '👑', 'Los Nueve de rodillas', 'Vence a Nazganol.', 100],
+  ['ext', '🍎', 'Lejos de casa', 'Vence a El Extraño.', 100],
+  ['gandalf', '✨', 'Tú eres el amigo', 'Convierte a El Extraño en Gandalf.', 150],
   ['dificil', '🧠', 'Estratega', 'Vence a la IA difícil.', 300],
   ['intacto', '🛡️', 'Ni un rasguño', 'Gana con 20 de VIDA o más.', 200],
   ['filo', '🕯️', 'Al filo', 'Gana con 3 de VIDA o menos.', 200],
@@ -25,7 +27,7 @@ const GESTAS = [
   ['senda3', '🌟', 'Leyenda de la Segunda Edad', 'Consigue las 24 estrellas de la Senda.', 1000],
   ['forja', '⚒️', 'Obra del maestro', 'Forja tu primera carta.', 100],
   ['mithril', '💠', 'Hasta la última veta', 'Forja una carta Legendaria.', 300],
-  ['martillo', '🔨', 'El herrero secreto', 'Enciende las 12 gemas del martillo.', 50]
+  ['martillo', '🔨', 'El herrero secreto', 'Enciende las 14 gemas del martillo.', 50]
 ].map(([id, ico, n, d, pts]) => ({id, ico, n, d, pts}));
 const GESTA = Object.fromEntries(GESTAS.map(g => [g.id, g]));
 /* Encargos: [clave, texto, meta] */
@@ -64,6 +66,7 @@ oyentes.push((t, x) => {
   if (tuto || (G && G.red)) return;   // el tutorial y los duelos con amigos no cuentan para gestas ni encargos
   if (t === 'prepara'){ G.misT = 0; olaP = null; }
   else if (t === 'turno'){ if (x.k === 'p') G.misT++; olaP = null; }
+  else if (t === 'despierta'){ if (x.k === 'p') logra('gandalf'); }
   else if (t === 'juega' && x.k === 'p'){
     const c = x.c;
     if (c.tipo === 'Unidad'){ avanza('unidades'); if (c.tags.includes('GUARDIA')) avanza('guardias'); } else avanza('hechizos');
@@ -80,7 +83,7 @@ oyentes.push((t, x) => {
     avanza('ganar'); logra('primera');
     const v = Math.max(+Progreso.lee('victorias') || 0, (window.GameBridge && GameBridge.online ? GameBridge.stats.wins : 0) - 1) + 1; Progreso.pon('victorias', v);
     if (v >= 10) logra('diez');
-    if (!reto) logra({galadriel:'gal', sauron:'sau', durin:'dur', pharazon:'pha', brujo:'bru'}[selectedOpponent]);
+    if (!reto) logra({galadriel:'gal', sauron:'sau', durin:'dur', pharazon:'pha', brujo:'bru', extrano:'ext'}[selectedOpponent]);
     if (G.dif) logra('dificil');
     if (G.p.hp >= 20) logra('intacto'); if (G.p.hp <= 3) logra('filo'); if (G.misT <= 7) logra('rapida');
     revisaColeccion(); saveGame();

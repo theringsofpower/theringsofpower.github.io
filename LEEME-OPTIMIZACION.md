@@ -69,3 +69,8 @@ Si se añade una carta que invoque una ficha nueva, hay que añadir la ficha a `
 
 ## Apertura de sobres (26-12-2026)
 - `js/juego/apertura.js` y `css/apertura.css`. La línea por donde se rasga (`RASGADO`) es la misma en todos los sobres de 740×1141: si uno nuevo se rasga por otro sitio, hay que ajustarla.
+
+## Harfoots (26-12-2026)
+- Cartas 80-109 (la 88, Gandalf, no es de la colección: es una ficha en la que se convierte El Extraño). Reglas e IA en `js/juego/harfoots.js`; efectos en `css/harfoots.css`.
+- Hechizos necesarios para despertar a Gandalf: `HECHIZOS_GANDALF` (si se cambia, cambiar también el texto de la carta 87 y sus traducciones). `mezcla()` baraja dejando a El Extraño en la mano inicial.
+- Sobres y retrato: del autor. Montados con sus cartas: `img/creamazo/mazo_harfoots.webp`, `img/fondos/fondo_harfoots.webp`. Hierba dibujada: `img/effects/hierba_harfoot.webp`.

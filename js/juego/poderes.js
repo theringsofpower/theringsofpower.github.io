@@ -2,7 +2,7 @@
    Con los poderes activados, el personaje elegido importa: cada líder tiene una habilidad propia que cuesta 2 de maná y se usa una vez por turno.
    El rival también tiene el suyo. Vienen activados; con «Sin poderes» no existen y la partida es la clásica. */
 const PODER_COSTE = 2;
-const ficha = (c, a, v) => ({c, atk:a, vid:v, dmg:0, rdy:false, mej:[], id:++uid, nw:true, ...(c.tags.includes('ESPECTRO') && {esp:true})});
+const ficha = (c, a, v) => ({c, atk:a, vid:v, dmg:0, rdy:false, mej:[], id:++uid, nw:true, ...(c.tags.includes('ESPECTRO') && {esp:true}), ...(c.tags.includes('ESCONDIDA') && {esc:true})});
 /* obj: a quién apunta ('e' unidad enemiga, 'a' unidad aliada, '' nadie) · ok: si ahora mismo sirve de algo · ia: a quién lo lanzaría la IA */
 const PODERES = {
   arondir:{n:'Flecha certera', d:'Inflige 1 de daño a una unidad enemiga.', obj:'e', ok:(s, o) => o.board.length > 0,
@@ -25,6 +25,9 @@ const PODERES = {
   brujo:{n:'Aliento negro', d:'Una unidad enemiga pierde 1 ATQ.', obj:'e', ok:(s, o) => o.board.some(u => curAtk(u, o) > 0),
     ia:(s, o) => o.board.filter(u => curAtk(u, o) > 0).sort((a, b) => (curAtk(b, o) === 3 && s.board.some(x => has(x, 'TERROR'))) - (curAtk(a, o) === 3 && s.board.some(x => has(x, 'TERROR'))) || curAtk(b, o) - curAtk(a, o))[0], usa:(s, o, t) => { t.atk -= 1; fx(t, '-1 ATQ', 'dmg'); },
     ico:'<path d="M5 9 7 4l2 4 3-6 3 6 2-4 2 5v5c0 4-3 7-7 7s-7-3-7-7zM8.500 13l2.500 1M15.500 13l-2.500 1M10 17v2M12 17v3M14 17v2"/>'},
+  extrano:{n:'Luciérnagas', d:'Una unidad aliada gana Escondida y se cura 1 VIDA.', obj:'a', ok:s => s.board.some(u => u.c.id !== TOM && (!u.esc || u.dmg > 0)),
+    ia:s => { const v = u => (u.esc ? -6 : 0) + (u.rdy ? -4 : 0) + (u.c.id === 87 ? 9 : 0) + valorU(u, s) + Math.min(1, u.dmg) * 1.5 - (has(u, 'GUARDIA') ? 6 : 0), t = s.board.filter(u => u.c.id !== TOM).sort((a, b) => v(b) - v(a))[0]; return t && v(t) > 1 ? t : null; },
+    usa:(s, o, t) => { esconde(t); if (!curaU(t, 1)) fx(t, 'Escondida', 'buf'); }, ico:'<path d="M12 8c2.500 0 4 2 4 5s-1.500 7-4 7-4-4-4-7 1.500-5 4-5zM12 8V5M9.500 3 12 5l2.500-2M8 12c-3-3-6-2-6 0s3 3 6 2M16 12c3-3 6-2 6 0s-3 3-6 2M9 16h6"/>'},
   /* Solo de rivales de la Senda */
   uruk:{n:'Grito de guerra', d:'Una unidad aliada gana +1 ATQ hasta el final del turno.', obj:'a', ok:s => s.board.some(u => u.rdy),
     ia:s => s.board.filter(u => u.rdy).sort((a, b) => b.atk - a.atk)[0], usa:(s, o, t) => { t.tmp = (t.tmp || 0) + 1; fx(t, '+1 ATQ', 'buf'); }, ico:'<path d="M4 9v6l9 4V5zM13 9c3 0 3 6 0 6M17 6c5 3 5 9 0 12M6 15v5h3v-4"/>'},
@@ -34,11 +37,11 @@ const PODERES = {
     ia:(s, o) => o.board.slice().sort((a, b) => hp(a, o) - hp(b, o))[0], usa:(s, o, t) => { t.dmg += 1; fx(t, '-1', 'dmg'); }, ico:'<path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-3 1-6 1-10z"/>'}
 };
 let apuntando = false;
-const puedePoder = k => { const s = G[k]; return !!(s.pw && s.mana >= PODER_COSTE && s.pwT !== G.tn && PODERES[s.pw].ok(s, G[foe(k)])); };
+const puedePoder = k => { const s = G[k]; return !!(s.pw && s.mana >= PODER_COSTE && s.pwT !== G.tn && (PODERES[s.pw].obj !== 'e' || visibles(G[foe(k)]).length) && PODERES[s.pw].ok(s, G[foe(k)])); };
 function usarPoder(k, t){
   if (!puedePoder(k)) return false;
   const s = G[k], o = G[foe(k)], P = PODERES[s.pw];
-  if (P.obj && !(t && (P.obj === 'e' ? o : s).board.includes(t))) return false;
+  if (P.obj && !(t && (P.obj === 'e' ? o : s).board.includes(t) && !(P.obj === 'e' && t.esc))) return false;
   s.mana -= PODER_COSTE; s.pwT = G.tn;
   lg(`${s.n} usa «${P.n}»`); snd('magic');
   P.usa(s, o, t, k); suceso('poder', {k, t}); check(); return true;
@@ -55,7 +58,8 @@ function iaPoder(){
   if (!G.e.pw || G.over || !puedePoder('e')) return false;
   const P = PODERES[G.e.pw];
   if (G.e.pw === 'pharazon' && (G.e.hp < 6 || G.e.hand.length > 5)) return false;
-  const t = P.obj ? P.ia(G.e, G.p) : null;
+  const B = G.p.board; if (P.obj === 'e') G.p.board = visibles(G.p);   // no puede elegir a las escondidas
+  let t = null; try { t = P.obj ? P.ia(G.e, G.p) : null; } finally { G.p.board = B; }
   return P.obj && !t ? false : usarPoder('e', t);
 }
 
@@ -94,7 +98,7 @@ oyentes.push(t => {
       b.classList.toggle('lista', on); b.classList.toggle('apunta', k === 'p' && apuntando);
     }
     if (apuntando && !(libre() && puedePoder('p'))) apuntando = false;
-    if (apuntando){ const z = PODERES[G.p.pw].obj === 'e' ? 'eu' : 'pu'; document.querySelectorAll(`#game .field [data-z="${z}"]`).forEach(e => e.classList.add(z === 'eu' ? 'gtgt' : 'agtgt')); }
+    if (apuntando){ const z = PODERES[G.p.pw].obj === 'e' ? 'eu' : 'pu'; document.querySelectorAll(`#game .field [data-z="${z}"]`).forEach(e => { if (z === 'eu' && e.classList.contains('escondida')) return; e.classList.add(z === 'eu' ? 'gtgt' : 'agtgt'); }); }
   });
   oP.onclick = e => {
     e.stopPropagation();

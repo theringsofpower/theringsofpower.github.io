@@ -72,12 +72,42 @@ const RETRATOS = {
  76:'mazo_nazgul/sacrifice.webp',
  77:'mazo_nazgul/nazganol_visita.webp',
  78:'mazo_nazgul/the_trial.webp',
- 79:'mazo_nazgul/gundabad-fortress.webp'
+ 79:'mazo_nazgul/gundabad-fortress.webp',
+ 80:'mazo_harfoots/polilla_de_luz.webp',
+ 81:'mazo_harfoots/poppy_1.webp',
+ 82:'mazo_harfoots/largo_brandyfoot.webp',
+ 83:'mazo_harfoots/marigold_brandyfoot.webp',
+ 84:'mazo_harfoots/sadoc_1.webp',
+ 85:'mazo_harfoots/nori_1.webp',
+ 86:'mazo_harfoots/familia_harfoot.webp',
+ 87:'mazo_harfoots/the_stranger.webp',
+ 89:'mazo_harfoots/tom_bombadil.webp',
+ 90:'mazo_harfoots/baston_gandalf.webp',
+ 91:'mazo_harfoots/gandalf_sombrero.webp',
+ 92:'mazo_harfoots/comida_harfoots_caracoles.webp',
+ 93:'mazo_harfoots/esconderse_harfoots.webp',
+ 94:'mazo_harfoots/nadie_se_queda_atras.webp',
+ 95:'mazo_harfoots/apple_the_stranger.webp',
+ 96:'mazo_harfoots/comida_para_el_camino.webp',
+ 97:'mazo_harfoots/harfoots_recolecta.webp',
+ 98:'mazo_harfoots/mensaje_iluvatar.webp',
+ 99:'mazo_harfoots/stranger_poder_arbol.webp',
+ 100:'mazo_harfoots/gandalf_amansar_bestias.webp',
+ 101:'mazo_harfoots/meteorito.webp',
+ 102:'mazo_harfoots/stranger_caido.webp',
+ 103:'mazo_harfoots/gandalf_servidor_del_fuego_secreto.webp',
+ 104:'mazo_harfoots/gandalf_poder_magico.webp',
+ 105:'mazo_harfoots/vendaval.webp',
+ 106:'mazo_harfoots/cinco_magos.webp',
+ 107:'mazo_harfoots/caravana.webp',
+ 108:'mazo_harfoots/comunidad.webp',
+ 109:'mazo_harfoots/casa_tom_bombadil.webp'
 };
 // Marcos (carpeta frames): uno por rareza, delante y detrás
 const RAREZA = {'Común':'comun','Rara':'rara','Élite':'elite','Legendaria':'legendaria'};
 RETRATOS['dwarf-token'] = RETRATOS[36];
 RETRATOS['sombra'] = RETRATOS[66];
+RETRATOS['harfoot'] = RETRATOS[97]; RETRATOS['gandalf'] = 'mazo_harfoots/gandalf_full_equip.webp';
 RETRATOS['marinero'] = 'mazo_numenor/marinero_invoc.webp';   // Token Marinero 1/2 (solo aparece al ser invocado; no está en la colección)
 /* Carta lenticular: tres imágenes que se mezclan según el ángulo (arrastrando en la vista ampliada) o solas, en bucle lento. */
 const LENTICULAR = {53:[1,2,3].map(n => IMG_DIR + 'mazo_numenor/gran_ola_lenticular_' + n + '.webp')};
@@ -98,11 +128,13 @@ const IMG = {
   sobreNumenor:       IMG_DIR + 'sobres/sobre_cerrado_numenor_2.webp',
   sobreAbiertoNumenor:IMG_DIR + 'sobres/sobre_abierto_numenor.webp',
   sobreNazgul:        IMG_DIR + 'sobres/sobre_cerrado_nueve.webp',
-  sobreAbiertoNazgul: IMG_DIR + 'sobres/sobre_abierto_nueve.webp'
+  sobreAbiertoNazgul: IMG_DIR + 'sobres/sobre_abierto_nueve.webp',
+  sobreHarfoot:        IMG_DIR + 'sobres/sobre_cerrado_harfoot.webp',
+  sobreAbiertoHarfoot: IMG_DIR + 'sobres/sobre_abierto_harfoot.webp'
 };
 
 /* id, nombre, bando, tipo, rareza, coste, atk, vid, etiquetas, detalle */
-const E = 'Elfos', O = 'Fuerzas Oscuras', D = 'Enanos', N = 'Númenor', Z = 'Nazgûl';
+const E = 'Elfos', O = 'Fuerzas Oscuras', D = 'Enanos', N = 'Númenor', Z = 'Nazgûl', H = 'Harfoots';
 const SHIPS = new Set([44, 45, 54]);   // Barcos: Barcos de Combate, Galera Númenóreana y Barco Explorador
 const CARDS = [
 [1,'Mirdania',E,'Unidad','Común',1,1,2,['ENTRADA'],'[Entrada: tus Guardias aliados obtienen +2 ATQ (+2/0).'],
@@ -183,7 +215,36 @@ const CARDS = [
 [76,"Sacrificio",Z,"Hechizo","Rara",1,"","",[],"Destruye una unidad aliada y roba 2 cartas."],
 [77,"Visita Nazgûl",Z,"Hechizo","Rara",2,"","",[],"La carta más cara de la mano rival cuesta 2 más."],
 [78,"La Prueba",Z,"Hechizo","Élite",3,"","",[],"Baja a 1 la VIDA de una unidad enemiga."],
-[79,"Fortaleza de Gundabad",Z,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído."]
+[79,"Fortaleza de Gundabad",Z,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído."],
+[80,"Polilla de luz",H,"Unidad","Común",1,1,1,["ESCONDIDA"],"[Escondida]"],
+[81,"Poppy",H,"Unidad","Común",2,1,1,["ENTRADA"],"[Entrada: roba 1 carta.]"],
+[82,"Largo Brandyfoot",H,"Unidad","Común",3,1,5,["GUARDIA"],"[Guardia]"],
+[83,"Marigold Brandyfoot",H,"Unidad","Rara",3,2,4,[],"Al empezar tu turno, cura 1 VIDA a tus otras unidades."],
+[84,"Sadoc",H,"Unidad","Rara",3,2,4,["ENTRADA"],"[Entrada: mira las 3 cartas de arriba de tu mazo y quédate una.]"],
+[85,"Nori",H,"Unidad","Élite",2,2,2,["ESCONDIDA", "ENTRADA"],"[Escondida] [Entrada: cura 2 VIDA a tu unidad más herida. Si tienes al Extraño, roba 1 carta.]"],
+[86,"Familia Harfoot",H,"Unidad","Élite",4,2,4,["ENTRADA"],"[Entrada: invoca dos Harfoots 1/1 con Escondida.]"],
+[87,"El Extraño",H,"Unidad","Legendaria",3,1,4,["ESCONDIDA"],"[Escondida] Empieza siempre en tu mano. Se convierte en Gandalf si has lanzado 2 hechizos en la partida, o si lleva el bastón y el sombrero."],
+[89,"Tom Bombadil",H,"Unidad","Legendaria",4,0,7,[],"No ataca y nada puede hacerle daño. Al aparecer y al empezar tu turno, cura del todo a tus otras unidades y 2 VIDA a tu líder."],
+[90,"Bastón de Gandalf",H,"Mejora","Élite",3,"","",[],"+2/+1. Mientras esté en juego, tus hechizos hacen 1 de daño más."],
+[91,"Sombrero de Gandalf",H,"Mejora","Rara",2,"","",[],"+1/+2. Mientras esté en juego, tu primer hechizo de cada turno cuesta 1 menos."],
+[92,"Caracoles",H,"Mejora","Común",1,"","",[],"+1/+1."],
+[93,"Esconderse",H,"Hechizo","Común",2,"","",["ESCONDIDA"],"Todas tus unidades ganan Escondida."],
+[94,"Nadie se queda atrás",H,"Hechizo","Común",1,"","",[],"Una unidad aliada vuelve a tu mano y cuesta 2 menos."],
+[95,"La manzana del Extraño",H,"Hechizo","Común",1,"","",[],"Cura 3 VIDA a una unidad aliada. Si es El Extraño, gana además +1/+1."],
+[96,"Comida para el camino",H,"Hechizo","Común",2,"","",[],"Cura 2 VIDA a todas tus unidades y a tu líder."],
+[97,"Recolecta Harfoot",H,"Hechizo","Rara",2,"","",[],"Roba 1 carta por cada unidad tuya con Escondida (máximo 3)."],
+[98,"Mensaje de Ilúvatar",H,"Hechizo","Rara",3,"","",[],"Roba 2 cartas."],
+[99,"Poder del Árbol",H,"Hechizo","Rara",3,"","",[],"Cura del todo a una unidad aliada y le da +2/+2."],
+[100,"Amansar bestias",H,"Hechizo","Rara",2,"","",[],"Baja a 1 el ATQ de una unidad enemiga."],
+[101,"Meteorito",H,"Hechizo","Rara",3,"","",[],"Hace 4 de daño a una unidad enemiga."],
+[102,"El Extraño caído",H,"Hechizo","Élite",2,"","",[],"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta."],
+[103,"Servidor del Fuego Secreto",H,"Hechizo","Élite",3,"","",[],"Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno."],
+[104,"Poder mágico",H,"Hechizo","Élite",4,"","",[],"Hace 2 de daño a todas las unidades enemigas."],
+[105,"Vendaval",H,"Hechizo","Élite",3,"","",[],"Devuelve una unidad enemiga a la mano del rival."],
+[106,"Los cinco magos",H,"Hechizo","Legendaria",6,"","",[],"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas."],
+[107,"La Caravana",H,"Lugar","Rara",3,"","",["ESCONDIDA"],"Durante 3 turnos, tus unidades entran en juego con Escondida."],
+[108,"Comunidad",H,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno invoca un Harfoot 1/1 con Escondida."],
+[109,"Casa de Tom Bombadil",H,"Lugar","Élite",3,"","",[],"Durante 3 turnos, al empezar tu turno cura 2 VIDA a tu líder y 1 a tus unidades."]
 ].map(([id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle]) => ({id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle}));
 CARDS.find(c => c.id === 53).especial = true;   // La Gran Ola: marco delantero/posterior especial de Númenor y retrato lenticular
 
@@ -197,13 +258,14 @@ const EFECTOS = {
   GUARDIA:'Mientras esté activa, los enemigos deben atacar primero a esta unidad.',
   ESPECTRO:'La primera vez que muere, vuelve al campo con 1 VIDA.',
   TERROR:'Las unidades enemigas con 2 de ATQ o menos no pueden atacarla.',
+  ESCONDIDA:'El rival no puede atacarla ni elegirla con hechizos o poderes hasta que ella ataque. Ese ataque por sorpresa hace 2 de daño más.',
   EMBESTIR:'Puede atacar el mismo turno en que entra en el campo; no entra cansada.'
 };
 
 /* ---------- Render de carta ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const TAG_LABEL = {ENTRADA:'Entrada', ULTIMO_ALIENTO:'Último aliento', REPRESALIA:'Represalia', SINERGIA:'Sinergia', GUARDIA:'Guardia', EMBESTIR:'Embestir', ESPECTRO:'Espectro', TERROR:'Terror'};
+const TAG_LABEL = {ENTRADA:'Entrada', ULTIMO_ALIENTO:'Último aliento', REPRESALIA:'Represalia', SINERGIA:'Sinergia', GUARDIA:'Guardia', EMBESTIR:'Embestir', ESPECTRO:'Espectro', TERROR:'Terror', ESCONDIDA:'Escondida'};
 /* El HTML de una carta solo depende de su id y de los valores que se pintan: se calcula una vez y se reutiliza. */
 const cardCache = new Map();
 function cardHTML(c){
@@ -214,13 +276,14 @@ function cardHTML(c){
 }
 function buildCardHTML(c){
   const nameSize = Math.min(5.6, 72 / (c.nombre.length * 0.85));
-  const effectNames = {Entrada:'ENTRADA', 'Último aliento':'ULTIMO_ALIENTO', Represalia:'REPRESALIA', Sinergia:'SINERGIA', Guardia:'GUARDIA', Embestir:'EMBESTIR', Espectro:'ESPECTRO', Terror:'TERROR'};
-  const parsed = [...c.detalle.matchAll(/\[(Entrada|Último aliento|Represalia|Sinergia|Guardia|Embestir|Espectro|Terror)(?::\s*([^\]]*))?\]/gi)];
+  const effectNames = {Entrada:'ENTRADA', 'Último aliento':'ULTIMO_ALIENTO', Represalia:'REPRESALIA', Sinergia:'SINERGIA', Guardia:'GUARDIA', Embestir:'EMBESTIR', Espectro:'ESPECTRO', Terror:'TERROR', Escondida:'ESCONDIDA'};
+  const parsed = [...c.detalle.matchAll(/\[(Entrada|Último aliento|Represalia|Sinergia|Guardia|Embestir|Espectro|Terror|Escondida)(?::\s*([^\]]*))?\]/gi)];
   let sections = [];
   if (parsed.length) {
     for (const m of parsed) sections.push({tag:effectNames[m[1][0].toUpperCase()+m[1].slice(1)] || effectNames[m[1]], body:(m[2]||'').trim()});
     for (const tag of c.tags) if (!sections.some(x=>x.tag===tag)) sections.push({tag,body:''});
     sections.sort((a,b)=>c.tags.indexOf(a.tag)-c.tags.indexOf(b.tag));
+    const suelto = parsed.reduce((t,m)=>t.replace(m[0],''),c.detalle).trim(); if (suelto) sections.push({tag:'',body:suelto});   // el texto que va fuera de los corchetes
   } else if (c.tags.length) {
     sections = c.tags.map((tag,i)=>({tag,body:i===c.tags.length-1?c.detalle.trim():''}));
   } else {
@@ -229,8 +292,8 @@ function buildCardHTML(c){
   const totalText = sections.reduce((n,x)=>n+x.body.length,0);
   const abSize = sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
-  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : 'FUERZAS OSCURAS';
-  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
+  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'HARFOOTS' : 'FUERZAS OSCURAS';
+  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`
     : `<img class="portrait" draggable="false" src="${IMG.retrato(c.id)}" alt="" onerror="this.style.display='none';this.closest('.card').classList.add('noportrait')">`;
   return `<div class="card ${cls}"><div class="flip">
