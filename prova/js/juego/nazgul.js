@@ -21,7 +21,7 @@ const soloNaz = {de:'a', ok:(u, s, c) => u.c.bando === Z && !u.mej.includes(c.id
 const OBJETIVO = {70:soloNaz, 71:soloNaz, 72:soloNaz, 73:soloNaz,
   75:{de:'a', ok:u => u.c.bando === Z && (u.dmg > 0 || !u.esp), pide:'Elige al Nazgûl que se regenera', falta:'Necesitas un Nazgûl herido o sin Espectro'},
   76:{de:'a', ok:() => true, pide:'Elige la unidad que sacrificas', falta:'Necesitas una unidad'},
-  78:{de:'e', ok:(u, o) => curAtk(u, o) >= 4, pide:'Elige una unidad enemiga con 4 de ATQ o más', falta:'El rival no tiene unidades con 4 de ATQ o más'}};
+  78:{de:'e', ok:(u, o) => hp(u, o) > 1, pide:'Elige una unidad enemiga con más de 1 VIDA', falta:'El rival no tiene unidades con más de 1 VIDA'}};
 const ladoObj = (s, c) => OBJETIVO[c.id].de === 'a' ? s : s === G.p ? G.e : G.p;
 const valeObj = (s, c, t) => { const q = ladoObj(s, c); return !!t && q.board.includes(t) && OBJETIVO[c.id].ok(t, q, c); };
 const hayObj = (s, c) => ladoObj(s, c).board.some(t => valeObj(s, c, t));
@@ -51,7 +51,7 @@ function hechizoNaz(k, c, tgt){
     const x = o.hand.slice().sort((a, b) => costOf(o, b) - costOf(o, a))[0], i = o.hand.indexOf(x);
     o.hand[i] = {...x, extra:(x.extra || 0) + 2}; lg(`Visita Nazgûl: la carta más cara de ${o.n} cuesta 2 más`); fx(foe(k), 'Coste +2', 'dmg');
   }
-  if (c.id === 78){ lg(`La Prueba: ${tgt.c.nombre} es destruido`); destruye(tgt, o); }
+  if (c.id === 78){ const h = hp(tgt, o) - 1; tgt.dmg += h; fx(tgt, '-' + h, 'dmg'); lg(`La Prueba: ${tgt.c.nombre} se queda con 1 VIDA`); }
 }
 
 function entradaNaz(k, c, u){
@@ -95,7 +95,7 @@ function gundabad(s){
 /* ---- Para la IA: a quién apuntar (null = mejor no jugarla ahora) y cuánto vale cada carta ---- */
 function objetivoNaz(s, c){
   const o = s === G.p ? G.e : G.p, L = ladoObj(s, c).board.filter(t => valeObj(s, c, t)), por = f => L.slice().sort((a, b) => f(b) - f(a))[0] || null;
-  if (c.id === 78) return por(t => valorU(t, o) - (t.esp ? 4 : 0));
+  if (c.id === 78) { const v = t => (hp(t, o) - 1) * 1.1 + curAtk(t, o) * .5, t = por(v); return t && hp(t, o) >= 4 ? t : null; }   // merece la pena con las que tienen mucha vida
   if (c.id === 75){ const t = por(t => Math.min(t.dmg, 5) + (t.esp ? 0 : 2 + t.atk * .4)); return t && Math.min(t.dmg, 5) + (t.esp ? 0 : 2 + t.atk * .4) >= 3 ? t : null; }
   if (c.id === 76){ const v = t => t.esp ? 6 - valorU(t, s) * .3 : 3 - valorU(t, s), t = por(v); return t && v(t) > -.5 ? t : null; }
   return por(t => (t.c.id === 67 && !enmascarado(t) ? 6 : 0) + (c.id === 71 ? (t.rdy ? 1 : t.ya === G.tn ? 0 : 3) : 0) + (c.id === 70 && has(t, 'GUARDIA') || c.id === 72 && has(t, 'TERROR') ? -4 : 0) + t.atk * .6 + hp(t, s) * .5);
@@ -114,7 +114,7 @@ function valorNaz(c, s, o, base){
     case 75: return base + .4;
     case 76: return base + (s.board.some(u => u.esp) ? 2 : .4);
     case 77: return o.hand.length ? base - .3 : -1;
-    case 78: return base + 1.5;
+    case 78: return base + Math.min(3, (hp(objetivoNaz(s, c), o) - 3) * .5);
     case 79: return s.lugares.some(x => x.id === 79) ? -1 : base - 1.2 + Math.min(3, nazCaidos(s).length + s.board.filter(u => u.c.bando === Z).length * .5);
     default: return base;
   }

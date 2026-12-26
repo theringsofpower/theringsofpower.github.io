@@ -3518,8 +3518,8 @@ window.ROP_LANG.ca = [
 "La carta més cara de la mà rival costa 2 més."
 ],
 [
-"Destruye una unidad enemiga con 4 de ATQ o más.",
-"Destrueix una unitat enemiga amb 4 d'ATC o més."
+"Baja a 1 la VIDA de una unidad enemiga.",
+"Baixa a 1 la VIDA d'una unitat enemiga."
 ],
 [
 "Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído.",
@@ -3554,12 +3554,12 @@ window.ROP_LANG.ca = [
 "Tria la unitat que sacrifiques"
 ],
 [
-"Elige una unidad enemiga con 4 de ATQ o más",
-"Tria una unitat enemiga amb 4 d'ATC o més"
+"Elige una unidad enemiga con más de 1 VIDA",
+"Tria una unitat enemiga amb més d'1 VIDA"
 ],
 [
-"El rival no tiene unidades con 4 de ATQ o más",
-"El rival no té unitats amb 4 d'ATC o més"
+"El rival no tiene unidades con más de 1 VIDA",
+"El rival no té unitats amb més d'1 VIDA"
 ],
 [
 "El rival no tiene cartas en la mano",
@@ -3658,8 +3658,8 @@ window.ROP_LANG.ca = [
 "Visita Nazgûl: la carta més cara de {1} costa 2 més"
 ],
 [
-"La Prueba: {x} es destruido",
-"La Prova: {1} és destruït"
+"La Prueba: {x} se queda con 1 VIDA",
+"La Prova: {1} es queda amb 1 VIDA"
 ],
 [
 "Mensajero Nazgûl: roba 1 carta",

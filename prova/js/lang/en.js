@@ -3518,8 +3518,8 @@ window.ROP_LANG.en = [
 "The most expensive card in your opponent's hand costs 2 more."
 ],
 [
-"Destruye una unidad enemiga con 4 de ATQ o más.",
-"Destroy an enemy unit with 4 ATK or more."
+"Baja a 1 la VIDA de una unidad enemiga.",
+"Reduce an enemy unit's HP to 1."
 ],
 [
 "Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído.",
@@ -3554,12 +3554,12 @@ window.ROP_LANG.en = [
 "Choose the unit to sacrifice"
 ],
 [
-"Elige una unidad enemiga con 4 de ATQ o más",
-"Choose an enemy unit with 4 ATK or more"
+"Elige una unidad enemiga con más de 1 VIDA",
+"Choose an enemy unit with more than 1 HP"
 ],
 [
-"El rival no tiene unidades con 4 de ATQ o más",
-"Your opponent has no units with 4 ATK or more"
+"El rival no tiene unidades con más de 1 VIDA",
+"Your opponent has no units with more than 1 HP"
 ],
 [
 "El rival no tiene cartas en la mano",
@@ -3658,8 +3658,8 @@ window.ROP_LANG.en = [
 "Nazgûl Visit: {1}'s most expensive card costs 2 more"
 ],
 [
-"La Prueba: {x} es destruido",
-"The Trial: {1} is destroyed"
+"La Prueba: {x} se queda con 1 VIDA",
+"The Trial: {1} is left with 1 HP"
 ],
 [
 "Mensajero Nazgûl: roba 1 carta",

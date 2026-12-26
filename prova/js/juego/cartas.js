@@ -182,7 +182,7 @@ const CARDS = [
 [75,"Regeneración del Anillo",Z,"Hechizo","Común",2,"","",["ESPECTRO"],"Cura del todo a un Nazgûl aliado, que recupera Espectro."],
 [76,"Sacrificio",Z,"Hechizo","Rara",1,"","",[],"Destruye una unidad aliada y roba 2 cartas."],
 [77,"Visita Nazgûl",Z,"Hechizo","Rara",2,"","",[],"La carta más cara de la mano rival cuesta 2 más."],
-[78,"La Prueba",Z,"Hechizo","Élite",4,"","",[],"Destruye una unidad enemiga con 4 de ATQ o más."],
+[78,"La Prueba",Z,"Hechizo","Élite",3,"","",[],"Baja a 1 la VIDA de una unidad enemiga."],
 [79,"Fortaleza de Gundabad",Z,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno vuelve a tu mano el último Nazgûl caído."]
 ].map(([id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle]) => ({id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle}));
 CARDS.find(c => c.id === 53).especial = true;   // La Gran Ola: marco delantero/posterior especial de Númenor y retrato lenticular
