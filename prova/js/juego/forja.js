@@ -10,6 +10,8 @@ const forgeLavaL = forge$('lavaL'),
   forgeForjaL = forge$('forjaL');
 const forgeSmoke = forge$('smoke'),
   forgeCtx = forgeSmoke.getContext('2d');
+/* Con la puerta cerrada el Ojo no se ve: sus animaciones se quedan quietas para no gastar gráfica */
+function ojoVivo(si){ $('forgeStage').classList.toggle('vivo', si); }
 let forgeState = 'idle',
   forgeHeatTarget = 0.45,
   forgeHeat = 0.45,
@@ -187,7 +189,7 @@ let forgeRun = 0;
 function forgeSkip() {
   if (forgeState === 'idle') return;
   forgeRun++;
-  forgeState = 'idle';
+  forgeState = 'idle'; ojoVivo(false);
   forgeStage.classList.remove('zooming');
   show('opponentPick');
 }
@@ -195,7 +197,7 @@ const forgeEyeC = document.querySelector('#forgeStage .eye'),
   forgeLavaC = document.querySelector('#forgeStage .lava');
 function forgeZoom() {
   const run = forgeRun;
-  forgeState = 'zooming';
+  forgeState = 'zooming'; ojoVivo(true);
   forgeEmit = 'off';
   forgeStage.classList.add('zooming');
   const dur = forgeReduce ? 1200 : 3400,
@@ -253,7 +255,7 @@ function forgeZoom() {
     }
     if (p < 0.9) requestAnimationFrame(step);
     else {
-      forgeState = 'idle';
+      forgeState = 'idle'; ojoVivo(false);
       forgeStage.classList.remove('zooming');
       show('opponentPick');
     }
@@ -261,7 +263,7 @@ function forgeZoom() {
 }
 function forgeOpenLid() {
   if (forgeState !== 'idle') return;
-  forgeState = 'opening';
+  forgeState = 'opening'; ojoVivo(true);
   forgeLid.style.pointerEvents = 'none';
   forge$('forgeNav').classList.add('leaving');
   forge$('hint').classList.add('gone');
@@ -355,7 +357,7 @@ function resetForgeMenu() {
   document.querySelectorAll('#forgeStage .bruma').forEach(e => (e.style.display = ''));
   forgeSmoke.style.display = '';
   forgeStage.classList.remove('zooming');
-  forgeState = 'idle';
+  forgeState = 'idle'; ojoVivo(false);
   forgeEmit = 'closed';
   forgeHeatTarget = 0.45;
   forgeHeat = 0.45;

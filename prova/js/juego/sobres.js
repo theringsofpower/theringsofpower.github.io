@@ -85,7 +85,7 @@ function renderShop(){
   const choices = [{f:E,title:'Elfos',cls:'elf',img:IMG.sobre,desc:'Cartas de los pueblos élficos'},{f:O,title:'Oscuridad',cls:'dark',img:IMG.sobreOscuro,desc:'Cartas de las Fuerzas Oscuras'},{f:D,title:'Enanos',cls:'dwarf',img:IMG.sobreEnanos,desc:'Los clanes y reyes de Khazad-dûm'},{f:N,title:'Númenor',cls:'numenor',img:IMG.sobreNumenor,desc:'Los reyes marinos de Númenor'},{f:Z,title:'Nazgûl',cls:'nazgul',img:IMG.sobreNazgul,desc:'Los Nueve, esclavos de los anillos'},{f:H,title:'El Extraño',cls:'harfoot',img:IMG.sobreHarfoot,desc:'Nadie se queda atrás'}];
   const available = choices.map(x => `<div class="packChoice ${x.cls}${packSel?.faccion===x.f ? ' sel' : ''}" data-f="${x.f}"><img draggable="false" src="${x.img}" alt="Sobre ${x.title}"><b>${x.title}</b><small>${x.desc}</small><div class="packQtys">${PACK_BATCHES.map(q => `<button class="${packSel?.faccion===x.f && packSel?.qty===q?'sel':''}" data-faction="${x.f}" data-qty="${q}" aria-pressed="${packSel?.faccion===x.f && packSel?.qty===q}">${q}</button>`).join('')}</div><small>🪙 ${PACK_COST} / sobre</small></div>`).join('');
   // Por ahora solo se muestran los tres sobres principales.
-  $('packs').innerHTML = available;
+  $('packs').innerHTML = available; enteras($('packs'));
   const faction = packSel?.faccion || E;
   $('shopTodas').hidden = !SAVE.invitado;
   if (!$('pool').dataset.faction || $('pool').dataset.faction !== faction){ $('pool').dataset.faction = faction; $('pool').innerHTML = poolList(faction).map(c => `<button class="pthumb pr-${RAREZA[c.rareza]}" data-id="${c.id}" aria-label="${esc(c.nombre)} (${esc(c.rareza)})">${cardHTML(c)}</button>`).join(''); }
