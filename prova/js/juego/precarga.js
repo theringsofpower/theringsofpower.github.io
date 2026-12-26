@@ -42,7 +42,7 @@ const Precarga = (() => {
       T + 'tablero_imagenes.webp', T + 'fondo-tablero.webp', T + 'turno_on.webp', T + 'turno_off.webp', ...rarezas.map(IMG.dorso), IMG_DIR + 'hammer/hammer-feanor_nd.webp',
       ...['valinor', 'sauron', 'khazad', 'numenor', 'gundabad', 'harfoots'].map(n => F + 'fondo_' + n + '.webp'), IMG.efecto, ...['humo_espectro', 'velo_espectro'].map(n => IMG_DIR + 'effects/' + n + '.webp'),
       ...retratos(activeDeck().cartas.map(([id]) => id)), IMG.sobre, IMG.sobreOscuro, IMG.sobreEnanos, IMG.sobreNumenor, IMG.sobreNazgul, IMG.sobreHarfoot,
-      ...retratos(CARDS.map(c => c.id)), ...retratos(['marinero', 'orco', 'dwarf-token']), IMG.embestida, IMG.marcoCarta({especial:true}), IMG.dorsoCarta({especial:true}), ...Object.values(DECK_IMG)]);
+      ...retratos(CARDS.map(c => c.id)), ...retratos(['marinero', 'orco', 'dwarf-token']), IMG.embestida, IMG.marcoCarta({especial:true}), IMG.dorsoCarta({especial:true}), IMG.marcoCarta({bando:TM}), IMG.dorsoCarta({bando:TM}), ...Object.values(DECK_IMG)]);
   };
   /* Al empezar un duelo: primero las cartas de los dos mazos */
   const duelo = () => { if (G) pedir([...(tuto ? [PFP + 'uruk.webp'] : []), ...(G.p.pw ? [T + 'poder.webp', T + 'poder_tapa.webp'] : []), ...retratos([...new Set([...G.p.hand, ...G.p.deck, ...G.e.deck, ...G.e.hand].map(c => c.id))]), IMG.efecto, IMG.embestida], true); };

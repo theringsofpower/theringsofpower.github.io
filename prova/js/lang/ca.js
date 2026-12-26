@@ -2426,8 +2426,8 @@ window.ROP_LANG.ca = [
 "Tots els camins portaven aquí. Un anell per governar-los, i només la teva baralla entre ell i la Terra Mitjana."
 ],
 [
-"Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: una carta Legendaria.",
-"Sauron comença amb 28 de VIDA i un Orc de Mordor 2/2. IA difícil. Premi: una carta Llegendària."
+"Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: El Anillo Único.",
+"Sauron comença amb 28 de VIDA i un Orc de Mordor 2/2. IA difícil. Premi: L'Anell Únic."
 ],
 [
 "La Senda · Capítulo {n}",
@@ -4266,8 +4266,8 @@ window.ROP_LANG.ca = [
 "Elfs i homes marxen junts per última vegada. Al vessant de la muntanya de foc espera el que va forjar l'Anell, i no espera sol."
 ],
 [
-"Los dos líderes empiezan con 4 de maná, Sauron tiene 40 de VIDA y cada 3 turnos del rival acude un Caballero Nazgûl. IA difícil. Premio: una carta Legendaria.",
-"Els dos líders comencen amb 4 de manà, Sauron té 40 de VIDA i cada 3 torns del rival hi acudeix un Cavaller Nazgûl. IA difícil. Premi: una carta Llegendària."
+"Los dos líderes empiezan con 4 de maná, Sauron tiene 40 de VIDA y cada 3 turnos del rival acude un Caballero Nazgûl. IA difícil. Premio: Eärendil.",
+"Els dos líders comencen amb 4 de manà, Sauron té 40 de VIDA i cada 3 torns del rival hi acudeix un Cavaller Nazgûl. IA difícil. Premi: Eärendil."
 ],
 [
 "Una flecha de Arondir alcanza a {x}: 1 de daño",
@@ -4308,5 +4308,201 @@ window.ROP_LANG.ca = [
 [
 "Segunda senda",
 "Segona senda"
+],
+[
+"El espejo de Galadriel",
+"El mirall de Galadriel"
+],
+[
+"El agua del cuenco no enseña lo que uno busca. Enseña lo que uno es, y esta noche ha decidido devolverte el golpe.",
+"L'aigua del bol no ensenya el que un busca. Ensenya el que un és, i aquesta nit ha decidit tornar-te el cop."
+],
+[
+"El rival tiene 28 de VIDA y juega con una copia exacta de tu mazo. IA difícil.",
+"El rival té 28 de VIDA i juga amb una còpia exacta de la teva baralla. IA difícil."
+],
+[
+"Los hijos sin amanecer",
+"Els fills sense alba"
+],
+[
+"Los dejaron sin tierra, sin nombre y sin padre. Han aprendido a cerrar filas, y ya no piensan apartarse del camino.",
+"Els van deixar sense terra, sense nom i sense pare. Han après a tancar files, i ja no pensen apartar-se del camí."
+],
+[
+"El rival empieza con dos Orcos de Mordor 2/2 con Guardia, que no atacan hasta su 3.er turno. IA difícil.",
+"El rival comença amb dos Orcs de Mordor 2/2 amb Guàrdia, que no ataquen fins al seu 3r torn. IA difícil."
+],
+[
+"Mithril sin fin",
+"Mithril sense fi"
+],
+[
+"La veta era más honda de lo que nadie soñó. Hoy no falta de nada en Khazad-dûm, y eso es justo lo que asusta a los viejos.",
+"La veta era més fonda del que ningú va somiar. Avui no falta de res a Khazad-dûm, i això és just el que espanta els vells."
+],
+[
+"Abundancia: los dos líderes empiezan con 7 de maná y Durin tiene 28 de VIDA. IA difícil.",
+"Abundància: els dos líders comencen amb 7 de manà i Durin té 28 de VIDA. IA difícil."
+],
+[
+"La marea negra",
+"La marea negra"
+],
+[
+"Cuando cae uno, dos pisan su escudo. Desde la torre se ven las antorchas llegar hasta donde alcanza la noche.",
+"Quan en cau un, dos trepitgen el seu escut. Des de la torre es veuen les torxes arribar fins on arriba la nit."
+],
+[
+"El rival empieza con 26 de VIDA y roba 1 carta más en cada uno de sus turnos. IA difícil.",
+"El rival comença amb 26 de VIDA i roba 1 carta més en cadascun dels seus torns. IA difícil."
+],
+[
+"El mar reclama lo suyo",
+"El mar reclama el que és seu"
+],
+[
+"Una vez bastó para borrar una isla del mapa. El horizonte vuelve a subir, y detrás de la primera cresta hay otra.",
+"Un cop va ser prou per esborrar una illa del mapa. L'horitzó torna a pujar, i darrere de la primera cresta n'hi ha una altra."
+],
+[
+"El rival tiene 22 de VIDA y llegan dos Grandes Olas: en 4 y en 8 turnos del rival. IA difícil.",
+"El rival té 22 de VIDA i arriben dues Grans Onades: d'aquí a 4 i a 8 torns del rival. IA difícil."
+],
+[
+"El peso del Anillo",
+"El pes de l'Anell"
+],
+[
+"Pesa más cada día y los Nueve lo huelen a leguas. No te persiguen a ti: persiguen lo que llevas colgado al cuello.",
+"Pesa més cada dia i els Nou l'ensumen de lluny. No et persegueixen a tu: persegueixen el que portes penjat al coll."
+],
+[
+"El rival tiene 22 de VIDA y, al empezar cada uno de tus turnos, tu líder pierde 1 de VIDA. IA difícil.",
+"El rival té 22 de VIDA i, en començar cadascun dels teus torns, el teu líder perd 1 de VIDA. IA difícil."
+],
+[
+"El peregrino gris",
+"El pelegrí gris"
+],
+[
+"Ya sabe quién es. Se apoya en el bastón, te mira por debajo del sombrero y te concede unos instantes para que lo pienses mejor.",
+"Ja sap qui és. Es recolza en el bastó, et mira per sota del barret i et concedeix uns instants perquè t'ho pensis millor."
+],
+[
+"El rival tiene 18 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
+"El rival té 18 de VIDA i en Gandalf ja és al seu camp, tot i que no atacarà fins al seu 5è torn. IA difícil."
+],
+[
+"El Ojo no se cierra",
+"L'Ull no es tanca"
+],
+[
+"Detrás de la última puerta no hay trono ni corona: solo un Ojo de fuego que lleva siglos esperándote. Más allá, si vences, un barco blanco.",
+"Darrere de l'última porta no hi ha tron ni corona: només un Ull de foc que fa segles que t'espera. Més enllà, si vences, un vaixell blanc."
+],
+[
+"Los dos líderes empiezan con 4 de maná y Sauron con 40 de VIDA. La primera vez que empiece un turno con menos de 12, recupera 12 y acude una Bestia alada. IA difícil. Premio: Regreso a Valinor.",
+"Els dos líders comencen amb 4 de manà i Sauron amb 40 de VIDA. El primer cop que comenci un torn amb menys de 12, en recupera 12 i hi acudeix una Bèstia alada. IA difícil. Premi: Retorn a Vàlinor."
+],
+[
+"El Anillo Único",
+"L'Anell Únic"
+],
+[
+"Regreso a Valinor",
+"Retorn a Vàlinor"
+],
+[
+"Tierra Media",
+"Terra Mitjana"
+],
+[
+"TIERRA MEDIA",
+"TERRA MITJANA"
+],
+[
+"Premios de la Senda",
+"Premis de la Senda"
+],
+[
+"Premio de la Senda",
+"Premi de la Senda"
+],
+[
+"PREMIO DE LA SENDA",
+"PREMI DE LA SENDA"
+],
+[
+"+4/+4. Al empezar tu turno, tu líder pierde 1 VIDA.",
+"+4/+4. En començar el teu torn, el teu líder perd 1 VIDA."
+],
+[
+"tus otras unidades se curan del todo y ganan +1/+1. Descubre a las enemigas escondidas.",
+"les teves altres unitats es curen del tot i guanyen +1/+1. Descobreix les enemigues amagades."
+],
+[
+"Todas tus unidades vuelven a tu mano, curadas, y cuestan 1 menos. Tu líder cura 2 VIDA por cada una.",
+"Totes les teves unitats tornen a la teva mà, curades, i costen 1 menys. El teu líder cura 2 VIDA per cadascuna."
+],
+[
+"La luz de Eärendil: las unidades de {x} se curan del todo y ganan +1/+1",
+"La llum d'Eärendil: les unitats de {1} es curen del tot i guanyen +1/+1"
+],
+[
+"La luz de Eärendil descubre a las unidades escondidas",
+"La llum d'Eärendil descobreix les unitats amagades"
+],
+[
+"Regreso a Valinor: {n} unidad(es) de {x} vuelven a su mano",
+"Retorn a Vàlinor: {1} unitat(s) de {2} tornen a la seva mà"
+],
+[
+"El Anillo Único reclama su precio: {x} pierde {n} de VIDA",
+"L'Anell Únic reclama el seu preu: {1} perd {2} de VIDA"
+],
+[
+"Uno para gobernarlos a todos",
+"Un per governar-los a tots"
+],
+[
+"La estrella más amada",
+"L'estrella més estimada"
+],
+[
+"El último viaje",
+"L'últim viatge"
+],
+[
+"El peso del Anillo: pierdes 1 de VIDA",
+"El pes de l'Anell: perds 1 de VIDA"
+],
+[
+"El Ojo arde de nuevo: Sauron recupera 12 de VIDA",
+"L'Ull torna a cremar: Sauron recupera 12 de VIDA"
+],
+[
+"Una Bestia alada acude a la llamada de Sauron",
+"Una Bèstia alada acudeix a la crida de Sauron"
+],
+[
+"El último barco",
+"L'últim vaixell"
+],
+[
+"Completa la tercera Senda.",
+"Completa la tercera Senda."
+],
+[
+"Más allá de los círculos del mundo",
+"Més enllà dels cercles del món"
+],
+[
+"Consigue las 24 estrellas de la tercera Senda.",
+"Aconsegueix les 24 estrelles de la tercera Senda."
+],
+[
+"Tercera senda",
+"Tercera senda"
 ]
 ];

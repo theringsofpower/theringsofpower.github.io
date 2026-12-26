@@ -42,7 +42,7 @@ function render(dir){
   });
   $('count').textContent = `${view.filter(c => owned.has(c.id)).length} / ${view.length} cartas`;
   const cardSlot = c => owned.has(c.id)
-    ? `<button class="thumb${SAVE.inv[c.id] ? ' hasq' : ''}${(SAVE.inv[c.id] || (legacyBase() && ACTIVAS.has(c.id))) ? '' : ' inactive'}" data-id="${c.id}" aria-label="${esc(c.nombre)}">${cardHTML(c)}${SAVE.inv[c.id] ? `<span class="cqty">×${SAVE.inv[c.id]}</span>` : ''}</button>`
+    ? `<button class="thumb${SAVE.inv[c.id] ? ' hasq' : ''}${(SAVE.inv[c.id] || (legacyBase() && ACTIVAS.has(c.id))) ? '' : ' inactive'}${c.bando === TM ? ' premio' : ''}"${c.bando === TM ? ` style="--np:'${enIdioma('PREMIO DE LA SENDA')}'"` : ''} data-id="${c.id}" aria-label="${esc(c.nombre)}">${cardHTML(c)}${SAVE.inv[c.id] ? `<span class="cqty">×${SAVE.inv[c.id]}</span>` : ''}</button>`
     : `<div class="slot"><b>${c.id}</b><span>${esc(c.nombre)}</span><small>${c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : 'FUERZAS OSCURAS'}</small></div>`;
   /* Móvil apaisado: en vez del libro, una tira de cartas que se desliza de lado */
   const phoneList = matchMedia('(max-height:520px)').matches;

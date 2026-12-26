@@ -114,7 +114,7 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
 /* ficha: pergamino con marco del propio juego */
 .sendaFicha{flex:none;display:grid;grid-template-columns:minmax(180px,34%) 1fr;width:min(1000px,100%);box-sizing:border-box;padding:0;color:#3b2814;border:46px solid transparent;border-image:url("../img/landing/fondo_pantallas.webp") 215 fill / 62px / 0 stretch;filter:drop-shadow(0 16px 30px rgba(0,0,0,.65))}
 .sf-img{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:220px;border-radius:10px;background-size:cover;background-position:center;box-shadow:inset 0 0 50px rgba(0,0,0,.75),0 0 0 2px #6d5330}
-.sf-img img{width:min(66%,190px)}.sf-img span{padding:3px 16px;border-radius:999px;background:rgba(10,8,5,.8);color:#f1dfba;font-size:17px}
+.sf-img>img{width:min(66%,190px)}.sf-img>span{padding:3px 16px;border-radius:999px;background:rgba(10,8,5,.8);color:#f1dfba;font-size:17px}
 .sf-txt{padding:4px 8px 0 26px}.sf-txt>small{color:#6a4a1e;font-size:14px}.sf-txt h3{margin:0 0 6px;font-weight:normal;font-size:clamp(22px,2.3vw,30px);line-height:1.15;color:#2c1b0a}
 .sf-txt p{margin:0 0 10px;font-size:16px;line-height:1.42;max-width:62ch}
 .sf-txt .regla{padding:8px 14px;border-radius:8px;background:rgba(70,40,10,.13);color:#3a220b}.regla b{display:block;color:#7a2f12}

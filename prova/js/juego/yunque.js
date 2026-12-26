@@ -16,7 +16,7 @@ const MTH = '<svg class="mth" viewBox="0 0 24 24" aria-hidden="true"><path d="M1
 let fjSel = null, fjFac = '', fjFiltro = '', fjBusy = false;
 function renderForja(){
   $('fjMith').innerHTML = `${MTH} <b>${mithril()}</b> <span>de mithril</span>`;
-  const L = CARDS.filter(c => (!fjFac || c.bando === fjFac) && (!fjFiltro || (fjFiltro === 'falta' ? tengo(c.id) === 0 : sobran(c.id) > 0))).sort((a, b) => a.id - b.id);
+  const L = CARDS.filter(c => c.bando !== TM && (!fjFac || c.bando === fjFac) && (!fjFiltro || (fjFiltro === 'falta' ? tengo(c.id) === 0 : sobran(c.id) > 0))).sort((a, b) => a.id - b.id);
   fjPag.set(L);
   document.querySelectorAll('#fjFiltros [data-f]').forEach(b => b.classList.toggle('on', b.dataset.f === fjFiltro));
   pintarYunque();

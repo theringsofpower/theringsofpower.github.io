@@ -1,5 +1,5 @@
 /* ---------- La Senda de los Anillos (campaña) ----------
-   Dos sendas de ocho duelos, cada uno con su regla; la segunda se abre al terminar la primera. Se juegan con tu mazo y tu personaje, siempre con poderes de líder.
+   Tres sendas de ocho duelos, cada uno con su regla; cada senda se abre al terminar la anterior y su final regala una carta (premios.js). Se juegan con tu mazo y tu personaje, siempre con poderes de líder.
    Tres estrellas por capítulo: vencer · acabar con 10 de vida o más · vencer dentro del límite de turnos. */
 let reto = null;
 const SENDA = [
@@ -28,7 +28,7 @@ const SENDA = [
     regla:'La Gran Ola ya está en camino: en 6 turnos del rival arrasará el campo entero. IA difícil.', prep:g => g.e.olas.push({n:6})},
   {id:8, n:'El Señor de los Anillos', riv:'sauron', quien:'Sauron', pw:'sauron', fondo:'fondo_sauron', hp:28, turnos:8, pts:500, dif:true,
     txt:'Todos los caminos llevaban aquí. Un anillo para gobernarlos, y solo tu mazo entre él y la Tierra Media.',
-    regla:'Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: una carta Legendaria.', prep:g => g.e.board.push(ficha(ORCO, 2, 2)), legendaria:true},
+    regla:'Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: El Anillo Único.', prep:g => g.e.board.push(ficha(ORCO, 2, 2)), legendaria:true},
 
   /* ---- Segunda senda: se abre al vencer el capítulo 8 ---- */
   {id:9, n:'El centinela del bosque', riv:'galadriel', quien:'Arondir', img:'arondir', pw:'arondir', fondo:'fondo_arboles', hp:22, turnos:7, pts:250, dif:true,
@@ -59,8 +59,37 @@ const SENDA = [
     turno:(g, k) => { if (k === 'e' && g.nE >= 3 && g.e.board.length){ g.e.board.forEach(u => { u.atk++; fx(u, '+1 ATQ', 'buf'); }); lg('El fuego del Balrog crece: sus unidades ganan +1 ATQ'); } }},
   {id:16, n:'La Última Alianza', riv:'sauron', quien:'Sauron', pw:'sauron', fondo:'fondo_sauron', hp:40, turnos:7, pts:800, dif:true,
     txt:'Elfos y hombres marchan juntos por última vez. En la ladera de la montaña de fuego espera el que forjó el Anillo, y no espera solo.',
-    regla:'Los dos líderes empiezan con 4 de maná, Sauron tiene 40 de VIDA y cada 3 turnos del rival acude un Caballero Nazgûl. IA difícil. Premio: una carta Legendaria.', prep:g => { g.p.max = 3; g.e.max = 3; },
-    turno:(g, k) => { if (k === 'e' && g.nE % 3 === 0 && g.e.board.length < MAXB){ const c = byId(62); g.e.board.push(ficha(c, +c.atk, +c.vid)); lg('Sauron llama a los Nueve: acude un Caballero Nazgûl'); snd('summon'); } }, legendaria:true}
+    regla:'Los dos líderes empiezan con 4 de maná, Sauron tiene 40 de VIDA y cada 3 turnos del rival acude un Caballero Nazgûl. IA difícil. Premio: Eärendil.', prep:g => { g.p.max = 3; g.e.max = 3; },
+    turno:(g, k) => { if (k === 'e' && g.nE % 3 === 0 && g.e.board.length < MAXB){ const c = byId(62); g.e.board.push(ficha(c, +c.atk, +c.vid)); lg('Sauron llama a los Nueve: acude un Caballero Nazgûl'); snd('summon'); } }, legendaria:true},
+
+  /* ---- Tercera senda: se abre al vencer el capítulo 16 ---- */
+  {id:17, n:'El espejo de Galadriel', riv:'galadriel', quien:'Galadriel', pw:'galadriel', fondo:'fondo_valinor', hp:28, turnos:8, pts:350, dif:true, espejo:true,
+    txt:'El agua del cuenco no enseña lo que uno busca. Enseña lo que uno es, y esta noche ha decidido devolverte el golpe.',
+    regla:'El rival tiene 28 de VIDA y juega con una copia exacta de tu mazo. IA difícil.', prep:g => { g.e.deck = mezcla(activeDeck().cartas.flatMap(([id, q]) => Array(q).fill(byId(id)))); }},
+  {id:18, n:'Los hijos sin amanecer', riv:'sauron', quien:'Adar', img:'adar', pw:'adar', fondo:'fondo_valle', hp:20, turnos:8, pts:350, dif:true,
+    txt:'Los dejaron sin tierra, sin nombre y sin padre. Han aprendido a cerrar filas, y ya no piensan apartarse del camino.',
+    regla:'El rival empieza con dos Orcos de Mordor 2/2 con Guardia, que no atacan hasta su 3.er turno. IA difícil.', prep:g => { for (let i = 0; i < 2; i++) g.e.board.push({...ficha(ORCO_ADAR, 2, 2), lockedUntil:5}); }},
+  {id:19, n:'Mithril sin fin', riv:'durin', quien:'Durin IV', pw:'durin', fondo:'fondo_khazad', hp:28, turnos:6, pts:400, dif:true,
+    txt:'La veta era más honda de lo que nadie soñó. Hoy no falta de nada en Khazad-dûm, y eso es justo lo que asusta a los viejos.',
+    regla:'Abundancia: los dos líderes empiezan con 7 de maná y Durin tiene 28 de VIDA. IA difícil.', prep:g => { g.p.max = 6; g.e.max = 6; }},
+  {id:20, n:'La marea negra', riv:'sauron', quien:'Hueste uruk', img:'uruk', pw:'uruk', fondo:'fondo_arondir', hp:26, turnos:8, pts:400, dif:true,
+    txt:'Cuando cae uno, dos pisan su escudo. Desde la torre se ven las antorchas llegar hasta donde alcanza la noche.',
+    regla:'El rival empieza con 26 de VIDA y roba 1 carta más en cada uno de sus turnos. IA difícil.', mazo:[[14,3],[15,3],[16,3],[17,3],[18,3],[19,3],[20,2],[21,1],[22,2],[23,1],[25,1]],
+    turno:(g, k) => { if (k === 'e' && g.e.deck.length) drawC(g.e); }},
+  {id:21, n:'El mar reclama lo suyo', riv:'pharazon', quien:'Ar-Pharazôn', img:'ola', pw:'pharazon', fondo:'fondo_numenor', hp:22, turnos:9, pts:450, dif:true,
+    txt:'Una vez bastó para borrar una isla del mapa. El horizonte vuelve a subir, y detrás de la primera cresta hay otra.',
+    regla:'El rival tiene 22 de VIDA y llegan dos Grandes Olas: en 4 y en 8 turnos del rival. IA difícil.', prep:g => g.e.olas.push({n:4}, {n:8})},
+  {id:22, n:'El peso del Anillo', riv:'brujo', quien:'Nazganol', img:'nazgul', pw:'brujo', fondo:'fondo_gundabad', hp:22, turnos:7, pts:450, dif:true,
+    txt:'Pesa más cada día y los Nueve lo huelen a leguas. No te persiguen a ti: persiguen lo que llevas colgado al cuello.',
+    regla:'El rival tiene 22 de VIDA y, al empezar cada uno de tus turnos, tu líder pierde 1 de VIDA. IA difícil.',
+    turno:(g, k) => { if (k === 'p'){ g.p.hp -= 1; fx('p', '-1', 'dmg'); lg('El peso del Anillo: pierdes 1 de VIDA'); } }},
+  {id:23, n:'El peregrino gris', riv:'extrano', quien:'El Extraño', img:'stranger', pw:'extrano', fondo:'fondo_harfoots', hp:18, turnos:7, pts:500, dif:true,
+    txt:'Ya sabe quién es. Se apoya en el bastón, te mira por debajo del sombrero y te concede unos instantes para que lo pienses mejor.',
+    regla:'El rival tiene 18 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.', prep:g => g.e.board.push({...ficha(GANDALF, 6, 6), lockedUntil:9})},
+  {id:24, n:'El Ojo no se cierra', riv:'sauron', quien:'Sauron', pw:'sauron', fondo:'fondo_sauron', hp:40, turnos:9, pts:1200, dif:true,
+    txt:'Detrás de la última puerta no hay trono ni corona: solo un Ojo de fuego que lleva siglos esperándote. Más allá, si vences, un barco blanco.',
+    regla:'Los dos líderes empiezan con 4 de maná y Sauron con 40 de VIDA. La primera vez que empiece un turno con menos de 12, recupera 12 y acude una Bestia alada. IA difícil. Premio: Regreso a Valinor.', prep:g => { g.p.max = 3; g.e.max = 3; },
+    turno:(g, k) => { if (k === 'e' && !g.renace && g.e.hp > 0 && g.e.hp < 12){ g.renace = true; g.e.hp += 12; fx('e', '+12', 'buf'); lg('El Ojo arde de nuevo: Sauron recupera 12 de VIDA'); if (g.e.board.length < MAXB){ const c = byId(68); g.e.board.push(ficha(c, +c.atk, +c.vid)); lg('Una Bestia alada acude a la llamada de Sauron'); } snd('summon'); } }, legendaria:true}
 ];
 const PTS_ESTRELLA = 50;
 const estrellas = id => +Progreso.lee('senda' + id) || 0;                     // máscara de bits: 1 vencer · 2 vida · 4 turnos
@@ -73,7 +102,7 @@ let capSel = 0;
 
 function renderSenda(){
   const trazo = pts => pts.map(([x, y], i) => i ? `C${(P[i-1][0] + x) / 2} ${P[i-1][1]} ${(P[i-1][0] + x) / 2} ${y} ${x} ${y}` : `M${x} ${y}`).join(' ');
-  const P = Array.from({length:FILA}, (_, i) => [6.5 + i * 12.43, i % 2 ? 62 : 38]), d = trazo(P), act = filaDe(capSel);
+  const P = Array.from({length:FILA}, (_, i) => [6.5 + i * 12.43, i % 2 ? 56 : 42]), d = trazo(P), act = filaDe(capSel);
   $('sendaTot').textContent = `★ ${totalEst()} / ${SENDA.length * 3}`;
   $('sendaMapa').innerHTML = Array.from({length:filas()}, (_, f) => {
     const L = SENDA.slice(f * FILA, f * FILA + FILA), hechos = L.filter(c => estrellas(c.id) & 1).length;
@@ -81,17 +110,17 @@ function renderSenda(){
       const i = f * FILA + j, m = estrellas(c.id), ab = abierto(i);
       return `<button type="button" class="hito${ab ? '' : ' cerrado'}${i === capSel ? ' sel' : ''}${ab && !(m & 1) ? ' sig' : ''}" style="left:${P[j][0]}%;top:${P[j][1]}%" data-c="${i}" aria-label="Capítulo ${c.id}: ${esc(c.n)}"><img draggable="false" src="${imgReto(c)}" alt=""><b>${c.id}</b><span class="est">${[1, 2, 4].map(b => `<i class="${m & b ? 'on' : ''}">★</i>`).join('')}</span></button>`;
     }).join('') + '</div>';
-  }).join('') + `<button type="button" class="sendaOtra" data-fila="${act ? 0 : 1}" aria-label="${act ? 'Primera senda' : 'Segunda senda'}">${act ? '▲ I' : '▼ II'}</button>`;   // en el móvil se ve una senda cada vez
+  }).join('') + `<button type="button" class="sendaOtra" data-fila="${(act + 1) % filas()}" aria-label="${['Primera senda', 'Segunda senda', 'Tercera senda'][(act + 1) % filas()]}">${act === filas() - 1 ? '▲' : '▼'} ${['I', 'II', 'III'][(act + 1) % filas()]}</button>`;   // en el móvil se ve una senda cada vez
   const c = SENDA[capSel], m = estrellas(c.id), ab = abierto(capSel);
-  $('sendaFicha').innerHTML = `<div class="sf-img" style="background-image:url('${IMG_DIR}fondos/${c.fondo}.webp')"><img draggable="false" src="${imgReto(c)}" alt=""><span>${esc(c.quien)}</span></div>
+  $('sendaFicha').innerHTML = `<div class="sf-img" style="background-image:url('${IMG_DIR}fondos/${c.fondo}.webp')"><img draggable="false" src="${imgReto(c)}" alt=""><span>${esc(c.quien)}</span>${c.legendaria ? `<button type="button" class="sf-premio" aria-label="Premio de la Senda">${cardHTML(byId(PREMIOS[c.id / FILA - 1]))}</button>` : ''}</div>
     <div class="sf-txt"><small>Capítulo ${c.id}</small><h3>${esc(c.n)}</h3><p>${esc(c.txt)}</p><p class="regla"><b>Regla especial</b> <span>${esc(c.regla)}</span></p>
     <ul>${[[1, 'Vence al rival'], [2, 'Acaba con 10 de VIDA o más'], [4, `Vence en ${c.turnos} turnos tuyos o menos`]].map(([b, t]) => `<li class="${m & b ? 'on' : ''}"><i>★</i> <span>${t}</span></li>`).join('')}</ul>
     <div class="sf-pie"><span>${m & 1 ? 'Superado' : `Premio: ${c.pts} 🪙`} · ${PTS_ESTRELLA} 🪙 por estrella nueva</span><button type="button" id="sendaIr"${ab ? '' : ' disabled'}>${ab ? (m & 1 ? 'Repetir duelo' : 'Combatir') : 'Supera el capítulo anterior'}</button></div></div>`;
 }
-function abrirSenda(i){ reto = null; const s = SENDA.findIndex((c, j) => abierto(j) && !(estrellas(c.id) & 1)); capSel = i !== undefined ? i : s < 0 ? SENDA.length - 1 : s; renderSenda(); show('senda'); window.scrollTo(0, 0); }
+function abrirSenda(i){ reto = null; entregaPremios(true); const s = SENDA.findIndex((c, j) => abierto(j) && !(estrellas(c.id) & 1)); capSel = i !== undefined ? i : s < 0 ? SENDA.length - 1 : s; renderSenda(); show('senda'); window.scrollTo(0, 0); }
 function jugarReto(i){ capSel = i; reto = SENDA[i]; selectedOpponent = reto.riv; show('game'); newGame(reto.riv); }
 $('sendaMapa').onclick = e => { const o = e.target.closest('[data-fila]'); if (o){ const f = +o.dataset.fila, s = SENDA.findIndex((c, i) => filaDe(i) === f && abierto(i) && !(estrellas(c.id) & 1)); capSel = s < 0 ? f * FILA : s; renderSenda(); return snd('click'); } const b = e.target.closest('[data-c]'); if (b){ capSel = +b.dataset.c; renderSenda(); snd('click'); } };
-$('sendaFicha').onclick = e => { if (e.target.closest('#sendaIr') && abierto(capSel)) jugarReto(capSel); };
+$('sendaFicha').onclick = e => { if (e.target.closest('.sf-premio')){ list = [byId(PREMIOS[SENDA[capSel].id / FILA - 1])]; return open(0); } if (e.target.closest('#sendaIr') && abierto(capSel)) jugarReto(capSel); };
 $('sendaBack').onclick = returnToForge;
 $('forgeSenda').onclick = () => abrirSenda();
 
@@ -112,9 +141,8 @@ oyentes.push((t, x) => {
     const antes = estrellas(c.id), m = antes | 1 | (G.p.hp >= 10 ? 2 : 0) | (G.nP <= c.turnos ? 4 : 0), extra = (antes & 1 ? 0 : c.pts) + (nEst(m) - nEst(antes)) * PTS_ESTRELLA;
     if (m !== antes) Progreso.pon('senda' + c.id, m);
     SAVE.pts += extra; G.gain += extra; G.estrellas = m;
-    if (c.legendaria && !(antes & 1)){   // la que menos tengas, sin pasar del máximo de copias
-      const L = CARDS.filter(y => y.rareza === 'Legendaria' && (SAVE.inv[y.id] || 0) < maxCopiesFor(y.id)).sort((a, b) => (SAVE.inv[a.id] || 0) - (SAVE.inv[b.id] || 0));
-      if (L.length){ const mn = SAVE.inv[L[0].id] || 0, y = rnd(L.filter(z => (SAVE.inv[z.id] || 0) === mn))[0]; SAVE.inv[y.id] = mn + 1; G.premio = y; setTimeout(() => { showPlayed(y); snd('legendReveal'); }, 900); }
+    if (c.legendaria && !(antes & 1)){   // el premio de la senda
+      const id = PREMIOS[c.id / FILA - 1]; if (entregaPremios().includes(id)){ const y = byId(id); G.premio = y; setTimeout(() => { showPlayed(y); snd('legendReveal'); }, 900); }
     }
     saveGame(); updateBal(); suceso('senda', {c, m});
   }

@@ -17,7 +17,7 @@ function completarMazo(){
   if (!bd) return;
   const ideal = [0, 3, 6, 6, 5, 3, 2, 1], cuenta = f => Object.entries(bd.q).reduce((n, [id, q]) => n + (f(byId(+id)) ? q : 0), 0);
   while (bdTotal() < DECK_SIZE){
-    const op = CARDS.filter(c => (bd.faccion === 'Mixto' || c.bando === bd.faccion) && (bd.q[c.id] || 0) < Math.min(copiesOf(c.id), maxCopiesFor(c.id)));
+    const op = CARDS.filter(c => cabe(c) && (bd.q[c.id] || 0) < Math.min(copiesOf(c.id), maxCopiesFor(c.id)));
     if (!op.length) break;
     const nota = c => {
       const k = Math.min(7, c.coste), falta = ideal[k] - cuenta(x => Math.min(7, x.coste) === k); let v = falta * 2 + RAR[c.rareza] * .7 - (bd.q[c.id] || 0) * .8;
