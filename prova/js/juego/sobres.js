@@ -146,36 +146,13 @@ function buyPack(){
 let cardsForZoom = [];
 function renderOpenedCards(cards, news, mithrilGanado = 0, tok = opTok){
   if (tok !== opTok) return;
-  $('opStage').style.display = 'none';
-  $('opSkip').hidden = true;
+  limpiaApertura();
   $('packZoom').classList.remove('show'); $('packZoomCard').innerHTML = '';
-  $('opCards').innerHTML = cards.map((c, i) => { const n = news[i] || {}; const clase = RAREZA[c.rareza]; const estado = n.fundida ? (cards.length > 3 ? ` 🔥${n.valor}` : ` · FUNDIDA +${n.valor}`) : n.nueva ? (cards.length > 15 ? ' ★' : ' · ¡NUEVA!') : ''; return `<div class="opc reveal-${clase}" data-pack-index="${i}" data-rarity="${clase}" role="button" tabindex="0" aria-label="Ampliar ${esc(c.nombre)}"><div class="opcard">${cardHTML(c)}</div><div class="oprar r-${clase}">${esc(c.rareza.toUpperCase())}${estado}</div></div>`; }).join('') + (mithrilGanado ? `<div class="opsold">🔥 Repetidas fundidas: +${mithrilGanado} de mithril</div>` : '');
-  $('opCards').querySelectorAll('.opc').forEach(item => { if (!item.classList.contains('reveal-comun')) item.classList.add('rarity-hit'); });
-  const cost = (packSel?.qty || 1) * PACK_COST;
-  $('opAgain').disabled = SAVE.pts < cost;
-  $('opAgain').textContent = `Abrir otros ${packSel?.qty || 1}`;
-  $('opBtns').style.visibility = 'visible';
+  $('opCards').innerHTML = cartasSobre(cards, news, mithrilGanado, false);
+  $('opCards').querySelectorAll('.opc:not(.reveal-comun)').forEach(e => e.classList.add('rarity-hit'));
+  botonesSobre();
 }
-function openPack(cards, news, mithrilGanado = 0){
-  cardsForZoom = cards.slice();
-  window.__packNews = news; window.__packSold = mithrilGanado;
-  const tok = ++opTok, ov = $('opening'), ok = () => tok === opTok;
-  ov.classList.add('show'); $('opCards').innerHTML = ''; $('opCards').classList.toggle('batch', cards.length > 4); $('opBtns').style.visibility = 'hidden'; $('opSkip').hidden = false;
-  const fb = "this.outerHTML='<div class=opk-fb>🎴</div>'";
-  const packClosed = packSel?.faccion === O ? IMG.sobreOscuro : packSel?.faccion === D ? IMG.sobreEnanos : packSel?.faccion === N ? IMG.sobreNumenor : packSel?.faccion === Z ? IMG.sobreNazgul : IMG.sobre;
-  const packOpened = packSel?.faccion === O ? IMG.sobreAbiertoOscuro : packSel?.faccion === D ? IMG.sobreAbiertoEnanos : packSel?.faccion === N ? IMG.sobreAbiertoNumenor : packSel?.faccion === Z ? IMG.sobreAbiertoNazgul : IMG.sobreAbierto;
-  $('opStage').style.display = 'flex';
-  $('opStage').innerHTML = `<img class="opk shake" draggable="false" src="${packClosed}" alt="" onerror="${fb}">`;
-  setTimeout(() => { if (ok()) snd('packOpen'); if (ok()) $('opStage').innerHTML = `<img class="opk openp" draggable="false" src="${packOpened}" alt="" onerror="${fb}">`; }, 900);
-  setTimeout(() => {
-    if (!ok()) return;
-    $('opStage').style.display = 'none';
-    $('opCards').innerHTML = cards.map((c, i) => { const n = news[i] || {}; const clase = RAREZA[c.rareza]; const estado = n.fundida ? (cards.length > 3 ? ` 🔥${n.valor}` : ` · FUNDIDA +${n.valor}`) : n.nueva ? (cards.length > 15 ? ' ★' : ' · ¡NUEVA!') : ''; return `<div class="opc reveal-${clase}" data-pack-index="${i}" data-rarity="${clase}" role="button" tabindex="0" aria-label="Ampliar ${esc(c.nombre)}"><div class="opcard">${cardHTML(c).replace('class="flip"', 'class="flip is-back"')}</div><div class="oprar r-${clase}">${esc(c.rareza.toUpperCase())}${estado}</div></div>`; }).join('') + (mithrilGanado ? `<div class="opsold">🔥 Repetidas fundidas: +${mithrilGanado} de mithril</div>` : '');
-    const fl = [...document.querySelectorAll('#opCards .flip')];
-    fl.forEach((f, i) => setTimeout(() => { if (ok()) { f.classList.remove('is-back'); snd('flip'); if (cards[i] && cards[i].rareza === 'Legendaria') setTimeout(() => snd('legendReveal'), 250); const item = f.closest('.opc'); if (item && !item.classList.contains('reveal-comun')) item.classList.add('rarity-hit'); } }, 500 + i * 800));
-    setTimeout(() => { if (!ok()) return; $('opSkip').hidden = true; const cost = (packSel?.qty || 1) * PACK_COST; $('opAgain').disabled = SAVE.pts < cost; $('opAgain').textContent = `Abrir otros ${packSel?.qty || 1}`; $('opBtns').style.visibility = 'visible'; }, 500 + fl.length * 800 + 400);
-  }, 1800);
-}
+// openPack() y la animación, en apertura.js
 $('opSkip').onclick = () => {
   if ($('opSkip').hidden) return;
   const tok = ++opTok;
@@ -184,7 +161,7 @@ $('opSkip').onclick = () => {
 // Ampliar una carta revelada sin cerrar la pantalla de sobres.
 $('opCards').addEventListener('click', e => {
   const item = e.target.closest('.opc[data-pack-index]');
-  if (!item) return;
+  if (!item || item.classList.contains('tapada')) return;
   const idx = Number(item.dataset.packIndex);
   const c = cardsForZoom[idx];
   if (!c) return;
@@ -194,7 +171,7 @@ $('opCards').addEventListener('click', e => {
 $('pool').onclick = e => { const b = e.target.closest('.pthumb'); if (!b) return; list = poolList(packSel?.faccion || E); open(list.findIndex(c => c.id === +b.dataset.id)); };
 $('btnBuy').onclick = () => { if (packSel) buyPack(); };
 $('opAgain').onclick = () => { const cost = (packSel?.qty || 1) * PACK_COST; if (packSel !== null && SAVE.pts >= cost) buyPack(); };
-$('opClose').onclick = () => { opTok++; $('opSkip').hidden = true; $('packZoom').classList.remove('show'); $('opening').classList.remove('show'); renderShop(); };
+$('opClose').onclick = () => { opTok++; limpiaApertura(); $('opSkip').hidden = true; $('packZoom').classList.remove('show'); $('opening').classList.remove('show'); renderShop(); };
 $('packZoomClose').onclick = () => $('packZoom').classList.remove('show');
 $('packZoom').onclick = e => { if (e.target === $('packZoom')) $('packZoom').classList.remove('show'); };
 $('packZoomCard').onclick = e => { if (!e.target.closest('.tag')) { const f = $('packZoomCard').querySelector('.flip'); if (f) f.classList.toggle('is-back'); } };
