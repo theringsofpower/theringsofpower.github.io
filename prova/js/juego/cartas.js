@@ -316,7 +316,7 @@ function buildCardHTML(c){
   const abSize = tallaEfecto(sections, sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35)).toFixed(2);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
   const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'PELOSOS' : c.bando === TM ? 'TIERRA MEDIA' : 'FUERZAS OSCURAS';
-  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : c.bando === TM ? 'premio' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
+  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : c.bando === TM ? 'premio' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '') + (c.id === 'gandalf' ? ' es-gandalf' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`
     : `<img class="portrait" draggable="false" src="${IMG.retrato(c.id)}" alt="" onerror="this.style.display='none';this.closest('.card').classList.add('noportrait')">`;
   return `<div class="card ${cls}"><div class="flip">

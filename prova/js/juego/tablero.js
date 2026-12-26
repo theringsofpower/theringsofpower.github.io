@@ -108,7 +108,7 @@ function unitNode(u, s, z, i){
   capa(n, 'zz', tired, () => elDe('<span class="zz">' + GLIFO.zzz + '<span>Cansada</span></span>'));
   capa(n, 'emb', u.emb && u.rdy && live, () => { const im = elDe(`<img class="efx-emb" draggable="false" src="${IMG.embestida}" alt="">`); im.onerror = () => im.remove(); return im; });
   capa(n, 'esp', !!u.esp && live, () => elDe('<span class="efx-esp" title="Espectro"></span>'));
-  capa(n, 'esc', !!u.esc && live, () => elDe('<span class="efx-esc"></span>')); el.classList.toggle('escondida', !!u.esc);
+  capa(n, 'esc', !!u.esc && live, () => elDe('<span class="efx-esc"><i></i><i></i><i></i><i></i><i></i><i></i><b><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h1" d="M1.500 12.500S5.500 5.500 12 5.500s10.500 7 10.500 7-4 7-10.500 7-10.500-7-10.500-7z"/><circle class="h2" cx="12" cy="12.500" r="3.400"/><path class="h4" d="M4.500 20.500 19.500 4.500"/><path class="h3" d="M4.500 20.500 19.500 4.500"/></svg></b></span>')); el.classList.toggle('escondida', !!u.esc);
   capa(n, 'gan', u.c.id === 'gandalf' && live, () => elDe('<span class="efx-gan"></span>'));
   capa(n, 'hzc', u.c.id === 87 && live, () => elDe('<span class="efx-hz" title="Hechizos para despertar a Gandalf">' + '<i></i>'.repeat(HECHIZOS_GANDALF) + '</span>')); if (n.hzc) [...n.hzc.children].forEach((e, i) => e.classList.toggle('on', i < (s.hz || 0)));
   el.classList.toggle('terror', has(u, 'TERROR'));
@@ -174,7 +174,8 @@ function pintarMano(p){
       setAttr(el, 'data-z', 'h'); n = {id:c.id, el, cost:el.querySelector('.cost')};
       if (!primera) nuevas.push(el.firstElementChild);
     }
-    setCls(n.el, 'thumb gu' + (costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : '') + (pend === i ? ' pend' : ''));
+    setCls(n.el, 'thumb gu' + (costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : '') + (pend === i ? ' pend' : '') + (c.id === 87 ? ' hz' + Math.min(HECHIZOS_GANDALF, p.hz || 0) : ''));
+    if (c.id === 87){ if (!n.hz) n.el.firstElementChild.appendChild(n.hz = elDe('<span class="efx-hz" title="Hechizos para despertar a Gandalf">' + '<i></i>'.repeat(HECHIZOS_GANDALF) + '</span>')); [...n.hz.children].forEach((e, j) => e.classList.toggle('on', j < (p.hz || 0))); }
     setAttr(n.el, 'data-i', String(i)); if (n.i !== i){ n.i = i; n.el.style.setProperty('--i', i); }
     setTxt(n.cost, v.coste); n.cost.classList.toggle('buf', v._c === 'buf'); n.cost.classList.toggle('hurt', v._c === 'hurt');
     return n;

@@ -6,6 +6,8 @@
 const nomBando = f => f === H ? 'Pelosos' : f;   // la facción se guarda como «Harfoots» y se enseña como Pelosos / Peu-pilosos / Harfoots según el idioma
 const HARFOOT = {id:'harfoot', nombre:'Harfoot', bando:H, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:1, tags:['ESCONDIDA'], detalle:'[Escondida]'};
 const GANDALF = {id:'gandalf', nombre:'Gandalf', bando:H, tipo:'Unidad', rareza:'Legendaria', coste:8, atk:6, vid:6, tags:[], detalle:'Al aparecer, tus otras unidades ganan +1/+1. Tus hechizos hacen 1 de daño más.'};
+/* Si despierta estando aún en la mano, conserva el coste de El Extraño */
+const GANDALF_MANO = {...GANDALF, coste:+byId(87).coste};
 const HECHIZOS_GANDALF = 2, TOM = 89, H_MEJ = {90:[2,1], 91:[1,2], 92:[1,1]};
 Object.assign(NAZ_MEJ, H_MEJ); Object.assign(LUGAR_TURNOS, {107:3, 108:3, 109:3});
 /* Baraja un mazo dejando a El Extraño arriba del todo: siempre sale en la mano inicial */
@@ -54,6 +56,8 @@ function llegaGandalf(s, g){ s.board.forEach(x => { if (x !== g){ x.atk++; x.vid
 function trasCarta(k, c){
   const s = G[k];
   if (isSpell(c)){ s.hzT = G.tn; s.hz = (s.hz || 0) + 1; if (s.hz < HECHIZOS_GANDALF) s.board.forEach(u => { if (u.c.id === 87) fx(u, s.hz + '/' + HECHIZOS_GANDALF, 'buf'); }); }
+  if ((s.hz || 0) >= HECHIZOS_GANDALF) s.hand.forEach((x, i) => { if (x.id === 87){   // aún en la mano: la carta se transforma allí mismo
+    s.hand[i] = GANDALF_MANO; lg(`¡El Extraño recuerda quién es! Gandalf aguarda en la mano de ${s.n}`); suceso('despiertaMano', {k}); } });
   s.board.filter(u => u.c.id === 87 && hp(u, s) > 0 && ((s.hz || 0) >= HECHIZOS_GANDALF || u.mej.includes(90) && u.mej.includes(91))).forEach(u => despierta(k, u));
 }
 
@@ -126,6 +130,7 @@ function valorH(c, s, o, base){
     case 82: return base + 1 + (o.board.length > guards(s).length ? .8 : 0);
     case 83: return base + 1 + s.board.filter(u => u.dmg > 0).length * .5;
     case 86: return base + Math.min(2, sitio - 1) * .8;
+    case 'gandalf': return base + 9;
     case 87: return base + 2.5 + ((s.hz || 0) >= HECHIZOS_GANDALF ? 8 : (s.hz || 0) * .6);
     case 89: return s.board.length ? base - .4 + s.board.reduce((n, u) => n + Math.min(4, u.dmg), 0) * .6 + Math.min(2, 20 - s.hp) * .5 : base - 2;
     case 90: case 91: return base + (mago ? 1.5 + (mago.mej.includes(90) || mago.mej.includes(91) ? 5 : 0) : .1);

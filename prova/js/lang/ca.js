@@ -4516,5 +4516,9 @@ window.ROP_LANG.ca = [
 [
 "Ya está en tu colección",
 "Ja és a la teva col·lecció"
+],
+[
+"¡El Extraño recuerda quién es! Gandalf aguarda en la mano de {x}",
+"L'Estrany recorda qui és! En Gandalf espera a la mà de {1}"
 ]
 ];

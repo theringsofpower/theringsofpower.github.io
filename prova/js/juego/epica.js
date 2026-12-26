@@ -67,8 +67,26 @@
     tiembla(9, 420, 120); rotulo(GANDALF, p.x, p.y - p.h * .62, '#ffd76a'); snd('legendReveal');
   }, 40);
 
+  /* Y si despierta en la mano: la carta sube al centro, gira y vuelve a la mano convertida en Gandalf. No tapa los toques ni hace esperar. */
+  const despiertaMano = k => setTimeout(() => {
+    if (!activo()) return;
+    if (k === 'e'){ const p = centro($('enemyHand')); luz(p.x, p.y, 190 * talla(), '#ffd76a', {a:1, d:1.1}); luz(p.x, p.y, 90 * talla(), '#ffffff', {a:1, d:.7}); chispas(p.x, p.y + p.h * .3, 46, ['#ffffff', '#fff3b0', '#ffd76a'], {f:330, g:160, d:1}); snd('legendReveal'); return; }
+    const i = G.p.hand.findIndex(c => c.id === 'gandalf'), movil = innerHeight <= 520, el = i >= 0 && document.querySelector(movil ? `#mano .mc[data-i="${i}"]` : `#gH .gu[data-i="${i}"]`); if (!el) return;
+    const r = el.getBoundingClientRect(), W = innerHeight * (movil ? .5 : .4), H = W * 1.381, x = innerWidth / 2, y = innerHeight * (movil ? .44 : .46), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, e0 = r.width / W;
+    const d = document.createElement('div'); d.className = 'gan-mano'; d.style.cssText = `width:${W}px;left:${x - W / 2}px;top:${y - H / 2}px`; d.innerHTML = `<div>${cardHTML(byId(87))}</div><div>${cardHTML(GANDALF_MANO)}</div>`; document.body.appendChild(d);
+    el.style.visibility = 'hidden'; const vuelve = () => { el.style.visibility = ''; }, [a, b] = d.children, T = 2150;
+    const cerca = `translate(${x0 - x}px,${y0 - y}px) scale(${e0})`;
+    const an = d.animate([{transform:cerca}, {transform:'none', offset:.22, easing:'linear'}, {transform:'scale(1.06)', offset:.34}, {transform:'scale(1.16)', offset:.42, easing:'ease-out'}, {transform:'scale(1.04)', offset:.78, easing:'cubic-bezier(.6,0,.8,.5)'}, {transform:cerca}], {duration:T, easing:'cubic-bezier(.2,.8,.3,1)', fill:'forwards'});
+    const gira = (q, de, a2) => q.animate([{transform:`perspective(1200px) rotateY(${de}deg)`, filter:'brightness(1)', offset:0}, {transform:`perspective(1200px) rotateY(${de}deg)`, filter:'brightness(1)', offset:.24}, {transform:`perspective(1200px) rotateY(${(de + a2) / 2}deg)`, filter:'brightness(5) saturate(.2)', offset:.37}, {transform:`perspective(1200px) rotateY(${a2}deg)`, filter:'brightness(1.5)', offset:.52}, {transform:`perspective(1200px) rotateY(${a2}deg)`, filter:'brightness(1)', offset:1}], {duration:T, fill:'forwards'});
+    gira(a, 0, 180); gira(b, -180, 0);
+    const t0 = T * .37 / 1000; luz(x, y, H * 1.5, '#fffbe6', {a:1, d:.9, t:t0 - .1}); luz(x, y, H, '#ffd76a', {a:.9, d:1.2, t:t0}); for (let j = 0; j < 3; j++) onda(x, y, W * (1.3 + j), j % 2 ? '#ffffff' : '#ffd76a', {a:.8, d:.8, g:6, t:t0 + j * .1});
+    chispas(x, y, 90, ['#ffffff', '#fff3b0', '#ffd76a'], {f:620, g:120, d:1.2, r:3, t:t0}); setTimeout(() => { if (d.isConnected){ snd('legendReveal'); rotulo(GANDALF, x, 0, '#ffd76a', Math.min(innerHeight - 60, y + H * .5 + 6)); } }, t0 * 1000);
+    an.onfinish = an.oncancel = () => { d.remove(); vuelve(); if (!el.isConnected) return; const q = centro(el); chispas(q.x, q.y, 22, ['#ffffff', '#ffd76a'], {f:240, d:.6}); }; setTimeout(vuelve, T + 400);
+  }, 60);
+
   oyentes.push((t, x) => {
     if (t === 'despierta') return despiertaEp(x.u, x.k);
+    if (t === 'despiertaMano') return despiertaMano(x.k);
     if (t === 'prepara'){ llegan = []; caidos.forEach(a => a.cancel()); caidos = []; document.body.classList.remove('fin-epico'); P = []; document.querySelectorAll('.ep-rot').forEach(e => e.remove()); return; }
     if (t === 'poder' && $('game').classList.contains('show')){   // que se note quién usa su poder y cuál es
       const b = $(x.k === 'p' ? 'pwP' : 'pwE'), W = PODERES[G[x.k].pw]; if (!b || b.hidden) return; const p = centro(b);

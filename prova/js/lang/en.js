@@ -4516,5 +4516,9 @@ window.ROP_LANG.en = [
 [
 "Ya está en tu colección",
 "It's now in your collection"
+],
+[
+"¡El Extraño recuerda quién es! Gandalf aguarda en la mano de {x}",
+"The Stranger remembers who he is! Gandalf waits in {1}'s hand"
 ]
 ];

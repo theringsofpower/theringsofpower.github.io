@@ -70,7 +70,7 @@ oyentes.push((t, x) => {
   if (tuto || (G && G.red)) return;   // el tutorial y los duelos con amigos no cuentan para gestas ni encargos
   if (t === 'prepara'){ G.misT = 0; olaP = null; }
   else if (t === 'turno'){ if (x.k === 'p') G.misT++; olaP = null; }
-  else if (t === 'despierta'){ if (x.k === 'p') logra('gandalf'); }
+  else if (t === 'despierta' || t === 'despiertaMano'){ if (x.k === 'p') logra('gandalf'); }
   else if (t === 'juega' && x.k === 'p'){
     const c = x.c;
     if (c.tipo === 'Unidad'){ avanza('unidades'); if (c.tags.includes('GUARDIA')) avanza('guardias'); } else avanza('hechizos');
