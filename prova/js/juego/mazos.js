@@ -15,10 +15,14 @@ const DECK_SIZE = 25, MIN_DECK_SIZE = 25, MAX_COPIES = 3, MAX_USER_DECKS = 4;
 const maxCopiesFor = id => ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
 const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === Z ? 'nazgul' : f === H ? 'harfoot' : f === 'Mixto' ? 'mixed' : 'elf';
-/* En modo prueba, el invitado tiene además un mazo completo de cada facción (los mismos que usa la IA) */
-const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
+/* El invitado (modo prueba) y el administrador (clase es-admin, la pone auth-ui.js) tienen además un mazo completo de cada facción,
+   los mismos que usa la IA. No se guardan en la cuenta ni tocan su colección: una facción nueva aparece sola. */
+const esAdmin = () => document.body.classList.contains('es-admin'), MAZO_ADMIN = 'rop_admin_mazo';
+const mazosInvitado = () => SAVE.invitado || esAdmin() ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
   .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})) : [];
 const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, clase:factionClass(d.faccion || E), user:true}))];
+/* El mazo completo que el administrador dejó elegido en este dispositivo */
+function recuperaMazoAdmin(){ if (!esAdmin()) return; try { const id = localStorage.getItem(MAZO_ADMIN); if (id && mazosInvitado().some(m => m.id === id)) SAVE.sel = id; } catch (e) {} }
 const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
 /* Cuentas anteriores (marcadas con 'legacy-base-v1' en redeemed_codes por supabase/migration_004.sql) conservan las cartas base de los Elfos como propias.
    Las cuentas nuevas y el invitado no: solo cuenta lo que hay en la colección (SAVE.inv). */
@@ -56,7 +60,7 @@ $('decklist').onclick = e => {
     if (k === 'new') return openDeckPick();
     if (k === 'view'){ const m = allDecks().find(x => x.id === id); list = m.cartas.map(([cid]) => byId(cid)); return open(0); }
     if (k === 'edit') return openBuilder(id);
-    if (k === 'use'){ SAVE.sel = id; saveGame(); updateBal(); return renderDecks(); }
+    if (k === 'use'){ SAVE.sel = id; if (esAdmin()) try { id.startsWith('inv-') ? localStorage.setItem(MAZO_ADMIN, id) : localStorage.removeItem(MAZO_ADMIN); } catch (e) {} saveGame(); updateBal(); return renderDecks(); }
     if (k === 'del'){
       if (delArm === id){ SAVE.decks = SAVE.decks.filter(d => d.id !== id); if (SAVE.sel === id) SAVE.sel = 'elfos'; saveGame(); delArm = null; updateBal(); return renderDecks(); }
       delArm = id; renderDecks(); setTimeout(() => { if (delArm === id){ delArm = null; renderDecks(); } }, 3000); return;

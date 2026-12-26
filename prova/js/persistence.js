@@ -35,7 +35,7 @@ export function createPersistence(supabase, bridge) {
     (save.decks || []).forEach(d => {
       decks[d.id] = { nombre: String(d.nombre || '').slice(0, 40), faccion: d.faccion || null, cartas: (d.cartas || []).map(([id, q]) => [String(id), +q]).sort((a, b) => a[0] < b[0] ? -1 : 1) };
     });
-    return { points: Math.max(0, Math.floor(+save.pts || 0)), sel: String(save.sel || 'elfos'), wins: stats.wins | 0, losses: stats.losses | 0, codes: [...new Set((save.codes || []).map(String))].sort(), inv, decks };
+    return { points: Math.max(0, Math.floor(+save.pts || 0)), sel: /^inv-/.test(save.sel) ? 'elfos' : String(save.sel || 'elfos'), wins: stats.wins | 0, losses: stats.losses | 0, codes: [...new Set((save.codes || []).map(String))].sort(), inv, decks };
   }
 
   /* Garantiza que todo mazo tenga id uuid (los mazos creados en modo prueba usaban 'u123…'). */

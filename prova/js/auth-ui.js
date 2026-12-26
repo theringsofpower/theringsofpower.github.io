@@ -83,7 +83,7 @@ if (!bridge) {
     $('ropNick').textContent = player.profile.nickname;
     $('ropVerify').hidden = !!player.emailVerified;
     const admin = player.profile.nickname.trim().toLowerCase() === 'markie';   // el creador: taller de cartas y crear duelos con amigos
-    $('ropTaller').hidden = !admin; document.body.classList.toggle('es-admin', admin);
+    $('ropTaller').hidden = !admin; document.body.classList.toggle('es-admin', admin); if (admin && bridge.restoreAdminDeck) bridge.restoreAdminDeck();
     $('ropTaller').onclick = () => { location.href = 'taller/'; };
     badge.hidden = false;
   }
