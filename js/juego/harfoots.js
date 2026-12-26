@@ -65,7 +65,7 @@ function hechizoH(k, c, tgt){
     case 95: curaU(tgt, 3); if (tgt.c.id === 87){ tgt.atk++; tgt.vid++; fx(tgt, '+1/+1', 'buf'); } lg(`La manzana del Extraño: ${tgt.c.nombre} se recupera`); break;
     case 96: s.board.forEach(u => curaU(u, 2)); curaL(k, 2); lg(`Comida para el camino: ${s.n} cura 2 VIDA a sus unidades y a su líder`); break;
     case 97: { const n = Math.min(3, s.board.filter(u => u.esc).length, s.deck.length); for (let i = 0; i < n; i++) drawC(s); lg(`Recolecta Harfoot: ${s.n} roba ${n} carta(s)`); break; }
-    case 98: for (let i = 0; i < 2 && s.deck.length; i++) drawC(s); lg(`Mensaje de Ilúvatar: ${s.n} roba 2 cartas`); break;
+    case 98: for (let i = 0; i < 2 && s.deck.length; i++) drawC(s); lg(`Fuego eterno: ${s.n} roba 2 cartas`); break;
     case 99: tgt.dmg = 0; tgt.atk += 2; tgt.vid += 2; fx(tgt, '+2/+2', 'buf'); lg(`Poder del Árbol: ${tgt.c.nombre} se cura del todo y gana +2/+2`); break;
     case 100: { const n = curAtk(tgt, o) - 1; tgt.atk -= n; fx(tgt, '-' + n + ' ATQ', 'dmg'); lg(`Amansar bestias: ${tgt.c.nombre} se queda con 1 de ATQ`); break; }
     case 101: tgt.dmg += 4 + p; fx(tgt, '-' + (4 + p), 'dmg'); lg(`Meteorito: ${4 + p} de daño a ${tgt.c.nombre}`); break;

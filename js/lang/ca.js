@@ -3778,8 +3778,8 @@ window.ROP_LANG.ca = [
 "Recol·lecta Harfoot"
 ],
 [
-"Mensaje de Ilúvatar",
-"Missatge d'Ilúvatar"
+"Fuego eterno",
+"Foc etern"
 ],
 [
 "Poder del Árbol",
@@ -4086,8 +4086,8 @@ window.ROP_LANG.ca = [
 "Recol·lecta Harfoot: {1} roba {2} carta(es)"
 ],
 [
-"Mensaje de Ilúvatar: {x} roba 2 cartas",
-"Missatge d'Ilúvatar: {1} roba 2 cartes"
+"Fuego eterno: {x} roba 2 cartas",
+"Foc etern: {1} roba 2 cartes"
 ],
 [
 "Poder del Árbol: {x} se cura del todo y gana +2/+2",
