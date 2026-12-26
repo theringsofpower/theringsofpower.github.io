@@ -139,7 +139,7 @@ function startTurn(k){
       suceso('ola', {k}); showPlayed(byId(53)); snd('waveHit'); ow('hit');
       lg(`¡La Gran Ola de ${s.n} arrasa el campo! Todos los barcos resisten con 1 VIDA`);
       // Destruye TODAS las unidades del campo; con la Sinergia, todos los barcos (aliados y enemigos) sobreviven con 1 de vida.
-      [s, f].forEach(side => side.board.forEach(u => { if (!SHIPS.has(u.c.id)){ const v = hp(u, side); u.dmg = maxhp(u, side); u.esp = false; u.ola = true; fx(u, '-' + v, 'dmg'); } }));   // no hay Espectro ni aliento que valga; cada unidad muestra la vida que pierde
+      [s, f].forEach(side => side.board.forEach(u => { if (!SHIPS.has(u.c.id)){ const v = hp(u, side); u.dmg = maxhp(u, side); u.ola = !u.esp; fx(u, '-' + v, 'dmg'); } }));   // quien aún tiene Espectro muere y vuelve como fantasma; cada unidad muestra la vida que pierde
       check(true);   // caen primero todas las unidades que no son barcos (y su efecto de apoyo, p. ej. el +0/+1 de Míriel)…
       [s, f].forEach(side => side.board.forEach(u => { if (SHIPS.has(u.c.id)){ const v = hp(u, side) - 1; u.dmg = maxhp(u, side) - 1; if (v > 0) fx(u, '-' + v, 'dmg'); } }));   // …y los barcos se quedan con 1 VIDA
     });
