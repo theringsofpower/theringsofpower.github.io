@@ -233,7 +233,7 @@ const CARDS = [
 [95,"La manzana del Extraño",H,"Hechizo","Común",1,"","",[],"Cura 3 VIDA a una unidad aliada. Si es El Extraño, gana además +1/+1."],
 [96,"Comida para el camino",H,"Hechizo","Común",2,"","",[],"Cura 2 VIDA a todas tus unidades y a tu líder."],
 [97,"Recolecta Harfoot",H,"Hechizo","Rara",2,"","",[],"Roba 1 carta por cada unidad tuya con Escondida (máximo 3)."],
-[98,"Mensaje de Ilúvatar",H,"Hechizo","Rara",3,"","",[],"Roba 2 cartas."],
+[98,"Fuego eterno",H,"Hechizo","Rara",3,"","",[],"Roba 2 cartas."],
 [99,"Poder del Árbol",H,"Hechizo","Rara",3,"","",[],"Cura del todo a una unidad aliada y le da +2/+2."],
 [100,"Amansar bestias",H,"Hechizo","Rara",2,"","",[],"Baja a 1 el ATQ de una unidad enemiga."],
 [101,"Meteorito",H,"Hechizo","Rara",3,"","",[],"Hace 4 de daño a una unidad enemiga."],
@@ -269,13 +269,30 @@ const TAG_LABEL = {ENTRADA:'Entrada', ULTIMO_ALIENTO:'Último aliento', REPRESAL
 /* El HTML de una carta solo depende de su id y de los valores que se pintan: se calcula una vez y se reutiliza. */
 const cardCache = new Map();
 function cardHTML(c){
-  const k = [c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || '', c._f || ''].join('|');
+  const k = [enIdioma('Guardia'), c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || '', c._f || ''].join('|');
   let h = cardCache.get(k);
   if (h === undefined){ if (cardCache.size > 1500) cardCache.clear(); cardCache.set(k, h = buildCardHTML(c)); }
   return h;
 }
+/* El texto se mide con la letra y el idioma de verdad, para que el nombre quepa en su placa y el efecto en su recuadro.
+   Todo en % del ancho de la carta (cqw). */
+const lapiz = document.createElement('canvas').getContext('2d'), LETRA = 'Georgia,"Palatino Linotype",serif';
+const enIdioma = s => window.GameI18n ? GameI18n.t(s) : s;
+const ancho = (s, neg) => { lapiz.font = `${neg ? 'bold ' : ''}100px ${LETRA}`; return lapiz.measureText(s).width / 100; };
+function tallaNombre(n){ const s = enIdioma(n.toUpperCase()).toUpperCase(); return Math.min(5.6, 66 / (ancho(s, true) + s.length * .13)); }
+function tallaEfecto(secciones, tope){
+  for (let t = tope; t > 2.6; t -= .1){
+    let alto = 2;
+    for (const x of secciones){
+      if (x.tag) alto += t * 1.08 * 1.12 + .25; if (secciones.length > 1) alto += 1.1;
+      if (x.body){ const e = ancho(' '); let l = 1, w = 0; for (const p of enIdioma(x.body).split(/\s+/)){ const a = ancho(p); if (w && (w + e + a) * t > 66.5){ l++; w = a; } else w += (w ? e : 0) + a; } alto += l * t * 1.16; }
+    }
+    if (alto <= 31) return t;
+  }
+  return 2.6;
+}
 function buildCardHTML(c){
-  const nameSize = Math.min(5.6, 72 / (c.nombre.length * 0.85));
+  const nameSize = tallaNombre(c.nombre);
   const effectNames = {Entrada:'ENTRADA', 'Último aliento':'ULTIMO_ALIENTO', Represalia:'REPRESALIA', Sinergia:'SINERGIA', Guardia:'GUARDIA', Embestir:'EMBESTIR', Espectro:'ESPECTRO', Terror:'TERROR', Escondida:'ESCONDIDA'};
   const parsed = [...c.detalle.matchAll(/\[(Entrada|Último aliento|Represalia|Sinergia|Guardia|Embestir|Espectro|Terror|Escondida)(?::\s*([^\]]*))?\]/gi)];
   let sections = [];
@@ -290,7 +307,7 @@ function buildCardHTML(c){
     sections = [{tag:'',body:c.detalle.trim()}];
   }
   const totalText = sections.reduce((n,x)=>n+x.body.length,0);
-  const abSize = sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35);
+  const abSize = tallaEfecto(sections, sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35)).toFixed(2);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
   const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'PELOSOS' : 'FUERZAS OSCURAS';
   const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');

@@ -3778,8 +3778,8 @@ window.ROP_LANG.en = [
 "Harfoot Harvest"
 ],
 [
-"Mensaje de Ilúvatar",
-"Message from Ilúvatar"
+"Fuego eterno",
+"Eternal Fire"
 ],
 [
 "Poder del Árbol",
@@ -4086,8 +4086,8 @@ window.ROP_LANG.en = [
 "Harfoot Harvest: {1} draws {2} card(s)"
 ],
 [
-"Mensaje de Ilúvatar: {x} roba 2 cartas",
-"Message from Ilúvatar: {1} draws 2 cards"
+"Fuego eterno: {x} roba 2 cartas",
+"Eternal Fire: {1} draws 2 cards"
 ],
 [
 "Poder del Árbol: {x} se cura del todo y gana +2/+2",
