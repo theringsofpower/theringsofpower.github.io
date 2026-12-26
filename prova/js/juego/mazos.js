@@ -106,7 +106,7 @@ function openBuilder(id, fac){
 function renderBuilderPool(){
   const pool = CARDS.filter(c => bd.faccion === 'Mixto' || c.bando === bd.faccion).sort((x, y) => x.id - y.id);
   const F = bd.faccion === 'Mixto' ? ['', E, O, D, N, Z, H] : [];
-  $('bdFil').innerHTML = F.map(f => `<button type="button" data-f="${f}"${(bd.fil || '') === f ? ' class="on"' : ''}>${f || 'Todas'}</button>`).join('');
+  $('bdFil').innerHTML = F.map(f => `<button type="button" data-f="${f}"${(bd.fil || '') === f ? ' class="on"' : ''}>${nomBando(f) || 'Todas'}</button>`).join('');
   bdPag.set(pool.filter(c => !bd.fil || c.bando === bd.fil), true);
 }
 const bdPag = crearPaginas($('bdPool'), {get min(){ return bajo() ? 68 : amplio() ? 128 : 98; }, max:190, get extra(){ return bajo() ? 30 : 38; }, get gap(){ return bajo() ? 7 : 14; }}, c => {
