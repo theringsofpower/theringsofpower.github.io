@@ -32,7 +32,12 @@
 #game .field .gu.asustada:not(.tired,.hit,.casting) .card{filter:sepia(.55) hue-rotate(212deg) saturate(.95) brightness(.92)}
 #game .field .gu.asustada{animation:tirita 2.9s linear infinite;animation-delay:var(--tir,0s)}
 @keyframes tirita{0%,74%,100%{translate:0 0;rotate:0deg}76%{translate:-1.6px .6px;rotate:-.7deg}78%{translate:1.6px 0;rotate:.7deg}80%{translate:-1.8px -.6px;rotate:-.8deg}82%{translate:1.8px .5px;rotate:.6deg}84%{translate:-1.4px 0;rotate:-.6deg}86%{translate:1.4px -.4px;rotate:.5deg}88%{translate:-.9px .3px;rotate:-.3deg}91%{translate:.7px 0;rotate:.2deg}94%{translate:0 0;rotate:0deg}}
-.efx-miedo{position:absolute;z-index:7;right:-4%;top:14%;width:25%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a3560,#150c20);border:2px solid #a78bc4;box-shadow:0 2px 7px #000,0 0 9px rgba(150,95,205,.7);font-size:clamp(9px,1.05vw,17px);line-height:1;pointer-events:none;animation:ponse .4s cubic-bezier(.2,1.5,.4,1)}
+/* Marca del miedo: la corona y la mirada de un Nazgûl, grabadas en un sello oscuro */
+.efx-miedo{position:absolute;z-index:7;right:-5%;top:13%;width:27%;aspect-ratio:1;box-sizing:border-box;padding:3.5%;border-radius:50%;background:radial-gradient(circle at 42% 30%,#3a2a4a,#0e0816 78%);border:1.5px solid #9a86b4;box-shadow:inset 0 0 0 1.5px #150d1e,0 2px 7px #000,0 0 10px rgba(130,85,180,.6);pointer-events:none;animation:ponse .4s cubic-bezier(.2,1.5,.4,1)}
+.efx-miedo svg{display:block;width:100%;height:100%;overflow:visible}
+.efx-miedo .m1{fill:#0a0610;stroke:#cdbfe0;stroke-width:2.2;stroke-linejoin:round}.efx-miedo .m2{fill:none;stroke:#8d7aa8;stroke-width:1.8}
+.efx-miedo .m3{fill:#f0e4ff;filter:drop-shadow(0 0 2.5px #c08cff);animation:mirada 2.9s ease-in-out infinite;animation-delay:var(--tir,0s)}
+@keyframes mirada{0%,60%,100%{opacity:.6}80%{opacity:1}}
 /* Máscaras y anillo puestos */
 .efx-mej{position:absolute;z-index:4;left:-5%;top:15%;width:32%;display:grid;gap:4%;pointer-events:none}
 .efx-mej i{position:relative;overflow:hidden;width:100%;aspect-ratio:1;box-sizing:border-box;border-radius:50%;border:2px solid #8fd8c2;box-shadow:0 2px 7px #000,0 0 9px rgba(120,235,200,.65);animation:ponse .45s cubic-bezier(.2,1.5,.4,1)}
@@ -42,5 +47,6 @@
 /* Elegir a un caído */
 .cemElige{max-width:min(920px,94vw)!important}.cemCartas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;max-height:calc(62*var(--uvh));overflow:auto;padding:6px}
 .mage-panel .cemCartas button{all:unset;cursor:pointer;width:clamp(74px,min(14vw,calc(27*var(--uvh))),150px);transition:transform .18s,filter .18s}.mage-panel .cemCartas button:hover,.mage-panel .cemCartas button:focus-visible{transform:translateY(-5px) scale(1.05);filter:brightness(1.12) drop-shadow(0 0 12px rgba(110,235,195,.8))}
-.ligero #game .field .gu.asustada,.ligero #game .field .gu.terror::after{animation:none}.ligero #game .field .gu.terror::after{display:none}
-@media(prefers-reduced-motion:reduce){#game .field .gu.asustada{animation:none}#game .field .gu.terror::after{display:none}.efx-esp::before,.efx-esp::after,.efx-mej i{animation:none}}.ligero .efx-esp::before,.ligero .efx-esp::after{animation:none}
+.ligero .efx-miedo .m3,.ligero #game .field .gu.asustada,.ligero #game .field .gu.terror::after{animation:none}.ligero #game .field .gu.terror::after{display:none}
+@media(prefers-reduced-motion:reduce){.efx-miedo .m3{animation:none}#game .field .gu.asustada{animation:none}#game .field .gu.terror::after{display:none}.efx-esp::before,.efx-esp::after,.efx-mej i{animation:none}}.ligero .efx-esp::before,.ligero .efx-esp::after{animation:none}
+@media(max-height:520px){.efx-miedo{width:40%;right:-9%;top:6%;border-width:1px;padding:4%}.efx-miedo .m1{stroke-width:3}}

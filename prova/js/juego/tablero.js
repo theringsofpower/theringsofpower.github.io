@@ -100,7 +100,7 @@ function unitNode(u, s, z, i){
   capa(n, 'emb', u.emb && u.rdy && live, () => { const im = elDe(`<img class="efx-emb" draggable="false" src="${IMG.embestida}" alt="">`); im.onerror = () => im.remove(); return im; });
   capa(n, 'esp', !!u.esp && live, () => elDe('<span class="efx-esp" title="Espectro"></span>'));
   el.classList.toggle('terror', has(u, 'TERROR'));
-  const susto = live && asustada(u, s); capa(n, 'mdo', susto, () => elDe('<span class="efx-miedo" title="Le da miedo atacar a las unidades con Terror">😨</span>'));
+  const susto = live && asustada(u, s); capa(n, 'mdo', susto, () => elDe('<span class="efx-miedo" title="Le da miedo atacar a las unidades con Terror"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m1" d="M9 22 7 7l6 8 2-12 5 11 4-12 4 12 5-11 2 12 6-8-2 15c0 11-6 19-15 23C15 41 9 33 9 22Z"/><path class="m2" d="M10 20.500c9 3 19 3 28 0"/><path class="m3" d="M14 25.500c3.500.3 6.300 1.800 8 4.700-3.600.9-6.600-.6-8-4.700ZM34 25.500c-3.500.3-6.300 1.800-8 4.700 3.600.9 6.600-.6 8-4.700Z"/></svg></span>'));
   if (susto && !n.susto){ el.style.setProperty('--tir', -(u.id * .83 % 2.9).toFixed(2) + 's');   // cada una tiembla a su aire, y todas a la vez en cuanto llega el Terror
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) el.animate([0, -7, 7, -6, 6, -4, 4, -2, 0].map(x => ({translate:x + 'px 0'})), {duration:620, delay:180, composite:'add'}); }
   n.susto = susto; el.classList.toggle('asustada', susto);
