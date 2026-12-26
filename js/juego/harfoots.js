@@ -23,7 +23,7 @@ Object.assign(OBJETIVO, {90:mejH, 91:mejH,
   99:{de:'a', ok:() => true, pide:'Elige una unidad aliada', falta:'Necesitas una unidad'},
   100:{de:'e', ok:(u, o) => curAtk(u, o) > 1, pide:'Elige una unidad enemiga con más de 1 de ATQ', falta:'No hay unidades enemigas con más de 1 de ATQ a las que elegir'},
   101:enemigo, 103:enemigo, 105:enemigo});
-const puedeH = (s, c) => c.id === 93 ? s.board.some(u => !u.esc)
+const puedeH = (s, c) => c.id === 112 ? s.board.length > 0 : c.id === 93 ? s.board.some(u => !u.esc)
   : c.id === 96 ? s.hp < 20 || s.board.some(u => u.dmg > 0)
   : c.id === 97 ? s.deck.length > 0 && s.board.some(u => u.esc)
   : c.id === 98 ? s.deck.length > 0
@@ -94,6 +94,7 @@ function entradaH(k, c, u){
 }
 /* Al empezar el turno de k */
 function inicioH(k){
+  pesoAnillo(k);
   const s = G[k], L = id => (s.lugares || []).some(x => x.id === id);
   if (L(108) && invocaHarfoot(s, 1)){ if (L(107)) esconde(s.board[s.board.length - 1]); lg(`Comunidad: un Harfoot se une a ${s.n}`); }
   if (L(109)){ curaL(k, 2); s.board.forEach(u => curaU(u, 1)); lg(`Casa de Tom Bombadil: ${s.n} descansa y se cura`); }

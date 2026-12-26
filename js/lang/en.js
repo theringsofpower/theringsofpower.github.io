@@ -2426,7 +2426,7 @@ window.ROP_LANG.en = [
 "Every road led here. Only your deck stands between him and Middle-earth."
 ],
 [
-"Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: una carta Legendaria.",
+"Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: El Anillo Único.",
 "Sauron starts with 28 HEALTH and a 2/2 Orc of Mordor. Hard AI. Reward: a Legendary card."
 ],
 [
@@ -4172,5 +4172,337 @@ window.ROP_LANG.en = [
 [
 "PELOSOS",
 "HARFOOTS"
+],
+[
+"El centinela del bosque",
+"The Sentinel of the Forest"
+],
+[
+"La guerra ha terminado, dicen. Pero en la linde del bosque alguien sigue de guardia, y no distingue a los amigos de los que solo lo parecen.",
+"The war is over, they say. But at the edge of the forest someone still stands guard, and he does not tell friends from those who only look like it."
+],
+[
+"El rival empieza con 22 de VIDA. Al empezar cada turno del rival, una flecha hace 1 de daño a tu unidad con más ATQ. IA difícil.",
+"Your opponent starts with 22 HP. At the start of each of their turns, an arrow deals 1 damage to your unit with the most ATK. Hard AI."
+],
+[
+"Huellas en la hierba",
+"Tracks in the Grass"
+],
+[
+"La caravana ha pasado por aquí: ceniza tibia, una manzana mordida. Y la sensación de que la hierba te está mirando.",
+"The caravan passed this way: warm ash, a bitten apple. And the feeling that the grass is watching you."
+],
+[
+"El rival empieza con 23 de VIDA. La Caravana acompaña al rival toda la partida: sus unidades entran con Escondida. IA difícil.",
+"Your opponent starts with 23 HP. The Caravan follows them all match: their units enter with Hidden. Hard AI."
+],
+[
+"La casa del sanador",
+"The Healer's House"
+],
+[
+"En el valle escondido ninguna herida es para siempre. Vencer a quien puede curarlo todo exige algo más que fuerza.",
+"In the hidden valley no wound lasts forever. Beating someone who can heal anything takes more than strength."
+],
+[
+"El rival empieza con 25 de VIDA. Al empezar cada turno del rival, sus unidades se curan del todo. IA difícil.",
+"Your opponent starts with 25 HP. At the start of each of their turns, their units fully heal. Hard AI."
+],
+[
+"La lanza y la estrella",
+"The Spear and the Star"
+],
+[
+"El último Rey Supremo de los Noldor no pide rendición ni la ofrece. Solo pregunta, lanza en mano, si has venido preparado.",
+"The last High King of the Noldor neither asks for surrender nor offers it. He only asks, spear in hand, whether you came prepared."
+],
+[
+"El rival empieza con 29 de VIDA. Duelo de reyes: los dos líderes roban 1 carta más en cada turno. IA difícil.",
+"Your opponent starts with 29 HP. Duel of kings: both leaders draw 1 extra card each turn. Hard AI."
+],
+[
+"Los Nueve cabalgan",
+"The Nine Ride"
+],
+[
+"Cascos en el camino, y ningún aliento en el frío. Matarlos una vez no basta: en Gundabad siempre queda otra silla vacía.",
+"Hooves on the road, and no breath in the cold. Killing them once is not enough: in Gundabad there is always another empty seat."
+],
+[
+"El rival empieza con 27 de VIDA. La Fortaleza de Gundabad del rival está activa toda la partida: cada turno recupera a su último Nazgûl caído. IA difícil.",
+"Your opponent starts with 27 HP. Their Gundabad Fortress stays active all match: each turn it recovers their last fallen Nazgûl. Hard AI."
+],
+[
+"El rey que no quiso morir",
+"The King Who Would Not Die"
+],
+[
+"Le prometieron que quien pisara las Tierras Imperecederas viviría para siempre. Aún no sabe qué clase de promesa era.",
+"He was promised that whoever set foot on the Undying Lands would live forever. He does not yet know what kind of promise it was."
+],
+[
+"El rival empieza con 32 de VIDA. La primera vez que el rival empiece un turno con menos de 10 de VIDA, recupera 15. IA difícil.",
+"Your opponent starts with 32 HP. The first time they start a turn with less than 10 HP, they recover 15. Hard AI."
+],
+[
+"Llama y sombra",
+"Flame and Shadow"
+],
+[
+"Esta vez no duerme. Las columnas arden una tras otra y el suelo tiembla con cada paso. Cuanto más tardes, peor será.",
+"This time it does not sleep. The pillars burn one after another and the ground shakes with every step. The longer you take, the worse it gets."
+],
+[
+"El rival empieza con 22 de VIDA. Desde el 3.er turno del rival, al empezar cada uno de sus turnos el fuego da +1 ATQ a todas sus unidades. IA difícil.",
+"Your opponent starts with 22 HP. From their 3rd turn on, at the start of each of their turns the fire gives +1 ATK to all their units. Hard AI."
+],
+[
+"La Última Alianza",
+"The Last Alliance"
+],
+[
+"Elfos y hombres marchan juntos por última vez. En la ladera de la montaña de fuego espera el que forjó el Anillo, y no espera solo.",
+"Elves and men march together for the last time. On the slope of the mountain of fire waits the one who forged the Ring, and he does not wait alone."
+],
+[
+"Los dos líderes empiezan con 4 de maná, Sauron tiene 40 de VIDA y cada 3 turnos del rival acude un Caballero Nazgûl. IA difícil. Premio: Eärendil.",
+"Both leaders start with 4 mana, Sauron has 40 HP and every 3 of his turns a Nazgûl Knight joins him. Hard AI. Prize: Eärendil."
+],
+[
+"Una flecha de Arondir alcanza a {x}: 1 de daño",
+"One of Arondir's arrows hits {1}: 1 damage"
+],
+[
+"Elrond sana a los suyos: sus unidades se curan del todo",
+"Elrond heals his own: his units fully recover"
+],
+[
+"Ar-Pharazôn se niega a morir: recupera 15 de VIDA",
+"Ar-Pharazôn refuses to die: he recovers 15 HP"
+],
+[
+"El fuego del Balrog crece: sus unidades ganan +1 ATQ",
+"The Balrog's fire grows: his units gain +1 ATK"
+],
+[
+"Sauron llama a los Nueve: acude un Caballero Nazgûl",
+"Sauron calls the Nine: a Nazgûl Knight arrives"
+],
+[
+"Completa la segunda Senda.",
+"Complete the second Path."
+],
+[
+"Consigue las 24 estrellas de la segunda Senda.",
+"Earn all 24 stars of the second Path."
+],
+[
+"Luz de la Segunda Edad",
+"Light of the Second Age"
+],
+[
+"Primera senda",
+"First path"
+],
+[
+"Segunda senda",
+"Second path"
+],
+[
+"El espejo de Galadriel",
+"Galadriel's Mirror"
+],
+[
+"El agua del cuenco no enseña lo que uno busca. Enseña lo que uno es, y esta noche ha decidido devolverte el golpe.",
+"The water in the basin does not show what you seek. It shows what you are, and tonight it has decided to strike back."
+],
+[
+"El rival tiene 28 de VIDA y juega con una copia exacta de tu mazo. IA difícil.",
+"Your opponent has 28 HP and plays an exact copy of your deck. Hard AI."
+],
+[
+"Los hijos sin amanecer",
+"Children Without a Dawn"
+],
+[
+"Los dejaron sin tierra, sin nombre y sin padre. Han aprendido a cerrar filas, y ya no piensan apartarse del camino.",
+"They were left without land, without name and without father. They have learned to close ranks, and they will not step off the road again."
+],
+[
+"El rival empieza con dos Orcos de Mordor 2/2 con Guardia, que no atacan hasta su 3.er turno. IA difícil.",
+"Your opponent starts with two 2/2 Mordor Orcs with Guard, which won't attack until their 3rd turn. Hard AI."
+],
+[
+"Mithril sin fin",
+"Endless Mithril"
+],
+[
+"La veta era más honda de lo que nadie soñó. Hoy no falta de nada en Khazad-dûm, y eso es justo lo que asusta a los viejos.",
+"The vein ran deeper than anyone dreamed. Today nothing is lacking in Khazad-dûm, and that is exactly what frightens the old ones."
+],
+[
+"Abundancia: los dos líderes empiezan con 7 de maná y Durin tiene 28 de VIDA. IA difícil.",
+"Abundance: both leaders start with 7 mana and Durin has 28 HP. Hard AI."
+],
+[
+"La marea negra",
+"The Black Tide"
+],
+[
+"Cuando cae uno, dos pisan su escudo. Desde la torre se ven las antorchas llegar hasta donde alcanza la noche.",
+"When one falls, two step over his shield. From the tower you can see torches as far as the night goes."
+],
+[
+"El rival empieza con 26 de VIDA y roba 1 carta más en cada uno de sus turnos. IA difícil.",
+"Your opponent starts with 26 HP and draws 1 extra card on each of their turns. Hard AI."
+],
+[
+"El mar reclama lo suyo",
+"The Sea Claims Its Own"
+],
+[
+"Una vez bastó para borrar una isla del mapa. El horizonte vuelve a subir, y detrás de la primera cresta hay otra.",
+"Once was enough to wipe an island off the map. The horizon is rising again, and behind the first crest there is another."
+],
+[
+"El rival tiene 22 de VIDA y llegan dos Grandes Olas: en 4 y en 8 turnos del rival. IA difícil.",
+"Your opponent has 22 HP and two Great Waves are coming: in 4 and in 8 of their turns. Hard AI."
+],
+[
+"El peso del Anillo",
+"The Weight of the Ring"
+],
+[
+"Pesa más cada día y los Nueve lo huelen a leguas. No te persiguen a ti: persiguen lo que llevas colgado al cuello.",
+"It grows heavier each day and the Nine can smell it from leagues away. They are not chasing you: they chase what hangs around your neck."
+],
+[
+"El rival tiene 22 de VIDA y, al empezar cada uno de tus turnos, tu líder pierde 1 de VIDA. IA difícil.",
+"Your opponent has 22 HP and, at the start of each of your turns, your leader loses 1 HP. Hard AI."
+],
+[
+"El peregrino gris",
+"The Grey Pilgrim"
+],
+[
+"Ya sabe quién es. Se apoya en el bastón, te mira por debajo del sombrero y te concede unos instantes para que lo pienses mejor.",
+"He knows who he is now. He leans on his staff, looks at you from under his hat and grants you a moment to think it over."
+],
+[
+"El rival tiene 18 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
+"Your opponent has 18 HP and Gandalf is already on their field, though he won't attack until their 5th turn. Hard AI."
+],
+[
+"El Ojo no se cierra",
+"The Eye Does Not Close"
+],
+[
+"Detrás de la última puerta no hay trono ni corona: solo un Ojo de fuego que lleva siglos esperándote. Más allá, si vences, un barco blanco.",
+"Behind the last door there is no throne and no crown: only an Eye of fire that has waited centuries for you. Beyond it, if you win, a white ship."
+],
+[
+"Los dos líderes empiezan con 4 de maná y Sauron con 40 de VIDA. La primera vez que empiece un turno con menos de 12, recupera 12 y acude una Bestia alada. IA difícil. Premio: Regreso a Valinor.",
+"Both leaders start with 4 mana and Sauron has 40 HP. The first time he starts a turn with less than 12, he recovers 12 and a Fell Beast joins him. Hard AI. Prize: Return to Valinor."
+],
+[
+"El Anillo Único",
+"The One Ring"
+],
+[
+"Regreso a Valinor",
+"Return to Valinor"
+],
+[
+"Tierra Media",
+"Middle-earth"
+],
+[
+"TIERRA MEDIA",
+"MIDDLE-EARTH"
+],
+[
+"Premios de la Senda",
+"Path prizes"
+],
+[
+"Premio de la Senda",
+"Path prize"
+],
+[
+"PREMIO DE LA SENDA",
+"PATH PRIZE"
+],
+[
+"+4/+4. Al empezar tu turno, tu líder pierde 1 VIDA.",
+"+4/+4. At the start of your turn, your leader loses 1 HP."
+],
+[
+"tus otras unidades se curan del todo y ganan +1/+1. Descubre a las enemigas escondidas.",
+"your other units fully heal and gain +1/+1. Reveals hidden enemies."
+],
+[
+"Todas tus unidades vuelven a tu mano, curadas, y cuestan 1 menos. Tu líder cura 2 VIDA por cada una.",
+"All your units return to your hand, healed, and cost 1 less. Your leader restores 2 HP for each one."
+],
+[
+"La luz de Eärendil: las unidades de {x} se curan del todo y ganan +1/+1",
+"The light of Eärendil: {1}'s units fully heal and gain +1/+1"
+],
+[
+"La luz de Eärendil descubre a las unidades escondidas",
+"The light of Eärendil reveals the hidden units"
+],
+[
+"Regreso a Valinor: {n} unidad(es) de {x} vuelven a su mano",
+"Return to Valinor: {1} of {2}'s unit(s) return to their hand"
+],
+[
+"El Anillo Único reclama su precio: {x} pierde {n} de VIDA",
+"The One Ring claims its price: {1} loses {2} HP"
+],
+[
+"Uno para gobernarlos a todos",
+"One to rule them all"
+],
+[
+"La estrella más amada",
+"The most beloved star"
+],
+[
+"El último viaje",
+"The last voyage"
+],
+[
+"El peso del Anillo: pierdes 1 de VIDA",
+"The weight of the Ring: you lose 1 HP"
+],
+[
+"El Ojo arde de nuevo: Sauron recupera 12 de VIDA",
+"The Eye burns again: Sauron recovers 12 HP"
+],
+[
+"Una Bestia alada acude a la llamada de Sauron",
+"A Fell Beast answers Sauron's call"
+],
+[
+"El último barco",
+"The last ship"
+],
+[
+"Completa la tercera Senda.",
+"Complete the third Path."
+],
+[
+"Más allá de los círculos del mundo",
+"Beyond the circles of the world"
+],
+[
+"Consigue las 24 estrellas de la tercera Senda.",
+"Earn all 24 stars of the third Path."
+],
+[
+"Tercera senda",
+"Third path"
 ]
 ];

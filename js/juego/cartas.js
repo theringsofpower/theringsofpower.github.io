@@ -101,7 +101,10 @@ const RETRATOS = {
  106:'mazo_harfoots/cinco_magos.webp',
  107:'mazo_harfoots/caravana.webp',
  108:'mazo_harfoots/comunidad.webp',
- 109:'mazo_harfoots/casa_tom_bombadil.webp'
+ 109:'mazo_harfoots/casa_tom_bombadil.webp',
+ 110:'premios/anillo_unico.webp',
+ 111:'premios/earendil.webp',
+ 112:'premios/regreso_a_valinor.webp'
 };
 // Marcos (carpeta frames): uno por rareza, delante y detrás
 const RAREZA = {'Común':'comun','Rara':'rara','Élite':'elite','Legendaria':'legendaria'};
@@ -117,8 +120,8 @@ const IMG = {
   embestida: IMG_DIR + 'effects/effect_embestida.webp',
   marco:   r => `${IMG_DIR}frames/marco_carta_${RAREZA[r]}.webp`,
   dorso:   r => `${IMG_DIR}frames/posterior_${RAREZA[r]}.webp`,
-  marcoCarta: c => c.especial ? IMG_DIR + 'frames/marco_carta_especial_numenor.webp' : IMG.marco(c.rareza),
-  dorsoCarta: c => c.especial ? IMG_DIR + 'frames/posterior_especial_numenor.webp' : IMG.dorso(c.rareza),
+  marcoCarta: c => c.bando === TM ? IMG_DIR + 'frames/marco_carta_premio.webp' : c.especial ? IMG_DIR + 'frames/marco_carta_especial_numenor.webp' : IMG.marco(c.rareza),
+  dorsoCarta: c => c.bando === TM ? IMG_DIR + 'frames/posterior_premio.webp' : c.especial ? IMG_DIR + 'frames/posterior_especial_numenor.webp' : IMG.dorso(c.rareza),
   sobre:              IMG_DIR + 'sobres/sobre_cerrado.webp',
   sobreAbierto:       IMG_DIR + 'sobres/sobre_abierto.webp',
   sobreOscuro:        IMG_DIR + 'sobres/sobre_cerrado_oscuro.webp',
@@ -134,7 +137,7 @@ const IMG = {
 };
 
 /* id, nombre, bando, tipo, rareza, coste, atk, vid, etiquetas, detalle */
-const E = 'Elfos', O = 'Fuerzas Oscuras', D = 'Enanos', N = 'Númenor', Z = 'Nazgûl', H = 'Harfoots';
+const E = 'Elfos', O = 'Fuerzas Oscuras', D = 'Enanos', N = 'Númenor', Z = 'Nazgûl', H = 'Harfoots', TM = 'Tierra Media';   // TM: premios de la Senda, valen para cualquier mazo
 const SHIPS = new Set([44, 45, 54]);   // Barcos: Barcos de Combate, Galera Númenóreana y Barco Explorador
 const CARDS = [
 [1,'Mirdania',E,'Unidad','Común',1,1,2,['ENTRADA'],'[Entrada: tus Guardias aliados obtienen +2 ATQ (+2/0).'],
@@ -244,7 +247,10 @@ const CARDS = [
 [106,"Los cinco magos",H,"Hechizo","Legendaria",6,"","",[],"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas."],
 [107,"La Caravana",H,"Lugar","Rara",3,"","",["ESCONDIDA"],"Durante 3 turnos, tus unidades entran en juego con Escondida."],
 [108,"Comunidad",H,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno invoca un Harfoot 1/1 con Escondida."],
-[109,"Casa de Tom Bombadil",H,"Lugar","Élite",3,"","",[],"Durante 3 turnos, al empezar tu turno cura 2 VIDA a tu líder y 1 a tus unidades."]
+[109,"Casa de Tom Bombadil",H,"Lugar","Élite",3,"","",[],"Durante 3 turnos, al empezar tu turno cura 2 VIDA a tu líder y 1 a tus unidades."],
+[110,"El Anillo Único",TM,"Mejora","Legendaria",3,"","",[],"+4/+4. Al empezar tu turno, tu líder pierde 1 VIDA."],
+[111,"Eärendil",TM,"Unidad","Legendaria",6,5,6,["ENTRADA"],"[Entrada: tus otras unidades se curan del todo y ganan +1/+1. Descubre a las enemigas escondidas.]"],
+[112,"Regreso a Valinor",TM,"Hechizo","Legendaria",3,"","",[],"Todas tus unidades vuelven a tu mano, curadas, y cuestan 1 menos. Tu líder cura 2 VIDA por cada una."]
 ].map(([id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle]) => ({id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle}));
 CARDS.find(c => c.id === 53).especial = true;   // La Gran Ola: marco delantero/posterior especial de Númenor y retrato lenticular
 
@@ -309,8 +315,8 @@ function buildCardHTML(c){
   const totalText = sections.reduce((n,x)=>n+x.body.length,0);
   const abSize = tallaEfecto(sections, sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35)).toFixed(2);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
-  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'PELOSOS' : 'FUERZAS OSCURAS';
-  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
+  const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'PELOSOS' : c.bando === TM ? 'TIERRA MEDIA' : 'FUERZAS OSCURAS';
+  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : c.bando === TM ? 'premio' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`
     : `<img class="portrait" draggable="false" src="${IMG.retrato(c.id)}" alt="" onerror="this.style.display='none';this.closest('.card').classList.add('noportrait')">`;
   return `<div class="card ${cls}"><div class="flip">

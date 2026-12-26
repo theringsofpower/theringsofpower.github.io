@@ -849,6 +849,8 @@ body.wing-return::before{will-change:transform,opacity}
 .nazgul .front{background:linear-gradient(160deg,#4d3a28,#0c0908)}
 .deck.nazgul{border-color:rgba(190,140,85,.75)}
 .deck.nazgul h3{color:#e3bf90}
+.premio .front{background:linear-gradient(160deg,#22376b,#080d1f)}
+#coll .thumb.premio.inactive::after{content:var(--np)}
 .harfoot .front{background:linear-gradient(160deg,#5c6a31,#1a1f0c)}
 .deck.harfoot{border-color:rgba(168,178,92,.75)}
 .deck.harfoot h3{color:#dfe3a4}

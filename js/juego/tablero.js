@@ -116,7 +116,7 @@ function unitNode(u, s, z, i){
   if (susto && !n.susto){ el.style.setProperty('--tir', -(u.id * .83 % 2.9).toFixed(2) + 's');   // cada una tiembla a su aire, y todas a la vez en cuanto llega el Terror
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches) el.animate([0, -7, 7, -6, 6, -4, 4, -2, 0].map(x => ({translate:x + 'px 0'})), {duration:620, delay:180, composite:'add'}); }
   n.susto = susto; el.classList.toggle('asustada', susto);
-  const puestas = u.mej.filter(id => id >= 70 && id <= 74 || id >= 90 && id <= 92); if (n._mj !== puestas.join()){ n._mj = puestas.join(); if (n.mj) n.mj.remove(); n.mj = puestas.length ? elDe(`<span class="efx-mej">${puestas.map(id => `<i><img draggable="false" src="${IMG.retrato(id)}" alt="${esc(byId(id).nombre)}"></i>`).join('')}</span>`) : null; if (n.mj) el.appendChild(n.mj); }
+  const puestas = u.mej.filter(id => id >= 70 && id <= 74 || id >= 90 && id <= 92 || id === 110); if (n._mj !== puestas.join()){ n._mj = puestas.join(); if (n.mj) n.mj.remove(); n.mj = puestas.length ? elDe(`<span class="efx-mej">${puestas.map(id => `<i><img draggable="false" src="${IMG.retrato(id)}" alt="${esc(byId(id).nombre)}"></i>`).join('')}</span>`) : null; if (n.mj) el.appendChild(n.mj); }
   capa(n, 'gfx', guard, () => { const im = elDe(`<img class="gfx" draggable="false" src="${IMG.efecto}" alt="">`); im.onerror = () => { n.fb = true; el.classList.add('grd-fb'); im.remove(); }; return im; });
   return el;
 }
@@ -293,7 +293,7 @@ $('game').onclick = ev => {
     else if (c.tipo === 'Equipamiento'){ if (G.p.board.some(u => u.c.id === 42 && !u.mej.includes(50))){ pend = i; note = 'Elige a Isildur para equiparle Narsil'; } else note = 'Narsil solo puede equiparse a Isildur'; }
     else if (c.id === 51){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para curarla'; } else note = 'Necesitas una unidad'; }
     else if (c.tipo === 'Mejora'){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para la mejora'; } else note = 'Necesitas una unidad'; }
-    else if (puedeH(G.p, c) === false) note = c.id === 93 ? 'Necesitas una unidad que no esté escondida' : c.id === 97 ? 'Necesitas alguna unidad con Escondida' : c.id === 96 ? 'No hay nadie a quien curar' : 'Tu mazo está vacío';
+    else if (puedeH(G.p, c) === false) note = c.id === 112 ? 'Necesitas una unidad' : c.id === 93 ? 'Necesitas una unidad que no esté escondida' : c.id === 97 ? 'Necesitas alguna unidad con Escondida' : c.id === 96 ? 'No hay nadie a quien curar' : 'Tu mazo está vacío';
     else if (c.id === 49 && !G.p.deck.length) note = 'Tu mazo está vacío';
     else if (!play('p', i)) note = 'Tablero lleno';
   } else if (z === 'pu'){

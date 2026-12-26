@@ -48,7 +48,7 @@ function enterMenuCinematic(note){
 function startGuestGame(){
   if (guestEntryRunning) return;
   /* Invitado: como no se guarda nada, prueba el juego entero. Todas las cartas de las cuatro facciones, al máximo de copias. */
-  const giftInv = {}; CARDS.forEach(c => { giftInv[c.id] = maxCopiesFor(c.id); });
+  const giftInv = {}; CARDS.forEach(c => { if (c.bando !== TM) giftInv[c.id] = maxCopiesFor(c.id); });
   SAVE = {pts: PUNTOS_INICIO, inv: giftInv, decks: [], sel: 'elfos', starterGrantV1: true, invitado: true};   // modo prueba: partida nueva, sin guardado
   enterMenuCinematic('Modo prueba: tu progreso NO se guarda. Tienes todas las cartas y un mazo completo de cada facción.');
 }

@@ -7,6 +7,7 @@ function valorCarta(c, s, o){
   const herida = Math.max(0, ...s.board.map(u => u.dmg)), mesa = b => b.board.reduce((n, u) => n + valorU(u, b), 0);
   if (c.bando === Z) return valorNaz(c, s, o, base);
   if (c.bando === H) return valorH(c, s, o, base);
+  if (c.bando === TM) return valorP(c, s);
   switch (c.id){
     case 1: return base + s.board.filter(x => x.c.bando === E && has(x, 'GUARDIA')).length * 1.6 - .4;
     case 8: case 12: return base + aliados(E) * .9;

@@ -12,13 +12,17 @@ const ACTIVAS = new Set(MAZOS.flatMap(m => m.cartas.map(([id]) => id)));
 /* Mazos propios: cada mazo pertenece a una facción y se puede seleccionar para jugar. */
 const DECK_SIZE = 25, MIN_DECK_SIZE = 25, MAX_COPIES = 3, MAX_USER_DECKS = 4;
 // Límites especiales por carta: Mirdania x5, Guardias de Lindon x4 y Elrond x2.
-const maxCopiesFor = id => ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
+const maxCopiesFor = id => byId(id)?.bando === TM ? 1 : ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
 const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === Z ? 'nazgul' : f === H ? 'harfoot' : f === 'Mixto' ? 'mixed' : 'elf';
-/* En modo prueba, el invitado tiene además un mazo completo de cada facción (los mismos que usa la IA) */
-const mazosInvitado = () => SAVE.invitado ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
+/* El invitado (modo prueba) y el administrador (clase es-admin, la pone auth-ui.js) tienen además un mazo completo de cada facción,
+   los mismos que usa la IA. No se guardan en la cuenta ni tocan su colección: una facción nueva aparece sola. */
+const esAdmin = () => document.body.classList.contains('es-admin'), MAZO_ADMIN = 'rop_admin_mazo';
+const mazosInvitado = () => SAVE.invitado || esAdmin() ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
   .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})) : [];
 const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, clase:factionClass(d.faccion || E), user:true}))];
+/* El mazo completo que el administrador dejó elegido en este dispositivo */
+function recuperaMazoAdmin(){ if (!esAdmin()) return; try { const id = localStorage.getItem(MAZO_ADMIN); if (id && mazosInvitado().some(m => m.id === id)) SAVE.sel = id; } catch (e) {} }
 const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
 /* Cuentas anteriores (marcadas con 'legacy-base-v1' en redeemed_codes por supabase/migration_004.sql) conservan las cartas base de los Elfos como propias.
    Las cuentas nuevas y el invitado no: solo cuenta lo que hay en la colección (SAVE.inv). */
@@ -56,7 +60,7 @@ $('decklist').onclick = e => {
     if (k === 'new') return openDeckPick();
     if (k === 'view'){ const m = allDecks().find(x => x.id === id); list = m.cartas.map(([cid]) => byId(cid)); return open(0); }
     if (k === 'edit') return openBuilder(id);
-    if (k === 'use'){ SAVE.sel = id; saveGame(); updateBal(); return renderDecks(); }
+    if (k === 'use'){ SAVE.sel = id; if (esAdmin()) try { id.startsWith('inv-') ? localStorage.setItem(MAZO_ADMIN, id) : localStorage.removeItem(MAZO_ADMIN); } catch (e) {} saveGame(); updateBal(); return renderDecks(); }
     if (k === 'del'){
       if (delArm === id){ SAVE.decks = SAVE.decks.filter(d => d.id !== id); if (SAVE.sel === id) SAVE.sel = 'elfos'; saveGame(); delArm = null; updateBal(); return renderDecks(); }
       delArm = id; renderDecks(); setTimeout(() => { if (delArm === id){ delArm = null; renderDecks(); } }, 3000); return;
@@ -81,8 +85,10 @@ $('decklist').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.t
 /* Constructor de mazos */
 let bd = null;
 const bdTotal = () => Object.values(bd.q).reduce((n, x) => n + x, 0);
+/* Cartas que caben en el mazo que se está haciendo: las de su facción y los premios de la Senda que ya tengas */
+const cabe = c => bd.faccion === 'Mixto' && c.bando !== TM || c.bando === bd.faccion || c.bando === TM && copiesOf(c.id) > 0;
 const bdBoxTotal = () => CARDS
-  .filter(c => bd.faccion === 'Mixto' || c.bando === bd.faccion)
+  .filter(cabe)
   .reduce((n, c) => n + copiesOf(c.id), 0);
 function openDeckPick(){
   if (SAVE.decks.length >= MAX_USER_DECKS){ alert(`Ya has creado ${MAX_USER_DECKS} mazos. Borra uno para crear otro.`); return; }
@@ -104,7 +110,7 @@ function openBuilder(id, fac){
   updateBd(); show('builder'); window.scrollTo(0, 0);
 }
 function renderBuilderPool(){
-  const pool = CARDS.filter(c => bd.faccion === 'Mixto' || c.bando === bd.faccion).sort((x, y) => x.id - y.id);
+  const pool = CARDS.filter(cabe).sort((x, y) => (y.bando === TM) - (x.bando === TM) || x.id - y.id);
   const F = bd.faccion === 'Mixto' ? ['', E, O, D, N, Z, H] : [];
   $('bdFil').innerHTML = F.map(f => `<button type="button" data-f="${f}"${(bd.fil || '') === f ? ' class="on"' : ''}>${nomBando(f) || 'Todas'}</button>`).join('');
   bdPag.set(pool.filter(c => !bd.fil || c.bando === bd.fil), true);
@@ -133,13 +139,13 @@ $('bdSum').innerHTML = Object.keys(bd.q).map(Number).sort((x, y) => byId(x).cost
 $('bdPool').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || !bd) return;
   const id = +b.closest('.bdc').dataset.id;
-  if (b.dataset.act === 'view'){ list = CARDS.filter(c => bd.faccion === 'Mixto' || c.bando === bd.faccion); return open(list.findIndex(c => c.id === id)); }
+  if (b.dataset.act === 'view'){ list = CARDS.filter(cabe); return open(list.findIndex(c => c.id === id)); }
   if (b.dataset.act === 'add' && (bd.q[id] || 0) >= Math.min(copiesOf(id), maxCopiesFor(id))) return;
   bd.q[id] = (bd.q[id] || 0) + (b.dataset.act === 'add' ? 1 : -1);
   if (!bd.q[id]) delete bd.q[id];
   updateBd();
 };
-$('bdFaction').onchange = () => { if (!bd) return; bd.faccion = $('bdFaction').value; if (bd.faccion !== 'Mixto') Object.keys(bd.q).forEach(id => { if (byId(+id)?.bando !== bd.faccion) delete bd.q[id]; }); renderBuilderPool(); updateBd(); };
+$('bdFaction').onchange = () => { if (!bd) return; bd.faccion = $('bdFaction').value; if (bd.faccion !== 'Mixto') Object.keys(bd.q).forEach(id => { if (![bd.faccion, TM].includes(byId(+id)?.bando)) delete bd.q[id]; }); renderBuilderPool(); updateBd(); };
 $('bdName').oninput = () => { if (bd) updateBd(); };
 $('bdSave').onclick = () => {
   if (!bd || (!bd.id && SAVE.decks.length >= MAX_USER_DECKS) || bdTotal() < MIN_DECK_SIZE || bdTotal() > DECK_SIZE || !$('bdName').value.trim()) return;

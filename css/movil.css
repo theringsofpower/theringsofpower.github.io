@@ -90,3 +90,7 @@
   #game.show #gameLayer .gu::after,#pwP.lista::before{animation-duration:4s!important;animation-timing-function:steps(8)!important}
   #game.show #gameLayer::before{filter:none!important}
 }
+
+/* Senda en el móvil: una fila cada vez, con un botón para cambiar */
+@media(max-height:520px){#senda .sendaMapa{display:block;padding-right:52px;box-sizing:border-box}#sendaMapa .fila{height:100%}#sendaMapa .fila:not(.act){display:none}#sendaMapa .hito{width:clamp(42px,calc(15*var(--uvh)),54px)}.sendaOtra{display:block;position:absolute;right:0;top:50%;translate:0 -50%;min-width:46px;min-height:44px;padding:4px 6px;font-size:13px;white-space:nowrap}}
+@media(max-height:290px){#sendaMapa .hito{width:38px}}

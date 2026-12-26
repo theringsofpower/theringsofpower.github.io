@@ -27,6 +27,10 @@ const GESTAS = [
   ['senda3', '🌟', 'Leyenda de la Segunda Edad', 'Consigue las 24 estrellas de la Senda.', 1000],
   ['forja', '⚒️', 'Obra del maestro', 'Forja tu primera carta.', 100],
   ['mithril', '💠', 'Hasta la última veta', 'Forja una carta Legendaria.', 300],
+  ['sendaB', '⚔️', 'La Última Alianza', 'Completa la segunda Senda.', 750],
+  ['sendaB3', '💫', 'Luz de la Segunda Edad', 'Consigue las 24 estrellas de la segunda Senda.', 1500],
+  ['sendaC', '⛵', 'El último barco', 'Completa la tercera Senda.', 1000],
+  ['sendaC3', '✨', 'Más allá de los círculos del mundo', 'Consigue las 24 estrellas de la tercera Senda.', 2000],
   ['martillo', '🔨', 'El herrero secreto', 'Enciende las 14 gemas del martillo.', 50]
 ].map(([id, ico, n, d, pts]) => ({id, ico, n, d, pts}));
 const GESTA = Object.fromEntries(GESTAS.map(g => [g.id, g]));
@@ -56,10 +60,10 @@ function logra(id){
   Progreso.pon('gestas', [...Progreso.lista('gestas'), id].join(',')); SAVE.pts += GESTA[id].pts;
   Medalla({tipo:'Gesta conseguida', n:GESTA[id].n, ico:GESTA[id].ico, pts:GESTA[id].pts}); saveGame(); updateBal();
 }
-const cartasDistintas = () => CARDS.filter(c => copiesOf(c.id) > 0).length;
+const cartasDistintas = () => CARDS.filter(c => c.bando !== TM && copiesOf(c.id) > 0).length;
 function revisaColeccion(){
   if (SAVE.invitado) return;   // el invitado ya tiene todas las cartas: no es mérito
-  const n = cartasDistintas(); if (n >= 27) logra('mitad'); if (n >= CARDS.length) logra('todas'); }
+  const n = cartasDistintas(); if (n >= 27) logra('mitad'); if (n >= CARDS.filter(c => c.bando !== TM).length) logra('todas'); }
 
 let olaP = null;   // bajas de tu Gran Ola en el turno en que golpea
 oyentes.push((t, x) => {
@@ -88,7 +92,7 @@ oyentes.push((t, x) => {
     if (G.p.hp >= 20) logra('intacto'); if (G.p.hp <= 3) logra('filo'); if (G.misT <= 7) logra('rapida');
     revisaColeccion(); saveGame();
   }
-  else if (t === 'senda'){ if (x.c.id === SENDA.length) logra('senda'); if (totalEst() >= SENDA.length * 3) logra('senda3'); }
+  else if (t === 'senda'){ if (x.c.id === FILA) logra('senda'); if (estFila(0) >= FILA * 3) logra('senda3'); if (x.c.id === FILA * 2) logra('sendaB'); if (estFila(1) >= FILA * 3) logra('sendaB3'); if (x.c.id === FILA * 3) logra('sendaC'); if (estFila(2) >= FILA * 3) logra('sendaC3'); }
   else if (t === 'sobre'){ avanza('sobres', x.qty); revisaColeccion(); }
   else if (t === 'mazo') logra('mazo');
   else if (t === 'forja'){ logra('forja'); if (x.c.rareza === 'Legendaria') logra('mithril'); revisaColeccion(); }
