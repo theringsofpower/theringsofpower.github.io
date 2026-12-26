@@ -139,3 +139,17 @@
 #sendaMapa .hito .est{font-size:clamp(11px,calc(1.7*var(--uvh)),16px);bottom:-7px}#sendaMapa .hito b{width:clamp(19px,calc(2.9*var(--uvh)),26px);height:clamp(19px,calc(2.9*var(--uvh)),26px);font-size:clamp(11px,calc(1.7*var(--uvh)),14px)}
 /* La carta que regala el último capítulo de cada senda */
 .sf-img{position:relative}.sf-premio{all:unset;position:absolute;right:5%;bottom:5%;width:34%;cursor:pointer;rotate:5deg;filter:drop-shadow(0 6px 12px #000) drop-shadow(0 0 10px rgba(150,190,255,.7));transition:scale .2s,rotate .2s}.sf-premio:hover,.sf-premio:focus-visible{scale:1.08;rotate:0deg}
+
+/* Punto de aviso: hay un premio de la Senda sin reclamar */
+.con-aviso::after,.sendaOtra[data-pend="1"]::after{content:"";position:absolute;z-index:6;width:15px;height:15px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff9d8a,#d6281c 60%,#8d0f0a);border:2px solid #fff1cf;box-shadow:0 0 0 0 rgba(255,80,50,.75),0 2px 6px #000;animation:avisoP 1.8s ease-out infinite}
+.forge-nav-btn.con-aviso::after{right:9%;top:6%}.hito.con-aviso::after{right:4%;top:2%}.sendaOtra::after{right:-3px;top:-3px}
+@keyframes avisoP{70%,100%{box-shadow:0 0 0 12px rgba(255,80,50,0),0 2px 6px #000}}
+.sf-reclama{position:absolute;right:3%;bottom:13%;width:38%;padding:9px 4px!important;z-index:3;border:2px solid #eaf2ff!important;border-radius:999px!important;background:linear-gradient(#5d86d8,#22408c)!important;color:#fff!important;font:bold clamp(13px,1.2vw,17px) Georgia,serif!important;letter-spacing:.03em;box-shadow:0 0 18px rgba(140,180,255,.9),0 4px 10px #000;animation:reclama 1.8s ease-in-out infinite}
+@keyframes reclama{50%{scale:1.06;box-shadow:0 0 30px rgba(170,205,255,1),0 4px 10px #000}}
+.pie-reclama{display:none}
+.reclamo{position:fixed;inset:0;z-index:4800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle,rgba(20,34,80,.86),rgba(4,6,14,.95));cursor:pointer;animation:rcEn .35s}
+.reclamo .rc-carta{position:relative;width:min(330px,70vw,calc(56*var(--uvh)))}.reclamo p{margin:0;color:#dfe9ff;font:italic clamp(15px,calc(2.6*var(--uvh)),21px) Georgia,serif;text-shadow:0 2px 8px #000;animation:rcEn .6s .8s backwards}
+.rc-luz{position:absolute;width:min(130vw,calc(150*var(--uvh)));aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(rgba(170,205,255,.16) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:rcGira 40s linear infinite}
+@keyframes rcEn{from{opacity:0}}@keyframes rcGira{to{transform:rotate(360deg)}}
+@media(max-height:520px){.pie-reclama{display:inline-block;margin-left:auto;margin-right:8px;border-color:#eaf2ff!important;background:linear-gradient(#5d86d8,#22408c)!important;color:#fff!important}}
+@media(prefers-reduced-motion:reduce){.con-aviso::after,.sf-reclama,.rc-luz,.sendaOtra::after{animation:none!important}}

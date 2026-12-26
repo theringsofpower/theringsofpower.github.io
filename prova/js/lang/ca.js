@@ -4504,5 +4504,17 @@ window.ROP_LANG.ca = [
 [
 "Tercera senda",
 "Tercera senda"
+],
+[
+"Reclamar",
+"Reclama"
+],
+[
+"Reclamar carta",
+"Reclama la carta"
+],
+[
+"Ya está en tu colección",
+"Ja és a la teva col·lecció"
 ]
 ];

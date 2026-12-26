@@ -2427,7 +2427,7 @@ window.ROP_LANG.en = [
 ],
 [
 "Sauron empieza con 28 de VIDA y un Orco de Mordor 2/2. IA difícil. Premio: El Anillo Único.",
-"Sauron starts with 28 HEALTH and a 2/2 Orc of Mordor. Hard AI. Reward: a Legendary card."
+"Sauron starts with 28 HEALTH and a 2/2 Orc of Mordor. Hard AI. Reward: The One Ring."
 ],
 [
 "La Senda · Capítulo {n}",
@@ -4504,5 +4504,17 @@ window.ROP_LANG.en = [
 [
 "Tercera senda",
 "Third path"
+],
+[
+"Reclamar",
+"Claim"
+],
+[
+"Reclamar carta",
+"Claim card"
+],
+[
+"Ya está en tu colección",
+"It's now in your collection"
 ]
 ];

@@ -27,12 +27,21 @@ function pesoAnillo(k){
 const objetivoP = s => s.board.filter(u => u.c.id !== TOM && !u.mej.includes(ANILLO)).sort((a, b) => (b.rdy ? 3 : 0) + hp(b, s) + b.atk - (a.rdy ? 3 : 0) - hp(a, s) - a.atk)[0] || null;
 const valorP = (c, s) => c.id === ANILLO ? (s.hp > 7 && objetivoP(s) ? c.coste + 2.5 : -1) : c.id === EARENDIL ? c.coste + 1 + s.board.length : s.hp <= 8 && s.board.length >= 2 ? c.coste + 3 : -1;
 
-/* Entrega: al terminar una senda, y también a quien ya la terminó antes de que existiera el premio */
-function entregaPremios(avisa){
-  const L = PREMIOS.filter((id, f) => estrellas((f + 1) * FILA) & 1 && !(SAVE.inv[id] > 0));
-  L.forEach(id => { SAVE.inv[id] = 1; }); if (L.length) saveGame();
-  if (avisa) L.forEach(id => Medalla({ico:'💍', tipo:'Premio de la Senda', n:byId(id).nombre}));
-  return L;
+/* Premios ganados y sin recoger. Quien vence ahora el último capítulo lo recibe al momento; quien ya lo había vencido antes de que
+   existiera la carta ve un punto en «Senda» y la reclama allí. */
+const sinReclamar = () => PREMIOS.filter((id, f) => estrellas((f + 1) * FILA) & 1 && !(SAVE.inv[id] > 0));
+function entregaPremio(id){ if (!sinReclamar().includes(id)) return false; SAVE.inv[id] = 1; saveGame(); puntoSenda(); return true; }
+const puntoSenda = () => $('forgeSenda').classList.toggle('con-aviso', sinReclamar().length > 0);
+function reclamaPremio(id, desde){
+  const r = desde && desde.getBoundingClientRect(); if (!entregaPremio(id)) return;
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, d = document.createElement('div'); d.className = 'reclamo'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', byId(id).nombre);
+  d.innerHTML = `<i class="rc-luz"></i><div class="rc-carta">${cardHTML(byId(id))}</div><p>Ya está en tu colección</p>`; document.body.appendChild(d); snd('legendReveal');
+  const c = d.querySelector('.rc-carta');
+  if (!quieto){ const f = c.getBoundingClientRect(), a = r && r.width ? r : f;   // la carta vuela desde el pergamino, da la vuelta y se queda en el centro
+    c.animate([{transform:`translate(${a.left + a.width / 2 - f.left - f.width / 2}px,${a.top + a.height / 2 - f.top - f.height / 2}px) scale(${a.width / f.width})`}, {transform:'translate(0,-4%) scale(1.12)', offset:.7}, {transform:'none'}], {duration:1100, easing:'cubic-bezier(.2,.8,.2,1)'});
+    const fl = c.querySelector('.flip'); fl.animate([{transform:'rotateY(-540deg)'}, {transform:'rotateY(0deg)'}], {duration:1100, easing:'cubic-bezier(.2,.8,.2,1)'}); }
+  const t0 = Date.now(), fin = e => { if (e && (Date.now() - t0 < 700 || e.type === 'keydown' && !['Escape', 'Enter', ' '].includes(e.key))) return; if (e) e.preventDefault(); removeEventListener('keydown', fin, true); d.remove(); };
+  d.onclick = fin; addEventListener('keydown', fin, true); renderSenda();
 }
 /* El administrador tiene siempre todas las cartas, al máximo de copias, también las que se añadan */
 function coleccionAdmin(){

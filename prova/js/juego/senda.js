@@ -101,6 +101,7 @@ const imgReto = c => c.img ? PFP + c.img + '.webp' : ({sauron:SAURON, durin:DURI
 let capSel = 0;
 
 function renderSenda(){
+  puntoSenda(); const pend = sinReclamar(), premioDe = c => c.legendaria && PREMIOS[c.id / FILA - 1];
   const trazo = pts => pts.map(([x, y], i) => i ? `C${(P[i-1][0] + x) / 2} ${P[i-1][1]} ${(P[i-1][0] + x) / 2} ${y} ${x} ${y}` : `M${x} ${y}`).join(' ');
   const P = Array.from({length:FILA}, (_, i) => [6.5 + i * 12.43, i % 2 ? 56 : 42]), d = trazo(P), act = filaDe(capSel);
   $('sendaTot').textContent = `★ ${totalEst()} / ${SENDA.length * 3}`;
@@ -108,19 +109,20 @@ function renderSenda(){
     const L = SENDA.slice(f * FILA, f * FILA + FILA), hechos = L.filter(c => estrellas(c.id) & 1).length;
     return `<div class="fila${f === act ? ' act' : ''}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="s0" d="${d}"/>${hechos ? `<path class="s1" d="${trazo(P.slice(0, hechos + 1))}"/>` : ''}</svg>` + L.map((c, j) => {
       const i = f * FILA + j, m = estrellas(c.id), ab = abierto(i);
-      return `<button type="button" class="hito${ab ? '' : ' cerrado'}${i === capSel ? ' sel' : ''}${ab && !(m & 1) ? ' sig' : ''}" style="left:${P[j][0]}%;top:${P[j][1]}%" data-c="${i}" aria-label="Capítulo ${c.id}: ${esc(c.n)}"><img draggable="false" src="${imgReto(c)}" alt=""><b>${c.id}</b><span class="est">${[1, 2, 4].map(b => `<i class="${m & b ? 'on' : ''}">★</i>`).join('')}</span></button>`;
+      return `<button type="button" class="hito${ab ? '' : ' cerrado'}${i === capSel ? ' sel' : ''}${ab && !(m & 1) ? ' sig' : ''}${pend.includes(premioDe(c)) ? ' con-aviso' : ''}" style="left:${P[j][0]}%;top:${P[j][1]}%" data-c="${i}" aria-label="Capítulo ${c.id}: ${esc(c.n)}"><img draggable="false" src="${imgReto(c)}" alt=""><b>${c.id}</b><span class="est">${[1, 2, 4].map(b => `<i class="${m & b ? 'on' : ''}">★</i>`).join('')}</span></button>`;
     }).join('') + '</div>';
-  }).join('') + `<button type="button" class="sendaOtra" data-fila="${(act + 1) % filas()}" aria-label="${['Primera senda', 'Segunda senda', 'Tercera senda'][(act + 1) % filas()]}">${act === filas() - 1 ? '▲' : '▼'} ${['I', 'II', 'III'][(act + 1) % filas()]}</button>`;   // en el móvil se ve una senda cada vez
+  }).join('') + `<button type="button" class="sendaOtra" data-fila="${(act + 1) % filas()}" data-pend="${pend.length && !pend.includes(PREMIOS[act]) ? 1 : ''}" aria-label="${['Primera senda', 'Segunda senda', 'Tercera senda'][(act + 1) % filas()]}">${act === filas() - 1 ? '▲' : '▼'} ${['I', 'II', 'III'][(act + 1) % filas()]}</button>`;   // en el móvil se ve una senda cada vez
   const c = SENDA[capSel], m = estrellas(c.id), ab = abierto(capSel);
-  $('sendaFicha').innerHTML = `<div class="sf-img" style="background-image:url('${IMG_DIR}fondos/${c.fondo}.webp')"><img draggable="false" src="${imgReto(c)}" alt=""><span>${esc(c.quien)}</span>${c.legendaria ? `<button type="button" class="sf-premio" aria-label="Premio de la Senda">${cardHTML(byId(PREMIOS[c.id / FILA - 1]))}</button>` : ''}</div>
+  $('sendaFicha').innerHTML = `<div class="sf-img" style="background-image:url('${IMG_DIR}fondos/${c.fondo}.webp')"><img draggable="false" src="${imgReto(c)}" alt=""><span>${esc(c.quien)}</span>${c.legendaria ? `<button type="button" class="sf-premio" aria-label="Premio de la Senda">${cardHTML(byId(premioDe(c)))}</button>${pend.includes(premioDe(c)) ? '<button type="button" class="sf-reclama" data-reclama>Reclamar</button>' : ''}` : ''}</div>
     <div class="sf-txt"><small>Capítulo ${c.id}</small><h3>${esc(c.n)}</h3><p>${esc(c.txt)}</p><p class="regla"><b>Regla especial</b> <span>${esc(c.regla)}</span></p>
     <ul>${[[1, 'Vence al rival'], [2, 'Acaba con 10 de VIDA o más'], [4, `Vence en ${c.turnos} turnos tuyos o menos`]].map(([b, t]) => `<li class="${m & b ? 'on' : ''}"><i>★</i> <span>${t}</span></li>`).join('')}</ul>
-    <div class="sf-pie"><span>${m & 1 ? 'Superado' : `Premio: ${c.pts} 🪙`} · ${PTS_ESTRELLA} 🪙 por estrella nueva</span><button type="button" id="sendaIr"${ab ? '' : ' disabled'}>${ab ? (m & 1 ? 'Repetir duelo' : 'Combatir') : 'Supera el capítulo anterior'}</button></div></div>`;
+    <div class="sf-pie"><span>${m & 1 ? 'Superado' : `Premio: ${c.pts} 🪙`} · ${PTS_ESTRELLA} 🪙 por estrella nueva</span>${pend.includes(premioDe(c)) ? '<button type="button" class="pie-reclama" data-reclama>Reclamar carta</button>' : ''}<button type="button" id="sendaIr"${ab ? '' : ' disabled'}>${ab ? (m & 1 ? 'Repetir duelo' : 'Combatir') : 'Supera el capítulo anterior'}</button></div></div>`;
 }
-function abrirSenda(i){ reto = null; entregaPremios(true); const s = SENDA.findIndex((c, j) => abierto(j) && !(estrellas(c.id) & 1)); capSel = i !== undefined ? i : s < 0 ? SENDA.length - 1 : s; renderSenda(); show('senda'); window.scrollTo(0, 0); }
+function abrirSenda(i){ reto = null; const pr = sinReclamar()[0]; if (pr && i === undefined) i = (PREMIOS.indexOf(pr) + 1) * FILA - 1; const s = SENDA.findIndex((c, j) => abierto(j) && !(estrellas(c.id) & 1)); capSel = i !== undefined ? i : s < 0 ? SENDA.length - 1 : s; renderSenda(); show('senda'); window.scrollTo(0, 0); }
 function jugarReto(i){ capSel = i; reto = SENDA[i]; selectedOpponent = reto.riv; show('game'); newGame(reto.riv); }
 $('sendaMapa').onclick = e => { const o = e.target.closest('[data-fila]'); if (o){ const f = +o.dataset.fila, s = SENDA.findIndex((c, i) => filaDe(i) === f && abierto(i) && !(estrellas(c.id) & 1)); capSel = s < 0 ? f * FILA : s; renderSenda(); return snd('click'); } const b = e.target.closest('[data-c]'); if (b){ capSel = +b.dataset.c; renderSenda(); snd('click'); } };
-$('sendaFicha').onclick = e => { if (e.target.closest('.sf-premio')){ list = [byId(PREMIOS[SENDA[capSel].id / FILA - 1])]; return open(0); } if (e.target.closest('#sendaIr') && abierto(capSel)) jugarReto(capSel); };
+$('sendaFicha').onclick = e => { if (e.target.closest('[data-reclama]')) return reclamaPremio(PREMIOS[SENDA[capSel].id / FILA - 1], $('sendaFicha').querySelector('.sf-premio'));
+  if (e.target.closest('.sf-premio')){ list = [byId(PREMIOS[SENDA[capSel].id / FILA - 1])]; return open(0); } if (e.target.closest('#sendaIr') && abierto(capSel)) jugarReto(capSel); };
 $('sendaBack').onclick = returnToForge;
 $('forgeSenda').onclick = () => abrirSenda();
 
@@ -142,7 +144,7 @@ oyentes.push((t, x) => {
     if (m !== antes) Progreso.pon('senda' + c.id, m);
     SAVE.pts += extra; G.gain += extra; G.estrellas = m;
     if (c.legendaria && !(antes & 1)){   // el premio de la senda
-      const id = PREMIOS[c.id / FILA - 1]; if (entregaPremios().includes(id)){ const y = byId(id); G.premio = y; setTimeout(() => { showPlayed(y); snd('legendReveal'); }, 900); }
+      const id = PREMIOS[c.id / FILA - 1]; if (entregaPremio(id)){ const y = byId(id); G.premio = y; setTimeout(() => { showPlayed(y); snd('legendReveal'); }, 900); }
     }
     saveGame(); updateBal(); suceso('senda', {c, m});
   }
