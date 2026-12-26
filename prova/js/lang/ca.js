@@ -4172,5 +4172,141 @@ window.ROP_LANG.ca = [
 [
 "PELOSOS",
 "PEU-PILOSOS"
+],
+[
+"El centinela del bosque",
+"El sentinella del bosc"
+],
+[
+"La guerra ha terminado, dicen. Pero en la linde del bosque alguien sigue de guardia, y no distingue a los amigos de los que solo lo parecen.",
+"La guerra s'ha acabat, diuen. Però al límit del bosc algú continua de guàrdia, i no distingeix els amics dels que només ho semblen."
+],
+[
+"El rival empieza con 22 de VIDA. Al empezar cada turno del rival, una flecha hace 1 de daño a tu unidad con más ATQ. IA difícil.",
+"El rival comença amb 22 de VIDA. En començar cada torn del rival, una fletxa fa 1 de dany a la teva unitat amb més ATC. IA difícil."
+],
+[
+"Huellas en la hierba",
+"Petjades a l'herba"
+],
+[
+"La caravana ha pasado por aquí: ceniza tibia, una manzana mordida. Y la sensación de que la hierba te está mirando.",
+"La caravana ha passat per aquí: cendra tèbia, una poma mossegada. I la sensació que l'herba t'està mirant."
+],
+[
+"El rival empieza con 23 de VIDA. La Caravana acompaña al rival toda la partida: sus unidades entran con Escondida. IA difícil.",
+"El rival comença amb 23 de VIDA. La Caravana acompanya el rival tota la partida: les seves unitats entren amb Amagada. IA difícil."
+],
+[
+"La casa del sanador",
+"La casa del guaridor"
+],
+[
+"En el valle escondido ninguna herida es para siempre. Vencer a quien puede curarlo todo exige algo más que fuerza.",
+"A la vall amagada cap ferida és per sempre. Vèncer qui ho pot curar tot exigeix alguna cosa més que força."
+],
+[
+"El rival empieza con 25 de VIDA. Al empezar cada turno del rival, sus unidades se curan del todo. IA difícil.",
+"El rival comença amb 25 de VIDA. En començar cada torn del rival, les seves unitats es curen del tot. IA difícil."
+],
+[
+"La lanza y la estrella",
+"La llança i l'estel"
+],
+[
+"El último Rey Supremo de los Noldor no pide rendición ni la ofrece. Solo pregunta, lanza en mano, si has venido preparado.",
+"L'últim Rei Suprem dels Noldor no demana rendició ni l'ofereix. Només pregunta, llança en mà, si has vingut preparat."
+],
+[
+"El rival empieza con 29 de VIDA. Duelo de reyes: los dos líderes roban 1 carta más en cada turno. IA difícil.",
+"El rival comença amb 29 de VIDA. Duel de reis: els dos líders roben 1 carta més a cada torn. IA difícil."
+],
+[
+"Los Nueve cabalgan",
+"Els Nou cavalquen"
+],
+[
+"Cascos en el camino, y ningún aliento en el frío. Matarlos una vez no basta: en Gundabad siempre queda otra silla vacía.",
+"Cascos al camí, i cap alè enmig del fred. Matar-los un cop no n'hi ha prou: a Gundabad sempre queda una altra cadira buida."
+],
+[
+"El rival empieza con 27 de VIDA. La Fortaleza de Gundabad del rival está activa toda la partida: cada turno recupera a su último Nazgûl caído. IA difícil.",
+"El rival comença amb 27 de VIDA. La Fortalesa de Gundabad del rival està activa tota la partida: cada torn recupera el seu últim Nazgûl caigut. IA difícil."
+],
+[
+"El rey que no quiso morir",
+"El rei que no va voler morir"
+],
+[
+"Le prometieron que quien pisara las Tierras Imperecederas viviría para siempre. Aún no sabe qué clase de promesa era.",
+"Li van prometre que qui trepitgés les Terres Imperibles viuria per sempre. Encara no sap quina mena de promesa era."
+],
+[
+"El rival empieza con 32 de VIDA. La primera vez que el rival empiece un turno con menos de 10 de VIDA, recupera 15. IA difícil.",
+"El rival comença amb 32 de VIDA. El primer cop que el rival comenci un torn amb menys de 10 de VIDA, en recupera 15. IA difícil."
+],
+[
+"Llama y sombra",
+"Flama i ombra"
+],
+[
+"Esta vez no duerme. Las columnas arden una tras otra y el suelo tiembla con cada paso. Cuanto más tardes, peor será.",
+"Aquest cop no dorm. Les columnes cremen una rere l'altra i el terra tremola a cada pas. Com més triguis, pitjor serà."
+],
+[
+"El rival empieza con 22 de VIDA. Desde el 3.er turno del rival, al empezar cada uno de sus turnos el fuego da +1 ATQ a todas sus unidades. IA difícil.",
+"El rival comença amb 22 de VIDA. Des del 3r torn del rival, en començar cadascun dels seus torns el foc dona +1 ATC a totes les seves unitats. IA difícil."
+],
+[
+"La Última Alianza",
+"L'Última Aliança"
+],
+[
+"Elfos y hombres marchan juntos por última vez. En la ladera de la montaña de fuego espera el que forjó el Anillo, y no espera solo.",
+"Elfs i homes marxen junts per última vegada. Al vessant de la muntanya de foc espera el que va forjar l'Anell, i no espera sol."
+],
+[
+"Los dos líderes empiezan con 4 de maná, Sauron tiene 40 de VIDA y cada 3 turnos del rival acude un Caballero Nazgûl. IA difícil. Premio: una carta Legendaria.",
+"Els dos líders comencen amb 4 de manà, Sauron té 40 de VIDA i cada 3 torns del rival hi acudeix un Cavaller Nazgûl. IA difícil. Premi: una carta Llegendària."
+],
+[
+"Una flecha de Arondir alcanza a {x}: 1 de daño",
+"Una fletxa de l'Arondir toca {1}: 1 de dany"
+],
+[
+"Elrond sana a los suyos: sus unidades se curan del todo",
+"L'Elrond guareix els seus: les seves unitats es curen del tot"
+],
+[
+"Ar-Pharazôn se niega a morir: recupera 15 de VIDA",
+"Ar-Pharazôn es nega a morir: recupera 15 de VIDA"
+],
+[
+"El fuego del Balrog crece: sus unidades ganan +1 ATQ",
+"El foc del Balrog creix: les seves unitats guanyen +1 ATC"
+],
+[
+"Sauron llama a los Nueve: acude un Caballero Nazgûl",
+"Sauron crida els Nou: hi acudeix un Cavaller Nazgûl"
+],
+[
+"Completa la segunda Senda.",
+"Completa la segona Senda."
+],
+[
+"Consigue las 24 estrellas de la segunda Senda.",
+"Aconsegueix les 24 estrelles de la segona Senda."
+],
+[
+"Luz de la Segunda Edad",
+"Llum de la Segona Edat"
+],
+[
+"Primera senda",
+"Primera senda"
+],
+[
+"Segunda senda",
+"Segona senda"
 ]
 ];

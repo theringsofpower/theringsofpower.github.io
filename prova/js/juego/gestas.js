@@ -27,6 +27,8 @@ const GESTAS = [
   ['senda3', '🌟', 'Leyenda de la Segunda Edad', 'Consigue las 24 estrellas de la Senda.', 1000],
   ['forja', '⚒️', 'Obra del maestro', 'Forja tu primera carta.', 100],
   ['mithril', '💠', 'Hasta la última veta', 'Forja una carta Legendaria.', 300],
+  ['sendaB', '⚔️', 'La Última Alianza', 'Completa la segunda Senda.', 750],
+  ['sendaB3', '💫', 'Luz de la Segunda Edad', 'Consigue las 24 estrellas de la segunda Senda.', 1500],
   ['martillo', '🔨', 'El herrero secreto', 'Enciende las 14 gemas del martillo.', 50]
 ].map(([id, ico, n, d, pts]) => ({id, ico, n, d, pts}));
 const GESTA = Object.fromEntries(GESTAS.map(g => [g.id, g]));
@@ -88,7 +90,7 @@ oyentes.push((t, x) => {
     if (G.p.hp >= 20) logra('intacto'); if (G.p.hp <= 3) logra('filo'); if (G.misT <= 7) logra('rapida');
     revisaColeccion(); saveGame();
   }
-  else if (t === 'senda'){ if (x.c.id === SENDA.length) logra('senda'); if (totalEst() >= SENDA.length * 3) logra('senda3'); }
+  else if (t === 'senda'){ if (x.c.id === FILA) logra('senda'); if (estFila(0) >= FILA * 3) logra('senda3'); if (x.c.id === FILA * 2) logra('sendaB'); if (estFila(1) >= FILA * 3) logra('sendaB3'); }
   else if (t === 'sobre'){ avanza('sobres', x.qty); revisaColeccion(); }
   else if (t === 'mazo') logra('mazo');
   else if (t === 'forja'){ logra('forja'); if (x.c.rareza === 'Legendaria') logra('mithril'); revisaColeccion(); }

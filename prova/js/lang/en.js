@@ -4172,5 +4172,141 @@ window.ROP_LANG.en = [
 [
 "PELOSOS",
 "HARFOOTS"
+],
+[
+"El centinela del bosque",
+"The Sentinel of the Forest"
+],
+[
+"La guerra ha terminado, dicen. Pero en la linde del bosque alguien sigue de guardia, y no distingue a los amigos de los que solo lo parecen.",
+"The war is over, they say. But at the edge of the forest someone still stands guard, and he does not tell friends from those who only look like it."
+],
+[
+"El rival empieza con 22 de VIDA. Al empezar cada turno del rival, una flecha hace 1 de daño a tu unidad con más ATQ. IA difícil.",
+"Your opponent starts with 22 HP. At the start of each of their turns, an arrow deals 1 damage to your unit with the most ATK. Hard AI."
+],
+[
+"Huellas en la hierba",
+"Tracks in the Grass"
+],
+[
+"La caravana ha pasado por aquí: ceniza tibia, una manzana mordida. Y la sensación de que la hierba te está mirando.",
+"The caravan passed this way: warm ash, a bitten apple. And the feeling that the grass is watching you."
+],
+[
+"El rival empieza con 23 de VIDA. La Caravana acompaña al rival toda la partida: sus unidades entran con Escondida. IA difícil.",
+"Your opponent starts with 23 HP. The Caravan follows them all match: their units enter with Hidden. Hard AI."
+],
+[
+"La casa del sanador",
+"The Healer's House"
+],
+[
+"En el valle escondido ninguna herida es para siempre. Vencer a quien puede curarlo todo exige algo más que fuerza.",
+"In the hidden valley no wound lasts forever. Beating someone who can heal anything takes more than strength."
+],
+[
+"El rival empieza con 25 de VIDA. Al empezar cada turno del rival, sus unidades se curan del todo. IA difícil.",
+"Your opponent starts with 25 HP. At the start of each of their turns, their units fully heal. Hard AI."
+],
+[
+"La lanza y la estrella",
+"The Spear and the Star"
+],
+[
+"El último Rey Supremo de los Noldor no pide rendición ni la ofrece. Solo pregunta, lanza en mano, si has venido preparado.",
+"The last High King of the Noldor neither asks for surrender nor offers it. He only asks, spear in hand, whether you came prepared."
+],
+[
+"El rival empieza con 29 de VIDA. Duelo de reyes: los dos líderes roban 1 carta más en cada turno. IA difícil.",
+"Your opponent starts with 29 HP. Duel of kings: both leaders draw 1 extra card each turn. Hard AI."
+],
+[
+"Los Nueve cabalgan",
+"The Nine Ride"
+],
+[
+"Cascos en el camino, y ningún aliento en el frío. Matarlos una vez no basta: en Gundabad siempre queda otra silla vacía.",
+"Hooves on the road, and no breath in the cold. Killing them once is not enough: in Gundabad there is always another empty seat."
+],
+[
+"El rival empieza con 27 de VIDA. La Fortaleza de Gundabad del rival está activa toda la partida: cada turno recupera a su último Nazgûl caído. IA difícil.",
+"Your opponent starts with 27 HP. Their Gundabad Fortress stays active all match: each turn it recovers their last fallen Nazgûl. Hard AI."
+],
+[
+"El rey que no quiso morir",
+"The King Who Would Not Die"
+],
+[
+"Le prometieron que quien pisara las Tierras Imperecederas viviría para siempre. Aún no sabe qué clase de promesa era.",
+"He was promised that whoever set foot on the Undying Lands would live forever. He does not yet know what kind of promise it was."
+],
+[
+"El rival empieza con 32 de VIDA. La primera vez que el rival empiece un turno con menos de 10 de VIDA, recupera 15. IA difícil.",
+"Your opponent starts with 32 HP. The first time they start a turn with less than 10 HP, they recover 15. Hard AI."
+],
+[
+"Llama y sombra",
+"Flame and Shadow"
+],
+[
+"Esta vez no duerme. Las columnas arden una tras otra y el suelo tiembla con cada paso. Cuanto más tardes, peor será.",
+"This time it does not sleep. The pillars burn one after another and the ground shakes with every step. The longer you take, the worse it gets."
+],
+[
+"El rival empieza con 22 de VIDA. Desde el 3.er turno del rival, al empezar cada uno de sus turnos el fuego da +1 ATQ a todas sus unidades. IA difícil.",
+"Your opponent starts with 22 HP. From their 3rd turn on, at the start of each of their turns the fire gives +1 ATK to all their units. Hard AI."
+],
+[
+"La Última Alianza",
+"The Last Alliance"
+],
+[
+"Elfos y hombres marchan juntos por última vez. En la ladera de la montaña de fuego espera el que forjó el Anillo, y no espera solo.",
+"Elves and men march together for the last time. On the slope of the mountain of fire waits the one who forged the Ring, and he does not wait alone."
+],
+[
+"Los dos líderes empiezan con 4 de maná, Sauron tiene 40 de VIDA y cada 3 turnos del rival acude un Caballero Nazgûl. IA difícil. Premio: una carta Legendaria.",
+"Both leaders start with 4 mana, Sauron has 40 HP and every 3 of his turns a Nazgûl Knight joins him. Hard AI. Prize: a Legendary card."
+],
+[
+"Una flecha de Arondir alcanza a {x}: 1 de daño",
+"One of Arondir's arrows hits {1}: 1 damage"
+],
+[
+"Elrond sana a los suyos: sus unidades se curan del todo",
+"Elrond heals his own: his units fully recover"
+],
+[
+"Ar-Pharazôn se niega a morir: recupera 15 de VIDA",
+"Ar-Pharazôn refuses to die: he recovers 15 HP"
+],
+[
+"El fuego del Balrog crece: sus unidades ganan +1 ATQ",
+"The Balrog's fire grows: his units gain +1 ATK"
+],
+[
+"Sauron llama a los Nueve: acude un Caballero Nazgûl",
+"Sauron calls the Nine: a Nazgûl Knight arrives"
+],
+[
+"Completa la segunda Senda.",
+"Complete the second Path."
+],
+[
+"Consigue las 24 estrellas de la segunda Senda.",
+"Earn all 24 stars of the second Path."
+],
+[
+"Luz de la Segunda Edad",
+"Light of the Second Age"
+],
+[
+"Primera senda",
+"First path"
+],
+[
+"Segunda senda",
+"Second path"
 ]
 ];
