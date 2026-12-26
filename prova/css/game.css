@@ -320,7 +320,7 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
 .packChoice.elf{border-color:#52765e}
 .packChoice.dark{border-color:#87443d}
 .packChoice.numenor{border-color:#4f86a8}
-.packChoice.nazgul{border-color:#3f7a6c}
+.packChoice.nazgul{border-color:#8a5a35}
 .packChoice img{width:100%;height:clamp(150px,27vw,260px);object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));pointer-events:none}
 .packChoice b{font:normal 20px Georgia,serif;color:#f1dfba}
 .packQtys{display:flex;gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
@@ -486,7 +486,7 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
 .opponent-option.sauron{--c:#c4584c;--glow:rgba(235,100,70,.6);--art:url("../img/fondos/fondo_sauron.webp")}
 .opponent-option.durin{--c:#d09a52;--glow:rgba(230,160,70,.6);--art:url("../img/fondos/fondo_khazad.webp")}
 .opponent-option.pharazon{--c:#6fa8cf;--glow:rgba(100,170,220,.6);--art:url("../img/fondos/fondo_numenor.webp")}
-.opponent-option.brujo{--c:#7fc3ae;--glow:rgba(90,200,170,.6);--art:url("../img/fondos/fondo_gundabad.webp")}
+.opponent-option.brujo{--c:#c58d55;--glow:rgba(220,120,60,.6);--art:url("../img/fondos/fondo_gundabad.webp")}
 @media (max-height:560px){
   #opponentPick{gap:8px;padding:10px 12px;justify-content:flex-start}
   #opponentPick h2{font-size:clamp(20px,3.6vw,28px);letter-spacing:.1em}
@@ -537,7 +537,7 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
 #game.dwarf-zone{--gold:#a98b59}
 #game.dark-zone{--gold:#a85c50}
 #game.numenor-zone{--gold:#6fa3c2}
-#game.nazgul-zone{--gold:#6fae9c}
+#game.nazgul-zone{--gold:#b08455}
 #shop{position:relative;isolation:isolate}
 #shop::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(8,9,8,.78),rgba(8,8,7,.88)), url("../img/fondos/fondo_numenor.webp") center/cover no-repeat}
 #decks{position:relative;isolation:isolate}
@@ -842,9 +842,9 @@ body.wing-return::before{will-change:transform,opacity}
 .numenor .front{background:linear-gradient(160deg,#2c5f80,#0f1e2c)}
 .deck.numenor{border-color:rgba(111,163,194,.75)}
 .deck.numenor h3{color:#a9cde3}
-.nazgul .front{background:linear-gradient(160deg,#3f5a55,#0c1413)}
-.deck.nazgul{border-color:rgba(120,170,158,.75)}
-.deck.nazgul h3{color:#b4d6cd}
+.nazgul .front{background:linear-gradient(160deg,#4d3a28,#0c0908)}
+.deck.nazgul{border-color:rgba(190,140,85,.75)}
+.deck.nazgul h3{color:#e3bf90}
 
 /* Carta lenticular (La Gran Ola): tres imágenes que se funden. Sola: bucle lento. Arrastrando en la vista ampliada: según el ángulo (--lp). */
 .front .len{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .35s;overflow:hidden}

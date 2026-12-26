@@ -26,7 +26,7 @@ const LEGACY_TAG = 'legacy-base-v1';
 const legacyBase = () => Array.isArray(SAVE.codes) && SAVE.codes.includes(LEGACY_TAG);
 const copiesOf = id => { const c = byId(id); if (!c) return 0; const base = (legacyBase() && c.bando === E) ? MAZOS.find(m => m.id === 'elfos') : null; return (base?.cartas.find(([x]) => x === id)?.[1] || 0) + (SAVE.inv[id] || 0); };
 let delArm = null;
-const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',nazgul:'nazgul',mixed:'mixto'}).map(([k,v]) => [k, `${IMG_DIR}creamazo/mazo_${v}.webp`]));
+const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',nazgul:'nueve',mixed:'mixto'}).map(([k,v]) => [k, `${IMG_DIR}creamazo/mazo_${v}.webp`]));
 function renderDecks(){
   const act = activeDeck().id;
   const fichas = allDecks().map(m => {

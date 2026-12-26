@@ -65,4 +65,4 @@ Si se añade una carta que invoque una ficha nueva, hay que añadir la ficha a `
 
 ## Nazgûl (26-12-2026)
 - Cartas 55-79 en `js/juego/cartas.js`; reglas, objetivos e IA de la facción en `js/juego/nazgul.js`; efectos visuales en `css/nazgul.css`.
-- Imágenes provisionales (hechas con las propias cartas): `img/sobres/sobre_*_nazgul.webp`, `img/creamazo/mazo_nazgul.webp`, `img/pfps/pfp_brujo.webp`, `img/fondos/fondo_gundabad.webp`. Para cambiarlas basta con sustituir el archivo.
+- Sobres (`img/sobres/sobre_*_nueve.webp`) y retrato (`img/pfps/pfp_nazgul.webp`): del autor. Montados con sus cartas: `img/creamazo/mazo_nueve.webp`, `img/fondos/fondo_gundabad.webp`.

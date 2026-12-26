@@ -49,7 +49,7 @@ const show = id => {
 };
 
 const PFP = IMG_DIR + 'pfps/pfp_';
-const SAURON = PFP + 'sauron_1.webp', DURIN = PFP + 'durin_1.webp', GALADRIEL = PFP + 'galadriel.webp', PHARAZON = PFP + 'pharazon.webp', BRUJO = PFP + 'brujo.webp';
+const SAURON = PFP + 'sauron_1.webp', DURIN = PFP + 'durin_1.webp', GALADRIEL = PFP + 'galadriel.webp', PHARAZON = PFP + 'pharazon.webp', BRUJO = PFP + 'nazgul.webp';
 const opponentPortrait = () => selectedOpponent === 'brujo' ? BRUJO : selectedOpponent === 'pharazon' ? PHARAZON : selectedOpponent === 'durin' ? DURIN : selectedOpponent === 'galadriel' ? GALADRIEL : SAURON;
 const HEROES = [
   {id:'arondir',  n:'Arondir',   img:PFP + 'arondir.webp'},

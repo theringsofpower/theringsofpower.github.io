@@ -97,8 +97,8 @@ const IMG = {
   sobreAbiertoEnanos: IMG_DIR + 'sobres/sobre_abierto_enanos.webp',
   sobreNumenor:       IMG_DIR + 'sobres/sobre_cerrado_numenor.webp',
   sobreAbiertoNumenor:IMG_DIR + 'sobres/sobre_abierto_numenor.webp',
-  sobreNazgul:        IMG_DIR + 'sobres/sobre_cerrado_nazgul.webp',
-  sobreAbiertoNazgul: IMG_DIR + 'sobres/sobre_abierto_nazgul.webp'
+  sobreNazgul:        IMG_DIR + 'sobres/sobre_cerrado_nueve.webp',
+  sobreAbiertoNazgul: IMG_DIR + 'sobres/sobre_abierto_nueve.webp'
 };
 
 /* id, nombre, bando, tipo, rareza, coste, atk, vid, etiquetas, detalle */
