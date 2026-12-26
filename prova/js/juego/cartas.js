@@ -95,7 +95,7 @@ const IMG = {
   sobreAbiertoOscuro: IMG_DIR + 'sobres/sobre_abierto_oscuro.webp',
   sobreEnanos:        IMG_DIR + 'sobres/sobre_cerrado_enanos.webp',
   sobreAbiertoEnanos: IMG_DIR + 'sobres/sobre_abierto_enanos.webp',
-  sobreNumenor:       IMG_DIR + 'sobres/sobre_cerrado_numenor.webp',
+  sobreNumenor:       IMG_DIR + 'sobres/sobre_cerrado_numenor_2.webp',
   sobreAbiertoNumenor:IMG_DIR + 'sobres/sobre_abierto_numenor.webp',
   sobreNazgul:        IMG_DIR + 'sobres/sobre_cerrado_nueve.webp',
   sobreAbiertoNazgul: IMG_DIR + 'sobres/sobre_abierto_nueve.webp'
