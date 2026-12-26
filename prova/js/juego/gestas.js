@@ -27,7 +27,7 @@ const GESTAS = [
   ['senda3', '🌟', 'Leyenda de la Segunda Edad', 'Consigue las 24 estrellas de la Senda.', 1000],
   ['forja', '⚒️', 'Obra del maestro', 'Forja tu primera carta.', 100],
   ['mithril', '💠', 'Hasta la última veta', 'Forja una carta Legendaria.', 300],
-  ['martillo', '🔨', 'El herrero secreto', 'Enciende las 12 gemas del martillo.', 50]
+  ['martillo', '🔨', 'El herrero secreto', 'Enciende las 14 gemas del martillo.', 50]
 ].map(([id, ico, n, d, pts]) => ({id, ico, n, d, pts}));
 const GESTA = Object.fromEntries(GESTAS.map(g => [g.id, g]));
 /* Encargos: [clave, texto, meta] */

@@ -46,12 +46,16 @@
   let llegan = [], caidos = [];
   const entra = (c, u, k) => {
     const T = TEMA[c.bando] || TEMA[E], el = u && unidad(u); if (!el){ const p = centro($(k === 'p' ? 'fP' : 'fE')); luz(p.x, p.y, p.h * 1.3, T[1], {a:.5, d:.7}); onda(p.x, p.y, p.w * .5, T[1], {a:.3, d:.7}); return; }
-    const p = centro(el), cae = .24, y = p.y + p.h * .42;
-    el.style.zIndex = 40; const im = el.querySelector('.card').animate([{transform:'translateY(-55%) scale(1.55)', filter:'brightness(1.8)'}, {transform:'translateY(0) scale(.96)', filter:'brightness(1.5)', offset:.45, easing:'ease-out'}, {transform:'none', filter:'brightness(1)'}], {duration:cae * 1000 / .45, easing:'cubic-bezier(.6,0,.9,.6)'});
+    const p = centro(el), movil = innerHeight <= 520, cae = movil ? .62 : .24, y = p.y + p.h * .42;
+    /* En el teléfono las cartas son pequeñas: la legendaria se presenta grande en el centro un instante y luego cae en su sitio */
+    const g = innerHeight * .8 / Math.max(p.h, el.querySelector('.card').offsetHeight), dx = innerWidth / 2 - p.x, dy = innerHeight / 2 - p.y;
+    el.style.zIndex = 60; const im = movil ? el.querySelector('.card').animate([{transform:`translate(${dx}px,${dy}px) scale(${g * .8})`, filter:'brightness(2)', opacity:0}, {transform:`translate(${dx}px,${dy}px) scale(${g})`, filter:'brightness(1.15)', opacity:1, offset:.16, easing:'linear'}, {transform:`translate(${dx}px,${dy}px) scale(${g * 1.03})`, filter:'brightness(1.1)', offset:.56, easing:'cubic-bezier(.6,0,.9,.6)'}, {transform:'translateY(0) scale(.96)', filter:'brightness(1.5)', offset:.8, easing:'ease-out'}, {transform:'none', filter:'brightness(1)'}], {duration:1150}) : el.querySelector('.card').animate([{transform:'translateY(-55%) scale(1.55)', filter:'brightness(1.8)'}, {transform:'translateY(0) scale(.96)', filter:'brightness(1.5)', offset:.45, easing:'ease-out'}, {transform:'none', filter:'brightness(1)'}], {duration:cae * 1000 / .45, easing:'cubic-bezier(.6,0,.9,.6)'});
     im.onfinish = im.oncancel = () => { el.style.zIndex = ''; };
-    luz(p.x, p.y, p.h * 1.5, T[1], {a:.75, d:.6, t:cae}); onda(p.x, y, p.w * 1.9, T[0], {a:.34, d:.5, t:cae}); onda(p.x, y, p.w * 2.7, T[1], {a:.34, d:.7, g:4, t:cae + .07});
-    chispas(p.x, y, 34, T, {f:430, ang:-Math.PI / 2, ap:2.6, g:c.bando === N ? 900 : c.bando === E ? 90 : 420, d:.75, t:cae, an:p.w * .4});
-    tiembla(6, 260, cae * 1000); rotulo(c, p.x, p.y - p.h * .56, T[1]);
+    if (movil){ luz(innerWidth / 2, innerHeight / 2, innerHeight * .85, T[1], {a:.8, d:.75}); chispas(innerWidth / 2, innerHeight / 2, 40, T, {f:620, d:.8, g:120}); }
+    const cae2 = movil ? .92 : cae;
+    luz(p.x, p.y, p.h * 1.5, T[1], {a:.75, d:.6, t:cae2}); onda(p.x, y, p.w * 1.9, T[0], {a:.34, d:.5, t:cae2}); onda(p.x, y, p.w * 2.7, T[1], {a:.34, d:.7, g:4, t:cae2 + .07});
+    chispas(p.x, y, 34, T, {f:430, ang:-Math.PI / 2, ap:2.6, g:c.bando === N ? 900 : c.bando === E ? 90 : 420, d:.75, t:cae2, an:p.w * .4});
+    tiembla(6, 260, cae2 * 1000); movil ? rotulo(c, innerWidth / 2, 0, T[1], innerHeight * .8) : rotulo(c, p.x, p.y - p.h * .56, T[1]);
   };
 
   /* El Extraño despierta: columna de luz blanca y dorada, y Gandalf en su sitio */

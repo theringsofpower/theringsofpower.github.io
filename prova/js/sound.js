@@ -30,16 +30,31 @@
      Si algo falla se usa el reproductor normal (<audio>) como respaldo. */
   const dbg = { buf: 0, el: 0 };
   let ctx = null; const bufs = {};
-  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); } catch (e) {}
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC({ latencyHint: 'interactive' }); } catch (e) {}
   /* Los efectos se traen de uno en uno y sin competir con las imágenes: primero los del menú, luego los de la partida.
      La música (4 MB) NO se decodifica en memoria: ocuparía más de 80 MB de RAM. Se reproduce en streaming con <audio>. */
   const ORDEN = ['forge', 'welcome', 'slide', 'play', 'whispers', 'click', 'swipe', 'button', 'attack1', 'attack2', 'attack3'];
   let cargando = false;
+  const inicio = {};   // segundos de silencio con los que empieza cada archivo: se saltan, para que el golpe suene al momento
+  /* Prepara un sonido que se repite: el final se funde con el principio dentro del propio bucle, así no se nota la costura */
+  function sinCostura(b, f) {
+    const sr = b.sampleRate, n = Math.floor(Math.min(f, b.duration / 3) * sr), L = b.length - n, o = ctx.createBuffer(b.numberOfChannels, L, sr);
+    for (let c = 0; c < b.numberOfChannels; c++) {
+      const x = b.getChannelData(c), y = o.getChannelData(c); y.set(x.subarray(0, L));
+      for (let i = 0; i < n; i++) { const t = i / n * Math.PI / 2; y[i] = x[i] * Math.sin(t) + x[L + i] * Math.cos(t); }
+    }
+    return o;
+  }
+  const silencio = b => { const x = b.getChannelData(0), m = Math.min(x.length, b.sampleRate * .7); let i = 0; while (i < m && Math.abs(x[i]) < .012) i++; return i >= m ? 0 : Math.max(0, i / b.sampleRate - .004); };
+  const cargas = {};
+  const carga = k => cargas[k] || (cargas[k] = (async () => {
+    try { const r = await fetch(url(k)); if (!r.ok) throw 0; const b = await r.arrayBuffer(), d = await new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); if (k === 'forge' || k === 'waveCast') bufs[k] = sinCostura(d, k === 'forge' ? 3 : 1.5); else { inicio[k] = silencio(d); bufs[k] = d; } } catch (e) { delete cargas[k]; }
+  })());
   async function cargarSonidos() {
     if (!ctx || cargando) return; cargando = true;
-    for (const k of [...ORDEN, ...Object.keys(SRC).filter(k => k !== 'music' && !ORDEN.includes(k))]) {
-      try { const r = await fetch(url(k)); if (!r.ok) continue; const b = await r.arrayBuffer(); bufs[k] = await new Promise((ok, no) => ctx.decodeAudioData(b, ok, no)); } catch (e) {}
-    }
+    const cola = [...ORDEN, ...Object.keys(SRC).filter(k => k !== 'music' && !ORDEN.includes(k))];
+    await Promise.all([0, 1, 2].map(async () => { while (cola.length) await carga(cola.shift()); }));
+    if (!muted && lv.music > 0) bajaMusica();
   }
   if (document.readyState === 'complete') setTimeout(cargarSonidos, 1500); else window.addEventListener('load', () => setTimeout(cargarSonidos, 1500));
   const ready = k => !!(ctx && bufs[k] && ctx.state === 'running');
@@ -50,23 +65,31 @@
   ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'keydown', 'touchstart', 'touchend'].forEach(e => window.addEventListener(e, unlock, { capture: true, passive: true }));
   const whenAllowed = f => { if (unlocked) f(); else waiting.push(f); };
 
-  function playOnce(k, vol, onOk) {
+  /* Un efecto suena AHORA o no suena: si el audio está dormido o el archivo aún no ha llegado, se espera un instante como mucho.
+     Así nunca se acumulan sonidos atrasados. `espera` = retraso a propósito, en ms (lo lleva el reloj del audio, no el de la página). */
+  const LARGOS = { welcome: 1, win: 1, lose: 1, play: 1 };   // estos sí pueden llegar un poco tarde
+  const voces = new Set(), MAX_VOCES = 9, ultima = {};
+  function playOnce(k, vol, onOk, espera) {
     if (muted) return;
     vol = vol * lv.fx; if (vol <= 0) return;
+    const t0 = performance.now(), tope = k === 'welcome' ? Infinity : LARGOS[k] ? 6000 : 220;
     const go = () => {
-      if (muted) return;
-      if (ready(k)) {
-        try { const sr = ctx.createBufferSource(), g = ctx.createGain(); sr.buffer = bufs[k]; g.gain.value = vol; sr.connect(g); g.connect(ctx.destination); sr.start(); dbg.buf++; onOk && onOk(); return; } catch (e) {}
+      const tarde = performance.now() - t0; if (muted || document.hidden || tarde > tope) return;
+      if (ctx) {
+        if (!bufs[k]) { carga(k).then(() => { if (bufs[k]) go(); }); return; }
+        if (ctx.state !== 'running') { ctx.resume().then(() => { if (ctx.state === 'running') go(); }, () => {}); return; }
+        if (t0 - (ultima[k] || -1e9) < 45) return; ultima[k] = t0;   // el mismo sonido dos veces a la vez solo suma ruido
+        try {
+          if (voces.size >= MAX_VOCES) { const v = voces.values().next().value; voces.delete(v); try { v.stop(); } catch (e) {} }
+          const sr = ctx.createBufferSource(), g = ctx.createGain(); sr.buffer = bufs[k]; g.gain.value = vol; sr.connect(g); g.connect(ctx.destination);
+          voces.add(sr); sr.onended = () => { voces.delete(sr); g.disconnect(); };
+          sr.start(ctx.currentTime + Math.max(0, (espera || 0) - tarde) / 1000, inicio[k] || 0); dbg.buf++; onOk && onOk();
+        } catch (e) {}
+        return;
       }
-      try {
-        dbg.el++;
-        const a = new Audio(get(k).src); a.volume = vol;
-        const p = a.play();
-        if (p && p.then) p.then(() => onOk && onOk()).catch(() => { unlocked = false; waiting.push(go); });
-        else onOk && onOk();
-      } catch (e) {}
+      try { dbg.el++; const a = new Audio(get(k).src); a.volume = Math.min(1, vol); const p = a.play(); if (p && p.then) p.then(() => onOk && onOk()).catch(() => {}); } catch (e) {}
     };
-    whenAllowed(go);
+    if (ctx && ctx.state === 'running') go(); else whenAllowed(go);
   }
 
   /* ---- Bucle de la forja (solo con el menú visible) ---- */
@@ -130,7 +153,7 @@
   let lastPlay = 0;
   const transition = () => {
     if (Date.now() - lastPlay < 1500) return; lastPlay = Date.now();
-    playOnce('play', VOL.play); setTimeout(() => playOnce('whispers', VOL.whispers), 400);
+    playOnce('play', VOL.play); playOnce('whispers', VOL.whispers, null, 400);
   };
   const lid = document.getElementById('lid');
   if (lid) lid.addEventListener('click', () => { try { if (forgeState !== 'idle') return; } catch (e) {} transition(); }, true);
@@ -176,11 +199,11 @@
   }
   /* Sonidos sueltos con antirrebote (varias muertes/golpes a la vez suenan una sola vez) */
   const lastAt = {};
-  function once(k, delay) { const now = Date.now(); if (now - (lastAt[k] || 0) < 180) return; lastAt[k] = now; setTimeout(() => playOnce(k, VOL[k]), delay || 0); }
+  function once(k, delay) { const now = Date.now(); if (now - (lastAt[k] || 0) < 180) return; lastAt[k] = now; playOnce(k, VOL[k], null, delay || 0); }
   function onCard(side, tipo, rareza) {
     if (rareza === 'Legendaria' && tipo !== 'Cataclismo') once('legend', 200);
     if (side === 'p') playOnce('click', VOL.click);
-    if (tipo === 'Hechizo' || tipo === 'Mejora') setTimeout(() => playOnce('magic', VOL.magic), side === 'p' ? 120 : 0);
+    if (tipo === 'Hechizo' || tipo === 'Mejora') playOnce('magic', VOL.magic, null, side === 'p' ? 120 : 0);
   }
   /* Bucle de La Gran Ola: suena mientras dura la cuenta atrás y se apaga (fundido) cuando llega la ola */
   let waveNode = null, waveEl = null, waveWanted = false;
@@ -229,6 +252,21 @@
     clearInterval(musicTimer); const from = a.volume, t0 = performance.now();
     musicTimer = setInterval(() => { const t = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * t)); if (t >= 1) { clearInterval(musicTimer); done && done(); } }, 40);
   }
+  /* La música se descarga entera (4 MB, sin descomprimir) y se repite desde ahí: en streaming, algunos móviles dejaban de repetirla.
+     Además se vigila: si el teléfono la para por su cuenta (una llamada, un aviso, ahorro de batería), se reanuda sola. */
+  let musicBlob = '', bajando = null, antesT = -1, quieta = 0;
+  const bajaMusica = () => bajando || (bajando = fetch(MUSIC_URL).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { musicBlob = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); }).catch(() => { musicBlob = MUSIC_URL; }));
+  function creaMusica() {
+    music = new Audio(); music.preload = 'auto'; music.loop = true; music.src = musicBlob;
+    music.addEventListener('ended', () => { music.currentTime = 0; if (musicDesired()) music.play().catch(() => {}); });
+  }
+  setInterval(() => {
+    if (!music || document.hidden || !unlocked || !musicDesired()) { antesT = -1; quieta = 0; return; }
+    quieta = music.paused || music.currentTime === antesT ? quieta + 1 : 0; antesT = music.currentTime;
+    if (quieta < 2) return; quieta = 0;
+    if (!music.paused) { const t = music.currentTime; music.src = musicBlob; try { music.currentTime = t; } catch (e) {} }   // atascada: se vuelve a cargar donde iba
+    music.volume = Math.min(1, musicVol()); music.play().catch(() => { unlocked = false; });
+  }, 2500);
   function startMusic() {
     whenAllowed(() => {
       if (!musicDesired()) return;
@@ -239,7 +277,8 @@
         const off = musicPos % bufs.music.duration, first = musicPos === 0;
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(musicVol(), t + (first ? 2 : .5)); sr.connect(g); g.connect(ctx.destination); sr.start(0, off); musicNode = { sr, g, t0: t, off }; return;
       }
-      if (!music) { music = new Audio(MUSIC_URL); music.loop = true; music.preload = 'auto'; }
+      if (!musicBlob) { bajaMusica().then(startMusic); return; }
+      if (!music) creaMusica();
       if (!music.paused) { fadeMusic(music, Math.min(1, musicVol()), 600); return; }
       music.volume = 0;
       const p = music.play(), ok = () => fadeMusic(music, Math.min(1, musicVol()), 2000);
@@ -259,11 +298,12 @@
   syncMusic();
 
   /* Al cambiar de pestaña o bloquear el móvil, el juego se calla; al volver, sigue donde estaba */
-  let musicaEnEspera = false;
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { musicaEnEspera = !!(music && !music.paused); if (musicaEnEspera) music.pause(); if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }
-    else { if (unlocked && ctx) ctx.resume().catch(() => {}); if (musicaEnEspera && musicDesired()) music.play().catch(() => {}); musicaEnEspera = false; }
+    if (document.hidden) { if (music && !music.paused) music.pause(); if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }
+    else { if (unlocked && ctx) ctx.resume().catch(() => {}); syncMusic(); }
   });
+  /* iOS deja el audio «interrumpido» tras una llamada o al cambiar de app: el siguiente toque lo despierta */
+  addEventListener('pointerdown', () => { if (unlocked && ctx && ctx.state !== 'running' && !document.hidden) ctx.resume().catch(() => {}); }, { capture: true, passive: true });
 
   /* Aplica los niveles elegidos a lo que ya está sonando */
   function applyLevels() {

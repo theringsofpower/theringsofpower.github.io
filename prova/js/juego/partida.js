@@ -30,7 +30,7 @@ const maxhp = (u, s) => u.vid
   + (u.c.id === 8 && s.board.some(x => x.c.id === 12) ? 1 : 0)
   + (SHIPS.has(u.c.id) && s.board.some(x => x.c.id === 40) ? 1 : 0)   // Míriel: tus barcos tienen +0/+1
   + bonDef(u, s);
-const hp = (u, s) => maxhp(u, s) - (u.c.id === 89 ? 0 : u.dmg);   // a Tom Bombadil nada le hace daño
+const hp = (u, s) => u.ola ? 0 : maxhp(u, s) - (u.c.id === 89 ? 0 : u.dmg);   // a Tom Bombadil nada le hace daño (salvo La Gran Ola: u.ola = se la lleva el mar)
 const ORCOS = new Set([17,18,19,'orco']), orc = x => ORCOS.has(x.c.id);
 /* Sinergias: lo que el texto de la carta llama "DEF" es VIDA (bonDef); solo las "+X/+Y" suman también ataque (bon). */
 const bonDef = (u, s) => {
@@ -139,7 +139,7 @@ function startTurn(k){
       suceso('ola', {k}); showPlayed(byId(53)); snd('waveHit'); ow('hit');
       lg(`¡La Gran Ola de ${s.n} arrasa el campo! Todos los barcos resisten con 1 VIDA`);
       // Destruye TODAS las unidades del campo; con la Sinergia, todos los barcos (aliados y enemigos) sobreviven con 1 de vida.
-      [s, f].forEach(side => side.board.forEach(u => { if (!SHIPS.has(u.c.id)){ const v = hp(u, side); u.dmg = maxhp(u, side); fx(u, '-' + v, 'dmg'); } }));   // cada unidad muestra la vida que pierde
+      [s, f].forEach(side => side.board.forEach(u => { if (!SHIPS.has(u.c.id)){ const v = hp(u, side); u.dmg = maxhp(u, side); u.esp = false; u.ola = true; fx(u, '-' + v, 'dmg'); } }));   // no hay Espectro ni aliento que valga; cada unidad muestra la vida que pierde
       check(true);   // caen primero todas las unidades que no son barcos (y su efecto de apoyo, p. ej. el +0/+1 de Míriel)…
       [s, f].forEach(side => side.board.forEach(u => { if (SHIPS.has(u.c.id)){ const v = hp(u, side) - 1; u.dmg = maxhp(u, side) - 1; if (v > 0) fx(u, '-' + v, 'dmg'); } }));   // …y los barcos se quedan con 1 VIDA
     });
@@ -174,7 +174,7 @@ function caidos(){
         drawC(s);
         s.board.filter(x => x.c.bando === D).forEach(x => { x.vid++; lg(`Thráin fortalece a ${x.c.nombre}: +0/+1`); });
       }
-      if (u.c.id === 26 && s.board.length < MAXB) {
+      if (u.c.id === 26 && !u.ola && s.board.length < MAXB) {
         s.board.push({c:ORCO, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true});
         lg('Último aliento de Sauron: invoca un Orco de Mordor 2/2'); snd('summon');
       }
@@ -315,7 +315,9 @@ function showPlayed(c){
   document.querySelectorAll('.played-flash').forEach(e => e.remove());
   const d = document.createElement('div'); d.className = 'played-flash';
   d.innerHTML = cardHTML(c); document.body.appendChild(d);
-  setTimeout(() => d.remove(), 2300);
+  const quita = () => { d.remove(); removeEventListener('pointerdown', fuera, true); removeEventListener('keydown', esc, true); };
+  const fuera = () => quita(), esc = e => { if (e.key === 'Escape' && d.isConnected){ e.preventDefault(); e.stopImmediatePropagation(); quita(); } };   // se quita antes con Esc o tocando en cualquier sitio
+  addEventListener('pointerdown', fuera, true); addEventListener('keydown', esc, true); setTimeout(quita, 2300);
 }
 const pendOK = t => !(t !== 'L' && t.esc) && (!G.pendMode || (t !== 'L' && (G.pendMode === 'unit' || (G.pendMode === 'caza' ? curAtk(t, G.e) <= 2 : SHIPS.has(t.c.id)))));
 function palantirPick(k, top, idx, quien = 'el Palantír'){

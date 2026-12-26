@@ -43,7 +43,8 @@
 #decklist .dimg{flex:1 1 0;min-height:0;width:auto;display:flex;justify-content:center}#decklist .dimg img{width:auto;height:100%;max-width:100%}
 #decklist .deck.dbox h3{flex:none;margin:9px 0 4px;font-size:clamp(15px,1.3vw,19px);line-height:1.15}#decklist .deck.dbox .sub{flex:none;gap:3px 10px}#decklist .deck.dbox .dfoot{flex:none;min-height:70px;align-content:center;margin-top:9px;gap:6px}#decklist .dfoot button{padding:6px 11px;font-size:13.5px}
 .dpgrid{flex:1 1 0;min-height:0;margin:0!important;max-width:var(--sala)!important;flex-wrap:nowrap!important;align-items:center;align-content:center!important}
-.dpbox{flex:0 1 max(230px,15.5vw);max-height:100%}.dpbox img{max-height:calc(100dvh - 190px)}
+.dpgrid{display:grid!important;grid-template-columns:repeat(8,auto);grid-template-rows:repeat(2,minmax(0,1fr));justify-content:center;gap:clamp(6px,calc(1.6*var(--uvh)),18px) clamp(14px,3vw,54px)!important}
+.dpbox{grid-column:span 2;min-height:0;height:100%;width:auto;justify-content:center;gap:clamp(4px,calc(.9*var(--uvh)),10px)}.dpbox img{width:auto;height:calc((100dvh - 200px)/2 - 34px);max-width:23vw}.dpbox:nth-child(5):nth-last-child(3){grid-column:2/span 2}   /* 7 mazos: 4 arriba y 3 centrados abajo */
 
 /* ---- Taller de mazos ---- */
 #bdFil{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;flex-wrap:nowrap}#bdFil:empty{display:none}#bdFil button{padding:6px 12px;min-height:0}
@@ -116,7 +117,7 @@
   #decklist .deck.dbox,#decklist .newdeck{aspect-ratio:1/.62;border-radius:11px}#decklist .deck.dbox{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto auto 1fr;gap:2px 9px;padding:8px;text-align:left;align-items:start}
   #decklist .dimg{grid-row:1/4;height:100%;align-items:center}#decklist .dimg img{height:auto;max-height:100%;width:100%}#decklist .deck.dbox h3{margin:0;font-size:13px}#decklist .deck.dbox .sub{justify-content:flex-start;font-size:10.5px;gap:1px 7px}#decklist .deck.dbox .lock{display:none}#decklist .deck.dbox .dfoot{justify-content:flex-start;align-self:end;align-content:end;min-height:0;margin:0;gap:4px}#decklist .dfoot button{padding:3px 8px;font-size:11px}
   #decklist .newdeck{padding:6px;gap:2px}#decklist .newdeck b{font-size:28px}#decklist .newdeck small{font-size:10px}
-  .dpbox{gap:4px;font-size:14px}.dpbox img{max-height:calc(100dvh - 105px)}
+  .dpgrid{grid-template-rows:none!important;gap:4px clamp(18px,5vw,60px)!important}.dpbox{gap:1px;font-size:12.5px;line-height:1.1}.dpbox img{height:calc((100dvh - 66px)/2 - 20px)}
   .bdSala{grid-template-columns:196px 1fr;gap:7px}.bdLado{padding:8px;gap:6px}.bdLado #bdName{padding:6px 10px;font-size:14px}.bdLado .bdcount{padding:2px 7px;font-size:10.5px}.bdLado .bdmsg{font-size:11.5px}.bdsum{display:none}
   #bdCurva{margin-top:auto;padding:5px 7px;flex-direction:column;align-items:center;gap:2px}#bdCurva .barras{height:56px}#bdCurva p{font-size:11px;text-align:center}#bdCurva p br,#bdCurva p>span:first-child{display:none}.bdBot{flex-direction:column;gap:5px}.bdBot button{flex:none;padding:7px;font-size:13px}
   .bdMesa{padding:6px}.bdMesa .bdctl{height:24px;gap:2px}.bdMesa .bdctl button{padding:0 9px;font-size:16px}.bdMesa .bdn{min-width:26px;font-size:12px}#bdFil{gap:4px}#bdFil button{padding:3px 8px!important;font-size:11.5px!important}

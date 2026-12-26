@@ -2654,8 +2654,8 @@ window.ROP_LANG.ca = [
 "El ferrer secret"
 ],
 [
-"Enciende las 12 gemas del martillo.",
-"Encén les 12 gemmes del martell."
+"Enciende las 14 gemas del martillo.",
+"Encén les 14 gemmes del martell."
 ],
 [
 "Gana 2 duelos",

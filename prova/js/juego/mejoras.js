@@ -89,7 +89,7 @@
 
   /* 7 · Esc: suelta lo seleccionado o abre la pausa. Se escucha en captura para saber si Esc iba dirigido a otra ventana ya abierta */
   addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || !enVivo() || G.mull || document.querySelector('dialog[open],#lb.show,#ropVol:not([hidden]),#ropCodesOv:not([hidden]),#magePick.show')) return;
+    if (e.key !== 'Escape' || !enVivo() || G.mull || document.querySelector('.played-flash,dialog[open],#lb.show,#ropVol:not([hidden]),#ropCodesOv:not([hidden]),#magePick.show')) return;
     e.preventDefault();
     if (apuntando){ apuntando = false; note = ''; ui(); }
     else if (sel || pend !== null){ sel = null; pend = null; note = ''; ui(); } else abrirPausa();

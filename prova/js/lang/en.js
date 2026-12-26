@@ -2654,8 +2654,8 @@ window.ROP_LANG.en = [
 "The Secret Smith"
 ],
 [
-"Enciende las 12 gemas del martillo.",
-"Light the hammer's 12 gems."
+"Enciende las 14 gemas del martillo.",
+"Light the hammer's 14 gems."
 ],
 [
 "Gana 2 duelos",

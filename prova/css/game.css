@@ -467,16 +467,16 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
 #opponentPick h2::after{content:"";display:block;width:min(340px,60vw);height:14px;margin:10px auto 0;background:radial-gradient(circle at 50% 50%,#e5c783 0 3px,transparent 4px),linear-gradient(90deg,transparent,#a9803f 35%,#a9803f 65%,transparent) center/100% 1px no-repeat}
 #opponentPick .opponent-sub{margin:0;color:#c9b88f;font-style:italic;letter-spacing:.03em}
 #btnOpponentBack{align-self:flex-start;margin-bottom:-6px}
-.opponent-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);width:min(1400px,96vw)}
+.opponent-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.1vw,22px);width:min(1900px,96vw)}
 
 /* Cada rival es una lámina: el escenario de su facción de fondo, su retrato en medallón y su nombre grabado */
-.opponent-option{--c:#c9a24d;--glow:rgba(201,162,77,.55);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:clamp(230px,calc(58*var(--uvh)),540px);padding:0 12px clamp(14px,calc(2.4*var(--uvh)),26px);border:2px solid var(--c);border-radius:18px;color:#f3e2b8;cursor:pointer;background:linear-gradient(to top,rgba(8,7,6,.97) 6%,rgba(8,7,6,.55) 42%,rgba(8,7,6,.08) 75%),var(--art) center/cover no-repeat;box-shadow:0 14px 36px rgba(0,0,0,.65),inset 0 0 0 5px rgba(8,7,6,.6),inset 0 0 0 6px color-mix(in srgb,var(--c) 45%,transparent);transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .28s,filter .28s;animation:oppIn .6s cubic-bezier(.2,.8,.25,1) both}
+.opponent-option{--c:#c9a24d;--glow:rgba(201,162,77,.55);position:relative;container-type:inline-size;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:clamp(230px,calc(60*var(--uvh)),680px);padding:0 12px clamp(14px,calc(2.4*var(--uvh)),26px);border:2px solid var(--c);border-radius:18px;color:#f3e2b8;cursor:pointer;background:linear-gradient(to top,rgba(8,7,6,.97) 6%,rgba(8,7,6,.55) 42%,rgba(8,7,6,.08) 75%),var(--art) center/cover no-repeat;box-shadow:0 14px 36px rgba(0,0,0,.65),inset 0 0 0 5px rgba(8,7,6,.6),inset 0 0 0 6px color-mix(in srgb,var(--c) 45%,transparent);transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .28s,filter .28s;animation:oppIn .6s cubic-bezier(.2,.8,.25,1) both}
 .opponent-option:nth-child(2){animation-delay:.08s}
 .opponent-option:nth-child(3){animation-delay:.16s}
 .opponent-option:nth-child(4){animation-delay:.24s}
 @keyframes oppIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 .opponent-option img{position:absolute;left:50%;top:clamp(14px,calc(3.5*var(--uvh)),34px);translate:-50% 0;width:min(74%,clamp(110px,calc(31*var(--uvh)),250px));aspect-ratio:1;height:auto;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.8)) drop-shadow(0 0 16px var(--glow));transition:transform .35s cubic-bezier(.2,.8,.25,1),filter .3s}
-.opponent-option b{position:relative;white-space:nowrap;font-size:clamp(15px,1.65vw,27px);font-weight:normal;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 10px #000;margin-top:auto}
+.opponent-option b{position:relative;white-space:nowrap;font-size:min(clamp(15px,1.65vw,30px),10.4cqi);font-weight:normal;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 10px #000;margin-top:auto}
 .opponent-option b::after{content:"";display:block;width:56%;height:1px;margin:7px auto 0;background:linear-gradient(90deg,transparent,var(--c),transparent)}
 .opponent-option small{position:relative;color:#d8c9a3;line-height:1.35;font-size:clamp(12px,1.1vw,15px);text-shadow:0 1px 6px #000;min-height:2.7em;display:flex;align-items:flex-start}
 .opponent-option:hover,.opponent-option:focus-visible,.opponent-option:active{background:linear-gradient(to top,rgba(8,7,6,.94) 6%,rgba(8,7,6,.42) 42%,rgba(8,7,6,0) 75%),var(--art) center/cover no-repeat;filter:brightness(1.1) saturate(1.08)}
@@ -498,7 +498,7 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
   .opponent-options{gap:10px}
   .opponent-option{height:calc(calc(100*var(--uvh)) - 96px);min-height:170px;padding-bottom:8px}
   .opponent-option img{width:min(62%,calc(calc(100*var(--uvh)) - 230px));top:10px}
-  .opponent-option b{font-size:clamp(12px,1.7vw,18px);letter-spacing:.04em;white-space:nowrap}
+  .opponent-option b{font-size:min(clamp(12px,1.7vw,18px),12.4cqi);letter-spacing:0;white-space:nowrap}
   .opponent-option small{font-size:11px;min-height:0}
 }
 @media (max-width:700px) and (orientation:portrait){
