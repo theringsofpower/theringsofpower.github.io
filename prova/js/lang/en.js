@@ -4390,8 +4390,8 @@ window.ROP_LANG.en = [
 "He knows who he is now. He leans on his staff, looks at you from under his hat and grants you a moment to think it over."
 ],
 [
-"El rival tiene 18 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
-"Your opponent has 18 HP and Gandalf is already on their field, though he won't attack until their 5th turn. Hard AI."
+"El rival tiene 16 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
+"Your opponent has 16 HP and Gandalf is already on their field, though he won't attack until their 5th turn. Hard AI."
 ],
 [
 "El Ojo no se cierra",
@@ -4520,5 +4520,57 @@ window.ROP_LANG.en = [
 [
 "¡El Extraño recuerda quién es! Gandalf aguarda en la mano de {x}",
 "The Stranger remembers who he is! Gandalf waits in {1}'s hand"
+],
+[
+"Empieza siempre en tu mano. Se convierte en Gandalf si has hecho magia 3 veces en la partida, o si lleva el bastón y el sombrero.",
+"Always starts in your hand. Becomes Gandalf if you have used magic 3 times this match, or if he has both the staff and the hat."
+],
+[
+"Una unidad aliada que no sea Guardia gana Escondida. Roba 1 carta.",
+"An allied unit without Guard gains Hidden. Draw 1 card."
+],
+[
+"Roba 1 carta. Si tienes 3 unidades o más, roba otra.",
+"Draw 1 card. If you have 3 or more units, draw another."
+],
+[
+"Durante 3 turnos, las unidades que lleguen a tu campo ganan +1/+1.",
+"For 3 turns, units arriving on your field gain +1/+1."
+],
+[
+"«¡No puedes pasar!»: al aparecer, las unidades enemigas no pueden atacar en su próximo turno. Tus hechizos hacen 1 de daño más.",
+"\"You cannot pass!\": when he appears, enemy units can't attack on their next turn. Your spells deal 1 extra damage."
+],
+[
+"Magia sin control",
+"Wild Magic"
+],
+[
+"Hace 1 de daño a un enemigo al azar. Cuenta como magia para despertar a Gandalf.",
+"Deals 1 damage to a random enemy. Counts as magic to awaken Gandalf."
+],
+[
+"Magia sin control: {n} de daño a {x}",
+"Wild Magic: {1} damage to {2}"
+],
+[
+"«¡No puedes pasar!»: Gandalf detiene a las unidades de {x} un turno",
+"\"You cannot pass!\": Gandalf holds {1}'s units for a turn"
+],
+[
+"Elige la unidad que se esconde",
+"Choose the unit that hides"
+],
+[
+"Necesitas una unidad que no esté escondida ni sea Guardia",
+"You need a unit that is neither hidden nor a Guard"
+],
+[
+"Esconderse: {x} se esconde",
+"Hide: {1} hides"
+],
+[
+"El rival empieza con 23 de VIDA y todas sus unidades entran con Escondida, menos las que tienen Guardia. IA difícil.",
+"Your opponent starts with 23 HP and all their units enter Hidden, except those with Guard. Hard AI."
 ]
 ];

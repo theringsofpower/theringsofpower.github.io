@@ -226,26 +226,26 @@ const CARDS = [
 [84,"Sadoc",H,"Unidad","Rara",3,2,4,["ENTRADA"],"[Entrada: mira las 3 cartas de arriba de tu mazo y quédate una.]"],
 [85,"Nori",H,"Unidad","Élite",2,2,2,["ESCONDIDA", "ENTRADA"],"[Escondida] [Entrada: cura 2 VIDA a tu unidad más herida. Si tienes al Extraño, roba 1 carta.]"],
 [86,"Familia Harfoot",H,"Unidad","Élite",4,2,4,["ENTRADA"],"[Entrada: invoca dos Harfoots 1/1 con Escondida.]"],
-[87,"El Extraño",H,"Unidad","Legendaria",3,1,4,["ESCONDIDA"],"[Escondida] Empieza siempre en tu mano. Se convierte en Gandalf si has lanzado 2 hechizos en la partida, o si lleva el bastón y el sombrero."],
+[87,"El Extraño",H,"Unidad","Legendaria",3,1,4,["ESCONDIDA"],"[Escondida] Empieza siempre en tu mano. Se convierte en Gandalf si has hecho magia 3 veces en la partida, o si lleva el bastón y el sombrero."],
 [89,"Tom Bombadil",H,"Unidad","Legendaria",4,0,7,[],"No ataca y nada puede hacerle daño. Al aparecer y al empezar tu turno, cura del todo a tus otras unidades y 2 VIDA a tu líder."],
 [90,"Bastón de Gandalf",H,"Mejora","Élite",3,"","",[],"+2/+1. Mientras esté en juego, tus hechizos hacen 1 de daño más."],
 [91,"Sombrero de Gandalf",H,"Mejora","Rara",2,"","",[],"+1/+2. Mientras esté en juego, tu primer hechizo de cada turno cuesta 1 menos."],
 [92,"Caracoles",H,"Mejora","Común",1,"","",[],"+1/+1."],
-[93,"Esconderse",H,"Hechizo","Común",2,"","",["ESCONDIDA"],"Todas tus unidades ganan Escondida."],
+[93,"Esconderse",H,"Hechizo","Común",1,"","",[],"Una unidad aliada que no sea Guardia gana Escondida. Roba 1 carta."],
 [94,"Nadie se queda atrás",H,"Hechizo","Común",1,"","",[],"Una unidad aliada vuelve a tu mano y cuesta 2 menos."],
 [95,"La manzana del Extraño",H,"Hechizo","Común",1,"","",[],"Cura 3 VIDA a una unidad aliada. Si es El Extraño, gana además +1/+1."],
 [96,"Comida para el camino",H,"Hechizo","Común",2,"","",[],"Cura 2 VIDA a todas tus unidades y a tu líder."],
-[97,"Recolecta Harfoot",H,"Hechizo","Rara",2,"","",[],"Roba 1 carta por cada unidad tuya con Escondida (máximo 3)."],
+[97,"Recolecta Harfoot",H,"Hechizo","Rara",2,"","",[],"Roba 1 carta. Si tienes 3 unidades o más, roba otra."],
 [98,"Fuego eterno",H,"Hechizo","Rara",3,"","",[],"Roba 2 cartas."],
 [99,"Poder del Árbol",H,"Hechizo","Rara",3,"","",[],"Cura del todo a una unidad aliada y le da +2/+2."],
 [100,"Amansar bestias",H,"Hechizo","Rara",2,"","",[],"Baja a 1 el ATQ de una unidad enemiga."],
-[101,"Meteorito",H,"Hechizo","Rara",3,"","",[],"Hace 4 de daño a una unidad enemiga."],
+[101,"Meteorito",H,"Hechizo","Rara",4,"","",[],"Hace 4 de daño a una unidad enemiga."],
 [102,"El Extraño caído",H,"Hechizo","Élite",2,"","",[],"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta."],
 [103,"Servidor del Fuego Secreto",H,"Hechizo","Élite",3,"","",[],"Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno."],
 [104,"Poder mágico",H,"Hechizo","Élite",4,"","",[],"Hace 2 de daño a todas las unidades enemigas."],
 [105,"Vendaval",H,"Hechizo","Élite",3,"","",[],"Devuelve una unidad enemiga a la mano del rival."],
 [106,"Los cinco magos",H,"Hechizo","Legendaria",6,"","",[],"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas."],
-[107,"La Caravana",H,"Lugar","Rara",3,"","",["ESCONDIDA"],"Durante 3 turnos, tus unidades entran en juego con Escondida."],
+[107,"La Caravana",H,"Lugar","Rara",3,"","",[],"Durante 3 turnos, las unidades que lleguen a tu campo ganan +1/+1."],
 [108,"Comunidad",H,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno invoca un Harfoot 1/1 con Escondida."],
 [109,"Casa de Tom Bombadil",H,"Lugar","Élite",3,"","",[],"Durante 3 turnos, al empezar tu turno cura 2 VIDA a tu líder y 1 a tus unidades."],
 [110,"El Anillo Único",TM,"Mejora","Legendaria",3,"","",[],"+4/+4. Al empezar tu turno, tu líder pierde 1 VIDA."],
@@ -291,12 +291,16 @@ function tallaEfecto(secciones, tope){
     let alto = 2;
     for (const x of secciones){
       if (x.tag) alto += t * 1.08 * 1.12 + .25; if (secciones.length > 1) alto += 1.1;
-      if (x.body){ const e = ancho(' '); let l = 1, w = 0; for (const p of enIdioma(x.body).split(/\s+/)){ const a = ancho(p); if (w && (w + e + a) * t > 66.5){ l++; w = a; } else w += (w ? e : 0) + a; } alto += l * t * 1.16; }
+      if (x.body){ const e = ancho(' '); let l = 1, w = 0; for (const p of conCorchetes(enIdioma(x.body), (_, w) => '[' + w + ']').split(/\s+/)){ const a = ancho(p); if (w && (w + e + a) * t > 66.5){ l++; w = a; } else w += (w ? e : 0) + a; } alto += l * t * 1.16; }
     }
     if (alto <= 31) return t;
   }
   return 2.6;
 }
+/* Habilidades nombradas dentro de una frase («con Escondida»): van entre corchetes y se pueden tocar, como las del principio */
+const claveEn = () => ['GUARDIA', 'EMBESTIR', 'REPRESALIA', 'ESPECTRO', 'TERROR', 'ESCONDIDA'].map(t => [t, enIdioma(TAG_LABEL[t])]);
+const conCorchetes = (s, f) => claveEn().reduce((x, [t, w]) => x.replace(new RegExp('(^|[^\\p{L}\\[])(' + w + ')(?![\\p{L}\\]])', 'gu'), (_, a, b) => a + f(t, b)), s);
+const cuerpoHTML = s => conCorchetes(esc(enIdioma(s)), (t, w) => `<strong class="tag" data-tag="${t}" role="button" tabindex="0">[${w}]</strong>`);
 function buildCardHTML(c){
   const nameSize = tallaNombre(c.nombre);
   const effectNames = {Entrada:'ENTRADA', 'Último aliento':'ULTIMO_ALIENTO', Represalia:'REPRESALIA', Sinergia:'SINERGIA', Guardia:'GUARDIA', Embestir:'EMBESTIR', Espectro:'ESPECTRO', Terror:'TERROR', Escondida:'ESCONDIDA'};
@@ -314,7 +318,7 @@ function buildCardHTML(c){
   }
   const totalText = sections.reduce((n,x)=>n+x.body.length,0);
   const abSize = tallaEfecto(sections, sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35)).toFixed(2);
-  const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
+  const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span translate="no">${cuerpoHTML(x.body)}</span>` : ''}</div>`).join('');
   const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'PELOSOS' : c.bando === TM ? 'TIERRA MEDIA' : 'FUERZAS OSCURAS';
   const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : c.bando === TM ? 'premio' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '') + (c.id === 'gandalf' ? ' es-gandalf' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`

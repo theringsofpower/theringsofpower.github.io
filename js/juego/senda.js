@@ -35,9 +35,9 @@ const SENDA = [
     txt:'La guerra ha terminado, dicen. Pero en la linde del bosque alguien sigue de guardia, y no distingue a los amigos de los que solo lo parecen.',
     regla:'El rival empieza con 22 de VIDA. Al empezar cada turno del rival, una flecha hace 1 de daño a tu unidad con más ATQ. IA difícil.',
     turno:(g, k) => { const t = k === 'e' && visibles(g.p).sort((a, b) => curAtk(b, g.p) - curAtk(a, g.p))[0]; if (t){ t.dmg += 1; fx(t, '-1', 'dmg'); lg(`Una flecha de Arondir alcanza a ${t.c.nombre}: 1 de daño`); } }},
-  {id:10, n:'Huellas en la hierba', riv:'extrano', quien:'El Extraño', img:'stranger', pw:'extrano', fondo:'fondo_harfoots', hp:23, turnos:7, pts:250, dif:true,
+  {id:10, n:'Huellas en la hierba', riv:'extrano', quien:'El Extraño', img:'stranger', pw:'extrano', fondo:'fondo_harfoots', hp:23, turnos:8, pts:250, dif:true,
     txt:'La caravana ha pasado por aquí: ceniza tibia, una manzana mordida. Y la sensación de que la hierba te está mirando.',
-    regla:'El rival empieza con 23 de VIDA. La Caravana acompaña al rival toda la partida: sus unidades entran con Escondida. IA difícil.', prep:g => g.e.lugares.push({...byId(107), n:99})},
+    regla:'El rival empieza con 23 de VIDA y todas sus unidades entran con Escondida, menos las que tienen Guardia. IA difícil.', prep:g => { g.e.sigilo = true; }},
   {id:11, n:'La casa del sanador', riv:'galadriel', quien:'Elrond', img:'elrond', pw:'elrond', fondo:'fondo_valinor', hp:25, turnos:8, pts:300, dif:true,
     txt:'En el valle escondido ninguna herida es para siempre. Vencer a quien puede curarlo todo exige algo más que fuerza.',
     regla:'El rival empieza con 25 de VIDA. Al empezar cada turno del rival, sus unidades se curan del todo. IA difícil.',
@@ -83,9 +83,9 @@ const SENDA = [
     txt:'Pesa más cada día y los Nueve lo huelen a leguas. No te persiguen a ti: persiguen lo que llevas colgado al cuello.',
     regla:'El rival tiene 22 de VIDA y, al empezar cada uno de tus turnos, tu líder pierde 1 de VIDA. IA difícil.',
     turno:(g, k) => { if (k === 'p'){ g.p.hp -= 1; fx('p', '-1', 'dmg'); lg('El peso del Anillo: pierdes 1 de VIDA'); } }},
-  {id:23, n:'El peregrino gris', riv:'extrano', quien:'El Extraño', img:'stranger', pw:'extrano', fondo:'fondo_harfoots', hp:18, turnos:7, pts:500, dif:true,
+  {id:23, n:'El peregrino gris', riv:'extrano', quien:'El Extraño', img:'stranger', pw:'extrano', fondo:'fondo_harfoots', hp:16, turnos:10, pts:500, dif:true,
     txt:'Ya sabe quién es. Se apoya en el bastón, te mira por debajo del sombrero y te concede unos instantes para que lo pienses mejor.',
-    regla:'El rival tiene 18 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.', prep:g => g.e.board.push({...ficha(GANDALF, 6, 6), lockedUntil:9})},
+    regla:'El rival tiene 16 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.', prep:g => g.e.board.push({...ficha(GANDALF, GANDALF.atk, GANDALF.vid), lockedUntil:9})},
   {id:24, n:'El Ojo no se cierra', riv:'sauron', quien:'Sauron', pw:'sauron', fondo:'fondo_sauron', hp:40, turnos:9, pts:1200, dif:true,
     txt:'Detrás de la última puerta no hay trono ni corona: solo un Ojo de fuego que lleva siglos esperándote. Más allá, si vences, un barco blanco.',
     regla:'Los dos líderes empiezan con 4 de maná y Sauron con 40 de VIDA. La primera vez que empiece un turno con menos de 12, recupera 12 y acude una Bestia alada. IA difícil. Premio: Regreso a Valinor.', prep:g => { g.p.max = 3; g.e.max = 3; },
@@ -101,6 +101,7 @@ const imgReto = c => c.img ? PFP + c.img + '.webp' : ({sauron:SAURON, durin:DURI
 let capSel = 0;
 
 function renderSenda(){
+  puntoSenda(); const pend = sinReclamar(), premioDe = c => c.legendaria && PREMIOS[c.id / FILA - 1];
   const trazo = pts => pts.map(([x, y], i) => i ? `C${(P[i-1][0] + x) / 2} ${P[i-1][1]} ${(P[i-1][0] + x) / 2} ${y} ${x} ${y}` : `M${x} ${y}`).join(' ');
   const P = Array.from({length:FILA}, (_, i) => [6.5 + i * 12.43, i % 2 ? 56 : 42]), d = trazo(P), act = filaDe(capSel);
   $('sendaTot').textContent = `★ ${totalEst()} / ${SENDA.length * 3}`;
@@ -108,19 +109,20 @@ function renderSenda(){
     const L = SENDA.slice(f * FILA, f * FILA + FILA), hechos = L.filter(c => estrellas(c.id) & 1).length;
     return `<div class="fila${f === act ? ' act' : ''}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="s0" d="${d}"/>${hechos ? `<path class="s1" d="${trazo(P.slice(0, hechos + 1))}"/>` : ''}</svg>` + L.map((c, j) => {
       const i = f * FILA + j, m = estrellas(c.id), ab = abierto(i);
-      return `<button type="button" class="hito${ab ? '' : ' cerrado'}${i === capSel ? ' sel' : ''}${ab && !(m & 1) ? ' sig' : ''}" style="left:${P[j][0]}%;top:${P[j][1]}%" data-c="${i}" aria-label="Capítulo ${c.id}: ${esc(c.n)}"><img draggable="false" src="${imgReto(c)}" alt=""><b>${c.id}</b><span class="est">${[1, 2, 4].map(b => `<i class="${m & b ? 'on' : ''}">★</i>`).join('')}</span></button>`;
+      return `<button type="button" class="hito${ab ? '' : ' cerrado'}${i === capSel ? ' sel' : ''}${ab && !(m & 1) ? ' sig' : ''}${pend.includes(premioDe(c)) ? ' con-aviso' : ''}" style="left:${P[j][0]}%;top:${P[j][1]}%" data-c="${i}" aria-label="Capítulo ${c.id}: ${esc(c.n)}"><img draggable="false" src="${imgReto(c)}" alt=""><b>${c.id}</b><span class="est">${[1, 2, 4].map(b => `<i class="${m & b ? 'on' : ''}">★</i>`).join('')}</span></button>`;
     }).join('') + '</div>';
-  }).join('') + `<button type="button" class="sendaOtra" data-fila="${(act + 1) % filas()}" aria-label="${['Primera senda', 'Segunda senda', 'Tercera senda'][(act + 1) % filas()]}">${act === filas() - 1 ? '▲' : '▼'} ${['I', 'II', 'III'][(act + 1) % filas()]}</button>`;   // en el móvil se ve una senda cada vez
+  }).join('') + `<button type="button" class="sendaOtra" data-fila="${(act + 1) % filas()}" data-pend="${pend.length && !pend.includes(PREMIOS[act]) ? 1 : ''}" aria-label="${['Primera senda', 'Segunda senda', 'Tercera senda'][(act + 1) % filas()]}">${act === filas() - 1 ? '▲' : '▼'} ${['I', 'II', 'III'][(act + 1) % filas()]}</button>`;   // en el móvil se ve una senda cada vez
   const c = SENDA[capSel], m = estrellas(c.id), ab = abierto(capSel);
-  $('sendaFicha').innerHTML = `<div class="sf-img" style="background-image:url('${IMG_DIR}fondos/${c.fondo}.webp')"><img draggable="false" src="${imgReto(c)}" alt=""><span>${esc(c.quien)}</span>${c.legendaria ? `<button type="button" class="sf-premio" aria-label="Premio de la Senda">${cardHTML(byId(PREMIOS[c.id / FILA - 1]))}</button>` : ''}</div>
+  $('sendaFicha').innerHTML = `<div class="sf-img" style="background-image:url('${IMG_DIR}fondos/${c.fondo}.webp')"><img draggable="false" src="${imgReto(c)}" alt=""><span>${esc(c.quien)}</span>${c.legendaria ? `<button type="button" class="sf-premio" aria-label="Premio de la Senda">${cardHTML(byId(premioDe(c)))}</button>${pend.includes(premioDe(c)) ? '<button type="button" class="sf-reclama" data-reclama>Reclamar</button>' : ''}` : ''}</div>
     <div class="sf-txt"><small>Capítulo ${c.id}</small><h3>${esc(c.n)}</h3><p>${esc(c.txt)}</p><p class="regla"><b>Regla especial</b> <span>${esc(c.regla)}</span></p>
     <ul>${[[1, 'Vence al rival'], [2, 'Acaba con 10 de VIDA o más'], [4, `Vence en ${c.turnos} turnos tuyos o menos`]].map(([b, t]) => `<li class="${m & b ? 'on' : ''}"><i>★</i> <span>${t}</span></li>`).join('')}</ul>
-    <div class="sf-pie"><span>${m & 1 ? 'Superado' : `Premio: ${c.pts} 🪙`} · ${PTS_ESTRELLA} 🪙 por estrella nueva</span><button type="button" id="sendaIr"${ab ? '' : ' disabled'}>${ab ? (m & 1 ? 'Repetir duelo' : 'Combatir') : 'Supera el capítulo anterior'}</button></div></div>`;
+    <div class="sf-pie"><span>${m & 1 ? 'Superado' : `Premio: ${c.pts} 🪙`} · ${PTS_ESTRELLA} 🪙 por estrella nueva</span>${pend.includes(premioDe(c)) ? '<button type="button" class="pie-reclama" data-reclama>Reclamar carta</button>' : ''}<button type="button" id="sendaIr"${ab ? '' : ' disabled'}>${ab ? (m & 1 ? 'Repetir duelo' : 'Combatir') : 'Supera el capítulo anterior'}</button></div></div>`;
 }
-function abrirSenda(i){ reto = null; entregaPremios(true); const s = SENDA.findIndex((c, j) => abierto(j) && !(estrellas(c.id) & 1)); capSel = i !== undefined ? i : s < 0 ? SENDA.length - 1 : s; renderSenda(); show('senda'); window.scrollTo(0, 0); }
+function abrirSenda(i){ reto = null; const pr = sinReclamar()[0]; if (pr && i === undefined) i = (PREMIOS.indexOf(pr) + 1) * FILA - 1; const s = SENDA.findIndex((c, j) => abierto(j) && !(estrellas(c.id) & 1)); capSel = i !== undefined ? i : s < 0 ? SENDA.length - 1 : s; renderSenda(); show('senda'); window.scrollTo(0, 0); }
 function jugarReto(i){ capSel = i; reto = SENDA[i]; selectedOpponent = reto.riv; show('game'); newGame(reto.riv); }
 $('sendaMapa').onclick = e => { const o = e.target.closest('[data-fila]'); if (o){ const f = +o.dataset.fila, s = SENDA.findIndex((c, i) => filaDe(i) === f && abierto(i) && !(estrellas(c.id) & 1)); capSel = s < 0 ? f * FILA : s; renderSenda(); return snd('click'); } const b = e.target.closest('[data-c]'); if (b){ capSel = +b.dataset.c; renderSenda(); snd('click'); } };
-$('sendaFicha').onclick = e => { if (e.target.closest('.sf-premio')){ list = [byId(PREMIOS[SENDA[capSel].id / FILA - 1])]; return open(0); } if (e.target.closest('#sendaIr') && abierto(capSel)) jugarReto(capSel); };
+$('sendaFicha').onclick = e => { if (e.target.closest('[data-reclama]')) return reclamaPremio(PREMIOS[SENDA[capSel].id / FILA - 1], $('sendaFicha').querySelector('.sf-premio'));
+  if (e.target.closest('.sf-premio')){ list = [byId(PREMIOS[SENDA[capSel].id / FILA - 1])]; return open(0); } if (e.target.closest('#sendaIr') && abierto(capSel)) jugarReto(capSel); };
 $('sendaBack').onclick = returnToForge;
 $('forgeSenda').onclick = () => abrirSenda();
 
@@ -142,7 +144,7 @@ oyentes.push((t, x) => {
     if (m !== antes) Progreso.pon('senda' + c.id, m);
     SAVE.pts += extra; G.gain += extra; G.estrellas = m;
     if (c.legendaria && !(antes & 1)){   // el premio de la senda
-      const id = PREMIOS[c.id / FILA - 1]; if (entregaPremios().includes(id)){ const y = byId(id); G.premio = y; setTimeout(() => { showPlayed(y); snd('legendReveal'); }, 900); }
+      const id = PREMIOS[c.id / FILA - 1]; if (entregaPremio(id)){ const y = byId(id); G.premio = y; setTimeout(() => { showPlayed(y); snd('legendReveal'); }, 900); }
     }
     saveGame(); updateBal(); suceso('senda', {c, m});
   }

@@ -72,8 +72,8 @@ Si se añade una carta que invoque una ficha nueva, hay que añadir la ficha a `
 
 ## Harfoots (26-12-2026)
 - Cartas 80-109 (la 88, Gandalf, no es de la colección: es una ficha en la que se convierte El Extraño). Reglas e IA en `js/juego/harfoots.js`; efectos en `css/harfoots.css`.
-- Hechizos necesarios para despertar a Gandalf: `HECHIZOS_GANDALF` (si se cambia, cambiar también el texto de la carta 87 y sus traducciones). `mezcla()` baraja dejando a El Extraño en la mano inicial.
-- Sobres y retrato: del autor. Montados con sus cartas: `img/creamazo/mazo_harfoots.webp`, `img/fondos/fondo_harfoots.webp`. Hierba dibujada: `img/effects/hierba_harfoot.webp`.
+- Magia necesaria para despertar a Gandalf (hechizos y poder de El Extraño): `HECHIZOS_GANDALF` (si se cambia, cambiar también el texto de la carta 87 y sus traducciones). `mezcla()` baraja dejando a El Extraño en la mano inicial.
+- Sobres y retrato: del autor. Montados con sus cartas: `img/creamazo/mazo_harfoots.webp`, `img/fondos/fondo_harfoots.webp`.
 
 ## Premios de la Senda (27-12-2026)
 - Cartas 110-112, facción `TM` («Tierra Media»): reglas y entrega en `js/juego/premios.js`; marco y dorso propios en `img/frames/*_premio.webp`. Una por cada 8 capítulos de `SENDA`. Caben en cualquier mazo (1 copia), no salen en sobres ni se forjan y no cuentan para la gesta de tener todas.

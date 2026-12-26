@@ -81,7 +81,7 @@
 
 /* Móvil: adornos que se mueven sin parar cuestan batería y tirones; se quedan quietos (los de los golpes y las entradas siguen igual) */
 @media(max-height:520px){
-  .efx-esc{filter:none}.efx-esc::before,.efx-esc::after{animation:none!important}.efx-esc::after{filter:none;opacity:.75}
+  .efx-esc i{animation:none!important;box-shadow:none}.efx-esc i:nth-child(n+4){display:none}.efx-esc b{width:34%;border-width:1px;bottom:-8%}.efx-esc::before{-webkit-mask:radial-gradient(ellipse 24% 17% at 14% 87%,transparent 80%,#000),radial-gradient(ellipse 24% 17% at 86% 87%,transparent 80%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse 24% 17% at 14% 87%,transparent 80%,#000),radial-gradient(ellipse 24% 17% at 86% 87%,transparent 80%,#000);mask-composite:intersect}
   .efx-miedo .m3{animation:none!important;filter:none!important;opacity:1}
   #game .field .gu.asustada{animation-duration:5.8s}
   .efx-esp::after,.card.espectral .front::after{display:none!important}.card.espectral .front::before{animation:none!important}

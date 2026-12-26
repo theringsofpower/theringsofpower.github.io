@@ -294,7 +294,7 @@ $('game').onclick = ev => {
     else if (c.tipo === 'Equipamiento'){ if (G.p.board.some(u => u.c.id === 42 && !u.mej.includes(50))){ pend = i; note = 'Elige a Isildur para equiparle Narsil'; } else note = 'Narsil solo puede equiparse a Isildur'; }
     else if (c.id === 51){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para curarla'; } else note = 'Necesitas una unidad'; }
     else if (c.tipo === 'Mejora'){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para la mejora'; } else note = 'Necesitas una unidad'; }
-    else if (puedeH(G.p, c) === false) note = c.id === 112 ? 'Necesitas una unidad' : c.id === 93 ? 'Necesitas una unidad que no esté escondida' : c.id === 97 ? 'Necesitas alguna unidad con Escondida' : c.id === 96 ? 'No hay nadie a quien curar' : 'Tu mazo está vacío';
+    else if (puedeH(G.p, c) === false) note = c.id === 112 ? 'Necesitas una unidad' : c.id === 96 ? 'No hay nadie a quien curar' : 'Tu mazo está vacío';
     else if (c.id === 49 && !G.p.deck.length) note = 'Tu mazo está vacío';
     else if (!play('p', i)) note = 'Tablero lleno';
   } else if (z === 'pu'){

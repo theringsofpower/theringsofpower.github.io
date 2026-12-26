@@ -4390,8 +4390,8 @@ window.ROP_LANG.ca = [
 "Ja sap qui és. Es recolza en el bastó, et mira per sota del barret i et concedeix uns instants perquè t'ho pensis millor."
 ],
 [
-"El rival tiene 18 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
-"El rival té 18 de VIDA i en Gandalf ja és al seu camp, tot i que no atacarà fins al seu 5è torn. IA difícil."
+"El rival tiene 16 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
+"El rival té 16 de VIDA i en Gandalf ja és al seu camp, tot i que no atacarà fins al seu 5è torn. IA difícil."
 ],
 [
 "El Ojo no se cierra",
@@ -4520,5 +4520,57 @@ window.ROP_LANG.ca = [
 [
 "¡El Extraño recuerda quién es! Gandalf aguarda en la mano de {x}",
 "L'Estrany recorda qui és! En Gandalf espera a la mà de {1}"
+],
+[
+"Empieza siempre en tu mano. Se convierte en Gandalf si has hecho magia 3 veces en la partida, o si lleva el bastón y el sombrero.",
+"Comença sempre a la teva mà. Es converteix en Gandalf si has fet màgia 3 vegades a la partida, o si porta el bastó i el barret."
+],
+[
+"Una unidad aliada que no sea Guardia gana Escondida. Roba 1 carta.",
+"Una unitat aliada que no sigui Guàrdia guanya Amagada. Roba 1 carta."
+],
+[
+"Roba 1 carta. Si tienes 3 unidades o más, roba otra.",
+"Roba 1 carta. Si tens 3 unitats o més, roba'n una altra."
+],
+[
+"Durante 3 turnos, las unidades que lleguen a tu campo ganan +1/+1.",
+"Durant 3 torns, les unitats que arribin al teu camp guanyen +1/+1."
+],
+[
+"«¡No puedes pasar!»: al aparecer, las unidades enemigas no pueden atacar en su próximo turno. Tus hechizos hacen 1 de daño más.",
+"«No pots passar!»: en aparèixer, les unitats enemigues no poden atacar en el seu pròxim torn. Els teus encanteris fan 1 de dany més."
+],
+[
+"Magia sin control",
+"Màgia sense control"
+],
+[
+"Hace 1 de daño a un enemigo al azar. Cuenta como magia para despertar a Gandalf.",
+"Fa 1 de dany a un enemic a l'atzar. Compta com a màgia per despertar en Gandalf."
+],
+[
+"Magia sin control: {n} de daño a {x}",
+"Màgia sense control: {1} de dany a {2}"
+],
+[
+"«¡No puedes pasar!»: Gandalf detiene a las unidades de {x} un turno",
+"«No pots passar!»: en Gandalf atura les unitats de {1} un torn"
+],
+[
+"Elige la unidad que se esconde",
+"Tria la unitat que s'amaga"
+],
+[
+"Necesitas una unidad que no esté escondida ni sea Guardia",
+"Necessites una unitat que no estigui amagada ni sigui Guàrdia"
+],
+[
+"Esconderse: {x} se esconde",
+"Amagar-se: {1} s'amaga"
+],
+[
+"El rival empieza con 23 de VIDA y todas sus unidades entran con Escondida, menos las que tienen Guardia. IA difícil.",
+"El rival comença amb 23 de VIDA i totes les seves unitats entren amb Amagada, menys les que tenen Guàrdia. IA difícil."
 ]
 ];

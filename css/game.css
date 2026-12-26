@@ -145,6 +145,7 @@ button.on{background:linear-gradient(#8a6a40,#4c3a27)}
 .ability-section strong{font-size:1.08em;letter-spacing:.035em;line-height:1.12;margin:0 0 .25cqw;display:block;font-weight:800}
 .ability-section span{display:block;line-height:1.16;text-align:center;overflow-wrap:anywhere}
 .ability-section:only-child{margin:0}
+.ability-section span strong.tag{display:inline;margin:0;font-size:1em;letter-spacing:0;white-space:nowrap}
 
 /* Sin imágenes todavía: marco provisional */
 .noframe .front::after{content:"";position:absolute;inset:2.5%;border:.8cqw solid var(--gold);border-radius:4%;z-index:2}
@@ -851,6 +852,19 @@ body.wing-return::before{will-change:transform,opacity}
 .deck.nazgul h3{color:#e3bf90}
 .premio .front{background:linear-gradient(160deg,#22376b,#080d1f)}
 #coll .thumb.premio.inactive::after{content:var(--np)}
+/* Lámina holográfica de las cartas de premio: arcoíris metalizado sobre el marco y la ilustración; el texto queda limpio (máscara).
+   Se mueve sola, y en la vista ampliada sigue la inclinación de la carta. */
+.lamina{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:4.5%;pointer-events:none;mix-blend-mode:color-dodge;opacity:.7;-webkit-mask:url("../img/effects/lamina_premio.webp") 0 0/100% 100%;mask:url("../img/effects/lamina_premio.webp") 0 0/100% 100%}
+.lamina.tras{-webkit-mask-image:url("../img/frames/posterior_premio.webp");mask-image:url("../img/frames/posterior_premio.webp");opacity:.55}
+.lamina::before{content:"";position:absolute;left:-110%;top:-60%;width:320%;height:220%;background:linear-gradient(118deg,#c0246e 0,#c98a1c 5%,#9fb52c 9%,#1fae7c 13%,#2380c9 18%,#7440d0 23%,#c0246e 28%,#c98a1c 32%,rgba(255,255,255,.85) 34.500%,#1fae7c 37%,#2380c9 42%,#7440d0 47%,#c0246e 52%,#c98a1c 56%,#9fb52c 60%,#1fae7c 64%,rgba(255,255,255,.8) 66.500%,#2380c9 69%,#7440d0 74%,#c0246e 79%,#c98a1c 84%,#1fae7c 90%,#2380c9 100%);animation:foil 9s ease-in-out infinite alternate}
+.lamina::after{content:"";position:absolute;inset:0;background:url("../img/effects/grano_metal.webp") 0 0/46% auto;opacity:.32;animation:foilG 3.2s steps(1) infinite}
+@keyframes foil{from{transform:translate(-19%,-6%)}to{transform:translate(21%,6%)}}
+@keyframes foilG{0%{background-position:0 0}25%{background-position:37% 61%}50%{background-position:71% 23%}75%{background-position:12% 88%}}
+.lbcard .lamina.tras{opacity:.62}.lbcard .card.dragging .lamina::before{animation:none;transform:translate(calc((var(--bx,50%) - 50%)*.42),calc((var(--by,50%) - 50%)*.2))}
+.thumb.inactive .lamina{display:none}#game .field .gu.tired .lamina{animation-play-state:paused;opacity:.25}
+.ligero .lamina::before,.ligero .lamina::after{animation:none}
+@media(max-height:520px){.card:not(.lbcard .card) .lamina::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.lamina::before,.lamina::after{animation:none!important}}
 .harfoot .front{background:linear-gradient(160deg,#5c6a31,#1a1f0c)}
 .deck.harfoot{border-color:rgba(168,178,92,.75)}
 .deck.harfoot h3{color:#dfe3a4}

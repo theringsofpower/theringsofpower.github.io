@@ -11,7 +11,7 @@ const IA_ELFOS = [[1,3],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,3],[12,2]
 const IA_OSCURO = [[14,3],[15,3],[16,3],[17,2],[18,2],[19,3],[20,3],[21,1],[22,1],[23,1],[24,1],[25,1],[26,1]];
 const IA_NUMENOR = [[40,1],[41,1],[42,1],[43,2],[44,3],[45,1],[46,3],[54,2],[47,2],[48,1],[49,2],[50,1],[51,3],[52,1],[53,1]];
 const IA_NAZGUL = [[55,3],[56,2],[57,2],[58,1],[59,2],[60,2],[61,2],[62,1],[63,1],[64,1],[65,1],[66,1],[67,1],[68,1],[69,1],[72,1],[74,1],[76,1]];
-const IA_HARFOOT = [[80,2],[81,3],[82,2],[83,1],[84,1],[85,1],[86,1],[87,1],[89,1],[91,1],[95,2],[96,1],[98,1],[100,1],[101,2],[102,1],[103,1],[104,1],[93,1]];
+const IA_HARFOOT = [[80,1],[81,2],[82,2],[83,1],[84,2],[85,1],[86,2],[87,1],[89,1],[90,1],[91,1],[93,1],[95,2],[97,1],[101,2],[103,1],[104,1],[106,1],[108,1]];
 const IA_ENANOS = [[27,3],[28,2],[29,2],[30,3],[31,2],[32,2],[33,2],[34,2],[35,2],[36,2],[37,1],[38,1],[39,1]];
 /* Los sonidos nunca deben romper la partida: si el sonido falla o js/sound.js es una versión antigua, el juego sigue igual. */
 /* Agua de La Gran Ola (js/ola-water.js): si el archivo no está, no pasa nada. */
@@ -305,7 +305,7 @@ function play(k, i, tgt){
     if (c.id === 47) { if (k === 'p'){ if (visibles(G.e).length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, false); }
     if (c.id === 38) { const ally = s.board.find(x => x !== u && x.c.bando === D); if (ally) { ally.atk++; ally.vid++; fx(ally,'+1/+1','buf'); } }
   }
-  if (s.lugares.some(x => x.id === 107)) s.board.forEach(u => { if (u.id > uid0) esconde(u); });   // La Caravana: lo que entra, entra escondido
+  const llegan = s.board.filter(u => u.id > uid0); if (c.id !== 107 && s.lugares.some(x => x.id === 107)) caravana(s, llegan); if (s.sigilo) llegan.forEach(esconde);
   if (c.tipo !== 'Unidad' && !(k === 'p' && G.pendP)) showPlayed(c);   // si hay que elegir carta (Palantír), nada tapa la ventana
   suceso('juega', {k, c, tgt}); trasCarta(k, c);
   check(); return true;

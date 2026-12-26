@@ -4,6 +4,7 @@
 const PODER_COSTE = 2;
 const ficha = (c, a, v) => ({c, atk:a, vid:v, dmg:0, rdy:false, mej:[], id:++uid, nw:true, ...(c.tags.includes('ESPECTRO') && {esp:true}), ...(c.tags.includes('ESCONDIDA') && {esc:true})});
 /* obj: a quién apunta ('e' unidad enemiga, 'a' unidad aliada, '' nadie) · ok: si ahora mismo sirve de algo · ia: a quién lo lanzaría la IA */
+const MAGIA_DANO = 1;
 const PODERES = {
   arondir:{n:'Flecha certera', d:'Inflige 1 de daño a una unidad enemiga.', obj:'e', ok:(s, o) => o.board.length > 0,
     ia:(s, o) => o.board.slice().sort((a, b) => hp(a, o) - hp(b, o))[0], usa:(s, o, t) => { t.dmg += 1; fx(t, '-1', 'dmg'); },
@@ -25,9 +26,9 @@ const PODERES = {
   brujo:{n:'Aliento negro', d:'Una unidad enemiga pierde 1 ATQ.', obj:'e', ok:(s, o) => o.board.some(u => curAtk(u, o) > 0),
     ia:(s, o) => o.board.filter(u => curAtk(u, o) > 0).sort((a, b) => (curAtk(b, o) === 3 && s.board.some(x => has(x, 'TERROR'))) - (curAtk(a, o) === 3 && s.board.some(x => has(x, 'TERROR'))) || curAtk(b, o) - curAtk(a, o))[0], usa:(s, o, t) => { t.atk -= 1; fx(t, '-1 ATQ', 'dmg'); },
     ico:'<path d="M5 9 7 4l2 4 3-6 3 6 2-4 2 5v5c0 4-3 7-7 7s-7-3-7-7zM8.500 13l2.500 1M15.500 13l-2.500 1M10 17v2M12 17v3M14 17v2"/>'},
-  extrano:{n:'Luciérnagas', d:'Una unidad aliada gana Escondida y se cura 1 VIDA.', obj:'a', ok:s => s.board.some(u => u.c.id !== TOM && (!u.esc || u.dmg > 0)),
-    ia:s => { const v = u => (u.esc ? -6 : 0) + (u.rdy ? -4 : 0) + (u.c.id === 87 ? 9 : 0) + valorU(u, s) + Math.min(1, u.dmg) * 1.5 - (has(u, 'GUARDIA') ? 6 : 0), t = s.board.filter(u => u.c.id !== TOM).sort((a, b) => v(b) - v(a))[0]; return t && v(t) > 1 ? t : null; },
-    usa:(s, o, t) => { esconde(t); if (!curaU(t, 1)) fx(t, 'Escondida', 'buf'); }, ico:'<path d="M12 8c2.500 0 4 2 4 5s-1.500 7-4 7-4-4-4-7 1.500-5 4-5zM12 8V5M9.500 3 12 5l2.500-2M8 12c-3-3-6-2-6 0s3 3 6 2M16 12c3-3 6-2 6 0s-3 3-6 2M9 16h6"/>'},
+  extrano:{n:'Magia sin control', d:'Hace 1 de daño a un enemigo al azar. Cuenta como magia para despertar a Gandalf.', obj:'', ok:() => true,
+    usa:(s, o, t, k) => { const L = [...visibles(o).filter(u => u.c.id !== TOM), null], x = L[Math.floor(Math.random() * L.length)]; if (x){ x.dmg += MAGIA_DANO; fx(x, '-' + MAGIA_DANO, 'dmg'); } else { o.hp -= MAGIA_DANO; fx(foe(k), '-' + MAGIA_DANO, 'dmg'); }
+      lg(`Magia sin control: ${MAGIA_DANO} de daño a ${x ? x.c.nombre : o.n}`); trasCarta(k); }, ico:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.800 2.800M15.600 15.600l2.800 2.800M18.400 5.600l-2.800 2.800M8.400 15.600l-2.800 2.800"/><path d="M13 8.500 10 12.300h4L11 15.500"/>'},
   /* Solo de rivales de la Senda */
   uruk:{n:'Grito de guerra', d:'Una unidad aliada gana +1 ATQ hasta el final del turno.', obj:'a', ok:s => s.board.some(u => u.rdy),
     ia:s => s.board.filter(u => u.rdy).sort((a, b) => b.atk - a.atk)[0], usa:(s, o, t) => { t.tmp = (t.tmp || 0) + 1; fx(t, '+1 ATQ', 'buf'); }, ico:'<path d="M4 9v6l9 4V5zM13 9c3 0 3 6 0 6M17 6c5 3 5 9 0 12M6 15v5h3v-4"/>'},

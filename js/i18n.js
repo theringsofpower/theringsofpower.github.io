@@ -70,7 +70,7 @@
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1 };
   var doneAttr = new WeakMap(), original = new WeakMap(); /* nodo -> último texto traducido por nosotros */
   function doText(n) {
-    if (n.parentNode && SKIP[n.parentNode.nodeName]) return;
+    if (n.parentNode && (SKIP[n.parentNode.nodeName] || n.parentNode.closest && n.parentNode.closest('[translate=no]'))) return;   // ya viene traducido
     var v = n.nodeValue; if (!v || original.get(n) === v) return;
     var t = tr(v); if (t !== v) { original.set(n, t); n.nodeValue = t; }
   }
