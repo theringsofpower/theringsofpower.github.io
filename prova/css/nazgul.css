@@ -4,9 +4,35 @@
 .efx-esp::before,.efx-esp::after{content:"";position:absolute;left:-60%;right:-60%;bottom:12%;height:56%;background:radial-gradient(ellipse 20% 46% at 22% 78%,rgba(214,255,243,.85),transparent 72%),radial-gradient(ellipse 24% 38% at 50% 88%,rgba(150,240,212,.8),transparent 72%),radial-gradient(ellipse 18% 52% at 74% 76%,rgba(224,255,247,.75),transparent 72%);-webkit-mask:linear-gradient(transparent,#000 45%,#000 70%,transparent);mask:linear-gradient(transparent,#000 45%,#000 70%,transparent);mix-blend-mode:screen;animation:niebla 7s ease-in-out infinite alternate}
 .efx-esp::after{animation-duration:5s;animation-direction:alternate-reverse;opacity:.75;scale:-1 1.15}
 @keyframes niebla{from{transform:translateX(-13%)}to{transform:translateX(13%)}}
+/* Ya ha vuelto de la muerte: la carta pasa al mundo de las sombras, como los Nueve vistos con el Anillo puesto.
+   Marco invertido y frío, ilustración blanquecina, humo que se arrastra y zonas donde se transparenta el tablero. */
+.card.espectral .front{background:linear-gradient(160deg,rgba(60,110,122,.42),rgba(6,20,27,.5))}
+.card.espectral .frame,.card.espectral .portrait{-webkit-mask:url("../img/effects/velo_espectro.webp") 0 0/100% 100%;mask:url("../img/effects/velo_espectro.webp") 0 0/100% 100%}
+.card.espectral .frame{filter:invert(1) grayscale(1) contrast(1.1) brightness(.7) sepia(1) hue-rotate(148deg) saturate(1.25)}
+.card.espectral .portrait{filter:grayscale(1) brightness(2.1) contrast(.98) invert(.13) sepia(.5) hue-rotate(148deg) saturate(1.05)}
+.card.espectral .front::before,.card.espectral .front::after{content:"";position:absolute;z-index:5;inset:-30%;pointer-events:none;mix-blend-mode:screen;background:url("../img/effects/humo_espectro.webp") 0 0/62% auto;opacity:.78;animation:humo 15s linear infinite;will-change:transform}
+.card.espectral .front::after{inset:-30% -30% -110%;z-index:3;background-size:88% auto;opacity:.75;scale:-1 1;animation:humo2 23s linear infinite}
+@keyframes humo{from{transform:translate(-6%,8%)}50%{transform:translate(7%,-1%)}to{transform:translate(-6%,8%)}}
+@keyframes humo2{from{transform:translate(5%,0)}50%{transform:translate(-5%,-16%)}to{transform:translate(5%,0)}}
+.card.espectral .name,.card.espectral .meta,.card.espectral .ability,.card.espectral .stat{color:#eafcff;text-shadow:0 0 .7cqw #02090c,0 0 1.6cqw #02090c,0 0 3cqw #06202a}
+.card.espectral .name,.card.espectral .stat,.card.espectral .meta,.card.espectral .ability{z-index:6}
+.card.espectral .stat.hurt{background:radial-gradient(circle,rgba(10,34,42,.92) 45%,rgba(60,150,165,.55));box-shadow:0 0 0 .8cqw #b9f6fb,0 0 5cqw 1.6cqw rgba(110,225,238,.85)}
+#game .field .gu .card.espectral{animation:renace .9s ease-out}
+@keyframes renace{0%{opacity:0;filter:blur(9px) brightness(3.2);transform:translateY(7%) scale(1.12)}45%{opacity:.75;filter:blur(3px) brightness(2)}100%{opacity:1;filter:none;transform:none}}
+@media(max-height:520px){#game .field .gu .card.espectral .stat.attack{background:radial-gradient(circle at 40% 30%,#3f7c88,#0c2730)}#game .field .gu .card.espectral .stat.health{background:radial-gradient(circle at 40% 30%,#2c6572,#081c23);box-shadow:0 0 0 1.4cqw #b9f6fb,0 0 7cqw rgba(110,225,238,.9)}#game .field .gu .card.espectral .stat{color:#e6fdff!important}}
+.ligero .card.espectral .front::before,.ligero .card.espectral .front::after{animation:none}
+@media(prefers-reduced-motion:reduce){.card.espectral .front::before,.card.espectral .front::after,#game .field .gu .card.espectral{animation:none}}
 /* Terror */
 #game .field .gu.terror::before{content:"";position:absolute;inset:0;z-index:2;border-radius:6%;pointer-events:none;background:radial-gradient(ellipse 58% 34% at 50% 40%,transparent 60%,rgba(4,6,10,.8) 135%);-webkit-mask:linear-gradient(#000 48%,transparent 68%);mask:linear-gradient(#000 48%,transparent 68%)}
-#game .field .gu.terror .card{filter:drop-shadow(0 0 7px #000) drop-shadow(0 -3px 9px rgba(38,10,52,.95))}
+/* Los filtros de estado (cansada, golpe…) mandan siempre: la sombra del Terror va aparte y el miedo solo tiñe si no hay otro estado */
+#game .field .gu.terror .front{box-shadow:none}#game .field .gu.terror .card{border-radius:4.5%;box-shadow:0 0 9px 2px #000,0 -3px 15px 3px rgba(48,12,66,.95)}#game .field .gu.terror.rdy .card,#game .field .gu.terror.gtgt .card,#game .field .gu.terror.sel .card{box-shadow:none}
+#game .field .gu.terror::after{content:"";position:absolute;left:50%;top:45%;width:100%;aspect-ratio:1;z-index:5;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 42%,rgba(22,6,34,.75) 56%,rgba(120,70,160,.35) 63%,transparent 70%);animation:pavor 1s ease-out both}
+@keyframes pavor{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(-50%,-50%) scale(6.5);opacity:0}}
+/* A quien le da miedo: pálida, encogida y con un temblor cada poco */
+#game .field .gu.asustada:not(.tired,.hit,.casting) .card{filter:sepia(.55) hue-rotate(212deg) saturate(.95) brightness(.92)}
+#game .field .gu.asustada{animation:tirita 2.9s linear infinite;animation-delay:var(--tir,0s)}
+@keyframes tirita{0%,74%,100%{translate:0 0;rotate:0deg}76%{translate:-1.6px .6px;rotate:-.7deg}78%{translate:1.6px 0;rotate:.7deg}80%{translate:-1.8px -.6px;rotate:-.8deg}82%{translate:1.8px .5px;rotate:.6deg}84%{translate:-1.4px 0;rotate:-.6deg}86%{translate:1.4px -.4px;rotate:.5deg}88%{translate:-.9px .3px;rotate:-.3deg}91%{translate:.7px 0;rotate:.2deg}94%{translate:0 0;rotate:0deg}}
+.efx-miedo{position:absolute;z-index:7;right:-4%;top:14%;width:25%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a3560,#150c20);border:2px solid #a78bc4;box-shadow:0 2px 7px #000,0 0 9px rgba(150,95,205,.7);font-size:clamp(9px,1.05vw,17px);line-height:1;pointer-events:none;animation:ponse .4s cubic-bezier(.2,1.5,.4,1)}
 /* Máscaras y anillo puestos */
 .efx-mej{position:absolute;z-index:4;left:-5%;top:15%;width:32%;display:grid;gap:4%;pointer-events:none}
 .efx-mej i{position:relative;overflow:hidden;width:100%;aspect-ratio:1;box-sizing:border-box;border-radius:50%;border:2px solid #8fd8c2;box-shadow:0 2px 7px #000,0 0 9px rgba(120,235,200,.65);animation:ponse .45s cubic-bezier(.2,1.5,.4,1)}
@@ -16,4 +42,5 @@
 /* Elegir a un caído */
 .cemElige{max-width:min(920px,94vw)!important}.cemCartas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;max-height:calc(62*var(--uvh));overflow:auto;padding:6px}
 .mage-panel .cemCartas button{all:unset;cursor:pointer;width:clamp(74px,min(14vw,calc(27*var(--uvh))),150px);transition:transform .18s,filter .18s}.mage-panel .cemCartas button:hover,.mage-panel .cemCartas button:focus-visible{transform:translateY(-5px) scale(1.05);filter:brightness(1.12) drop-shadow(0 0 12px rgba(110,235,195,.8))}
-@media(prefers-reduced-motion:reduce){.efx-esp::before,.efx-esp::after,.efx-mej i{animation:none}}.ligero .efx-esp::before,.ligero .efx-esp::after{animation:none}
+.ligero #game .field .gu.asustada,.ligero #game .field .gu.terror::after{animation:none}.ligero #game .field .gu.terror::after{display:none}
+@media(prefers-reduced-motion:reduce){#game .field .gu.asustada{animation:none}#game .field .gu.terror::after{display:none}.efx-esp::before,.efx-esp::after,.efx-mej i{animation:none}}.ligero .efx-esp::before,.ligero .efx-esp::after{animation:none}

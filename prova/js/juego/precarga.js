@@ -31,7 +31,7 @@ const Precarga = (() => {
     if (ahorro) return;
     pedir([...rarezas.map(IMG.marco), L + 'parte_izquierda.webp', L + 'parte_derecha.webp', ...HEROES.map(h => h.img), ...['uruk', 'adar', 'balrog', 'ola'].map(n => PFP + n + '.webp'), L + 'fondo_pantallas.webp',
       T + 'tablero_imagenes.webp', T + 'fondo-tablero.webp', T + 'turno_on.webp', T + 'turno_off.webp', ...rarezas.map(IMG.dorso), IMG_DIR + 'hammer/hammer-feanor_nd.webp',
-      ...['valinor', 'sauron', 'khazad', 'numenor', 'gundabad'].map(n => F + 'fondo_' + n + '.webp'), IMG.efecto,
+      ...['valinor', 'sauron', 'khazad', 'numenor', 'gundabad'].map(n => F + 'fondo_' + n + '.webp'), IMG.efecto, ...['humo_espectro', 'velo_espectro'].map(n => IMG_DIR + 'effects/' + n + '.webp'),
       ...retratos(activeDeck().cartas.map(([id]) => id)), IMG.sobre, IMG.sobreOscuro, IMG.sobreEnanos, IMG.sobreNumenor, IMG.sobreNazgul,
       ...retratos(CARDS.map(c => c.id)), ...retratos(['marinero', 'orco', 'dwarf-token']), IMG.embestida, IMG.marcoCarta({especial:true}), IMG.dorsoCarta({especial:true}), ...Object.values(DECK_IMG)]);
   };

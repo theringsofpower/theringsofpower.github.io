@@ -207,7 +207,7 @@ const TAG_LABEL = {ENTRADA:'Entrada', ULTIMO_ALIENTO:'Último aliento', REPRESAL
 /* El HTML de una carta solo depende de su id y de los valores que se pintan: se calcula una vez y se reutiliza. */
 const cardCache = new Map();
 function cardHTML(c){
-  const k = [c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || ''].join('|');
+  const k = [c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || '', c._f || ''].join('|');
   let h = cardCache.get(k);
   if (h === undefined){ if (cardCache.size > 1500) cardCache.clear(); cardCache.set(k, h = buildCardHTML(c)); }
   return h;
@@ -230,7 +230,7 @@ function buildCardHTML(c){
   const abSize = sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35);
   const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span>${esc(x.body)}</span>` : ''}</div>`).join('');
   const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : 'FUERZAS OSCURAS';
-  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : 'dark') + (c.especial ? ' especial' : '');
+  const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`
     : `<img class="portrait" draggable="false" src="${IMG.retrato(c.id)}" alt="" onerror="this.style.display='none';this.closest('.card').classList.add('noportrait')">`;
   return `<div class="card ${cls}"><div class="flip">

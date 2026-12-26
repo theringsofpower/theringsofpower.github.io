@@ -11,6 +11,8 @@ const habilidadNaz = (u, t) => u.mej.some(id => MASCARAS[id] === t) || (t === 'T
 /* ¿Le da miedo atacar a t? */
 const teme = (u, s, t) => t !== 'L' && has(t, 'TERROR') && curAtk(u, s) <= 2;
 
+const asustada = (u, s) => (s === G.p ? G.e : G.p).board.some(t => teme(u, s, t));   // hay enfrente alguna unidad a la que no se atreve a atacar
+
 /* Daño que hace u al atacar a t, y el que recibe de vuelta */
 const danoA = (u, s, t) => { const a = curAtk(u, s); return t === 'L' ? a : a * (u.c.id === 47 && SHIPS.has(t.c.id) ? 2 : 1) + (u.c.id === 57 && t.dmg > 0 ? 2 : 0); };
 const represalia = t => (t.c.tags.includes('REPRESALIA') ? (t.c.id === 65 ? 2 : 1) : 0) + (t.mej.includes(73) ? 1 : 0);
@@ -32,10 +34,11 @@ const sacaCem = (s, id) => { s.cem.splice(s.cem.lastIndexOf(id), 1); return byId
 const destruye = (t, s) => { fx(t, '-' + hp(t, s), 'dmg'); t.dmg = maxhp(t, s); };
 const debiles = o => o.board.filter(t => curAtk(t, o) <= 2);
 
-/* La vuelta de un Espectro: misma casilla, valores de la carta y 1 VIDA. Pierde lo que llevaba puesto. */
+/* La vuelta de un Espectro: misma casilla, valores de la carta y 1 VIDA. Pierde lo que llevaba puesto.
+   u.fan = ya ha vuelto: su carta se pinta fantasmal (css/nazgul.css, .espectral). */
 function vuelve(s, u, k){
-  const v = {...ficha(u.c, +u.c.atk, +u.c.vid), esp:false}; v.dmg = v.vid - 1;
-  sueltaMejoras(s, u); fx(u, 'Espectro', 'buf'); snd('magic'); lg(`${u.c.nombre} (${s.n}) vuelve de entre los muertos con 1 VIDA`); suceso('vuelve', {k, u:v});
+  const v = {...ficha(u.c, +u.c.atk, +u.c.vid), esp:false, fan:true}; v.dmg = v.vid - 1;
+  sueltaMejoras(s, u); snd('magic'); lg(`${u.c.nombre} (${s.n}) vuelve de entre los muertos con 1 VIDA`); suceso('vuelve', {k, u:v});
   return v;
 }
 /* Las mejoras de un caído van al cementerio, menos el Anillo de los Nueve, que vuelve a la mano */

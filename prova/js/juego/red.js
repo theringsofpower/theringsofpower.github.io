@@ -14,7 +14,7 @@ const Red = (() => {
   const encC = c => { const t = TOK.indexOf(c); if (t >= 0) return 't' + t; if (byId(c.id) === c) return c.id; const o = {i:c.id}; EXTRA.forEach(k => { if (c[k] !== undefined) o[k] = c[k]; }); return o; };
   const decC = x => { if (typeof x === 'string') return TOK[+x.slice(1)] || ORCO; if (typeof x === 'number') return byId(x); const o = {...byId(+x.i)}; EXTRA.forEach(k => { if (x[k] !== undefined) o[k] = k[0] === '_' ? !!x[k] : +x[k]; }); return o; };
   const encS = s => ({hp:s.hp, f:s.f, max:s.max, mana:s.mana, pw:s.pw, pwT:s.pwT, hand:s.hand.map(encC), deck:s.deck.map(encC), lugares:s.lugares.map(x => [x.id, x.n]), olas:s.olas.map(o => o.n), cem:s.cem || [],
-    board:s.board.map(u => ({i:u.id, c:encC(u.c), a:u.atk, v:u.vid, d:u.dmg, r:+!!u.rdy, e:+!!u.emb, m:u.mej, s:+!!u.shield, l:u.lockedUntil, t:u.tmp || 0, sp:+!!u.esp}))});
+    board:s.board.map(u => ({i:u.id, c:encC(u.c), a:u.atk, v:u.vid, d:u.dmg, r:+!!u.rdy, e:+!!u.emb, m:u.mej, s:+!!u.shield, l:u.lockedUntil, t:u.tmp || 0, sp:+!!u.esp, fa:+!!u.fan}))});
   const encG = () => ({p:encS(G.p), e:encS(G.e), turn:G.turn, tn:G.tn, over:G.over, uid, log:G.log.slice(0, 80)});
   const gira = k => k === 'p' ? 'e' : k === 'e' ? 'p' : k;
   const decS = (x, s, viejas) => {
@@ -23,7 +23,7 @@ const Red = (() => {
     s.lugares = x.lugares.map(([id, n]) => { const o = s.lugares.find(y => y.id === id) || {...byId(id)}; o.n = +n; return o; });
     const libres = s.olas.slice(); s.olas = x.olas.map(n => { const j = libres.findIndex(o => o.n === n || o.n === n + 1), o = j >= 0 ? libres.splice(j, 1)[0] : {}; o.n = +n; return o; });
     s.board = x.board.map(u => { const o = viejas.get(+u.i) || {id:+u.i, c:decC(u.c), nw:true};   // la misma unidad conserva su objeto (y su carta en pantalla)
-      return Object.assign(o, {atk:+u.a, vid:+u.v, dmg:+u.d, rdy:!!u.r, emb:!!u.e, mej:(u.m || []).map(Number), shield:!!u.s, lockedUntil:u.l == null ? undefined : +u.l, tmp:+u.t || 0, esp:!!u.sp}); });
+      return Object.assign(o, {atk:+u.a, vid:+u.v, dmg:+u.d, rdy:!!u.r, emb:!!u.e, mej:(u.m || []).map(Number), shield:!!u.s, lockedUntil:u.l == null ? undefined : +u.l, tmp:+u.t || 0, esp:!!u.sp, fan:!!u.fa}); });
   };
   const pon = x => {   // el mensaje viene desde el punto de vista del rival: se le da la vuelta
     const viejas = new Map([...G.p.board, ...G.e.board].map(u => [u.id, u]));

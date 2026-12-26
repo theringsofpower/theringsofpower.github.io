@@ -3716,5 +3716,9 @@ window.ROP_LANG.ca = [
 [
 "Puerto de Armenelos de {x} desaparece",
 "Port d'Armenelos de {1} desapareix"
+],
+[
+"Le da miedo atacar a las unidades con Terror",
+"Li fa por atacar les unitats amb Terror"
 ]
 ];

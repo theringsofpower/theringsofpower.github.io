@@ -1,5 +1,5 @@
 const view = (u, s) => { const mh = maxhp(u, s), cur = hp(u, s);
-  return {...u.c, atk:curAtk(u, s), vid:cur, _a: curAtk(u, s) > +u.c.atk ? 'buf' : '', _h: cur < mh ? 'hurt' : (mh > +u.c.vid ? 'buf' : '')}; };
+  return {...u.c, _f:u.fan ? 1 : 0, atk:curAtk(u, s), vid:cur, _a: curAtk(u, s) > +u.c.atk ? 'buf' : '', _h: cur < mh ? 'hurt' : (mh > +u.c.vid ? 'buf' : '')}; };
 /* Efectos: números flotantes y sacudida */
 function fx(tg, txt, cls){
   window.GameSound && GameSound.fx(txt, cls, typeof tg === 'string'); /* [SOUND-HOOK 4] suena aunque la carta ya no esté en pantalla */
@@ -100,6 +100,10 @@ function unitNode(u, s, z, i){
   capa(n, 'emb', u.emb && u.rdy && live, () => { const im = elDe(`<img class="efx-emb" draggable="false" src="${IMG.embestida}" alt="">`); im.onerror = () => im.remove(); return im; });
   capa(n, 'esp', !!u.esp && live, () => elDe('<span class="efx-esp" title="Espectro"></span>'));
   el.classList.toggle('terror', has(u, 'TERROR'));
+  const susto = live && asustada(u, s); capa(n, 'mdo', susto, () => elDe('<span class="efx-miedo" title="Le da miedo atacar a las unidades con Terror">😨</span>'));
+  if (susto && !n.susto){ el.style.setProperty('--tir', -(u.id * .83 % 2.9).toFixed(2) + 's');   // cada una tiembla a su aire, y todas a la vez en cuanto llega el Terror
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) el.animate([0, -7, 7, -6, 6, -4, 4, -2, 0].map(x => ({translate:x + 'px 0'})), {duration:620, delay:180, composite:'add'}); }
+  n.susto = susto; el.classList.toggle('asustada', susto);
   const puestas = u.mej.filter(id => id >= 70 && id <= 74); if (n._mj !== puestas.join()){ n._mj = puestas.join(); if (n.mj) n.mj.remove(); n.mj = puestas.length ? elDe(`<span class="efx-mej">${puestas.map(id => `<i><img draggable="false" src="${IMG.retrato(id)}" alt="${esc(byId(id).nombre)}"></i>`).join('')}</span>`) : null; if (n.mj) el.appendChild(n.mj); }
   capa(n, 'gfx', guard, () => { const im = elDe(`<img class="gfx" draggable="false" src="${IMG.efecto}" alt="">`); im.onerror = () => { n.fb = true; el.classList.add('grd-fb'); im.remove(); }; return im; });
   return el;
