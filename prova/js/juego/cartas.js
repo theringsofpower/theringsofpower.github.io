@@ -324,6 +324,7 @@ function buildCardHTML(c){
       <div class="ph">${esc(c.nombre[0])}</div>
       ${arte}
       <img class="frame" draggable="false" src="${IMG.marcoCarta(c)}" alt="" onload="this.closest('.front').classList.add('fr')" onerror="this.style.display='none';this.closest('.card').classList.add('noframe');this.closest('.front').classList.add('fr')">
+      ${c.bando === TM ? '<i class="lamina"></i>' : ''}
       <div class="name" style="font-size:${nameSize.toFixed(2)}cqw">${esc(c.nombre.toUpperCase())}</div>
       <div class="stat cost${c._c ? ' ' + c._c : ''}">${esc(c.coste)}</div>
       ${c.atk === '' ? '' : `<div class="stat attack${c._a ? ' ' + c._a : ''}">${esc(c.atk)}</div>`}
@@ -335,7 +336,7 @@ function buildCardHTML(c){
     <div class="face back">
       <div class="bt">Los Anillos de Poder</div>
       <div class="holo"></div>
-      <img draggable="false" src="${IMG.dorsoCarta(c)}" alt="" onerror="this.style.display='none'">
+      <img draggable="false" src="${IMG.dorsoCarta(c)}" alt="" onerror="this.style.display='none'">${c.bando === TM ? '<i class="lamina tras"></i>' : ''}
     </div>
   </div></div>`;
 }
