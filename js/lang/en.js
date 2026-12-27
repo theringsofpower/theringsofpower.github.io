@@ -4002,8 +4002,8 @@ window.ROP_LANG.en = [
 "It is hidden: you can't attack or target it until it attacks"
 ],
 [
-"Hechizos para despertar a Gandalf",
-"Spells to awaken Gandalf"
+"Magia para despertar a Gandalf",
+"Magic to awaken Gandalf"
 ],
 [
 "{x}: quedan {n} turno(s)",
@@ -4522,8 +4522,8 @@ window.ROP_LANG.en = [
 "The Stranger remembers who he is! Gandalf waits in {1}'s hand"
 ],
 [
-"Empieza siempre en tu mano. Se convierte en Gandalf si has hecho magia 3 veces en la partida, o si lleva el bastón y el sombrero.",
-"Always starts in your hand. Becomes Gandalf if you have used magic 3 times this match, or if he has both the staff and the hat."
+"Empieza siempre en tu mano. Con 3 de magia se convierte en Gandalf: suman cada hechizo, Magia sin control, y el bastón y el sombrero si los lleva.",
+"Always starts in your hand. At 3 magic he becomes Gandalf: each spell, Wild Magic, and the staff and hat if he wears them all count."
 ],
 [
 "Una unidad aliada que no sea Guardia gana Escondida. Roba 1 carta.",

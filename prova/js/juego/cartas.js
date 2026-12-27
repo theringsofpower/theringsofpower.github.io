@@ -226,7 +226,7 @@ const CARDS = [
 [84,"Sadoc",H,"Unidad","Rara",3,2,4,["ENTRADA"],"[Entrada: mira las 3 cartas de arriba de tu mazo y quédate una.]"],
 [85,"Nori",H,"Unidad","Élite",2,2,2,["ESCONDIDA", "ENTRADA"],"[Escondida] [Entrada: cura 2 VIDA a tu unidad más herida. Si tienes al Extraño, roba 1 carta.]"],
 [86,"Familia Harfoot",H,"Unidad","Élite",4,2,4,["ENTRADA"],"[Entrada: invoca dos Harfoots 1/1 con Escondida.]"],
-[87,"El Extraño",H,"Unidad","Legendaria",3,1,4,["ESCONDIDA"],"[Escondida] Empieza siempre en tu mano. Se convierte en Gandalf si has hecho magia 3 veces en la partida, o si lleva el bastón y el sombrero."],
+[87,"El Extraño",H,"Unidad","Legendaria",3,1,4,["ESCONDIDA"],"[Escondida] Empieza siempre en tu mano. Con 3 de magia se convierte en Gandalf: suman cada hechizo, Magia sin control, y el bastón y el sombrero si los lleva."],
 [89,"Tom Bombadil",H,"Unidad","Legendaria",4,0,7,[],"No ataca y nada puede hacerle daño. Al aparecer y al empezar tu turno, cura del todo a tus otras unidades y 2 VIDA a tu líder."],
 [90,"Bastón de Gandalf",H,"Mejora","Élite",3,"","",[],"+2/+1. Mientras esté en juego, tus hechizos hacen 1 de daño más."],
 [91,"Sombrero de Gandalf",H,"Mejora","Rara",2,"","",[],"+1/+2. Mientras esté en juego, tu primer hechizo de cada turno cuesta 1 menos."],

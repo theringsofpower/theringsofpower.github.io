@@ -4002,8 +4002,8 @@ window.ROP_LANG.ca = [
 "Està amagada: no la pots atacar ni triar fins que ataqui"
 ],
 [
-"Hechizos para despertar a Gandalf",
-"Encanteris per despertar en Gandalf"
+"Magia para despertar a Gandalf",
+"Màgia per despertar en Gandalf"
 ],
 [
 "{x}: quedan {n} turno(s)",
@@ -4522,8 +4522,8 @@ window.ROP_LANG.ca = [
 "L'Estrany recorda qui és! En Gandalf espera a la mà de {1}"
 ],
 [
-"Empieza siempre en tu mano. Se convierte en Gandalf si has hecho magia 3 veces en la partida, o si lleva el bastón y el sombrero.",
-"Comença sempre a la teva mà. Es converteix en Gandalf si has fet màgia 3 vegades a la partida, o si porta el bastó i el barret."
+"Empieza siempre en tu mano. Con 3 de magia se convierte en Gandalf: suman cada hechizo, Magia sin control, y el bastón y el sombrero si los lleva.",
+"Comença sempre a la teva mà. Amb 3 de màgia es converteix en Gandalf: sumen cada encanteri, Màgia sense control, i el bastó i el barret si els porta."
 ],
 [
 "Una unidad aliada que no sea Guardia gana Escondida. Roba 1 carta.",

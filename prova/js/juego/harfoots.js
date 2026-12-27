@@ -1,11 +1,11 @@
 /* ---------- Harfoots ----------
    Reglas propias de la facción (cartas 80-109). El motor (partida.js) llama a estas funciones.
    · Escondida (u.esc): el rival no puede atacarla ni elegirla con hechizos, Entradas o poderes hasta que ella ataque. El daño a todas sí le llega.
-   · El Extraño (87) empieza siempre en la mano inicial. Con HECHIZOS_GANDALF hechizos lanzados en la partida (s.hz), o con bastón y sombrero puestos, se convierte en Gandalf.
+   · El Extraño (87) empieza siempre en la mano inicial. Con HECHIZOS_GANDALF de magia se convierte en Gandalf: suman los hechizos y usos del poder de la partida (s.hz) y las piezas que lleve puestas (bastón, sombrero).
    · Gandalf no es una carta de la colección: solo aparece así (como las fichas), aunque puede volver a la mano y jugarse. */
 const nomBando = f => f === H ? 'Pelosos' : f;   // la facción se guarda como «Harfoots» y se enseña como Pelosos / Peu-pilosos / Harfoots según el idioma
 const HARFOOT = {id:'harfoot', nombre:'Harfoot', bando:H, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:1, tags:['ESCONDIDA'], detalle:'[Escondida]'};
-const GANDALF = {id:'gandalf', nombre:'Gandalf', bando:H, tipo:'Unidad', rareza:'Legendaria', coste:8, atk:5, vid:6, tags:['GUARDIA'], detalle:'[Guardia] «¡No puedes pasar!»: al aparecer, las unidades enemigas no pueden atacar en su próximo turno. Tus hechizos hacen 1 de daño más.'};
+const GANDALF = {id:'gandalf', nombre:'Gandalf', bando:H, tipo:'Unidad', rareza:'Legendaria', coste:8, atk:5, vid:5, tags:['GUARDIA'], detalle:'[Guardia] «¡No puedes pasar!»: al aparecer, las unidades enemigas no pueden atacar en su próximo turno. Tus hechizos hacen 1 de daño más.'};
 /* Si despierta estando aún en la mano, conserva el coste de El Extraño */
 const GANDALF_MANO = {...GANDALF, coste:+byId(87).coste};
 const HECHIZOS_GANDALF = 3, TOM = 89, H_MEJ = {90:[2,1], 91:[1,2], 92:[1,1]};
@@ -14,6 +14,7 @@ Object.assign(NAZ_MEJ, H_MEJ); Object.assign(LUGAR_TURNOS, {107:3, 108:3, 109:3}
 const mezcla = a => { const m = rnd(a), i = m.findIndex(c => c.id === 87); if (i >= 0) m.push(m.splice(i, 1)[0]); return m; };
 const esMago = u => u.c.id === 87 || u.c.id === 'gandalf', conMago = s => s.board.some(esMago);
 const visibles = o => o.board.filter(t => !t.esc);
+const piezas = u => (u.mej.includes(90) ? 1 : 0) + (u.mej.includes(91) ? 1 : 0), magia = (s, u) => (s.hz || 0) + (u ? piezas(u) : 0);
 const sombrero = s => s.hzT !== G.tn && s.board.some(u => u.mej.includes(91));   // el primer hechizo de cada turno
 const poderHechizo = s => s.board.reduce((n, u) => n + (u.c.id === 'gandalf' ? 1 : 0) + u.mej.filter(id => id === 90).length, 0);
 
@@ -48,7 +49,7 @@ function aLaMano(s, u, menos = 0){
 /* El Extraño recuerda quién es: Gandalf ocupa su sitio, con sus mejoras puestas */
 function despierta(k, u){
   const s = G[k], i = s.board.indexOf(u); if (i < 0) return;
-  const g = {...ficha(GANDALF, 5 + u.atk - 1, 6 + u.vid - 4), mej:u.mej.slice(), rdy:u.rdy, ya:u.ya, esc:false, lockedUntil:u.lockedUntil, tmp:u.tmp};
+  const g = {...ficha(GANDALF, 5 + u.atk - 1, 5 + u.vid - 4), mej:u.mej.slice(), rdy:u.rdy, ya:u.ya, esc:false, lockedUntil:u.lockedUntil, tmp:u.tmp};
   s.board[i] = g; lg(`¡El Extraño recuerda quién es! Gandalf entra en la batalla de ${s.n}`); suceso('despierta', {k, u:g, de:u}); llegaGandalf(s, g);
 }
 function llegaGandalf(s, g){   // «¡No puedes pasar!»
@@ -59,10 +60,11 @@ function llegaGandalf(s, g){   // «¡No puedes pasar!»
 /* La magia cuenta: cada hechizo y cada uso del poder de El Extraño */
 function trasCarta(k, c){
   const s = G[k];
-  if (!c || isSpell(c)){ if (c) s.hzT = G.tn; s.hz = (s.hz || 0) + 1; if (s.hz < HECHIZOS_GANDALF) s.board.forEach(u => { if (u.c.id === 87) fx(u, s.hz + '/' + HECHIZOS_GANDALF, 'buf'); }); }
+  if (!c || isSpell(c)){ if (c) s.hzT = G.tn; s.hz = (s.hz || 0) + 1; }
+  if (!c || isSpell(c) || c.id === 90 || c.id === 91) s.board.forEach(u => { if (u.c.id === 87 && magia(s, u) < HECHIZOS_GANDALF) fx(u, magia(s, u) + '/' + HECHIZOS_GANDALF, 'buf'); });
   if ((s.hz || 0) >= HECHIZOS_GANDALF) s.hand.forEach((x, i) => { if (x.id === 87){   // aún en la mano: la carta se transforma allí mismo
     s.hand[i] = GANDALF_MANO; lg(`¡El Extraño recuerda quién es! Gandalf aguarda en la mano de ${s.n}`); suceso('despiertaMano', {k}); } });
-  s.board.filter(u => u.c.id === 87 && hp(u, s) > 0 && ((s.hz || 0) >= HECHIZOS_GANDALF || u.mej.includes(90) && u.mej.includes(91))).forEach(u => despierta(k, u));
+  s.board.filter(u => u.c.id === 87 && hp(u, s) > 0 && magia(s, u) >= HECHIZOS_GANDALF).forEach(u => despierta(k, u));
 }
 
 function hechizoH(k, c, tgt){
@@ -117,7 +119,7 @@ function inicioH(k){
 const aguarda = (u, s, o) => u.c.id === 87 && u.esc && s.hp > 7 && o.hp > 5 && (s.hand.some(isSpell) || (s.hz || 0) > 0 || s.hand.some(c => c.id === 90 || c.id === 91));
 function objetivoH(s, c){
   const o = s === G.p ? G.e : G.p, L = ladoObj(s, c).board.filter(t => valeObj(s, c, t)), por = f => L.slice().sort((a, b) => f(b) - f(a))[0] || null, p = poderHechizo(s);
-  if (c.id === 90 || c.id === 91) return por(t => (t.c.id === 87 ? 12 + (t.mej.includes(90) || t.mej.includes(91) ? 6 : 0) : 0) - (t.c.id === TOM ? 3 : 0) + t.atk * .4 + hp(t, s) * .4);
+  if (c.id === 90 || c.id === 91) return por(t => (t.c.id === 87 ? 12 + piezas(t) * 3 : 0) - (t.c.id === TOM ? 3 : 0) + t.atk * .4 + hp(t, s) * .4);
   if (c.id === 93) return por(t => (t.c.id === 87 ? 9 : 0) + valorU(t, s) - (t.rdy ? 1 : 0));
   if (c.id === 94){ const v = t => typeof t.c.id !== 'number' || t.c.id === 87 ? -9 : t.dmg * .9 + ([81, 84, 85, 86].includes(t.c.id) ? 1.6 : 0) - t.mej.length * 2 - (t.rdy ? 1 : 0) - .6, t = por(v); return t && v(t) > 1 ? t : null; }
   if (c.id === 95){ const v = t => Math.min(3, t.dmg) + (t.c.id === 87 ? 2 : 0), t = por(v); return t && v(t) >= 2 ? t : null; }
@@ -129,7 +131,7 @@ function objetivoH(s, c){
 }
 function valorH(c, s, o, base){
   if (OBJETIVO[c.id] && !objetivoH(s, c)) return -1;
-  const mago = s.board.find(u => u.c.id === 87), empuja = isSpell(c) && (s.hz || 0) < HECHIZOS_GANDALF && (mago || s.hand.some(x => x.id === 87)) ? (mago ? 1.1 : .4) + (s.hz || 0) * .5 : 0, sitio = MAXB - s.board.length, p = poderHechizo(s);
+  const mago = s.board.find(u => u.c.id === 87), empuja = isSpell(c) && magia(s, mago) < HECHIZOS_GANDALF && (mago || s.hand.some(x => x.id === 87)) ? (mago ? 1.1 : .4) + magia(s, mago) * .5 : 0, sitio = MAXB - s.board.length, p = poderHechizo(s);
   const barre = d => o.board.reduce((n, t) => n + (t.c.id === TOM ? 0 : hp(t, o) <= d ? valorU(t, o) * .8 : d * .5), 0);
   switch (c.id){
     case 81: return base + 1; case 84: return base + 1;
@@ -140,7 +142,7 @@ function valorH(c, s, o, base){
     case 'gandalf': return base + 9;
     case 87: return base + 2.5 + ((s.hz || 0) >= HECHIZOS_GANDALF ? 8 : (s.hz || 0) * .6);
     case 89: return s.board.length ? base - .4 + s.board.reduce((n, u) => n + Math.min(4, u.dmg), 0) * .6 + Math.min(2, 20 - s.hp) * .5 : base - 2;
-    case 90: case 91: return base + (mago ? 1.5 + (mago.mej.includes(90) || mago.mej.includes(91) ? 5 : 0) : .1);
+    case 90: case 91: return base + (mago ? 1.5 + (magia(s, mago) + 1 >= HECHIZOS_GANDALF ? 5 : magia(s, mago) * .5) : .1);
     case 93: return 1.7 + empuja;
     case 94: return .8 + empuja;
     case 95: return 1.2 + empuja;

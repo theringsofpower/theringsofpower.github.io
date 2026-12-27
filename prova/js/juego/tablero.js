@@ -110,7 +110,7 @@ function unitNode(u, s, z, i){
   capa(n, 'esp', !!u.esp && live, () => elDe('<span class="efx-esp" title="Espectro"></span>'));
   capa(n, 'esc', !!u.esc && live, () => elDe('<span class="efx-esc"><i></i><i></i><i></i><i></i><i></i><i></i><b><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h1" d="M1.500 12.500S5.500 5.500 12 5.500s10.500 7 10.500 7-4 7-10.500 7-10.500-7-10.500-7z"/><circle class="h2" cx="12" cy="12.500" r="3.400"/><path class="h4" d="M4.500 20.500 19.500 4.500"/><path class="h3" d="M4.500 20.500 19.500 4.500"/></svg></b></span>')); el.classList.toggle('escondida', !!u.esc);
   capa(n, 'gan', u.c.id === 'gandalf' && live, () => elDe('<span class="efx-gan"></span>'));
-  capa(n, 'hzc', u.c.id === 87 && live, () => elDe('<span class="efx-hz" title="Hechizos para despertar a Gandalf">' + '<i></i>'.repeat(HECHIZOS_GANDALF) + '</span>')); if (n.hzc) [...n.hzc.children].forEach((e, i) => e.classList.toggle('on', i < (s.hz || 0)));
+  capa(n, 'hzc', u.c.id === 87 && live, () => elDe('<span class="efx-hz" title="Magia para despertar a Gandalf">' + '<i></i>'.repeat(HECHIZOS_GANDALF) + '</span>')); if (n.hzc) [...n.hzc.children].forEach((e, i) => e.classList.toggle('on', i < magia(s, u)));
   el.classList.toggle('terror', has(u, 'TERROR'));
   const susto = live && asustada(u, s); capa(n, 'mdo', susto, () => elDe('<span class="efx-miedo" title="Le da miedo atacar a las unidades con Terror"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="m1" d="M9 22 7 7l6 8 2-12 5 11 4-12 4 12 5-11 2 12 6-8-2 15c0 11-6 19-15 23C15 41 9 33 9 22Z"/><path class="m2" d="M10 20.500c9 3 19 3 28 0"/><path class="m3" d="M14 25.500c3.500.3 6.300 1.800 8 4.700-3.600.9-6.600-.6-8-4.700ZM34 25.500c-3.500.3-6.300 1.800-8 4.700 3.600.9 6.600-.6 8-4.700Z"/></svg></span>'));
   if (susto && !n.susto){ el.style.setProperty('--tir', -(u.id * .83 % 2.9).toFixed(2) + 's');   // cada una tiembla a su aire, y todas a la vez en cuanto llega el Terror
@@ -175,7 +175,7 @@ function pintarMano(p){
       if (!primera) nuevas.push(el.firstElementChild);
     }
     setCls(n.el, 'thumb gu' + (costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : '') + (pend === i ? ' pend' : '') + (c.id === 87 ? ' hz' + Math.min(HECHIZOS_GANDALF, p.hz || 0) : ''));
-    if (c.id === 87){ if (!n.hz) n.el.firstElementChild.appendChild(n.hz = elDe('<span class="efx-hz" title="Hechizos para despertar a Gandalf">' + '<i></i>'.repeat(HECHIZOS_GANDALF) + '</span>')); [...n.hz.children].forEach((e, j) => e.classList.toggle('on', j < (p.hz || 0))); }
+    if (c.id === 87){ if (!n.hz) n.el.firstElementChild.appendChild(n.hz = elDe('<span class="efx-hz" title="Magia para despertar a Gandalf">' + '<i></i>'.repeat(HECHIZOS_GANDALF) + '</span>')); [...n.hz.children].forEach((e, j) => e.classList.toggle('on', j < (p.hz || 0))); }
     setAttr(n.el, 'data-i', String(i)); if (n.i !== i){ n.i = i; n.el.style.setProperty('--i', i); }
     setTxt(n.cost, v.coste); n.cost.classList.toggle('buf', v._c === 'buf'); n.cost.classList.toggle('hurt', v._c === 'hurt');
     return n;
