@@ -4390,8 +4390,8 @@ window.ROP_LANG.ca = [
 "Ja sap qui és. Es recolza en el bastó, et mira per sota del barret i et concedeix uns instants perquè t'ho pensis millor."
 ],
 [
-"El rival tiene 16 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
-"El rival té 16 de VIDA i en Gandalf ja és al seu camp, tot i que no atacarà fins al seu 5è torn. IA difícil."
+"El rival tiene 12 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
+"El rival té 12 de VIDA i en Gandalf ja és al seu camp, tot i que no atacarà fins al seu 5è torn. IA difícil."
 ],
 [
 "El Ojo no se cierra",

@@ -4390,8 +4390,8 @@ window.ROP_LANG.en = [
 "He knows who he is now. He leans on his staff, looks at you from under his hat and grants you a moment to think it over."
 ],
 [
-"El rival tiene 16 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
-"Your opponent has 16 HP and Gandalf is already on their field, though he won't attack until their 5th turn. Hard AI."
+"El rival tiene 12 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
+"Your opponent has 12 HP and Gandalf is already on their field, though he won't attack until their 5th turn. Hard AI."
 ],
 [
 "El Ojo no se cierra",
