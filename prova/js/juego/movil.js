@@ -40,7 +40,7 @@
   const pinta = () => {
     if (!phone() || !G || !G.p) return;
     mano.classList.toggle('no', !!G.over);
-    const gH = $('gH'), f = gid + '|' + innerWidth + ($('cemP') && !$('cemP').hidden) + '|' + [...gH.querySelectorAll('.gu')].map(b => b.className + b.querySelector('.cost').textContent + G.p.hand[+b.dataset.i]?.id).join();
+    const gH = $('gH'), f = gid + '|' + poderHechizo(G.p) + '|' + innerWidth + ($('cemP') && !$('cemP').hidden) + '|' + [...gH.querySelectorAll('.gu')].map(b => b.className + b.querySelector('.cost').textContent + G.p.hand[+b.dataset.i]?.id).join();
     if (f === firma) return; const antes = n; firma = f;
     const L = [...gH.querySelectorAll('.gu')]; n = L.length;
     mano.innerHTML = L.map((b, i) => `<div class="mc${b.classList.contains('dim') ? ' dim' : ''}${b.classList.contains('pend') ? ' pend' : ''}" data-i="${i}" role="button" aria-label="${esc(G.p.hand[i].nombre)}">${b.innerHTML}</div>`).join('');

@@ -72,7 +72,9 @@ const canPlay = (s, c) => costOf(s, c) <= s.mana && !(c.lockedUntil && c.lockedU
   : isSpell(c) ? true
   : c.tipo === 'Mejora' ? s.board.length > 0
   : (s.board.length < MAXB && (c.id !== 24 || s.board.length <= 2)));
-const costView = (s, c) => { const k = costOf(s, c); return k === c.coste ? c : {...c, coste:k, _c:k < c.coste ? 'buf' : 'hurt'}; };
+/* La carta de la mano tal como está ahora: coste real y, en los hechizos de daño, el daño real (_p = lo que suman Gandalf y el Bastón) */
+const HECHIZOS_DANO = new Set([101, 103, 104, 106]);
+const costView = (s, c) => { const k = costOf(s, c), p = HECHIZOS_DANO.has(c.id) ? poderHechizo(s) : 0; return k === c.coste && !p ? c : {...c, ...(k !== c.coste && {coste:k, _c:k < c.coste ? 'buf' : 'hurt'}), ...(p && {_p:p})}; };
 const lg = t => G.log.unshift(t);
 /* Cementerio: el número de cada carta que sale de la partida. Las fichas invocadas (sin número) no entran. */
 const alCem = (s, ...ids) => { s.cem = s.cem || []; ids.forEach(id => { if (typeof id === 'number') s.cem.push(id); }); };

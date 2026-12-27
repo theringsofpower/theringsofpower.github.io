@@ -37,6 +37,7 @@ const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
 const LEGACY_TAG = 'legacy-base-v1';
 const legacyBase = () => Array.isArray(SAVE.codes) && SAVE.codes.includes(LEGACY_TAG);
 const copiesOf = id => { const c = byId(id); if (!c) return 0; const base = (legacyBase() && c.bando === E) ? MAZOS.find(m => m.id === 'elfos') : null; return (base?.cartas.find(([x]) => x === id)?.[1] || 0) + (SAVE.inv[id] || 0); };
+const usaMazo = id => { SAVE.sel = id; if (esAdmin()) try { id.startsWith('inv-') ? localStorage.setItem(MAZO_ADMIN, id) : localStorage.removeItem(MAZO_ADMIN); } catch (e) {} saveGame(); updateBal(); };
 let delArm = null;
 const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',nazgul:'nueve',harfoot:'harfoots',mixed:'mixto'}).map(([k,v]) => [k, `${IMG_DIR}creamazo/mazo_${v}.webp`]));
 function renderDecks(){
@@ -68,7 +69,7 @@ $('decklist').onclick = e => {
     if (k === 'new') return openDeckPick();
     if (k === 'view'){ const m = allDecks().find(x => x.id === id); list = m.cartas.map(([cid]) => byId(cid)); return open(0); }
     if (k === 'edit') return openBuilder(id);
-    if (k === 'use'){ SAVE.sel = id; if (esAdmin()) try { id.startsWith('inv-') ? localStorage.setItem(MAZO_ADMIN, id) : localStorage.removeItem(MAZO_ADMIN); } catch (e) {} saveGame(); updateBal(); return renderDecks(); }
+    if (k === 'use'){ usaMazo(id); return renderDecks(); }
     if (k === 'del'){
       if (delArm === id){ SAVE.decks = SAVE.decks.filter(d => d.id !== id); if (SAVE.sel === id) SAVE.sel = 'elfos'; saveGame(); delArm = null; updateBal(); return renderDecks(); }
       delArm = id; renderDecks(); setTimeout(() => { if (delArm === id){ delArm = null; renderDecks(); } }, 3000); return;
