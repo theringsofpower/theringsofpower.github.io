@@ -21,7 +21,8 @@ function valorCarta(c, s, o){
     case 3: return base - .6 + s.board.filter(x => x.c.bando === E && x.dmg).length * .6;
     case 51: return herida >= 2 ? base + Math.min(3, herida) * .4 : -1;
     case 48: return s.lugares.length || ![...s.hand, ...s.deck].some(x => SHIPS.has(x.id)) ? -1 : base - .4;
-    case 52: return s.board.length <= MAXB - 2 ? base : -1;
+    case 50: { const i = s.board.some(u => u.c.id === 42); return i ? base + 2.5 : [...s.hand, ...s.deck].some(x => x.id === 42) && s.hp > 8 ? base - 1 : base + .3; }
+    case 52: return s.board.length <= MAXB - 3 ? base + .8 : -1;
     case 53: return s.olas.length || o.olas.length ? -1 : base - 1 + Math.max(-3, Math.min(5, (mesa(o) - mesa(s)) * .3)) + s.board.filter(x => SHIPS.has(x.c.id)).length;
     case 43: return base + (s.board.some(x => SHIPS.has(x.c.id)) ? 1.2 : 0);
     default: return base;
@@ -43,7 +44,7 @@ function planMana(s, o, tope = s.mana){   // el grupo de cartas que mejor aprove
 function objetivoAliado(c, s){
   if (OBJETIVO[c.id]) return objetivoNaz(s, c);
   const b = s.board, por = f => b.slice().sort((x, y) => f(y) - f(x))[0];
-  if (c.id === 50) return b.find(u => u.c.id === 42 && !u.mej.includes(50));
+  if (c.id === 50) return por(u => u.mej.includes(50) ? -99 : (u.c.id === 42 ? 20 : 0) + (u.rdy ? 3 : 0) + hp(u, s) * .5 + u.atk * .2);
   if (c.id === 51) return por(u => Math.min(u.dmg, SHIPS.has(u.c.id) ? 5 : 3));
   if (c.id === 2) return por(u => ([12, 13, 9].includes(u.c.id) ? 100 : u.c.bando === E ? 10 : -100) + u.atk);
   if (c.id === 6) return por(u => (u.c.id === 12 ? 100 : u.c.bando === E ? 10 : -100) + u.atk);

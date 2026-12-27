@@ -9,16 +9,17 @@ const DWARF_TOKEN = {id:'dwarf-token', nombre:'Guerrera enana', bando:D, tipo:'U
 // Mazo de la IA: TODAS las cartas oscuras (comunes/raras x2-3, élites/legendarias x1 = 25 cartas)
 const IA_ELFOS = [[1,3],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,3],[12,2],[13,2]];
 const IA_OSCURO = [[14,3],[15,3],[16,3],[17,2],[18,2],[19,3],[20,3],[21,1],[22,1],[23,1],[24,1],[25,1],[26,1]];
-const IA_NUMENOR = [[40,1],[41,1],[42,1],[43,2],[44,3],[45,1],[46,3],[54,2],[47,2],[48,1],[49,2],[50,1],[51,3],[52,1],[53,1]];
+const IA_NUMENOR = [[40,1],[41,1],[42,1],[43,2],[44,3],[45,1],[46,3],[54,2],[47,3],[48,1],[49,2],[50,1],[51,2],[52,1],[53,1]];
 const IA_NAZGUL = [[55,3],[56,2],[57,2],[58,1],[59,2],[60,2],[61,2],[62,1],[63,1],[64,1],[65,1],[66,1],[67,1],[68,1],[69,1],[72,1],[74,1],[76,1]];
 const IA_HARFOOT = [[80,1],[81,2],[82,2],[83,1],[84,2],[85,1],[86,2],[87,1],[89,1],[90,1],[91,1],[93,1],[95,2],[97,1],[101,2],[103,1],[104,1],[106,1],[108,1]];
 const IA_ENANOS = [[27,3],[28,2],[29,2],[30,3],[31,2],[32,2],[33,2],[34,2],[35,2],[36,2],[37,1],[38,1],[39,1]];
 /* Los sonidos nunca deben romper la partida: si el sonido falla o js/sound.js es una versión antigua, el juego sigue igual. */
 /* Agua de La Gran Ola (js/ola-water.js): si el archivo no está, no pasa nada. */
 function ow(f, a){ try { const W = window.OlaWater; if (!W) return; if (!W.mounted) W.mount($('gameLayer')); W[f](a); } catch (e) {} }
-const OLA_NIVEL = [0, .74, .58, .42, .26, .10];   // nivel del agua según los turnos que faltan (1…5)
+const OLA_NIVEL = [0, .74, .46, .2, .14, .10];   // nivel del agua según los turnos que faltan (1…5)
 function snd(k){ try { window.GameSound && GameSound.play && GameSound.play(k); } catch (e) {} }
-const MARINERO = {id:'marinero', nombre:'Marinero', bando:N, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:2, tags:[], detalle:'Invocado por la Galera Númenóreana o la Gran Expedición.'};
+const OLA_TURNOS = 3;   // cuenta atrás de La Gran Ola (también en el texto de la carta 53)
+const MARINERO = {id:'marinero', nombre:'Marinero', bando:N, tipo:'Unidad', rareza:'Común', coste:0, atk:2, vid:2, tags:[], detalle:'Invocado por la Galera Númenóreana o la Gran Expedición.'};
 let G = null, sel = null, pend = null, note = '', gid = 0, uid = 0, lpDone = false, selectedOpponent = 'sauron';
 const rnd = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const has = (u, t) => t === 'ESPECTRO' ? !!u.esp : t === 'ESCONDIDA' ? !!u.esc : u.c.tags.includes(t) || (t === 'GUARDIA' && !!u.shield) || habilidadNaz(u, t); // u.shield = escudo-guardián concedido por un efecto
@@ -63,7 +64,7 @@ const canPlay = (s, c) => costOf(s, c) <= s.mana && !(c.lockedUntil && c.lockedU
   OBJETIVO[c.id] ? hayObj(s, c)
   : puedeH(s, c) !== null ? puedeH(s, c)
   : c.id === 77 ? (s === G.p ? G.e : G.p).hand.length > 0
-  : c.tipo === 'Equipamiento' ? s.board.some(u => u.c.id === 42 && !u.mej.includes(50))
+  : c.tipo === 'Equipamiento' ? s.board.some(u => !u.mej.includes(50))
   : c.tipo === 'Lugar' ? true
   : c.id === 49 ? s.deck.length > 0
   : c.id === 51 ? s.board.length > 0
@@ -130,7 +131,7 @@ function startTurn(k){
     s.lugares.filter(x => x.n <= 0).forEach(x => { lg(`${x.nombre} de ${s.n} desaparece`); alCem(s, x.id); });
     s.lugares = s.lugares.filter(x => x.n > 0);
   }
-  // La Gran Ola: cuenta atrás de 5 turnos de su dueño; al llegar a 0 destruye todas las unidades enemigas.
+  // La Gran Ola: cuenta atrás de su dueño (OLA_TURNOS); al llegar a 0 destruye todas las unidades.
   if (s.olas && s.olas.length){
     s.olas.forEach(o => o.n--);
     const hechas = s.olas.filter(o => o.n <= 0); s.olas = s.olas.filter(o => o.n > 0);
@@ -210,7 +211,7 @@ function play(k, i, tgt){
   const s = G[k], c = s.hand[i];
   if (!c || !canPlay(s, c)) return false;
   const cost = costOf(s, c), uid0 = uid;
-  if (c.tipo === 'Equipamiento' && (!tgt || tgt.c.id !== 42 || tgt.mej.includes(50))) return false;
+  if (c.tipo === 'Equipamiento' && (!tgt || !s.board.includes(tgt) || tgt.mej.includes(50))) return false;
   if (c.id === 51 && (!tgt || !s.board.includes(tgt))) return false;
   if (OBJETIVO[c.id] && !valeObj(s, c, tgt)) return false;
   if (c.tipo === 'Lugar'){
@@ -240,11 +241,11 @@ function play(k, i, tgt){
       tgt.dmg -= real; fx(tgt, '+' + h, 'buf'); lg(`Favor de Eärendil: cura ${h} VIDA a ${tgt.c.nombre}`);
     }
     if (c.id === 52) {
-      const n = s.board.some(x => SHIPS.has(x.c.id)) ? 3 : 2; let m = 0;
-      while (m < n && s.board.length < MAXB){ s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); m++; }
-      lg(`Gran Expedición: invoca ${m} Marinero(s) 1/2`); snd('summon');
+      const n = s.board.some(x => SHIPS.has(x.c.id)) ? 4 : 3; let m = 0;
+      while (m < n && s.board.length < MAXB){ s.board.push({c:MARINERO, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); m++; }
+      lg(`Gran Expedición: invoca ${m} Marinero(s) 2/2`); snd('summon');
     }
-    if (c.id === 53) { s.olas.push({n:5}); lg(`${s.n} desata La Gran Ola: llegará en 5 turnos`); }
+    if (c.id === 53) { s.olas.push({n:OLA_TURNOS}); lg(`${s.n} desata La Gran Ola: llegará en ${OLA_TURNOS} turnos`); }
   } else if (c.tipo === 'Mejora' || c.tipo === 'Equipamiento'){
     if (!tgt) return false;
     if ((c.id === 2 || c.id === 6) && tgt.c.bando !== E) return false;
@@ -255,7 +256,7 @@ function play(k, i, tgt){
     } else if (c.id === 6) { // Daga: Galadriel +2/+1; otros Elfos +0/+1
       a = tgt.c.id === 12 ? 2 : 0; v = 1;
     } else if (c.id === 20) { a = 1; v = 1; }
-    else if (c.id === 50) { a = 3; v = 1; }   // Narsil (solo Isildur)
+    else if (c.id === 50) { a = tgt.c.id === 42 ? 4 : 2; v = a / 2; }   // Narsil: el doble en manos de Isildur
     else if (NAZ_MEJ[c.id]) [a, v] = NAZ_MEJ[c.id];
     tgt.atk += a; tgt.vid += v; tgt.mej.push(c.id); if (c.id === 71 && tgt.ya !== G.tn && !(tgt.lockedUntil >= G.tn) && !tgt.rdy) tgt.rdy = tgt.emb = true; fx(tgt, `+${a}/+${v}`, 'buf');
     s.mana -= cost; s.hand.splice(i, 1); window.GameSound && GameSound.card(k, c.tipo, c.rareza); /* [SOUND-HOOK 3] */
@@ -301,7 +302,7 @@ function play(k, i, tgt){
     if (c.id === 40) { let n = 0; s.board.forEach(x => { if (x.dmg > 0){ x.dmg = Math.max(0, x.dmg - 2); fx(x, '+2', 'buf'); n++; } }); lg(`Míriel cura 2 VIDA a tus unidades (${n} herida(s))`); }
     if (c.id === 43 && s.board.some(x => SHIPS.has(x.c.id))) { const antes = s.hand.length; drawC(s); lg(s.hand.length > antes ? 'Anárion: controlas un barco, robas 1 carta' : 'Anárion: no quedan cartas para robar'); }
     if (c.id === 44) { if (k === 'p'){ if (visibles(G.e).length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Barcos de Combate: no hay unidades enemigas'); } else golpeU(k, 2, false); }
-    if (c.id === 45 && s.board.length < MAXB) { s.board.push({c:MARINERO, atk:1, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); lg('Galera Númenóreana invoca un Marinero 1/2'); snd('summon'); }
+    if (c.id === 45 && s.board.length < MAXB) { s.board.push({c:MARINERO, atk:2, vid:2, dmg:0, rdy:false, mej:[], id:++uid, nw:true}); lg('Galera Númenóreana invoca un Marinero 2/2'); snd('summon'); }
     if (c.id === 47) { if (k === 'p'){ if (visibles(G.e).length){ G.pendG = 2; G.pendMode = 'unit'; G.pendSrc = u; } else lg('Gusano Marino: no hay unidades enemigas'); } else golpeU(k, 2, false); }
     if (c.id === 38) { const ally = s.board.find(x => x !== u && x.c.bando === D); if (ally) { ally.atk++; ally.vid++; fx(ally,'+1/+1','buf'); } }
   }
@@ -392,7 +393,7 @@ function aiStep(){
   const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && costOf(s, x.c) <= lim && !(G.aiSkip && G.aiSkip.has(x.c)) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0)) && (x.c.bando !== Z || valorNaz(x.c, s, o, 1) > 0) && (x.c.bando !== H || valorH(x.c, s, o, 1) > 0) && (x.c.bando !== TM || valorP(x.c, s) > 0)).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));
   if (opts.length){
     const {c, i} = opts[0];
-    const tg = OBJETIVO[c.id] ? objetivoNaz(s, c) : c.tipo === 'Equipamiento' ? s.board.find(u => u.c.id === 42)
+    const tg = OBJETIVO[c.id] ? objetivoNaz(s, c) : c.tipo === 'Equipamiento' ? objetivoAliado(c, s)
       : c.id === 51 ? [...s.board].sort((a, b) => b.dmg - a.dmg)[0]
       : c.tipo === 'Mejora' ? [...s.board].sort((a, b) => b.atk - a.atk)[0] : null;
     /* Si la carta elegida no se puede jugar, la IA la descarta este turno y sigue (antes podía quedarse intentándolo sin fin). */

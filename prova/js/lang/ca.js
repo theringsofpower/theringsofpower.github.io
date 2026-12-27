@@ -1886,8 +1886,8 @@ window.ROP_LANG.ca = [
 "inflingeix 2 de dany a una unitat enemiga."
 ],
 [
-"invoca un Marinero 1/2 si hay espacio.",
-"invoca un Mariner 1/2 si hi ha espai."
+"invoca un Marinero 2/2 si hay espacio.",
+"invoca un Mariner 2/2 si hi ha espai."
 ],
 [
 "gana +1 ATQ si controlas un barco.",
@@ -1918,12 +1918,12 @@ window.ROP_LANG.ca = [
 "Cura 3 VIDA a una unitat aliada, o 5 si és un vaixell."
 ],
 [
-"Invoca 2 Marineros 1/2, o 3 si controlas un barco.",
-"Invoca 2 Mariners 1/2, o 3 si controles un vaixell."
+"Invoca 3 Marineros 2/2, o 4 si controlas un barco.",
+"Invoca 3 Mariners 2/2, o 4 si controles un vaixell."
 ],
 [
-"cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.",
-"compte enrere de 5 torns. Després, destrueix totes les unitats del camp, però tots els vaixells es queden amb 1 VIDA."
+"cuenta atrás de 3 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.",
+"compte enrere de 3 torns. Després, destrueix totes les unitats del camp, però tots els vaixells es queden amb 1 VIDA."
 ],
 [
 "Invocado por la Galera Númenóreana o la Gran Expedición.",
@@ -1954,8 +1954,8 @@ window.ROP_LANG.ca = [
 "[Entrada]: tria una unitat enemiga per infligir-li {1} de dany"
 ],
 [
-"Elige a Isildur para equiparle Narsil",
-"Tria Isildur per equipar-li Narsil"
+"Elige quién empuña Narsil: en manos de Isildur vale el doble",
+"Tria qui empunya Narsil: en mans d'Isildur val el doble"
 ],
 [
 "Narsil solo puede equiparse a Isildur",
@@ -2018,8 +2018,8 @@ window.ROP_LANG.ca = [
 "{1} de {2} desapareix"
 ],
 [
-"{x} desata La Gran Ola: llegará en 5 turnos",
-"{1} desferma La Gran Onada: arribarà en 5 torns"
+"{x} desata La Gran Ola: llegará en {n} turnos",
+"{1} desferma La Gran Onada: arribarà en {2} torns"
 ],
 [
 "¡La Gran Ola de {x} arrasa el campo! Todos los barcos resisten con 1 VIDA",
@@ -2058,12 +2058,12 @@ window.ROP_LANG.ca = [
 "Cuc Marí: no hi ha unitats enemigues"
 ],
 [
-"Galera Númenóreana invoca un Marinero 1/2",
-"La Galera Numenoriana invoca un Mariner 1/2"
+"Galera Númenóreana invoca un Marinero 2/2",
+"La Galera Numenoriana invoca un Mariner 2/2"
 ],
 [
-"Gran Expedición: invoca {n} Marinero(s) 1/2",
-"Gran Expedició: invoca {1} Mariner(s) 1/2"
+"Gran Expedición: invoca {n} Marinero(s) 2/2",
+"Gran Expedició: invoca {1} Mariner(s) 2/2"
 ],
 [
 "Favor de Eärendil: cura {n} VIDA a {x}",
@@ -2622,8 +2622,8 @@ window.ROP_LANG.ca = [
 "Col·leccionista"
 ],
 [
-"Consigue 27 cartas distintas.",
-"Aconsegueix 27 cartes diferents."
+"Consigue la mitad de las cartas.",
+"Aconsegueix la meitat de les cartes."
 ],
 [
 "Un álbum para gobernarlas a todas",
@@ -4366,8 +4366,8 @@ window.ROP_LANG.ca = [
 "Un cop va ser prou per esborrar una illa del mapa. L'horitzó torna a pujar, i darrere de la primera cresta n'hi ha una altra."
 ],
 [
-"El rival tiene 22 de VIDA y llegan dos Grandes Olas: en 4 y en 8 turnos del rival. IA difícil.",
-"El rival té 22 de VIDA i arriben dues Grans Onades: d'aquí a 4 i a 8 torns del rival. IA difícil."
+"El rival tiene 16 de VIDA y llegan dos Grandes Olas: en 4 y en 8 turnos del rival. IA difícil.",
+"El rival té 16 de VIDA i arriben dues Grans Onades: d'aquí a 4 i a 8 torns del rival. IA difícil."
 ],
 [
 "El peso del Anillo",
@@ -4572,5 +4572,65 @@ window.ROP_LANG.ca = [
 [
 "El rival empieza con 23 de VIDA y todas sus unidades entran con Escondida, menos las que tienen Guardia. IA difícil.",
 "El rival comença amb 23 de VIDA i totes les seves unitats entren amb Amagada, menys les que tenen Guàrdia. IA difícil."
+],
+[
+"Equipa a una unidad aliada: +2/+1. Si es Isildur, +4/+2.",
+"Equipa una unitat aliada: +2/+1. Si és Isildur, +4/+2."
+],
+[
+"golpe más fuerte",
+"cop més fort"
+],
+[
+"Tu mejor carta",
+"La teva millor carta"
+],
+[
+"1 baja",
+"1 baixa"
+],
+[
+"{n} bajas",
+"{1} baixes"
+],
+[
+"Próximo premio",
+"Proper premi"
+],
+[
+"Sobre de cartas",
+"Sobre de cartes"
+],
+[
+"Falta 1 punto",
+"Falta 1 punt"
+],
+[
+"Faltan {n} puntos",
+"Falten {1} punts"
+],
+[
+"Falta 1 capítulo",
+"Falta 1 capítol"
+],
+[
+"Faltan {n} capítulos",
+"Falten {1} capítols"
+],
+[
+"¡Ya puedes abrir 1!",
+"Ja en pots obrir 1!"
+],
+[
+"¡Ya puedes abrir {n}!",
+"Ja en pots obrir {1}!"
+],
+[
+"{n} de {n} · +{n} 🪙",
+"{1} de {2} · +{3} 🪙"
+],
+[
+"baja",
+"baixa"
 ]
 ];

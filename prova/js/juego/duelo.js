@@ -71,22 +71,34 @@
     const L = document.querySelector('#oE.tgt'); if (L) pone(L, `<b>${a >= G.e.hp ? GLIFO.calavera + '<span>Victoria</span>' : '−' + a}</b>`, a >= G.e.hp ? ' mata' : '');
   });
 
-  /* Resumen: la carta decisiva y los números del duelo */
+  /* Resumen: tu mejor carta, el golpe más fuerte y lo que falta para el próximo premio */
+  const falta = (n, uno, varios) => n === 1 ? uno : varios.replace('#', n);
+  function proximos(){   // como mucho dos: la carta de la Senda si estás en ella, el encargo que más avanzado llevas y el próximo sobre
+    if (G.red || tuto) return [];
+    const L = [], e = encargosHoy().filter(x => x.n < x.meta).sort((a, b) => b.n / b.meta - a.n / a.meta)[0];
+    if (reto){ const f = Math.floor((reto.id - 1) / FILA), id = PREMIOS[f]; let h = 0; for (let i = f * FILA + 1; i <= (f + 1) * FILA; i++) if (estrellas(i) & 1) h++;
+      if (id && h < FILA && !(SAVE.inv[id] > 0)) L.push({t:byId(id).nombre, n:h, m:FILA, d:falta(FILA - h, 'Falta 1 capítulo', 'Faltan # capítulos')}); }
+    const s = SAVE.invitado ? null : SAVE.pts >= PACK_COST ? {t:'Sobre de cartas', n:1, m:1, d:falta(Math.floor(SAVE.pts / PACK_COST), '¡Ya puedes abrir 1!', '¡Ya puedes abrir #!')} : {t:'Sobre de cartas', n:SAVE.pts, m:PACK_COST, d:falta(PACK_COST - SAVE.pts, 'Falta 1 punto', 'Faltan # puntos')};
+    if (e) L.push({t:e.t, n:e.n, m:e.meta, d:`${e.n} de ${e.meta} · +${ENC_PTS} 🪙`}); if (s) L.splice(e && e.n / e.meta > s.n / s.m && s.n < s.m ? L.length : L.length - (e ? 1 : 0), 0, s);
+    return L.slice(0, 2);
+  }
   let R = null; const box = document.createElement('div'); box.id = 'rInfo'; $('rSub').after(box);
   oyentes.push((t, x) => {
-    if (t === 'prepara') R = {u:new Map(), d:0, b:0, t:0};
+    if (t === 'prepara') R = {u:new Map(), d:0, b:0, t:0, g:0, u1:null};
     else if (!R) return;
-    else if (t === 'turno'){ if (x.k === 'p') R.t++; }
-    else if (t === 'ataca' && x.k === 'p'){ const v = R.u.get(x.u.id) || {c:x.u.c, d:0}; v.d += x.tot; R.u.set(x.u.id, v); R.d += x.tot; }
-    else if (t === 'muere' && x.k === 'e') R.b++;
+    else if (t === 'turno'){ R.u1 = null; if (x.k === 'p') R.t++; }
+    else if (t === 'ataca' && x.k !== 'p') R.u1 = null;
+    else if (t === 'ataca'){ const v = R.u1 = R.u.get(x.u.id) || {c:x.u.c, d:0, b:0}; v.d += x.tot; R.g = Math.max(R.g, x.tot); R.u.set(x.u.id, v); R.d += x.tot; }
+    else if (t === 'muere' && x.k === 'e'){ R.b++; if (R.u1) R.u1.b++; }
   });
   uiHooks.push(() => {
     if (!G.over || !R){ box.innerHTML = ''; box._g = 0; return; }
     if (box._g === gid) return; box._g = gid;
-    const m = [...R.u.values()].sort((a, b) => b.d - a.d)[0];
+    const m = [...R.u.values()].sort((a, b) => b.d + b.b * 2 - a.d - a.b * 2)[0], prox = proximos();
     box.innerHTML = (G.estrellas && G.over === 'p' ? `<div class="est">${[1, 2, 4].map(b => `<i class="${G.estrellas & b ? 'on' : ''}">★</i>`).join('')}</div>` : '')
-      + `<div class="rnum"><span><b>${R.t}</b> <small>turnos</small></span><span><b>${R.d}</b> <small>daño</small></span><span><b>${R.b}</b> <small>bajas</small></span></div>`
-      + (m ? `<div class="mvp"><img src="${IMG.retrato(m.c.id)}" alt=""><span><small>Carta decisiva</small> <b>${esc(m.c.nombre)}</b> <small>${m.d} de daño</small></span></div>` : '')
-      + (G.premio ? `<div class="premio">🎁 <span>Carta ganada:</span> <b>${esc(G.premio.nombre)}</b></div>` : '');
+      + `<div class="rnum"><span><b>${R.t}</b> <small>${R.t === 1 ? 'turno' : 'turnos'}</small></span><span><b>${R.d}</b> <small>daño</small></span><span><b>${R.b}</b> <small>${R.b === 1 ? 'baja' : 'bajas'}</small></span>${R.g ? `<span><b>${R.g}</b> <small>golpe más fuerte</small></span>` : ''}</div>`
+      + (m ? `<div class="mvp"><img src="${IMG.retrato(m.c.id)}" alt=""><span><small>Tu mejor carta</small> <b>${esc(m.c.nombre)}</b> <small>${m.d} de daño</small>${m.b ? `<small>${falta(m.b, '1 baja', '# bajas')}</small>` : ''}</span></div>` : '')
+      + (G.premio ? `<div class="premio">🎁 <span>Carta ganada:</span> <b>${esc(G.premio.nombre)}</b></div>` : '')
+      + (prox.length ? `<div class="prox"><h3>Próximo premio</h3>${prox.map(x => `<div class="${x.n >= x.m ? 'ya' : ''}"><b>${esc(x.t)}</b><small>${x.d}</small><i><u style="width:${Math.min(100, x.n / x.m * 100)}%"></u></i></div>`).join('')}</div>` : '');
   });
 })();

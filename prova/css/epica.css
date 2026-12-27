@@ -4,13 +4,16 @@
 .ep-rot b{display:block;font:normal clamp(15px,calc(2.5*var(--uvh)),25px)/1.1 Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#fff3d6;text-shadow:0 0 12px var(--c),0 0 3px #000}
 .ep-rot small{display:block;font:italic clamp(10.5px,calc(1.6*var(--uvh)),15px)/1.2 Georgia,serif;color:var(--c);text-shadow:0 1px 2px #000}
 @keyframes epRot{0%{opacity:0;transform:translateY(9px)}16%,72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7px)}}
-.pop.dmg.gordo{color:#ff3b2a;font-size:84px;text-shadow:0 0 4px #000,0 4px 8px #000,0 0 26px #ff7a3a}
+.pop.dmg.gordo{color:#ff3b2a;text-shadow:0 0 4px #000,0 4px 8px #000,0 0 26px #ff7a3a}
 .ep-herida{position:fixed;inset:0;z-index:91;pointer-events:none;box-shadow:inset 0 0 calc(16*var(--uvh)) rgba(200,20,10,.62);animation:epHer .5s ease-out forwards}
 @keyframes epHer{to{opacity:0}}
+/* Golpe final a cámara lenta: la sala se apaga y solo queda el líder */
+.ep-remate{position:fixed;inset:0;z-index:58;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x) var(--y),transparent calc(12*var(--uvh)),rgba(6,3,2,.5) calc(34*var(--uvh)),rgba(4,2,2,.86) calc(80*var(--uvh)));animation:epRem linear forwards}
+@keyframes epRem{0%{opacity:0}30%,58%{opacity:1}100%{opacity:0}}
 /* El resultado espera a que caiga el líder */
 .fin-epico #result.show{animation:epFin .4s 1.15s backwards}
 @keyframes epFin{from{opacity:0;visibility:hidden}}
-@media(max-height:520px){.pop.dmg.gordo{font-size:42px}.ep-rot{padding:1px 16px 2px}}
+@media(max-height:520px){.ep-rot{padding:1px 16px 2px}}
 @media(prefers-reduced-motion:reduce){.fin-epico #result.show{animation:none}}
 
 /* El logotipo del menú, siempre por delante de la tapa (misma posición) */

@@ -24,7 +24,7 @@ function fx(tg, txt, cls){
     el.animate([{translate:'0 0'},{translate:'-16px 0'},{translate:'16px 0'},{translate:'-10px 0'},{translate:'6px 0'},{translate:'0 0'}], {duration:450, composite:'add'});
   }
 }
-function lunge(a, t, pre, elapsed){
+function lunge(a, t, pre, elapsed, f = 1){
   let dx, dy;
   if (pre){ dx = pre.dx; dy = pre.dy; } else {
     const ra = a.getBoundingClientRect(), rt = t.getBoundingClientRect();
@@ -37,7 +37,7 @@ function lunge(a, t, pre, elapsed){
     {transform:`translate(${dx * .8}px,${dy * .8}px) scale(1.35) rotate(3deg)`, offset:.5},
     {transform:`translate(${dx * .8}px,${dy * .8}px) scale(1.3) rotate(0)`, offset:.62},
     {transform:'translate(0,0) scale(1) rotate(0)'}
-  ], {duration:1100, easing:'ease-in-out', delay: elapsed ? -elapsed : 0});
+  ], {duration:1100 * f, easing:'ease-in-out', delay: elapsed ? -elapsed : 0});
   return {dx, dy};
 }
 function beam(a, t){
@@ -52,18 +52,20 @@ function doAttack(k, u, t, cb){
   const tg = t === 'L' ? $('o' + foe(k).toUpperCase()) : document.querySelector(`[data-uid="${t.id}"]`);
   const ok = a && tg;
   G.busy = true;
-  let ln = null, tL = 0; if (ok){ tL = performance.now(); ln = lunge(a, tg); beam(a, tg); a.classList.add('atk-src'); tg.classList.add('atk-tgt'); document.body.classList.add('fighting'); }
+  /* El golpe que gana la partida va a cámara lenta: epica.js sube `f` si puede lucirse (nunca con gráficos ligeros) */
+  const lento = {k, u, el:tg, f:1}; if (ok && t === 'L' && danoA(u, G[k], 'L') >= G[foe(k)].hp) suceso('remate', lento); const f = lento.f;
+  let ln = null, tL = 0; if (ok){ tL = performance.now(); ln = lunge(a, tg, null, 0, f); if (f === 1) beam(a, tg); a.classList.add('atk-src'); tg.classList.add('atk-tgt'); document.body.classList.add('fighting'); }
   setTimeout(() => {
     if (id === gid && !attack(k, u, t)) u.rdy = false;
     /* attack() vuelve a pintar el tablero y sustituye las cartas: se retoma el movimiento en las nuevas en el mismo instante para que no haya parpadeo */
     if (ok && id === gid){
       const a2 = document.querySelector(`[data-uid="${u.id}"]`);
-      if (a2 && a2 !== a){ a2.classList.add('atk-src'); lunge(a2, null, ln, performance.now() - tL); }
+      if (a2 && a2 !== a){ a2.classList.add('atk-src'); lunge(a2, null, ln, performance.now() - tL, f); }
       const t2 = t === 'L' ? $('o' + foe(k).toUpperCase()) : document.querySelector(`[data-uid="${t.id}"]`);
       if (t2 && t2 !== tg) t2.classList.add('atk-tgt');
     }
-  }, ok ? 560 : 0);
-  setTimeout(() => { document.body.classList.remove('fighting'); if (id !== gid) return; G.busy = false; ui(); if (cb) cb(); }, ok ? 1150 : 10);
+  }, ok ? 560 * f : 0);
+  setTimeout(() => { document.body.classList.remove('fighting'); if (id !== gid) return; G.busy = false; ui(); if (cb) cb(); }, ok ? 1150 * f : 10);
 }
 /* ---------- Pintado del tablero ----------
    ui() no borra y vuelve a crear las cartas: cada unidad y cada carta de la mano conserva su elemento y solo se tocan
@@ -291,7 +293,7 @@ $('game').onclick = ev => {
     else if (costOf(G.p, c) > G.p.mana) note = 'No tienes maná suficiente';
     else if (OBJETIVO[c.id]){ if (hayObj(G.p, c)){ pend = i; note = OBJETIVO[c.id].pide; } else note = OBJETIVO[c.id].falta; }
     else if (c.id === 77 && !G.e.hand.length) note = 'El rival no tiene cartas en la mano';
-    else if (c.tipo === 'Equipamiento'){ if (G.p.board.some(u => u.c.id === 42 && !u.mej.includes(50))){ pend = i; note = 'Elige a Isildur para equiparle Narsil'; } else note = 'Narsil solo puede equiparse a Isildur'; }
+    else if (c.tipo === 'Equipamiento'){ if (G.p.board.some(u => !u.mej.includes(50))){ pend = i; note = 'Elige quién empuña Narsil: en manos de Isildur vale el doble'; } else note = 'Necesitas una unidad'; }
     else if (c.id === 51){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para curarla'; } else note = 'Necesitas una unidad'; }
     else if (c.tipo === 'Mejora'){ if (G.p.board.length){ pend = i; note = 'Elige una unidad aliada para la mejora'; } else note = 'Necesitas una unidad'; }
     else if (puedeH(G.p, c) === false) note = c.id === 112 ? 'Necesitas una unidad' : c.id === 96 ? 'No hay nadie a quien curar' : 'Tu mazo está vacío';

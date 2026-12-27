@@ -9,6 +9,7 @@
   const cx = lienzo.getContext('2d'); let P = [], raf = 0, antes = 0, esc = 1;
   let sem = 7; const az = () => (sem = (sem * 16807) % 2147483647) / 2147483647, entre = (a, b) => a + (b - a) * az();   // azar propio: no toca el de las reglas
   const activo = () => !document.documentElement.classList.contains('ligero') && !matchMedia('(prefers-reduced-motion:reduce)').matches && $('game').classList.contains('show') && !document.hidden;
+  const suma = (a, b) => { const p = s => s.split(' ').map(parseFloat), [x, y = 0] = p(a), [u, v = 0] = p(b); return `${x + u}px ${y + v}px`; };
   const talla = () => Math.max(.55, Math.min(1.3, innerHeight / 800));
 
   const bucle = t => {
@@ -16,6 +17,7 @@
     P = P.filter(p => {
       p.v += dt; if (p.v < 0) return true; const k = p.v / p.d; if (k >= 1) return false;
       if (p.onda){ cx.globalAlpha = (1 - k) * (1 - k) * .9; cx.strokeStyle = p.c; cx.lineWidth = p.g * (1 - k) + 1; cx.beginPath(); cx.ellipse(p.x, p.y, p.r * (1 - (1 - k) ** 3), p.r * (1 - (1 - k) ** 3) * p.a, 0, 0, 7); cx.stroke(); return true; }
+      if (p.tajo){ const s = 1 - (1 - Math.min(1, k * 2.6)) ** 3, w = p.g * (1 - k) ** 1.5, u = Math.cos(p.a), n = Math.sin(p.a), l = p.r; cx.globalAlpha = 1 - k * k; cx.fillStyle = p.c; cx.beginPath(); cx.moveTo(p.x - u * l, p.y - n * l); cx.quadraticCurveTo(p.x - n * w, p.y + u * w, p.x - u * l + u * l * 2 * s, p.y - n * l + n * l * 2 * s); cx.quadraticCurveTo(p.x + n * w, p.y - u * w, p.x - u * l, p.y - n * l); cx.fill(); return true; }
       if (p.luz){ const g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, p.c); g.addColorStop(1, 'transparent'); cx.globalAlpha = (1 - k) ** 2 * p.a; cx.fillStyle = g; cx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); return true; }
       p.vx *= 1 - 1.8 * dt; p.vy = p.vy * (1 - 1.8 * dt) + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
       cx.globalAlpha = Math.min(1, (1 - k) * 1.6); cx.strokeStyle = p.c; cx.lineWidth = p.r * (1 - k * .5); cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.vx * .035, p.y - p.vy * .035 + .1); cx.stroke(); return true;
@@ -32,6 +34,7 @@
   };
   const onda = (x, y, r, c, {a = .5, g = 7, d = .5, t = 0} = {}) => { P.push({onda:1, x, y, r, c, a, g:g * talla(), d, v:-t}); arranca(); };
   const luz = (x, y, r, c, {a = .8, d = .45, t = 0} = {}) => { P.push({luz:1, x, y, r, c, a, d, v:-t}); arranca(); };
+  const tajo = (x, y, r, a, c, g, t = 0) => { P.push({tajo:1, x, y, r, a, c, g:g * talla(), d:.34, v:-t}); arranca(); };   // marca del golpe
   const centro = el => { const r = el.getBoundingClientRect(); return {x:r.left + r.width / 2, y:r.top + r.height / 2, w:r.width, h:r.height}; };
   const unidad = u => document.querySelector(`[data-uid="${u.id}"]`), lider = k => $('o' + k.toUpperCase());
   const tiembla = (px, ms = 260, delay = 0) => { const s = px * talla(); $('gameLayer').animate([{transform:'translate(0,0)'}, {transform:`translate(${s}px,${-s * .6}px)`}, {transform:`translate(${-s * .8}px,${s * .7}px)`}, {transform:`translate(${s * .4}px,${s * .3}px)`}, {transform:'translate(0,0)'}], {duration:ms, delay, composite:'add', easing:'ease-out'}); };
@@ -84,10 +87,22 @@
     an.onfinish = an.oncancel = () => { d.remove(); vuelve(); if (!el.isConnected) return; const q = centro(el); chispas(q.x, q.y, 22, ['#ffffff', '#ffd76a'], {f:240, d:.6}); }; setTimeout(vuelve, T + 400);
   }, 60);
 
+  /* El golpe que decide la partida: la cámara se acerca al líder, todo se oscurece alrededor y el tiempo se frena hasta el impacto */
+  let velo = null, camara = null;
+  const sueltaCamara = () => { if (velo){ velo.remove(); velo = null; } if (camara){ camara.cancel(); camara = null; } };
+  const remate = x => {
+    sueltaCamara(); const F = x.f = 1.9, T = 1150 * F, golpe = 560 / 1150, p = centro(x.el), L = $('gameLayer'), r = centro(L), S = innerHeight <= 520 ? 1.12 : 1.2;
+    const tx = (1 - S) * (p.x - r.x - r.w / 2) + (innerWidth / 2 - p.x) * .16, ty = (1 - S) * (p.y - r.y - r.h / 2) + (innerHeight / 2 - p.y) * .16;
+    camara = L.animate([{translate:'0 0', scale:1, easing:'cubic-bezier(.3,0,.2,1)'}, {translate:`${tx}px ${ty}px`, scale:S, offset:golpe * .8}, {translate:`${tx}px ${ty}px`, scale:S, offset:golpe + .16, easing:'cubic-bezier(.4,0,.2,1)'}, {translate:'0 0', scale:1}], {duration:T, composite:'replace'});
+    const base = getComputedStyle(L).translate; if (base && base !== 'none') camara.effect.setKeyframes(camara.effect.getKeyframes().map(({offset, easing, translate, scale}) => ({offset, easing, scale, translate:suma(base, translate)})));
+    velo = document.createElement('div'); velo.className = 'ep-remate'; velo.style.setProperty('--x', p.x + (innerWidth / 2 - p.x) * .16 + 'px'); velo.style.setProperty('--y', p.y + (innerHeight / 2 - p.y) * .16 + 'px'); velo.style.animationDuration = T + 'ms'; document.body.appendChild(velo);
+    const v = velo; velo.addEventListener('animationend', () => v.remove()); window.GameSound && GameSound.remate && GameSound.remate(560 * F);
+  };
+
   oyentes.push((t, x) => {
     if (t === 'despierta') return despiertaEp(x.u, x.k);
     if (t === 'despiertaMano') return despiertaMano(x.k);
-    if (t === 'prepara'){ llegan = []; caidos.forEach(a => a.cancel()); caidos = []; document.body.classList.remove('fin-epico'); P = []; document.querySelectorAll('.ep-rot').forEach(e => e.remove()); return; }
+    if (t === 'prepara'){ sueltaCamara(); llegan = []; caidos.forEach(a => a.cancel()); caidos = []; document.body.classList.remove('fin-epico'); P = []; document.querySelectorAll('.ep-rot').forEach(e => e.remove()); return; }
     if (t === 'poder' && $('game').classList.contains('show')){   // que se note quién usa su poder y cuál es
       const b = $(x.k === 'p' ? 'pwP' : 'pwE'), W = PODERES[G[x.k].pw]; if (!b || b.hidden) return; const p = centro(b);
       if (x.k === 'e') rotulo({nombre:W.n, bando:'Poder del rival'}, p.x, p.y, '#8fdcff', p.y + p.h * .75);
@@ -95,13 +110,20 @@
       return;
     }
     if (!activo()) return;
+    if (t === 'remate') return tuto ? 0 : remate(x);
     if (t === 'juega' && (x.c.rareza === 'Legendaria' || x.c.id === 21)) llegan.push({c:x.c, k:x.k, u:x.tgt || (x.c.tipo === 'Unidad' ? G[x.k].board.find(u => u.c === x.c && u.nw) : null)});   // se anima cuando ya está pintada en el tablero
     else if (t === 'ataca'){
       const el = x.t === 'L' ? lider(foe(x.k)) : unidad(x.t); if (!el || !x.tot) return;
-      const p = centro(el), T = TEMA[x.u.c.bando] || TEMA[E], n = Math.min(10, x.tot), duro = x.tot >= 5;
-      luz(p.x, p.y, p.w * (.7 + n * .07), '#ffd9a0', {a:.85, d:.22}); chispas(p.x, p.y, 8 + n * 3, ['#fff3d0', '#ffb14a', T[1]], {f:240 + n * 34, r:2 + n * .13, d:.5});
-      if (duro){ onda(p.x, p.y, p.w * 1.7, '#ffcf8a', {a:.8, d:.38}); document.querySelectorAll('.pop.dmg').forEach(e => { if (Math.abs(parseFloat(e.style.left) - p.x) < 6 && Math.abs(parseFloat(e.style.top) - p.y) < 6) e.classList.add('gordo'); }); }
-      if (duro || x.t === 'L') tiembla(Math.min(9, 2 + n * .8), 240);
+      /* Todo crece con el daño: el número, la luz, las chispas, el retroceso, el tajo y el temblor */
+      const p = centro(el), T = TEMA[x.u.c.bando] || TEMA[E], n = Math.min(12, x.tot), duro = x.tot >= 5, brutal = x.tot >= 8, o = unidad(x.u), q = o ? centro(o) : {x:p.x, y:p.y + (x.k === 'p' ? 99 : -99)};
+      const l = Math.hypot(p.x - q.x, p.y - q.y) || 1, ux = (p.x - q.x) / l, uy = (p.y - q.y) / l, ang = Math.atan2(uy, ux), e = (3 + n * 3.2) * talla();
+      el.animate([{transform:'none'}, {transform:`translate(${ux * e}px,${uy * e}px) scale(${1 - n * .008})`, offset:.18, easing:'cubic-bezier(.3,0,.3,1)'}, {transform:'none'}], {duration:300 + n * 22, composite:'add', easing:'ease-out'});
+      luz(p.x, p.y, p.w * (.6 + n * .1), '#ffd9a0', {a:.85, d:.2 + n * .012}); chispas(p.x, p.y, 6 + n * 4, ['#fff3d0', '#ffb14a', T[1]], {f:220 + n * 44, r:1.9 + n * .16, d:.45 + n * .02, ang, ap:n > 2 ? 3.4 : 6.3});
+      if (x.tot >= 3) tajo(p.x, p.y, p.w * (.5 + n * .045), ang + (x.k === 'p' ? .9 : -.9), '#fff6de', 5 + n * 1.5);
+      if (brutal) tajo(p.x, p.y, p.w * (.5 + n * .045), ang - (x.k === 'p' ? .75 : -.75), T[1], 5 + n * 1.4, .06);
+      if (duro) onda(p.x, p.y, p.w * (1.1 + n * .12), '#ffcf8a', {a:.8, d:.38}); if (brutal) onda(p.x, p.y, p.w * (1.7 + n * .16), T[1], {a:.8, d:.55, t:.06});
+      document.querySelectorAll('.pop.dmg').forEach(z => { if (Math.abs(parseFloat(z.style.left) - p.x) < 8 && Math.abs(parseFloat(z.style.top) - p.y) < 8){ z.style.fontSize = (innerHeight <= 520 ? 28 : 52) * (1 + n * .075) + 'px'; z.classList.toggle('gordo', duro); } });
+      if (duro || x.t === 'L') tiembla(Math.min(14, 1.5 + n * 1.05), 200 + n * 16);
       if (x.t === 'L' && x.k === 'e'){ const d = document.createElement('div'); d.className = 'ep-herida'; d.addEventListener('animationend', () => d.remove()); document.body.appendChild(d); }
     }
     else if (t === 'muere'){ const el = unidad(x.u); if (!el) return; const p = centro(el), T = TEMA[x.u.c.bando] || TEMA[E]; chispas(p.x, p.y + p.h * .2, 16, [T[1], T[2]], {f:130, g:-150, r:2.4, d:.9, ang:-Math.PI / 2, ap:3, an:p.w * .4}); }

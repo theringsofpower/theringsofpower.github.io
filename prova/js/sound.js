@@ -69,7 +69,7 @@
      Así nunca se acumulan sonidos atrasados. `espera` = retraso a propósito, en ms (lo lleva el reloj del audio, no el de la página). */
   const LARGOS = { welcome: 1, win: 1, lose: 1, play: 1 };   // estos sí pueden llegar un poco tarde
   const voces = new Set(), MAX_VOCES = 9, ultima = {};
-  function playOnce(k, vol, onOk, espera) {
+  function playOnce(k, vol, onOk, espera, tono) {
     if (muted) return;
     vol = vol * lv.fx; if (vol <= 0) return;
     const t0 = performance.now(), tope = k === 'welcome' ? Infinity : LARGOS[k] ? 6000 : 220;
@@ -81,7 +81,7 @@
         if (t0 - (ultima[k] || -1e9) < 45) return; ultima[k] = t0;   // el mismo sonido dos veces a la vez solo suma ruido
         try {
           if (voces.size >= MAX_VOCES) { const v = voces.values().next().value; voces.delete(v); try { v.stop(); } catch (e) {} }
-          const sr = ctx.createBufferSource(), g = ctx.createGain(); sr.buffer = bufs[k]; g.gain.value = vol; sr.connect(g); g.connect(ctx.destination);
+          const sr = ctx.createBufferSource(), g = ctx.createGain(); sr.buffer = bufs[k]; if (tono) sr.playbackRate.value = tono; g.gain.value = vol; sr.connect(g); g.connect(ctx.destination);
           voces.add(sr); sr.onended = () => { voces.delete(sr); g.disconnect(); };
           sr.start(ctx.currentTime + Math.max(0, (espera || 0) - tarde) / 1000, inicio[k] || 0); dbg.buf++; onOk && onOk();
         } catch (e) {}
@@ -186,13 +186,28 @@
   }
 
   /* ---- Combate y cartas: el juego avisa desde fx() y play() ([SOUND-HOOK 3] y [SOUND-HOOK 4]) ---- */
+  /* El golpe suena según el daño: más fuerte y más grave cuanto más duele, con un retumbo por debajo a partir de 4 */
+  function retumbo(vol, hz, dur, t0) {
+    if (!ctx || muted || ctx.state !== 'running' || document.hidden || lv.fx <= 0) return;
+    try {
+      const t = ctx.currentTime + (t0 || 0), o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz * .36, t + dur);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, vol * lv.fx), t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + .02); o.onended = () => g.disconnect();
+    } catch (e) {}
+  }
+  function golpe(n) {
+    const k = n >= 5 ? 'attack3' : n >= 3 ? 'attack2' : 'attack1', m = Math.min(12, n);
+    playOnce(k, VOL[k] * (.78 + m * .065), null, 0, 1.12 - m * .025);
+    if (n >= 4) retumbo(.12 + m * .035, 125 - m * 4, .22 + m * .03);
+  }
+  /* El golpe que gana la partida: el aire se contiene (dos latidos) y estalla en el impacto, a los `ms` */
+  function remate(ms) { retumbo(.3, 70, .22, ms / 1000 * .22); retumbo(.38, 70, .24, ms / 1000 * .58); retumbo(.7, 120, 1.1, ms / 1000 + .01); }
   let dmgMax = 0, dmgT = 0, healT = 0, lastSwipe = 0;
   function onFx(txt, cls, leader) {
     txt = String(txt);
     if (cls === 'dmg') {
       if (leader) once('leader', 120);
       const n = parseInt(txt.replace(/\D/g, ''), 10) || 1; dmgMax = Math.max(dmgMax, n);
-      if (!dmgT) dmgT = setTimeout(() => { const n2 = dmgMax; dmgMax = 0; dmgT = 0; playOnce(n2 >= 5 ? 'attack3' : n2 >= 3 ? 'attack2' : 'attack1', n2 >= 5 ? VOL.attack3 : n2 >= 3 ? VOL.attack2 : VOL.attack1); }, 70);
+      if (!dmgT) dmgT = setTimeout(() => { const n2 = dmgMax; dmgMax = 0; dmgT = 0; golpe(n2); }, 70);
     } else if (cls === 'buf' && /^\+\d+$/.test(txt)) {          // "+N" a secas = curación (las mejoras salen como +A/+V)
       if (!healT) healT = setTimeout(() => { healT = 0; playOnce('heal', VOL.heal); }, 40);
     }
@@ -360,6 +375,7 @@
   if (myField) myField.addEventListener('click', e => { const c = e.target.closest && e.target.closest('.gu.rdy'); if (c && myField.contains(c)) playOnce('swipe', VOL.swipe); }, true);
 
   window.GameSound = {
+    remate,
     fx: onFx, card: onCard, play(k) { if (SRC[k]) once(k, 0); }, waveLoop,
     hammer(kind) {
       if (kind === 'final') return playOnce('final', VOL.final);
