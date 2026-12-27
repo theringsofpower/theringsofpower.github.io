@@ -2226,8 +2226,8 @@ window.ROP_LANG.en = [
 "Classic"
 ],
 [
-"Difícil · +100 🪙",
-"Hard · +100 🪙"
+"Difícil · +200 🪙",
+"Hard · +200 🪙"
 ],
 [
 "Poderes de líder",
@@ -2242,8 +2242,8 @@ window.ROP_LANG.en = [
 "With powers"
 ],
 [
-"El rival ensaya varias jugadas por delante antes de mover. Ganarle da +100 puntos",
-"Your opponent tries out several plays ahead before moving. Beating them gives +100 points"
+"El rival ensaya varias jugadas por delante antes de mover. Ganarle da +200 puntos",
+"Your opponent tries out several plays ahead before moving. Beating them gives +200 points"
 ],
 [
 "Tu personaje y el rival tienen una habilidad propia",
