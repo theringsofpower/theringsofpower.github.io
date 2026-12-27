@@ -101,6 +101,7 @@ function newGame(opponent = selectedOpponent){
   G = {p:side(activeDeck(), hero().n + ' (Tú)'), e:side({cartas:mazoIA}, rival + ' (IA)'), turn:'p', over:null, log:[], mull:true};
   suceso('prepara', {opponent});
   for (let i = 0; i < 3; i++){ drawC(G.p); drawC(G.e); }
+  if (G.sabia) Estratega.mano();
   startTurn('p'); ui(); openMull();
 }
 function openMull(){
@@ -388,7 +389,7 @@ function endTurn(k){
 function aiStep(){
   if (!G || G.over || G.turn !== 'e' || G.red) return ui();
   if (G.guion) return G.guion();   // tutorial: el rival sigue un guion
-  if (G.dif){ if (!iaDificil()) endTurn('e'); return; }
+  if (G.dif){ if (!(G.sabia ? Estratega.mueve() : iaDificil())) endTurn('e'); return; }
   const s = G.e, o = G.p, lim = s.mana - iaReserva();
   const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && costOf(s, x.c) <= lim && !(G.aiSkip && G.aiSkip.has(x.c)) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0)) && (x.c.bando !== Z || valorNaz(x.c, s, o, 1) > 0) && (x.c.bando !== H || valorH(x.c, s, o, 1) > 0) && (x.c.bando !== TM || valorP(x.c, s) > 0)).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));
   if (opts.length){

@@ -2242,8 +2242,8 @@ window.ROP_LANG.en = [
 "With powers"
 ],
 [
-"La IA planea sus jugadas. Ganarle da +100 puntos",
-"The AI plans its moves. Beating it gives +100 points"
+"El rival ensaya varias jugadas por delante antes de mover. Ganarle da +100 puntos",
+"Your opponent tries out several plays ahead before moving. Beating them gives +100 points"
 ],
 [
 "Tu personaje y el rival tienen una habilidad propia",

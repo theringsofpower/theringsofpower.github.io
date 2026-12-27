@@ -2242,8 +2242,8 @@ window.ROP_LANG.ca = [
 "Amb poders"
 ],
 [
-"La IA planea sus jugadas. Ganarle da +100 puntos",
-"La IA planeja les jugades. Guanyar-la dona +100 punts"
+"El rival ensaya varias jugadas por delante antes de mover. Ganarle da +100 puntos",
+"El rival assaja diverses jugades per endavant abans de moure. Guanyar-lo dona +100 punts"
 ],
 [
 "Tu personaje y el rival tienen una habilidad propia",
