@@ -69,7 +69,7 @@ const MODO = {dif:false, pod:true}, BONUS_DIFICIL = 100;
 try { const m = JSON.parse(localStorage.getItem('rop_modo') || '{}'); MODO.dif = !!m.dif; if (m.v === 2) MODO.pod = !!m.pod; } catch (e) {}
 (() => {
   const bar = document.createElement('div'); bar.className = 'modos';
-  bar.innerHTML = `<div role="group" aria-label="Dificultad"><span>Rival</span><button type="button" data-m="dif" data-v="0">Clásico</button><button type="button" data-m="dif" data-v="1" title="La IA planea sus jugadas. Ganarle da +100 puntos">Difícil · +100 🪙</button></div><div role="group" aria-label="Poderes de líder"><span>Poderes de líder</span><button type="button" data-m="pod" data-v="0">Sin poderes</button><button type="button" data-m="pod" data-v="1" title="Tu personaje y el rival tienen una habilidad propia">Con poderes</button></div>`;
+  bar.innerHTML = `<div role="group" aria-label="Dificultad"><span>Rival</span><button type="button" data-m="dif" data-v="0">Clásico</button><button type="button" data-m="dif" data-v="1" title="El rival ensaya varias jugadas por delante antes de mover. Ganarle da +100 puntos">Difícil · +100 🪙</button></div><div role="group" aria-label="Poderes de líder"><span>Poderes de líder</span><button type="button" data-m="pod" data-v="0">Sin poderes</button><button type="button" data-m="pod" data-v="1" title="Tu personaje y el rival tienen una habilidad propia">Con poderes</button></div>`;
   document.querySelector('.opponent-options').after(bar);
   const pinta = () => bar.querySelectorAll('button').forEach(b => { const on = +MODO[b.dataset.m] === +b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   bar.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; MODO[b.dataset.m] = b.dataset.v === '1'; try { localStorage.setItem('rop_modo', JSON.stringify({...MODO, v:2})); } catch (x) {} pinta(); };
@@ -78,7 +78,7 @@ try { const m = JSON.parse(localStorage.getItem('rop_modo') || '{}'); MODO.dif =
 oyentes.push(t => {
   if (t !== 'prepara') return;
   apuntando = false;
-  if (!reto && !tuto){ G.dif = MODO.dif; G.bonus = MODO.dif ? BONUS_DIFICIL : 0; if (MODO.pod){ G.p.pw = heroId; G.e.pw = selectedOpponent; } }
+  if (!reto && !tuto){ G.dif = G.sabia = MODO.dif; G.bonus = MODO.dif ? BONUS_DIFICIL : 0; if (MODO.pod){ G.p.pw = heroId; G.e.pw = selectedOpponent; } }
 });
 
 /* ---- Orbes de poder en el tablero ---- */

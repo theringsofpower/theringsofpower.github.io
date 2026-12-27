@@ -35,6 +35,7 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 | Gestas y encargos del día | `js/juego/gestas.js` |
 | Arrastrar, flecha, previsión y resumen | `js/juego/duelo.js` |
 | Curva de maná y completar mazo | `js/juego/taller.js` |
+| IA difícil del duelo rápido (ensaya jugadas) | `js/juego/estratega.js` |
 | Forja de cartas (costes, mithril) | `js/juego/yunque.js` |
 | Probabilidades de los sobres (`PESO`) | `js/juego/sobres.js` |
 | Tutorial (pasos y textos) | `js/juego/tutorial.js` |
