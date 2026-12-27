@@ -240,7 +240,7 @@ const CARDS = [
 [99,"Poder del Árbol",H,"Hechizo","Rara",3,"","",[],"Cura del todo a una unidad aliada y le da +2/+2."],
 [100,"Amansar bestias",H,"Hechizo","Rara",2,"","",[],"Baja a 1 el ATQ de una unidad enemiga."],
 [101,"Meteorito",H,"Hechizo","Rara",4,"","",[],"Hace 4 de daño a una unidad enemiga."],
-[102,"El Extraño caído",H,"Hechizo","Élite",2,"","",[],"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta."],
+[102,"El Extraño caído",H,"Hechizo","Élite",2,"","",[],"Devuelve a El Extraño o a Gandalf de tu cementerio a tu mano. Si no ha caído, roba 1 carta."],
 [103,"Servidor del Fuego Secreto",H,"Hechizo","Élite",3,"","",[],"Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno."],
 [104,"Poder mágico",H,"Hechizo","Élite",4,"","",[],"Hace 2 de daño a todas las unidades enemigas."],
 [105,"Vendaval",H,"Hechizo","Élite",3,"","",[],"Devuelve una unidad enemiga a la mano del rival."],

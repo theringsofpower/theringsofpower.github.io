@@ -9,7 +9,7 @@ const ponMithril = n => Progreso.pon('mithril', Math.max(0, n));
 const costeForja = c => c.especial ? FORJAR_OLA : FORJAR[c.rareza];
 const tengo = id => SAVE.inv[id] || 0;
 /* Copias que se pueden fundir: nunca la última, ni las que usa alguno de tus mazos */
-const enMazos = id => Math.max(0, ...SAVE.decks.map(d => (d.cartas.find(([x]) => x === id) || [0, 0])[1])) - (copiesOf(id) - tengo(id));
+const enMazos = id => Math.max(0, ...SAVE.decks.map(d => (ajustado(d.cartas).find(([x]) => x === id) || [0, 0])[1])) - (copiesOf(id) - tengo(id));
 const sobran = id => Math.max(0, tengo(id) - Math.max(1, enMazos(id)));
 const MTH = '<svg class="mth" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 21 7v10l-9 5.500L3 17V7z" fill="#bfe9ff"/><path d="M12 1.5 21 7l-9 5-9-5z" fill="#f4fcff"/><path d="M12 12l9-5v10l-9 5.500z" fill="#6fb4d8"/></svg>';
 

@@ -11,18 +11,24 @@ const ACTIVAS = new Set(MAZOS.flatMap(m => m.cartas.map(([id]) => id)));
 
 /* Mazos propios: cada mazo pertenece a una facción y se puede seleccionar para jugar. */
 const DECK_SIZE = 25, MIN_DECK_SIZE = 25, MAX_COPIES = 3, MAX_USER_DECKS = 4;
-// Límites especiales por carta: Mirdania x5, Guardias de Lindon x4 y Elrond x2.
-const maxCopiesFor = id => byId(id)?.bando === TM ? 1 : ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
+// Límites especiales por carta: Mirdania x5, Guardias de Lindon x4, Elrond x2 y El Extraño x1 (el administrador, x3).
+const maxCopiesFor = id => byId(id)?.bando === TM || (id === 87 && !esAdmin()) ? 1 : ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
 const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === Z ? 'nazgul' : f === H ? 'harfoot' : f === 'Mixto' ? 'mixed' : 'elf';
 /* El invitado (modo prueba) y el administrador (clase es-admin, la pone auth-ui.js) tienen además un mazo completo de cada facción,
    los mismos que usa la IA. No se guardan en la cuenta ni tocan su colección: una facción nueva aparece sola. */
 const esAdmin = () => document.body.classList.contains('es-admin'), MAZO_ADMIN = 'rop_admin_mazo';
-/* Solo para el administrador: el mazo mixto más fuerte que salió de probar unos 6.700 en partidas simuladas (gana el 93 % contra los seis de la IA, con El Extraño de personaje) */
-const MAZO_DEL_ANILLO = [[4,1],[46,3],[47,1],[49,3],[87,3],[90,1],[91,2],[95,2],[98,1],[103,1],[104,1],[105,3],[106,1],[110,1],[111,1]];
+/* Solo para el administrador: el mazo mixto más fuerte que salió de probar unos 6.700 en partidas simuladas (gana el 94 % contra los seis de la IA, con El Extraño de personaje) */
+const MAZO_DEL_ANILLO = [[4,1],[46,3],[47,1],[49,3],[87,3],[90,1],[91,2],[95,2],[102,1],[103,1],[104,1],[105,3],[106,1],[110,1],[111,1]];
 const mazosInvitado = () => SAVE.invitado || esAdmin() ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
   .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})).concat(esAdmin() ? [{id:'inv-admin', nombre:'El mazo del Anillo', clase:'mixed', cartas:MAZO_DEL_ANILLO}] : []) : [];
-const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, clase:factionClass(d.faccion || E), user:true}))];
+/* Mazos guardados antes del límite de El Extraño: las copias de más se juegan como «El Extraño caído» (y si no cabe, Largo o Poppy). No se toca lo guardado. */
+function ajustado(cartas){
+  const q = Object.fromEntries(cartas); let n = (q[87] || 0) - maxCopiesFor(87); if (n <= 0) return cartas; q[87] -= n;
+  for (const id of [102, 82, 81]) while (n > 0 && (q[id] || 0) < maxCopiesFor(id)){ q[id] = (q[id] || 0) + 1; n--; }
+  return Object.entries(q).map(([id, c]) => [+id, c]);
+}
+const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, cartas:ajustado(d.cartas), clase:factionClass(d.faccion || E), user:true}))];
 /* El mazo completo que el administrador dejó elegido en este dispositivo */
 function recuperaMazoAdmin(){ if (!esAdmin()) return; try { const id = localStorage.getItem(MAZO_ADMIN); if (id && mazosInvitado().some(m => m.id === id)) SAVE.sel = id; } catch (e) {} }
 const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
@@ -103,7 +109,7 @@ function openBuilder(id, fac){
   }
   const d = id ? SAVE.decks.find(x => x.id === id) : null;
   bd = {id: d ? d.id : null, q: {}, faccion: d ? (d.faccion || E) : (fac || E)};
-  if (d) d.cartas.forEach(([cid, n]) => { bd.q[cid] = n; });
+  if (d) d.cartas.forEach(([cid, n]) => { bd.q[cid] = cid === 87 ? Math.min(n, maxCopiesFor(87)) : n; });
   $('bdName').value = d ? d.nombre : '';
   $('bdFaction').value = bd.faccion;
   $('bdFacTag').textContent = nomBando(bd.faccion);

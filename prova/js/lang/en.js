@@ -3906,8 +3906,8 @@ window.ROP_LANG.en = [
 "Deal 4 damage to an enemy unit."
 ],
 [
-"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
-"Return the Stranger from your graveyard to your hand. If he hasn't fallen, draw 1 card."
+"Devuelve a El Extraño o a Gandalf de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
+"Return the Stranger or Gandalf from your graveyard to your hand. If he hasn't fallen, draw 1 card."
 ],
 [
 "Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno.",

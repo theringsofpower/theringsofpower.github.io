@@ -11,7 +11,7 @@ const IA_ELFOS = [[1,3],[4,3],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,3],[12,2]
 const IA_OSCURO = [[14,3],[15,3],[16,3],[17,2],[18,2],[19,3],[20,3],[21,1],[22,1],[23,1],[24,1],[25,1],[26,1]];
 const IA_NUMENOR = [[40,1],[41,1],[42,1],[43,2],[44,3],[45,1],[46,3],[54,2],[47,3],[48,1],[49,2],[50,1],[51,2],[52,1],[53,1]];
 const IA_NAZGUL = [[55,3],[56,2],[57,2],[58,1],[59,2],[60,2],[61,2],[62,1],[63,1],[64,1],[65,1],[66,1],[67,1],[68,1],[69,1],[72,1],[74,1],[76,1]];
-const IA_HARFOOT = [[80,1],[81,2],[82,2],[83,1],[84,2],[85,1],[86,2],[87,1],[89,1],[90,1],[91,1],[93,1],[95,2],[97,1],[101,2],[103,1],[104,1],[106,1],[108,1]];
+const IA_HARFOOT = [[80,1],[81,2],[82,2],[83,1],[84,2],[85,1],[86,2],[87,1],[89,1],[90,1],[91,1],[95,2],[97,1],[101,2],[102,1],[103,1],[104,1],[106,1],[108,1]];
 const IA_ENANOS = [[27,3],[28,2],[29,2],[30,3],[31,2],[32,2],[33,2],[34,2],[35,2],[36,2],[37,1],[38,1],[39,1]];
 /* Los sonidos nunca deben romper la partida: si el sonido falla o js/sound.js es una versión antigua, el juego sigue igual. */
 /* Agua de La Gran Ola (js/ola-water.js): si el archivo no está, no pasa nada. */
@@ -166,7 +166,7 @@ function caidos(){
     for (const u of dead) {
       if (u.esp) continue;   // Espectro: ya ha vuelto a su sitio
       lg(`${u.c.nombre} (${s.n}) muere`); snd('death'); suceso('muere', {k, u});
-      sueltaMejoras(s, u); alCem(s, u.c.id === 12 && !u.c._galadrielReturned ? null : u.c.id);   // Galadriel, la primera vez, vuelve a la mano
+      sueltaMejoras(s, u); alCem(s, u.c.id === 12 && !u.c._galadrielReturned ? null : u.c.id === 'gandalf' ? 87 : u.c.id);   // Galadriel, la primera vez, vuelve a la mano; Gandalf descansa como El Extraño (87)
       if (u.c.id === 12 && !u.c._galadrielReturned) {
         s.hand.push({...u.c, extra:undefined, _galadrielReturned:true});
         lg('Último aliento de Galadriel: vuelve a la mano (una vez por partida)');

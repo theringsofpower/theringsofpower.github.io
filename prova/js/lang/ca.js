@@ -3906,8 +3906,8 @@ window.ROP_LANG.ca = [
 "Fa 4 de dany a una unitat enemiga."
 ],
 [
-"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
-"Torna l'Estrany del teu cementiri a la teva mà. Si no ha caigut, roba 1 carta."
+"Devuelve a El Extraño o a Gandalf de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
+"Torna l'Estrany o en Gandalf del teu cementiri a la teva mà. Si no ha caigut, roba 1 carta."
 ],
 [
 "Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno.",
