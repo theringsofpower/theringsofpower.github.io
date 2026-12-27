@@ -178,6 +178,7 @@ function pintarMano(p){
     }
     setCls(n.el, 'thumb gu' + (costOf(p, c) > p.mana || (c.lockedUntil && c.lockedUntil >= G.tn) ? ' dim' : '') + (pend === i ? ' pend' : '') + (c.id === 87 ? ' hz' + Math.min(HECHIZOS_GANDALF, p.hz || 0) : ''));
     if (c.id === 87){ if (!n.hz) n.el.firstElementChild.appendChild(n.hz = elDe('<span class="efx-hz" title="Magia para despertar a Gandalf">' + '<i></i>'.repeat(HECHIZOS_GANDALF) + '</span>')); [...n.hz.children].forEach((e, j) => e.classList.toggle('on', j < (p.hz || 0))); }
+    if ((n.p || 0) !== (v._p || 0)){ if (n.p !== undefined || v._p) n.el.querySelector('.ability').innerHTML = elDe(cardHTML(v)).querySelector('.ability').innerHTML; n.p = v._p || 0; }
     setAttr(n.el, 'data-i', String(i)); if (n.i !== i){ n.i = i; n.el.style.setProperty('--i', i); }
     setTxt(n.cost, v.coste); n.cost.classList.toggle('buf', v._c === 'buf'); n.cost.classList.toggle('hurt', v._c === 'hurt');
     return n;
@@ -251,6 +252,8 @@ function ui(){
   $('gEnd').classList.toggle('on', !!stuck);
   uiHooks.forEach(f => f());
 }
+/* Ampliar una carta del campo enseña también lo que lleva puesto: mejoras, máscaras, Narsil, el Anillo… */
+const abreCarta = b => { const u = b.dataset.z === 'pu' ? G.p.board[+b.dataset.i] : b.dataset.z === 'eu' ? G.e.board[+b.dataset.i] : null, m = u ? u.mej.map(byId).filter(Boolean) : []; list = m.length ? [{...cardFor(b), _mej:m}, ...m] : [cardFor(b)]; open(0); };
 function cardFor(b){
   const z = b.dataset.z, i = +b.dataset.i;
   return z === 'h' ? costView(G.p, G.p.hand[i]) : z === 'pu' ? view(G.p.board[i], G.p) : view(G.e.board[i], G.e);
@@ -263,7 +266,7 @@ $('game').addEventListener('pointerdown', ev => {
   const x = ev.clientX, y = ev.clientY;
   const stop = () => { clearTimeout(t); removeEventListener('pointermove', mv); removeEventListener('pointerup', stop); removeEventListener('pointercancel', stop); };
   const mv = e2 => { if (Math.hypot(e2.clientX - x, e2.clientY - y) > 10) stop(); };
-  const t = setTimeout(() => { lpDone = true; stop(); list = [cardFor(b)]; open(0); }, 380);
+  const t = setTimeout(() => { lpDone = true; stop(); abreCarta(b); }, 380);
   addEventListener('pointermove', mv); addEventListener('pointerup', stop); addEventListener('pointercancel', stop);
 });
 $('magePick').onclick = ev => {
@@ -319,7 +322,7 @@ $('game').onclick = ev => {
 };
 document.addEventListener('contextmenu', e => {
   const b = e.target.closest('#game [data-z="h"], #game [data-z="pu"], #game [data-z="eu"]');
-  if (b && G){ list = [cardFor(b)]; open(0); }
+  if (b && G) abreCarta(b);
 });
 $('btnBack3').onclick = () => { gid++; ow('reset'); $('result').className = ''; $('mull').classList.remove('show'); $('endpop').classList.remove('show'); show('menu'); };
 $('epYes').onclick = () => { if (G && G.turn === 'p' && !G.busy && !G.over){ sel = pend = null; $('endpop').classList.remove('show'); endTurn('p'); } };

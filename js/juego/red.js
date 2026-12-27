@@ -4,7 +4,7 @@
    junto con lo que ha pasado (golpes, cartas, muertes…) para que el rival lo vea animado. Cada jugada se confirma y, si se pierde, se repite hasta que llega.
    Es amistoso: no da puntos, ni gestas, ni cuenta como victoria. */
 const Red = (() => {
-  const PROTO = '5.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
+  const PROTO = '7.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
   const yoId = Math.floor(performance.now() * 1000 % 1e6).toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36)).join('');
   const LATIDO = 4000, PERDIDO = 13000;
   let R = null;   // sala actual
@@ -75,8 +75,8 @@ const Red = (() => {
       if (!R.mullEl){ G.busy = true; $('gEnd').disabled = true; $('endpop').classList.remove('show'); }
     }
     emite(); pildora();
-    $('rShop').hidden = true; $('rAgain').disabled = !!R.otraYo || !!R.fuera;
-    $('rAgain').textContent = R.fuera ? 'Tu amigo ha salido' : R.otraYo ? 'Esperando a tu amigo…' : 'Revancha';
+    $('rShop').hidden = true; $('rAgain').disabled = !!R.fuera;
+    $('rAgain').textContent = R.fuera ? 'Tu amigo ha salido' : R.otraYo ? 'Esperando a tu amigo…' : R.otraEl ? 'Revancha: tu amigo está listo' : 'Revancha';
     if (G.over && R.fuera && R.abandono) $('rSub').textContent = 'Tu rival ha salido del duelo.';
   });
 
@@ -105,7 +105,7 @@ const Red = (() => {
     gid++; sel = pend = null; note = ''; ow('reset'); reto = null; tuto = null; pistas = [];
     G = {p:lado(R.yo, R.el), e:lado(R.el, R.yo), turn:'p', over:null, log:[], mull:true, red:true}; show('game'); suceso('prepara', {opponent:'red'});
     G.dif = false; G.bonus = 0; G.p.pw = G.e.pw = undefined; G.rivalImg = HEROES.find(h => h.id === R.el.h).img;
-    Object.assign(R, {gid, n:0, visN:0, visM:false, str:'', ult:null, mullYo:null, mullEl:false, cola:[], ocupa:false, aplica:false, otraYo:false, otraEl:false, mando:false, abandono:false});
+    Object.assign(R, {gid, n:0, visN:0, visM:false, str:'', ult:null, mullYo:null, mullEl:false, cola:[], ocupa:false, aplica:false, revan:false, otraYo:false, otraEl:false, mando:false, abandono:false});
   };
   const mano = primero => { R.mando = primero; $('mullReto').textContent = primero ? 'Empiezas tú.' : 'Empieza tu rival: a cambio tienes 1 carta más.'; ui(); openMull(); lat(); };
   const monta = () => {
@@ -124,22 +124,35 @@ const Red = (() => {
     if (m.t === 'hola'){
       if (R.rol !== 'h') return;
       if (m.v !== PROTO) return manda({t:'no', para:m.de, q:'version'});
-      if (R.elId && R.elId !== m.de) return manda({t:'no', para:m.de, q:'llena'});
+      if (R.elId && R.elId !== m.de){   // ya hay alguien; si aún no se ha empezado y ese no da señales (recargó la página), el sitio queda libre
+        const t0 = R.otros[m.de] = R.otros[m.de] || Date.now();
+        if (R.j || (Date.now() - R.visto < 6000 && Date.now() - t0 > 8000)) return manda({t:'no', para:m.de, q:'llena'});
+        if (Date.now() - R.visto < 6000) return;
+        R.otraEl = false;
+      }
       R.visto = Date.now(); if (R.j){ if (viva() && R.n === 0) manda(R.ini); return; }
-      R.elId = m.de; R.el = limpia(m.y); if (!R.el.c.length) return; _snd('click'); return monta();
+      const y = limpia(m.y); if (!y.c.length) return; const nuevo = R.elId !== m.de; R.elId = m.de; R.el = y; if (nuevo){ _snd('click'); pinta(); } return prepara();
     }
     if (m.para && m.para !== yoId) return;
     if (m.t === 'no') return R.rol === 'g' && !R.j ? falla(m.q === 'llena' ? 'Ese duelo ya está completo.' : 'Tenéis versiones distintas del juego. Recargad la página los dos y volved a probar.') : 0;
+    if (m.t === 'sala'){   // los dos dentro, eligiendo personaje y mazo antes del primer duelo
+      if (R.j){ if (R.rol === 'h' && m.de === R.elId && viva() && R.n === 0) manda(R.ini); return; }
+      if (R.rol === 'g' && !R.elId){ R.elId = m.de; _snd('click'); }
+      if (m.de !== R.elId) return;
+      const y = limpia(m.y); if (!y.c.length) return; const antes = !!R.el; R.visto = Date.now(); if (!R.otraEl || m.o) R.el = y; if (m.o && !R.otraEl){ R.otraEl = true; _snd('click'); } if (m.p !== undefined) R.pod = !!m.p;
+      if (!antes){ pinta(); prepara(); } else estado(); return ambos();
+    }
     if (m.t === 'ini'){ if (R.rol === 'g' && m.j > R.j && (!R.elId || R.elId === m.de)){ entra(m); R.visto = Date.now(); } return; }
     if (m.de !== R.elId) return;
     R.visto = Date.now(); if (m.t !== 'adios') pildora();
-    if (m.t === 'adios'){ R.fuera = true; if (viva() && !G.over){ R.abandono = true; R.cola = []; R.mando = false; $('mull').classList.remove('show'); $('magePick').classList.remove('show'); G.mull = false; G.pendG = 0; G.pendP = null; G.pendM = false; G.over = 'p'; R.aplica = true; try { ui(); } finally { R.aplica = false; } } else if (viva()) ui(); pildora(); return; }
+    if (m.t === 'adios' && !R.j){ if (R.rol === 'g') return falla('Tu amigo ha cerrado el duelo.'); R.elId = R.el = null; R.otraYo = R.otraEl = false; R.otros = {}; return pinta(); }
+    if (m.t === 'adios'){ R.fuera = true; if (R.revan && dlg.open) dlg.close(); if (viva() && !G.over){ R.abandono = true; R.cola = []; R.mando = false; $('mull').classList.remove('show'); $('magePick').classList.remove('show'); G.mull = false; G.pendG = 0; G.pendP = null; G.pendM = false; G.over = 'p'; R.aplica = true; try { ui(); } finally { R.aplica = false; } } else if (viva()) ui(); pildora(); return; }
     if (m.t === 'lat'){
       if (m.r) lat();
       if (m.j < R.j){ if (R.rol === 'h' && R.ini) manda(R.ini); return; }
       if (m.j > R.j) return;
       R.visN = Math.max(R.visN, +m.n || 0); if (m.m) R.visM = true;   // hasta dónde ha llegado el rival; lo que falte se repite solo
-      if (m.o && !R.otraEl){ R.otraEl = true; if (m.y) R.el = limpia(m.y); if (viva()) ui(); ambos(); }
+      if (m.o && !R.otraEl){ R.otraEl = true; if (m.y) R.el = limpia(m.y); if (viva()) ui(); estado(); ambos(); }
       return;
     }
     if (m.j !== R.j || !viva()) return;
@@ -151,7 +164,7 @@ const Red = (() => {
 
   /* ---- Sala ---- */
   const abre = async (rol, code) => {
-    sal(); const S = R = {rol, code, j:0, n:0, cola:[], visto:Date.now(), yo:miFicha(), el:null, elId:null, gid:-1}; pinta();
+    sal(); const S = R = {rol, code, j:0, n:0, cola:[], visto:Date.now(), yo:miFicha(), el:null, elId:null, gid:-1, otros:{}, otraYo:false, otraEl:false, pod:MODO.pod}; pinta();
     try {
       const {supabase} = await import('../auth.js'); if (R !== S) return;
       const ch = supabase.channel('duelo-' + code, {config:{broadcast:{self:false, ack:false}}}); S.sb = supabase; S.ch = ch;
@@ -164,7 +177,8 @@ const Red = (() => {
       setTimeout(() => { if (R === S && !S.lista && !S.error) falla('No se ha podido conectar. Comprueba tu conexión y vuelve a probar.'); }, 15000);
     } catch (e) { console.warn('[red]', e); if (R === S) falla('No se ha podido conectar. Comprueba tu conexión y vuelve a probar.'); }
   };
-  const hola = () => { if (R && R.rol === 'g' && !R.j && !R.error){ R.yo = miFicha(); manda({t:'hola', v:PROTO, y:R.yo}); R.intentos = (R.intentos || 0) + 1; if (R.intentos === 5) pinta(); } };
+  const prepara = () => { if (R && R.elId && !R.j && !R.error){ if (!R.otraYo) R.yo = miFicha(); manda({t:'sala', para:R.elId, y:R.yo, o:+!!R.otraYo, p:R.rol === 'h' ? +!!MODO.pod : undefined}); } };
+  const hola = () => { if (R && R.rol === 'g' && !R.j && !R.elId && !R.error){ R.yo = miFicha(); manda({t:'hola', v:PROTO, y:R.yo}); R.intentos = (R.intentos || 0) + 1; if (R.intentos === 5) pinta(); } };
   const sal = () => { if (!R) return; const S = R; if (S.elId && !S.fuera) manda({t:'adios'}); R = null; if (S.ch) setTimeout(() => { try { S.sb.removeChannel(S.ch); } catch (e) {} }, 400); if (G) G.red = G.red && 'fin'; document.body.classList.remove('en-red'); pildora(); };
   const falla = t => { const S = R; S.error = t; if (S.ch) try { S.sb.removeChannel(S.ch); } catch (e) {} S.ch = null; pinta(); };
   let tic = 0;
@@ -172,11 +186,12 @@ const Red = (() => {
     if (!R) return;
     if (R.j && R.gid !== gid) return sal();   // ha vuelto al menú o ha empezado otra partida
     if (!R.ch) return; tic++;
-    if (!R.j){ if (R.rol === 'g' && R.lista && tic % 4 === 0) hola(); }
+    if (!R.j){ if (R.elId){ if (tic % 3 === 0){ prepara(); estado(); } } else if (R.rol === 'g' && R.lista && tic % 4 === 0) hola(); }
     else { if (!R.fuera){ if (tic % (LATIDO / 500) === 0) lat(); if (tic % 3 === 0 && viva()){ if (R.ult && R.visN < R.n) manda(R.ult); else if (R.mullYo && !R.visM) manda(R.mullYo); } } pildora(); }
   }, 500);
   const vuelve = () => { if (R && R.j && !document.hidden && !R.fuera) lat(true); };
   document.addEventListener('visibilitychange', vuelve); addEventListener('online', vuelve); addEventListener('pageshow', vuelve);
+  addEventListener('pagehide', () => { if (R && !R.j && R.elId) manda({t:'adios'}); });
 
   /* Aviso pequeño: esperando la mano del rival, conexión perdida… */
   const pil = document.createElement('div'); pil.id = 'redPil'; pil.setAttribute('role', 'status'); pil.hidden = true; document.body.appendChild(pil);
@@ -192,18 +207,41 @@ const Red = (() => {
   /* De momento solo el administrador (clase es-admin, la pone auth-ui.js) crea duelos; los demás entran con su enlace.
      Para abrirlo a todos: que admin() devuelva siempre true y quitar la regla de #btnRed en red.css. */
   const admin = () => document.body.classList.contains('es-admin');
+  /* Antes de cada duelo (el primero y cada revancha) los dos eligen personaje y mazo; cuando los dos dan a «Listo», empieza */
+  const enPrep = () => R && !R.error && ((!R.j && R.elId && R.el) || (R.j && R.revan));
+  const estado = () => {
+    const e = dlg.querySelector('.sr-vs'); if (!e || !enPrep()) return; const h = HEROES.find(x => x.id === R.el.h), solo = !R.j && Date.now() - R.visto > PERDIDO;
+    const t = solo ? 'Se ha desconectado. Esperando a que vuelva…' : R.otraEl ? '✓ Listo' : R.j ? 'Aún no ha pedido la revancha' : 'Está eligiendo…', f = R.el.h + R.el.n + t; if (e._f === f) return; e._f = f;
+    e.classList.toggle('ok', R.otraEl && !solo); e.innerHTML = `<img src="${h.img}" alt=""><span><b translate="no">${esc(R.el.n)}</b><small>${t}</small></span>`;
+  };
+  const pintaPrep = () => {
+    const ya = !!R.otraYo, act = activeDeck().id, P = PODERES[heroId], pos = [...dlg.querySelectorAll('.sr-hs,.sr-ds')].map(x => x.scrollTop);
+    dlg.classList.add('prep');
+    dlg.innerHTML = `<h2>${R.j ? 'Revancha' : 'Prepara tu duelo'}</h2><div class="sr-prep${ya ? ' ya' : ''}">
+      <section><h3>Tu personaje</h3><div class="sr-hs">${HEROES.map(h => `<button type="button" data-h="${h.id}" aria-pressed="${h.id === heroId}" title="${esc(h.n)}"${ya ? ' disabled' : ''}><img src="${h.img}" alt=""><span>${esc(h.n)}</span></button>`).join('')}</div>${R.pod ? `<p class="sr-pw"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>` : '<p class="sr-pw">Jugaréis sin poderes de líder.</p>'}</section>
+      <section><h3>Tu mazo</h3><div class="sr-ds">${allDecks().map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"${ya ? ' disabled' : ''}><img src="${DECK_IMG[d.clase] || DECK_IMG.mixed}" alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
+      <div class="sr-fin"><div class="sr-vs"></div><button type="button" class="sr-ok" data-s="listo"${ya ? ' disabled' : ''}>${ya ? 'Esperando a tu amigo…' : '¡Listo!'}</button><button type="button" data-s="${R.j ? 'cierra' : 'vuelve'}">${R.j ? 'Cerrar' : 'Salir'}</button></div>`;
+    dlg.querySelectorAll('.sr-hs,.sr-ds').forEach((x, i) => { if (pos[i] !== undefined) x.scrollTop = pos[i]; else { const s = x.querySelector('[aria-pressed="true"]'); if (s) x.scrollTop = s.offsetTop - x.offsetTop - 20; } }); estado();
+  };
+  const listo = () => { if (!enPrep() || R.otraYo || R.fuera) return; R.otraYo = true; R.yo = miFicha(); if (R.j){ lat(); ui(); } else prepara(); pinta(); ambos(); };
   const pinta = () => {
+    if (enPrep()){ pintaPrep(); if (!dlg.open) dlg.showModal(); return; } dlg.classList.remove('prep');
     const h = hero(), d = activeDeck(), pie = `<p class="sr-yo"><img src="${h.img}" alt=""><span><b>${esc(h.n)}</b><small>${esc(d.nombre || '')}</small></span></p>`;
-    dlg.innerHTML = '<h2>Duelo con un amigo</h2>' + (!R ? `${pie}<div class="sr-dos${admin() ? '' : ' uno'}">${admin() ? '<div><p>Crea la sala y pásale el enlace a tu amigo.</p><button type="button" data-s="crea">Crear duelo</button></div>' : ''}<form><p>¿Te han pasado un código?</p><input name="c" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código del duelo" value="${esc(previo)}"><button>Unirme</button></form></div><p class="sr-nota">Cada uno juega con su mazo y su personaje. Es amistoso: no da puntos.</p><div class="fd-btns"><button type="button" data-s="cierra">Cerrar</button></div>`
+    dlg.innerHTML = '<h2>Duelo con un amigo</h2>' + (!R ? `${pie}<div class="sr-dos${admin() ? '' : ' uno'}">${admin() ? '<div><p>Crea la sala y pásale el enlace a tu amigo.</p><button type="button" data-s="crea">Crear duelo</button></div>' : ''}<form><p>¿Te han pasado un código?</p><input name="c" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código del duelo" value="${esc(previo)}"><button>Unirme</button></form></div><p class="sr-nota">Elegiréis personaje y mazo cuando estéis los dos. Es amistoso: no da puntos.</p><div class="fd-btns"><button type="button" data-s="cierra">Cerrar</button></div>`
       : R.error ? `<p class="sr-mal">${esc(R.error)}</p><div class="fd-btns"><button type="button" data-s="vuelve">Volver</button></div>`
       : R.rol === 'h' ? `<p>Código del duelo</p><div class="sr-cod">${R.code}</div><p class="sr-esp">${R.lista ? 'Esperando a tu amigo…' : 'Abriendo la sala…'}</p><div class="fd-btns"><button type="button" data-s="comparte">${navigator.share ? 'Compartir enlace' : 'Copiar enlace'}</button><button type="button" data-s="vuelve">Cancelar</button></div><p class="sr-nota">No cierres esta ventana. ${MODO.pod ? 'Jugaréis con poderes de líder.' : 'Jugaréis sin poderes de líder.'}</p>`
       : `<p>Buscando el duelo</p><div class="sr-cod">${esc(R.code)}</div><p class="sr-esp">${(R.intentos || 0) >= 5 ? 'Todavía no lo encuentro. Comprueba el código y que tu amigo tenga la sala abierta.' : 'Conectando…'}</p><div class="fd-btns"><button type="button" data-s="vuelve">Cancelar</button></div>`);
     if (!dlg.open) dlg.showModal();
   };
   const norma = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  dlg.addEventListener('click', e => {
+    const h = e.target.closest('[data-h]'), d = e.target.closest('[data-d]'); if (!(h || d) || !enPrep() || R.otraYo) return; _snd('click');
+    if (h) usaHeroe(h.dataset.h); else usaMazo(d.dataset.d); pinta(); prepara();
+  });
   dlg.addEventListener('click', async e => {
     const k = e.target.dataset && e.target.dataset.s; if (!k) return; _snd('click');
     if (k === 'crea') admin() && abre('h', [...crypto.getRandomValues(new Uint8Array(5))].map(x => LETRAS[x % LETRAS.length]).join(''));
+    else if (k === 'listo') listo();
     else if (k === 'vuelve'){ sal(); pinta(); }
     else if (k === 'cierra') dlg.close();
     else if (k === 'comparte'){
@@ -220,7 +258,7 @@ const Red = (() => {
 
   /* Revancha: hay que quererla los dos */
   const otra = $('rAgain').onclick;
-  $('rAgain').onclick = () => { if (!viva()) return otra(); if (R.otraYo || R.fuera) return; R.otraYo = true; R.yo = miFicha(); lat(); ui(); ambos(); };
+  $('rAgain').onclick = () => { if (!viva()) return otra(); if (R.fuera) return; R.revan = true; pinta(); };
   uiHooks.push(() => { if (!viva() && $('rAgain')._red !== 0){ $('rAgain').disabled = false; $('rAgain').textContent = 'Jugar de nuevo'; } $('rAgain')._red = viva() ? 1 : 0; });
 
   /* Enlace de invitación (?duelo=CODIGO): al llegar al menú se abre la ventana con el código puesto */

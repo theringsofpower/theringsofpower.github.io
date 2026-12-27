@@ -240,7 +240,7 @@ const CARDS = [
 [99,"Poder del Árbol",H,"Hechizo","Rara",3,"","",[],"Cura del todo a una unidad aliada y le da +2/+2."],
 [100,"Amansar bestias",H,"Hechizo","Rara",2,"","",[],"Baja a 1 el ATQ de una unidad enemiga."],
 [101,"Meteorito",H,"Hechizo","Rara",4,"","",[],"Hace 4 de daño a una unidad enemiga."],
-[102,"El Extraño caído",H,"Hechizo","Élite",2,"","",[],"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta."],
+[102,"El Extraño caído",H,"Hechizo","Élite",2,"","",[],"Devuelve a El Extraño o a Gandalf de tu cementerio a tu mano. Si no ha caído, roba 1 carta."],
 [103,"Servidor del Fuego Secreto",H,"Hechizo","Élite",3,"","",[],"Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno."],
 [104,"Poder mágico",H,"Hechizo","Élite",4,"","",[],"Hace 2 de daño a todas las unidades enemigas."],
 [105,"Vendaval",H,"Hechizo","Élite",3,"","",[],"Devuelve una unidad enemiga a la mano del rival."],
@@ -275,7 +275,7 @@ const TAG_LABEL = {ENTRADA:'Entrada', ULTIMO_ALIENTO:'Último aliento', REPRESAL
 /* El HTML de una carta solo depende de su id y de los valores que se pintan: se calcula una vez y se reutiliza. */
 const cardCache = new Map();
 function cardHTML(c){
-  const k = [enIdioma('Guardia'), c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || '', c._f || ''].join('|');
+  const k = [enIdioma('Guardia'), c.id, c.coste, c.atk, c.vid, c._c || '', c._a || '', c._h || '', c._f || '', c._p || ''].join('|');
   let h = cardCache.get(k);
   if (h === undefined){ if (cardCache.size > 1500) cardCache.clear(); cardCache.set(k, h = buildCardHTML(c)); }
   return h;
@@ -318,7 +318,7 @@ function buildCardHTML(c){
   }
   const totalText = sections.reduce((n,x)=>n+x.body.length,0);
   const abSize = tallaEfecto(sections, sections.length > 1 ? (totalText > 105 ? 3.45 : totalText > 65 ? 3.8 : 4.15) : (totalText > 105 ? 3.7 : totalText > 65 ? 4.0 : 4.35)).toFixed(2);
-  const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span translate="no">${cuerpoHTML(x.body)}</span>` : ''}</div>`).join('');
+  const abilityHTML = sections.map(x => `<div class="ability-section">${x.tag ? `<strong class="tag" data-tag="${esc(x.tag)}" role="button" tabindex="0" aria-label="Explicación de ${esc(TAG_LABEL[x.tag] || x.tag)}">[${esc(TAG_LABEL[x.tag] || x.tag)}]</strong>` : ''}${x.body ? `<span translate="no">${c._p ? cuerpoHTML(x.body).replace(/\d+/, n => `<b class="subido">${+n + c._p}</b>`) : cuerpoHTML(x.body)}</span>` : ''}</div>`).join('');
   const bando = c.bando === E ? 'ELFOS' : c.bando === D ? 'ENANOS' : c.bando === N ? 'NÚMENOR' : c.bando === Z ? 'NAZGÛL' : c.bando === H ? 'PELOSOS' : c.bando === TM ? 'TIERRA MEDIA' : 'FUERZAS OSCURAS';
   const cls = (c.bando === E ? '' : c.bando === D ? 'dwarf' : c.bando === N ? 'numenor' : c.bando === Z ? 'nazgul' : c.bando === H ? 'harfoot' : c.bando === TM ? 'premio' : 'dark') + (c.especial ? ' especial' : '') + (c._f ? ' espectral' : '') + (c.id === 'gandalf' ? ' es-gandalf' : '');
   const arte = LENTICULAR[c.id] ? `<div class="len">${LENTICULAR[c.id].map((u, n) => `<img class="l${n + 1}" draggable="false" src="${u}" alt="">`).join('')}</div>`

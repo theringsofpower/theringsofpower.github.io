@@ -1443,3 +1443,15 @@ body:has(#game.show){overflow:hidden!important}
   #game>.grow{position:fixed!important;right:max(8px,env(safe-area-inset-right))!important;top:50%!important;left:auto!important;bottom:auto!important;transform:translateY(-50%)!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;z-index:60!important;display:block!important;pointer-events:auto!important;background:none!important}
   #game.show>.grow #gEnd{width:96px!important;min-width:96px!important;max-width:96px!important;height:68px!important;min-height:68px!important;max-height:68px!important;padding:6px!important;margin:0!important;font-size:12px!important;line-height:1.15!important}
 }
+
+/* Daño real de un hechizo cuando Gandalf o el Bastón lo suben */
+.ability .subido{color:#1f7a1f;font-size:1.18em;text-shadow:0 0 .3em rgba(140,255,120,.9)}
+/* Vista ampliada: lo que lleva puesto la unidad, al lado */
+#lbmej:empty{display:none}
+#lbmej{flex:0 1 auto;min-width:0;--w:min(250px,calc((100svh - 230px)*808/1116),calc(52vw/var(--n)))}
+#lbmej h3{margin:0 0 10px;text-align:center;font:normal 17px/1.2 Georgia,serif;letter-spacing:.04em;color:#e8cf94}
+#lbmej>div{display:flex;gap:12px;justify-content:center;align-items:center}
+#lbmej button{all:unset;box-sizing:border-box;width:var(--w);cursor:pointer;border-radius:5%;transition:transform .16s}#lbmej button:hover{transform:translateY(-4px)}#lbmej button:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}#lbmej .card{width:100%;height:auto}
+#lb.con-mej .lbrow{gap:26px}#lb.con-mej .lbcard{width:min(40vw,calc((100svh - 150px)*808/1116))}
+@media(max-height:520px){#lbmej{--w:min(calc((100svh - 118px)*808/1116),calc(46vw/var(--n)))}#lbmej h3{font-size:13px;margin-bottom:4px}#lbmej>div{gap:8px}#lb.con-mej .lbrow{gap:10px}#lb.con-mej .lbcard{width:min(34vw,calc((100svh - 104px)*808/1116))}}
+@media(max-width:620px) and (orientation:portrait){#lb.con-mej .lbrow{flex-wrap:wrap}#lb.con-mej .lbcard{width:min(56vw,calc((100svh - 330px)*808/1116))}#lbmej{flex-basis:100%;--w:min(150px,calc(84vw/var(--n)))}}

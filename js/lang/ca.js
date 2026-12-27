@@ -3906,8 +3906,8 @@ window.ROP_LANG.ca = [
 "Fa 4 de dany a una unitat enemiga."
 ],
 [
-"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
-"Torna l'Estrany del teu cementiri a la teva mà. Si no ha caigut, roba 1 carta."
+"Devuelve a El Extraño o a Gandalf de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
+"Torna l'Estrany o en Gandalf del teu cementiri a la teva mà. Si no ha caigut, roba 1 carta."
 ],
 [
 "Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno.",
@@ -4636,5 +4636,53 @@ window.ROP_LANG.ca = [
 [
 "El mazo del Anillo",
 "La baralla de l'Anell"
+],
+[
+"Lleva puesto",
+"Porta posat"
+],
+[
+"Prepara tu duelo",
+"Prepara el teu duel"
+],
+[
+"Tu personaje",
+"El teu personatge"
+],
+[
+"Tu mazo",
+"La teva baralla"
+],
+[
+"¡Listo!",
+"Llest!"
+],
+[
+"✓ Listo",
+"✓ Llest"
+],
+[
+"Está eligiendo…",
+"Està triant…"
+],
+[
+"Aún no ha pedido la revancha",
+"Encara no ha demanat la revenja"
+],
+[
+"Se ha desconectado. Esperando a que vuelva…",
+"S'ha desconnectat. Esperant que torni…"
+],
+[
+"Tu amigo ha cerrado el duelo.",
+"El teu amic ha tancat el duel."
+],
+[
+"Revancha: tu amigo está listo",
+"Revenja: el teu amic està llest"
+],
+[
+"Elegiréis personaje y mazo cuando estéis los dos. Es amistoso: no da puntos.",
+"Triareu personatge i baralla quan hi sigueu tots dos. És amistós: no dona punts."
 ]
 ];

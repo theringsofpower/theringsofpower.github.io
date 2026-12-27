@@ -3,6 +3,8 @@ function open(i){
   hideTip();
   cur = (i + list.length) % list.length;
   $('lbcard').innerHTML = cardHTML(list[cur]);
+  const mj = list[cur]._mej || []; $('lb').classList.toggle('con-mej', !!mj.length); $('lbmej').style.setProperty('--n', mj.length);
+  $('lbmej').innerHTML = mj.length ? `<h3>Lleva puesto</h3><div>${mj.map((c, i) => `<button type="button" data-mj="${i + 1}" aria-label="${esc(c.nombre)}">${cardHTML(c)}</button>`).join('')}</div>` : '';
   $('lb').classList.toggle('single', list.length < 2);
   $('lb').classList.add('show');
 }
@@ -76,10 +78,11 @@ lbc.addEventListener('keydown', e => {
 $('prev').onclick = () => open(cur - 1);
 $('next').onclick = () => open(cur + 1);
 $('close').onclick = close;
+$('lbmej').onclick = e => { const t = e.target.closest('.tag'), b = e.target.closest('[data-mj]'); if (t) showTip(t); else if (b) open(+b.dataset.mj); };
 /* Un toque o clic en cualquier sitio que no sea la carta (ni las flechas) la cierra */
 let lbFuera = false;
-$('lb').addEventListener('pointerdown', e => { lbFuera = !e.target.closest('.card, .nav, #tip'); });
-$('lb').onclick = e => { if (lbFuera && !e.target.closest('.card, .nav, #tip')) close(); else if (!e.target.closest('.tag, #tip')) hideTip(); lbFuera = false; };
+$('lb').addEventListener('pointerdown', e => { lbFuera = !e.target.closest('.card, .nav, #tip, #lbmej'); });
+$('lb').onclick = e => { if (lbFuera && !e.target.closest('.card, .nav, #tip, #lbmej')) close(); else if (!e.target.closest('.tag, #tip')) hideTip(); lbFuera = false; };
 document.addEventListener('keydown', e => {
   if (!$('lb').classList.contains('show')) return;
   if (e.key === 'Escape') { close(); }

@@ -3906,8 +3906,8 @@ window.ROP_LANG.en = [
 "Deal 4 damage to an enemy unit."
 ],
 [
-"Devuelve a El Extraño de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
-"Return the Stranger from your graveyard to your hand. If he hasn't fallen, draw 1 card."
+"Devuelve a El Extraño o a Gandalf de tu cementerio a tu mano. Si no ha caído, roba 1 carta.",
+"Return the Stranger or Gandalf from your graveyard to your hand. If he hasn't fallen, draw 1 card."
 ],
 [
 "Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno.",
@@ -4636,5 +4636,53 @@ window.ROP_LANG.en = [
 [
 "El mazo del Anillo",
 "Deck of the Ring"
+],
+[
+"Lleva puesto",
+"Wearing"
+],
+[
+"Prepara tu duelo",
+"Get ready for your duel"
+],
+[
+"Tu personaje",
+"Your character"
+],
+[
+"Tu mazo",
+"Your deck"
+],
+[
+"¡Listo!",
+"Ready!"
+],
+[
+"✓ Listo",
+"✓ Ready"
+],
+[
+"Está eligiendo…",
+"Choosing…"
+],
+[
+"Aún no ha pedido la revancha",
+"Hasn't asked for a rematch yet"
+],
+[
+"Se ha desconectado. Esperando a que vuelva…",
+"Disconnected. Waiting for them to come back…"
+],
+[
+"Tu amigo ha cerrado el duelo.",
+"Your friend has closed the duel."
+],
+[
+"Revancha: tu amigo está listo",
+"Rematch: your friend is ready"
+],
+[
+"Elegiréis personaje y mazo cuando estéis los dos. Es amistoso: no da puntos.",
+"You'll both choose a character and a deck once you're in. It's a friendly match: no points."
 ]
 ];
