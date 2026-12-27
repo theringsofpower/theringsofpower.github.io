@@ -4632,5 +4632,9 @@ window.ROP_LANG.en = [
 [
 "baja",
 "kill"
+],
+[
+"El mazo del Anillo",
+"Deck of the Ring"
 ]
 ];

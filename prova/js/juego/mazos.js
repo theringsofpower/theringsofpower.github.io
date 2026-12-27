@@ -18,8 +18,10 @@ const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'nume
 /* El invitado (modo prueba) y el administrador (clase es-admin, la pone auth-ui.js) tienen además un mazo completo de cada facción,
    los mismos que usa la IA. No se guardan en la cuenta ni tocan su colección: una facción nueva aparece sola. */
 const esAdmin = () => document.body.classList.contains('es-admin'), MAZO_ADMIN = 'rop_admin_mazo';
+/* Solo para el administrador: el mazo mixto más fuerte que salió de probar unos 6.700 en partidas simuladas (gana el 93 % contra los seis de la IA, con El Extraño de personaje) */
+const MAZO_DEL_ANILLO = [[4,1],[46,3],[47,1],[49,3],[87,3],[90,1],[91,2],[95,2],[98,1],[103,1],[104,1],[105,3],[106,1],[110,1],[111,1]];
 const mazosInvitado = () => SAVE.invitado || esAdmin() ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
-  .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})) : [];
+  .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})).concat(esAdmin() ? [{id:'inv-admin', nombre:'El mazo del Anillo', clase:'mixed', cartas:MAZO_DEL_ANILLO}] : []) : [];
 const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, clase:factionClass(d.faccion || E), user:true}))];
 /* El mazo completo que el administrador dejó elegido en este dispositivo */
 function recuperaMazoAdmin(){ if (!esAdmin()) return; try { const id = localStorage.getItem(MAZO_ADMIN); if (id && mazosInvitado().some(m => m.id === id)) SAVE.sel = id; } catch (e) {} }

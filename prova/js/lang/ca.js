@@ -4632,5 +4632,9 @@ window.ROP_LANG.ca = [
 [
 "baja",
 "baixa"
+],
+[
+"El mazo del Anillo",
+"La baralla de l'Anell"
 ]
 ];
