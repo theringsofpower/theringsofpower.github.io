@@ -8,6 +8,7 @@
     '4f521d1a8518def337538beed7a3fcd15dad382cb1ba9df85cee3564c919836b': { t: 'coins', n: 2000 },
     'f76e249373b4aabbc54d1439047610555fdba5c0538ac4499ca5487eaac38f78': { t: 'coins', n: 2000 },
     'c9155de2b91a8462e10ec41e367f79cfc54ab745e202c9d464d714b316c35302': { t: 'coins', n: 2000 },
+    '7d0158fd4e14a002a8bef3e3d35e5b9757d89971f6e48cb40cfefab141b02191': { t: 'coins', n: 5000 },
     '94a19ba9240aa5bad43fa4b427f460c1dc8f07fa467a47e2dd673145e496fd05': { t: 'max' },
     '45f01cf891ade72de9cc364bfdecaedca659dabba1f1fd0cdeb40051c71468aa': { t: 'all' }
   };
