@@ -5,7 +5,7 @@
    · Gandalf no es una carta de la colección: solo aparece así (como las fichas), aunque puede volver a la mano y jugarse. */
 const nomBando = f => f === H ? 'Pelosos' : f;   // la facción se guarda como «Harfoots» y se enseña como Pelosos / Peu-pilosos / Harfoots según el idioma
 const HARFOOT = {id:'harfoot', nombre:'Harfoot', bando:H, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:1, tags:['ESCONDIDA'], detalle:'[Escondida]'};
-const GANDALF = {id:'gandalf', nombre:'Gandalf', bando:H, tipo:'Unidad', rareza:'Legendaria', coste:8, atk:5, vid:5, tags:['GUARDIA'], detalle:'[Guardia] «¡No puedes pasar!»: al aparecer, las unidades enemigas no pueden atacar en su próximo turno. Tus hechizos hacen 1 de daño más.'};
+const GANDALF = {id:'gandalf', nombre:'Gandalf', bando:H, tipo:'Unidad', rareza:'Legendaria', coste:8, atk:5, vid:7, tags:['GUARDIA'], detalle:'[Guardia] «¡No puedes pasar!»: al aparecer, las unidades enemigas no pueden atacar en su próximo turno. Tus hechizos hacen 1 de daño más.'};
 /* Si despierta estando aún en la mano, conserva el coste de El Extraño */
 const GANDALF_MANO = {...GANDALF, coste:+byId(87).coste};
 const HECHIZOS_GANDALF = 3, TOM = 89, H_MEJ = {90:[2,1], 91:[1,2], 92:[1,1]};
@@ -49,7 +49,7 @@ function aLaMano(s, u, menos = 0){
 /* El Extraño recuerda quién es: Gandalf ocupa su sitio, con sus mejoras puestas */
 function despierta(k, u){
   const s = G[k], i = s.board.indexOf(u); if (i < 0) return;
-  const g = {...ficha(GANDALF, 5 + u.atk - 1, 5 + u.vid - 4), mej:u.mej.slice(), rdy:u.rdy, ya:u.ya, esc:false, lockedUntil:u.lockedUntil, tmp:u.tmp};
+  const g = {...ficha(GANDALF, GANDALF.atk + u.atk - 1, GANDALF.vid + u.vid - 4), mej:u.mej.slice(), rdy:u.rdy, ya:u.ya, esc:false, lockedUntil:u.lockedUntil, tmp:u.tmp};
   s.board[i] = g; lg(`¡El Extraño recuerda quién es! Gandalf entra en la batalla de ${s.n}`); suceso('despierta', {k, u:g, de:u}); llegaGandalf(s, g);
 }
 function llegaGandalf(s, g){   // «¡No puedes pasar!»

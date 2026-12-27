@@ -1886,8 +1886,8 @@ window.ROP_LANG.en = [
 "deal 2 damage to an enemy unit."
 ],
 [
-"invoca un Marinero 1/2 si hay espacio.",
-"summon a 1/2 Sailor if there is room."
+"invoca un Marinero 2/2 si hay espacio.",
+"summon a 2/2 Sailor if there is room."
 ],
 [
 "gana +1 ATQ si controlas un barco.",
@@ -1918,12 +1918,12 @@ window.ROP_LANG.en = [
 "Heal 3 HP to an allied unit, or 5 if it is a ship."
 ],
 [
-"Invoca 2 Marineros 1/2, o 3 si controlas un barco.",
-"Summon 2 1/2 Sailors, or 3 if you control a ship."
+"Invoca 3 Marineros 2/2, o 4 si controlas un barco.",
+"Summon 3 2/2 Sailors, or 4 if you control a ship."
 ],
 [
-"cuenta atrás de 5 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.",
-"5-turn countdown. Then destroy all units on the field, but all ships are left with 1 HP."
+"cuenta atrás de 3 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.",
+"3-turn countdown. Then destroy all units on the field, but all ships are left with 1 HP."
 ],
 [
 "Invocado por la Galera Númenóreana o la Gran Expedición.",
@@ -1954,8 +1954,8 @@ window.ROP_LANG.en = [
 "[Entrada]: choose an enemy unit to deal {1} damage to"
 ],
 [
-"Elige a Isildur para equiparle Narsil",
-"Choose Isildur to equip Narsil"
+"Elige quién empuña Narsil: en manos de Isildur vale el doble",
+"Choose who wields Narsil: it is worth double in Isildur's hands"
 ],
 [
 "Narsil solo puede equiparse a Isildur",
@@ -2018,8 +2018,8 @@ window.ROP_LANG.en = [
 "{1} of {2} disappears"
 ],
 [
-"{x} desata La Gran Ola: llegará en 5 turnos",
-"{1} unleashes The Great Wave: it arrives in 5 turns"
+"{x} desata La Gran Ola: llegará en {n} turnos",
+"{1} unleashes The Great Wave: it arrives in {2} turns"
 ],
 [
 "¡La Gran Ola de {x} arrasa el campo! Todos los barcos resisten con 1 VIDA",
@@ -2058,12 +2058,12 @@ window.ROP_LANG.en = [
 "Sea Worm: no enemy units"
 ],
 [
-"Galera Númenóreana invoca un Marinero 1/2",
-"The Númenórean Galley summons a 1/2 Sailor"
+"Galera Númenóreana invoca un Marinero 2/2",
+"The Númenórean Galley summons a 2/2 Sailor"
 ],
 [
-"Gran Expedición: invoca {n} Marinero(s) 1/2",
-"Great Expedition: summons {1} 1/2 Sailor(s)"
+"Gran Expedición: invoca {n} Marinero(s) 2/2",
+"Great Expedition: summons {1} 2/2 Sailor(s)"
 ],
 [
 "Favor de Eärendil: cura {n} VIDA a {x}",
@@ -2622,8 +2622,8 @@ window.ROP_LANG.en = [
 "Collector"
 ],
 [
-"Consigue 27 cartas distintas.",
-"Collect 27 different cards."
+"Consigue la mitad de las cartas.",
+"Collect half of all the cards."
 ],
 [
 "Un álbum para gobernarlas a todas",
@@ -4366,8 +4366,8 @@ window.ROP_LANG.en = [
 "Once was enough to wipe an island off the map. The horizon is rising again, and behind the first crest there is another."
 ],
 [
-"El rival tiene 22 de VIDA y llegan dos Grandes Olas: en 4 y en 8 turnos del rival. IA difícil.",
-"Your opponent has 22 HP and two Great Waves are coming: in 4 and in 8 of their turns. Hard AI."
+"El rival tiene 16 de VIDA y llegan dos Grandes Olas: en 4 y en 8 turnos del rival. IA difícil.",
+"Your opponent has 16 HP and two Great Waves are coming: in 4 and in 8 of their turns. Hard AI."
 ],
 [
 "El peso del Anillo",
@@ -4390,8 +4390,8 @@ window.ROP_LANG.en = [
 "He knows who he is now. He leans on his staff, looks at you from under his hat and grants you a moment to think it over."
 ],
 [
-"El rival tiene 16 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
-"Your opponent has 16 HP and Gandalf is already on their field, though he won't attack until their 5th turn. Hard AI."
+"El rival tiene 12 de VIDA y Gandalf ya está en su campo, aunque no atacará hasta su 5.º turno. IA difícil.",
+"Your opponent has 12 HP and Gandalf is already on their field, though he won't attack until their 5th turn. Hard AI."
 ],
 [
 "El Ojo no se cierra",
@@ -4572,5 +4572,65 @@ window.ROP_LANG.en = [
 [
 "El rival empieza con 23 de VIDA y todas sus unidades entran con Escondida, menos las que tienen Guardia. IA difícil.",
 "Your opponent starts with 23 HP and all their units enter Hidden, except those with Guard. Hard AI."
+],
+[
+"Equipa a una unidad aliada: +2/+1. Si es Isildur, +4/+2.",
+"Equip an allied unit: +2/+1. If it is Isildur, +4/+2."
+],
+[
+"golpe más fuerte",
+"strongest hit"
+],
+[
+"Tu mejor carta",
+"Your best card"
+],
+[
+"1 baja",
+"1 kill"
+],
+[
+"{n} bajas",
+"{1} kills"
+],
+[
+"Próximo premio",
+"Next reward"
+],
+[
+"Sobre de cartas",
+"Card pack"
+],
+[
+"Falta 1 punto",
+"1 point to go"
+],
+[
+"Faltan {n} puntos",
+"{1} points to go"
+],
+[
+"Falta 1 capítulo",
+"1 chapter to go"
+],
+[
+"Faltan {n} capítulos",
+"{1} chapters to go"
+],
+[
+"¡Ya puedes abrir 1!",
+"You can open 1!"
+],
+[
+"¡Ya puedes abrir {n}!",
+"You can open {1}!"
+],
+[
+"{n} de {n} · +{n} 🪙",
+"{1} of {2} · +{3} 🪙"
+],
+[
+"baja",
+"kill"
 ]
 ];

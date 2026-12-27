@@ -21,7 +21,7 @@ const GESTAS = [
   ['narsil', '🗡️', 'La espada que fue quebrada', 'Equipa a Isildur con Narsil.', 200],
   ['ola', '🌊', 'Nadie escapa al mar', 'Destruye 3 unidades enemigas con tu Gran Ola.', 200],
   ['mazo', '🃏', 'Maestro de mazos', 'Crea tu propio mazo.', 100],
-  ['mitad', '📖', 'Coleccionista', 'Consigue 27 cartas distintas.', 300],
+  ['mitad', '📖', 'Coleccionista', 'Consigue la mitad de las cartas.', 300],
   ['todas', '💍', 'Un álbum para gobernarlas a todas', 'Consigue todas las cartas.', 1000],
   ['senda', '🗺️', 'Fin del camino', 'Completa La Senda de los Anillos.', 500],
   ['senda3', '🌟', 'Leyenda de la Segunda Edad', 'Consigue las 24 estrellas de la Senda.', 1000],
@@ -60,10 +60,11 @@ function logra(id){
   Progreso.pon('gestas', [...Progreso.lista('gestas'), id].join(',')); SAVE.pts += GESTA[id].pts;
   Medalla({tipo:'Gesta conseguida', n:GESTA[id].n, ico:GESTA[id].ico, pts:GESTA[id].pts}); saveGame(); updateBal();
 }
+const CARTAS_ALBUM = CARDS.filter(c => c.bando !== TM).length;   // las de premio no cuentan
 const cartasDistintas = () => CARDS.filter(c => c.bando !== TM && copiesOf(c.id) > 0).length;
 function revisaColeccion(){
   if (SAVE.invitado) return;   // el invitado ya tiene todas las cartas: no es mérito
-  const n = cartasDistintas(); if (n >= 27) logra('mitad'); if (n >= CARDS.filter(c => c.bando !== TM).length) logra('todas'); }
+  const n = cartasDistintas(); if (n >= CARTAS_ALBUM / 2) logra('mitad'); if (n >= CARTAS_ALBUM) logra('todas'); }
 
 let olaP = null;   // bajas de tu Gran Ola en el turno en que golpea
 oyentes.push((t, x) => {
@@ -75,7 +76,7 @@ oyentes.push((t, x) => {
     const c = x.c;
     if (c.tipo === 'Unidad'){ avanza('unidades'); if (c.tags.includes('GUARDIA')) avanza('guardias'); } else avanza('hechizos');
     if (c.rareza === 'Legendaria') avanza('legend'); if (c.coste >= 5) avanza('caras');
-    if (c.id === 50) logra('narsil');
+    if (c.id === 50 && x.tgt && x.tgt.c.id === 42) logra('narsil');
     if (guards(G.p).length >= 3) logra('muralla');
     if (G.p.board.filter(u => SHIPS.has(u.c.id)).length >= 3) logra('armada');
   }

@@ -22,7 +22,7 @@ function completarMazo(){
     const nota = c => {
       const k = Math.min(7, c.coste), falta = ideal[k] - cuenta(x => Math.min(7, x.coste) === k); let v = falta * 2 + RAR[c.rareza] * .7 - (bd.q[c.id] || 0) * .8;
       if (c.tipo !== 'Unidad') v -= 1 + Math.max(0, cuenta(x => x.tipo !== 'Unidad') - 4) * 2;
-      if (c.id === 50 && !bd.q[42]) v -= 20; if (c.id === 48 && cuenta(x => SHIPS.has(x.id)) < 4) v -= 8;
+      if (c.id === 50 && !bd.q[42]) v -= 3; if (c.id === 48 && cuenta(x => SHIPS.has(x.id)) < 4) v -= 8;
       if (bd.faccion === 'Mixto') v += cuenta(x => x.bando === c.bando) * .25;   // en mixto, tiende a juntar facciones con sinergia
       return v;
     };

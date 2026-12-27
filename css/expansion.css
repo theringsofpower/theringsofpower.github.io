@@ -88,6 +88,11 @@ body.arrastra #gH>.gu::before{pointer-events:none!important}
 .rnum{display:flex;justify-content:center;gap:26px;margin-bottom:12px}.rnum b{font-size:26px;font-weight:normal;color:#f1dfba}.rnum small,.mvp small{color:#c8b99c;font-size:13px}
 .mvp{display:inline-flex;align-items:center;gap:12px;padding:7px 20px 7px 7px;border:1px solid rgba(201,165,104,.5);border-radius:999px;background:rgba(0,0,0,.32);text-align:left}
 .mvp img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:2px solid #c9a568}.mvp span{display:grid;line-height:1.2}.mvp b{color:#f1dfba;font-weight:normal;font-size:17px}
+.mvp span{grid-template-columns:auto auto;column-gap:12px;justify-content:start}.mvp span>small:first-child,.mvp span>b{grid-column:1/-1}
+.prox{width:min(400px,100%);margin:16px auto 26px;text-align:left}.prox h3{margin:0 0 6px;font:normal 14px/1.2 Georgia,serif;color:#c9a568;text-align:center}
+.prox div{display:grid;grid-template-columns:1fr auto;gap:3px 14px;align-items:baseline;margin-top:8px}.prox b{font-weight:normal;font-size:16px;color:#f1dfba}.prox small{font-size:13px;color:#c8b99c;white-space:nowrap}
+.prox i{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.prox u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#8a5a22,#ffcf5a);animation:prox .9s 1.3s cubic-bezier(.2,.8,.3,1) backwards}.prox .ya small{color:#ffd45e}
+@keyframes prox{from{width:0}}
 .premio{margin-top:10px;color:#ffd45e;font-size:17px}
 #result .rbtn button[hidden]{display:none}
 
