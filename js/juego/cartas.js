@@ -244,7 +244,7 @@ const CARDS = [
 [103,"Servidor del Fuego Secreto",H,"Hechizo","Élite",3,"","",[],"Hace 2 de daño a una unidad enemiga, que no puede atacar en su próximo turno."],
 [104,"Poder mágico",H,"Hechizo","Élite",4,"","",[],"Hace 2 de daño a todas las unidades enemigas."],
 [105,"Vendaval",H,"Hechizo","Élite",3,"","",[],"Devuelve una unidad enemiga a la mano del rival."],
-[106,"Los cinco magos",H,"Hechizo","Legendaria",6,"","",[],"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas."],
+[106,"Los cinco magos",H,"Hechizo","Legendaria",6,"","",[],"Hace 2 de daño a todas las unidades enemigas y roba 2 cartas."],
 [107,"La Caravana",H,"Lugar","Rara",3,"","",[],"Durante 3 turnos, las unidades que lleguen a tu campo ganan +1/+1."],
 [108,"Comunidad",H,"Lugar","Élite",4,"","",[],"Durante 3 turnos, al empezar tu turno invoca un Harfoot 1/1 con Escondida."],
 [109,"Casa de Tom Bombadil",H,"Lugar","Élite",3,"","",[],"Durante 3 turnos, al empezar tu turno cura 2 VIDA a tu líder y 1 a tus unidades."],

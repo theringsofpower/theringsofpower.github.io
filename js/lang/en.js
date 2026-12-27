@@ -3922,8 +3922,8 @@ window.ROP_LANG.en = [
 "Return an enemy unit to your opponent's hand."
 ],
 [
-"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas.",
-"Deal 2 damage to enemy units, restore 2 HP to yours and draw 2 cards."
+"Hace 2 de daño a todas las unidades enemigas y roba 2 cartas.",
+"Deal 2 damage to all enemy units and draw 2 cards."
 ],
 [
 "Durante 3 turnos, tus unidades entran en juego con Escondida.",

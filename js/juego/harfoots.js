@@ -84,7 +84,7 @@ function hechizoH(k, c, tgt){
     case 103: tgt.dmg += 2 + p; tgt.lockedUntil = G.tn + 1; fx(tgt, '-' + (2 + p), 'dmg'); lg(`Servidor del Fuego Secreto: ${2 + p} de daño a ${tgt.c.nombre}, que no podrá atacar en su próximo turno`); break;
     case 104: todos(2 + p, 'Poder mágico'); break;
     case 105: { const v = aLaMano(o, tgt); lg(v ? `Vendaval: ${tgt.c.nombre} vuelve a la mano de ${o.n}` : `Vendaval: ${tgt.c.nombre} sale volando`); break; }
-    case 106: todos(2 + p, 'Los cinco magos'); s.board.forEach(u => curaU(u, 2)); for (let i = 0; i < 2 && s.deck.length; i++) drawC(s); break;
+    case 106: todos(2 + p, 'Los cinco magos'); for (let i = 0; i < 2 && s.deck.length; i++) drawC(s); break;
   }
 }
 
@@ -151,7 +151,7 @@ function valorH(c, s, o, base){
     case 98: return base + empuja - (s.hand.length > 6 ? 2 : 0);
     case 102: return (s.cem || []).includes(87) ? base + 4 : base - .8 + empuja;
     case 104: { const n = barre(2 + p); return n < 3.5 ? -1 : n + empuja; }
-    case 106: { const n = barre(2 + p) + s.board.reduce((x, u) => x + Math.min(2, u.dmg), 0) * .6 + 2.6; return n < 4 ? -1 : n + empuja; }
+    case 106: { const n = barre(2 + p) + 2.6; return n < 4 ? -1 : n + empuja; }
     case 101: case 103: case 105: case 100: return base + 1 + empuja;
     case 99: return base + .8 + empuja;
     case 107: return s.lugares.some(x => x.id === 107) ? -1 : base - 1 + s.hand.filter(x => x.tipo === 'Unidad').length * .7;

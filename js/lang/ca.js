@@ -3922,8 +3922,8 @@ window.ROP_LANG.ca = [
 "Torna una unitat enemiga a la mà del rival."
 ],
 [
-"Hace 2 de daño a las unidades enemigas, cura 2 VIDA a las tuyas y roba 2 cartas.",
-"Fa 2 de dany a les unitats enemigues, cura 2 VIDA a les teves i roba 2 cartes."
+"Hace 2 de daño a todas las unidades enemigas y roba 2 cartas.",
+"Fa 2 de dany a totes les unitats enemigues i roba 2 cartes."
 ],
 [
 "Durante 3 turnos, tus unidades entran en juego con Escondida.",
