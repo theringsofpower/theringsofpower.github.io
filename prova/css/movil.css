@@ -109,3 +109,8 @@
 /* Teléfonos pequeños */
 @media(max-height:520px) and (max-width:620px){#shop>.bar h2{display:none}#shopTabs{margin-left:0!important}}
 @media(max-height:345px){.expCaja{gap:3px!important}.expLid img{width:min(100%,calc(12.5*var(--uvh)))!important}.expFacs img{height:calc(19*var(--uvh))!important}.expTxt.menos{font-size:11px!important;line-height:1.15!important}.expOps.rels img{width:calc(16*var(--uvh))!important}.expOps.rels button{gap:2px!important;padding:4px 8px!important;font-size:12.5px;line-height:1.2}#expedicion .expGo{padding:5px 28px!important;font-size:14px!important}}
+/* Pantalla completa (js/juego/completa.js): solo en la portada y la forja, y solo si aún se ve la barra del navegador */
+#btnFull{display:none;position:fixed;z-index:70;left:max(12px,env(safe-area-inset-left));top:12px;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;box-sizing:border-box;border:1px solid rgba(201,162,92,.7);border-radius:999px;background:rgba(15,11,7,.78);color:#f1dfba;font:13.5px Georgia,serif}#btnFull svg{width:18px;height:18px}
+body:has(#prehome.show,#menu.show) #btnFull{display:flex}.en-full #btnFull{display:none!important}
+#fullDlg ol{text-align:left;width:max-content;max-width:100%;box-sizing:border-box;margin:0 auto;padding-left:22px;line-height:1.5}#fullDlg p{color:#cbbb95;font-size:13.5px}
+@media(max-width:700px){body:has(#menu.show) #btnFull{width:38px;padding:0;justify-content:center}body:has(#menu.show) #btnFull span{display:none}}

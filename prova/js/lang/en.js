@@ -5924,5 +5924,37 @@ window.ROP_LANG.en = [
 [
 "¿Te quedas con esta mano o la cambias entera? Toca una carta para ampliarla.",
 "Keep this hand or swap all of it? Tap a card to enlarge it."
+],
+[
+"Jugar sin la barra del navegador",
+"Play without the browser bar"
+],
+[
+"Pulsa",
+"Tap"
+],
+[
+"Compartir",
+"Share"
+],
+[
+", el cuadrado con la flecha hacia arriba.",
+", the square with the arrow pointing up."
+],
+[
+"Elige",
+"Choose"
+],
+[
+"Añadir a pantalla de inicio",
+"Add to Home Screen"
+],
+[
+"Abre el juego desde ese icono nuevo.",
+"Open the game from that new icon."
+],
+[
+"Si no ves «Compartir», pon el teléfono en vertical un momento o abre el menú del navegador.",
+"If you can’t see “Share”, turn your phone upright for a moment or open the browser menu."
 ]
 ];

@@ -10,7 +10,8 @@
     'c9155de2b91a8462e10ec41e367f79cfc54ab745e202c9d464d714b316c35302': { t: 'coins', n: 2000 },
     '7d0158fd4e14a002a8bef3e3d35e5b9757d89971f6e48cb40cfefab141b02191': { t: 'coins', n: 5000 },
     '94a19ba9240aa5bad43fa4b427f460c1dc8f07fa467a47e2dd673145e496fd05': { t: 'max' },
-    '45f01cf891ade72de9cc364bfdecaedca659dabba1f1fd0cdeb40051c71468aa': { t: 'all' }
+    '45f01cf891ade72de9cc364bfdecaedca659dabba1f1fd0cdeb40051c71468aa': { t: 'all' },
+    '19060ef8a8455ea807986591a776abb9f3d533b6679cfa97f750709b901b2a76': { t: 'admin', n: 1000 }
   };
 
   /* SHA-256 en JavaScript puro (no depende de HTTPS ni de crypto.subtle) */
@@ -40,11 +41,12 @@
   /* Aplica el premio al guardado actual (SAVE global del juego) y lo guarda */
   function redeem(code) {
     const h = hashOf(code), r = REWARDS[h];
-    if (!r) return { ok: false, msg: 'Inválido' };
+    if (!r || r.t === 'admin' && !esAdmin()) return { ok: false, msg: 'Inválido' };   // 'admin': solo la cuenta del creador, y las veces que quiera
+    const siempre = r.t === 'all' || r.t === 'admin';
     SAVE.codes = Array.isArray(SAVE.codes) ? SAVE.codes : [];
-    if (r.t !== 'all' && SAVE.codes.includes(h)) return { ok: false, msg: 'Código ya canjeado' };
+    if (!siempre && SAVE.codes.includes(h)) return { ok: false, msg: 'Código ya canjeado' };
     let msg;
-    if (r.t === 'coins') { SAVE.pts += r.n; msg = '¡Canjeado! +' + r.n.toLocaleString('es-ES') + ' créditos'; }
+    if (r.t === 'coins' || r.t === 'admin') { SAVE.pts += r.n; msg = '¡Canjeado! +' + r.n.toLocaleString('es-ES') + ' créditos'; }
     else if (r.t === 'all') { /* admin: todas las cartas al máximo; se puede canjear siempre */
       CARDS.forEach(c => { const max = maxCopiesFor(c.id); if ((SAVE.inv[c.id] || 0) < max) SAVE.inv[c.id] = max; });
       msg = '¡Canjeado! Todas las cartas al máximo.';
@@ -54,7 +56,7 @@
       CARDS.forEach(c => { if (c.bando === O || c.bando === D) { const max = maxCopiesFor(c.id); if ((SAVE.inv[c.id] || 0) < max) { SAVE.inv[c.id] = max; n++; } } });
       msg = '¡Canjeado! Sobres de Oscuridad y Enanos desbloqueados: tienes el máximo de cada carta.';
     }
-    if (r.t !== 'all') SAVE.codes.push(h);
+    if (!siempre) SAVE.codes.push(h);
     try { updateBal(); } catch (e) {}
     try { saveGame(); } catch (e) {}
     return { ok: true, msg };
