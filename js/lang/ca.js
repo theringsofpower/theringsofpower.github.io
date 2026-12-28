@@ -3446,8 +3446,8 @@ window.ROP_LANG.ca = [
 "Les unitats enemigues amb 2 d'ATC o menys no la poden atacar."
 ],
 [
-"si hay un Nazgûl en tu cementerio, roba 1 carta.",
-"si hi ha un Nazgûl al teu cementiri, roba 1 carta."
+"si hay otro Nazgûl en tu cementerio, roba 1 carta.",
+"si hi ha un altre Nazgûl al teu cementiri, roba 1 carta."
 ],
 [
 "Hace 2 de daño más a las unidades heridas.",

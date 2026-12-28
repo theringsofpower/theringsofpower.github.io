@@ -1,6 +1,9 @@
 /* Novedades: lo que se lee en el papel de la derecha de la portada. La más nueva, arriba.
    Cada entrada lleva su texto en los tres idiomas: fecha (AAAA-MM-DD), t = título, l = lista. */
 const NOVEDADES = [
+  {f:'2026-12-28', es:{t:'Cambia el Mensajero Nazgûl', l:['Su efecto pasa de Entrada a Último aliento: al morir, robas 1 carta si hay otro Nazgûl en tu cementerio.']},
+    ca:{t:'Canvia el Missatger Nazgûl', l:['El seu efecte passa d’Entrada a Últim alè: quan mor, robes 1 carta si hi ha un altre Nazgûl al teu cementiri.']},
+    en:{t:'The Nazgûl Messenger has changed', l:['Its effect moves from Entry to Last breath: when it dies, you draw 1 card if there is another Nazgûl in your graveyard.']}},
   {f:'2026-12-28', es:{t:'En el móvil se juega mejor', l:['El tablero queda centrado y completo, como en el ordenador, con el martillo y «Pasar turno» en su sitio.', 'La mano inicial se elige con las cartas en grande. Al tocar una carta de tu mano, se amplía a la derecha.']},
     ca:{t:'Al mòbil es juga millor', l:['El tauler queda centrat i complet, com a l’ordinador, amb el martell i «Passar torn» al seu lloc.', 'La mà inicial es tria amb les cartes en gran. En tocar una carta de la mà, s’amplia a la dreta.']},
     en:{t:'Better to play on your phone', l:['The board is now centred and complete, just like on a computer, with the hammer and “End turn” where they belong.', 'You choose your opening hand with full-size cards. Tap a card in your hand to enlarge it on the right.']}},
