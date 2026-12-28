@@ -4920,5 +4920,9 @@ window.ROP_LANG.en = [
 [
 "OK",
 "OK"
+],
+[
+"Pasar canción",
+"Next song"
 ]
 ];

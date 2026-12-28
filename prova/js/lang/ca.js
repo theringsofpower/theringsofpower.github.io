@@ -4912,5 +4912,9 @@ window.ROP_LANG.ca = [
 [
 "OK",
 "D'acord"
+],
+[
+"Pasar canción",
+"Passar cançó"
 ]
 ];

@@ -1,6 +1,9 @@
 /* Novedades: lo que se lee en el papel de la derecha de la portada. La más nueva, arriba.
    Cada entrada lleva su texto en los tres idiomas: fecha (AAAA-MM-DD), t = título, l = lista. */
 const NOVEDADES = [
+  {f:'2026-12-28', es:{t:'Más música', l:['Dos canciones nuevas para tus partidas: «Crafting of Eregion» y «Eregion Dawn».', 'Cada vez que entras a jugar suena una distinta. Con «Pasar canción», en el menú de sonido, cambias cuando quieras.']},
+    ca:{t:'Més música', l:['Dues cançons noves per a les teves partides: «Crafting of Eregion» i «Eregion Dawn».', 'Cada vegada que entres a jugar en sona una de diferent. Amb «Passar cançó», al menú de so, canvies quan vulguis.']},
+    en:{t:'More music', l:['Two new songs for your matches: “Crafting of Eregion” and “Eregion Dawn”.', 'A different one plays each time you start playing. Use “Next song” in the sound menu to switch whenever you like.']}},
   {f:'2026-12-28', es:{t:'Duelos con amigos para todos', l:['Ya puedes retar a quien quieras: pulsa la forja para jugar, elige «Duelo con un amigo», crea la sala y pásale el enlace o el código.', 'Antes de cada duelo y de cada revancha, los dos elegís personaje y mazo.', 'Vale con cuenta o en modo prueba, en el ordenador y en el móvil.']},
     ca:{t:'Duels amb amics per a tothom', l:['Ja pots reptar qui vulguis: prem la farga per jugar, tria «Duel amb un amic», crea la sala i passa-li l’enllaç o el codi.', 'Abans de cada duel i de cada revenja, tots dos trieu personatge i baralla.', 'Funciona amb compte o en mode prova, a l’ordinador i al mòbil.']},
     en:{t:'Duels with friends for everyone', l:['You can now challenge anyone: press the forge to play, choose “Duel a friend”, create the room and send them the link or the code.', 'Before each duel and each rematch, you both choose your character and deck.', 'It works with an account or in trial mode, on computers and phones.']}},

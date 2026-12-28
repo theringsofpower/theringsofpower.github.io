@@ -4,12 +4,16 @@
 (function () {
   'use strict';
   const BASE = 'sounds/';
-        const MUSIC_URL = BASE + 'Galad%20e-Valinor.mp3';
+        const CANCIONES = [   // música de fondo: una al azar al entrar a jugar; para añadir otra basta con otra línea
+    { n: 'Galad e-Valinor', url: BASE + 'Galad%20e-Valinor.mp3' },
+    { n: 'Crafting of Eregion', url: BASE + 'crafting_of_eregion.mp3' },
+    { n: 'Eregion Dawn', url: BASE + 'eregion_dawn.mp3' }
+  ];
     const url = k => SRC[k].startsWith(BASE) ? SRC[k] : BASE + SRC[k];
   const SRC = {
     welcome: 'welcome_to_the_game.mp3', forge: 'forge_sound.mp3', play: 'play.mp3', whispers: 'dark_whispers.mp3',
     lose: 'game_over.mp3', win: 'you_Are_the_winner.mp3',
-    cling1: 'hammer_cling_1.mp3', cling2: 'hammer_cling_2.mp3', final: 'oh_hammer.mp3', music: MUSIC_URL,
+    cling1: 'hammer_cling_1.mp3', cling2: 'hammer_cling_2.mp3', final: 'oh_hammer.mp3',
     attack1: BASE + 'attack_1.mp3', attack2: BASE + 'attack_2.mp3', attack3: BASE + 'attack_3.mp3', heal: BASE + 'heal.mp3',
     button: BASE + 'button_on.mp3',
     click: BASE + 'click_card.mp3', swipe: BASE + 'swipe%20card.mp3', magic: BASE + 'effect_magic.mp3',
@@ -52,9 +56,9 @@
   })());
   async function cargarSonidos() {
     if (!ctx || cargando) return; cargando = true;
-    const cola = [...ORDEN, ...Object.keys(SRC).filter(k => k !== 'music' && !ORDEN.includes(k))];
+    const cola = [...ORDEN, ...Object.keys(SRC).filter(k => !ORDEN.includes(k))];
     await Promise.all([0, 1, 2].map(async () => { while (cola.length) await carga(cola.shift()); }));
-    if (!muted && lv.music > 0) bajaMusica();
+    if (!muted && lv.music > 0) bajaMusica(cur);
   }
   if (document.readyState === 'complete') setTimeout(cargarSonidos, 1500); else window.addEventListener('load', () => setTimeout(cargarSonidos, 1500));
   const ready = k => !!(ctx && bufs[k] && ctx.state === 'running');
@@ -259,7 +263,7 @@
   });
 
   /* ---- Música de fondo: desde la elección de rival hasta salir al menú (se baja al terminar la partida para oír la fanfarria) ---- */
-  let music = null, musicTimer = 0, musicNode = null, musicPos = 0;
+  let music = null, musicTimer = 0;
   const musicVol = () => VOL.music * lv.music;
   const pickEl = document.getElementById('opponentPick'), gameEl = document.getElementById('game'), resEl = document.getElementById('result');
   const musicDesired = () => !muted && lv.music > 0 && !!((pickEl && pickEl.classList.contains('show')) || (gameEl && gameEl.classList.contains('show'))) && !(resEl && resEl.classList.contains('show'));
@@ -267,48 +271,48 @@
     clearInterval(musicTimer); const from = a.volume, t0 = performance.now();
     musicTimer = setInterval(() => { const t = Math.min(1, (performance.now() - t0) / ms); a.volume = Math.max(0, Math.min(1, from + (to - from) * t)); if (t >= 1) { clearInterval(musicTimer); done && done(); } }, 40);
   }
-  /* La música se descarga entera (4 MB, sin descomprimir) y se repite desde ahí: en streaming, algunos móviles dejaban de repetirla.
+  /* Lista de canciones. Cada una se descarga entera (4-5 MB) y suena desde ahí: en streaming, algunos móviles se quedaban parados.
+     cur = la que toca; puesta = la que está cargada en el reproductor. Al acabar una empieza la siguiente; al salir al menú se sortea otra.
      Además se vigila: si el teléfono la para por su cuenta (una llamada, un aviso, ahorro de batería), se reanuda sola. */
-  let musicBlob = '', bajando = null, antesT = -1, quieta = 0;
-  const bajaMusica = () => bajando || (bajando = fetch(MUSIC_URL).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { musicBlob = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); }).catch(() => { musicBlob = MUSIC_URL; }));
+  const ULTIMA = 'rop_cancion', blobs = [], bajando = [], oyeCancion = [];
+  let puesta = -1, sonada = false, turno = 0, antesT = -1, quieta = 0;
+  const sortea = no => { let i; do i = Math.floor(Math.random() * CANCIONES.length); while (CANCIONES.length > 1 && i === no); return i; };
+  let cur = sortea((() => { try { return +(localStorage.getItem(ULTIMA) || -1); } catch (e) { return -1; } })());   // nunca la misma que la última vez
+  const elige = i => { cur = i; oyeCancion.forEach(f => f()); };
+  const bajaMusica = i => bajando[i] || (bajando[i] = fetch(CANCIONES[i].url).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { blobs[i] = URL.createObjectURL(b.type.startsWith('audio') ? b : new Blob([b], { type: 'audio/mpeg' })); }).catch(() => { blobs[i] = CANCIONES[i].url; }));
+  const proxima = () => (cur + 1) % CANCIONES.length;
   function creaMusica() {
-    music = new Audio(); music.preload = 'auto'; music.loop = true; music.src = musicBlob;
-    music.addEventListener('ended', () => { music.currentTime = 0; if (musicDesired()) music.play().catch(() => {}); });
+    music = new Audio(); music.preload = 'auto';
+    music.addEventListener('ended', () => { elige(proxima()); syncMusic(); });
   }
+  function pasaCancion() { elige(proxima()); if (musicDesired() && music && !music.paused) fadeMusic(music, 0, 350, () => { music.pause(); syncMusic(); }); else syncMusic(); }
   setInterval(() => {
-    if (!music || document.hidden || !unlocked || !musicDesired()) { antesT = -1; quieta = 0; return; }
+    if (!music || puesta !== cur || document.hidden || !unlocked || !musicDesired()) { antesT = -1; quieta = 0; return; }
+    if (music.duration - music.currentTime < 30) bajaMusica(proxima());   // la siguiente, a punto
     quieta = music.paused || music.currentTime === antesT ? quieta + 1 : 0; antesT = music.currentTime;
     if (quieta < 2) return; quieta = 0;
-    if (!music.paused) { const t = music.currentTime; music.src = musicBlob; try { music.currentTime = t; } catch (e) {} }   // atascada: se vuelve a cargar donde iba
+    if (!music.paused) { const t = music.currentTime; music.src = blobs[puesta]; try { music.currentTime = t; } catch (e) {} }   // atascada: se vuelve a cargar donde iba
     music.volume = Math.min(1, musicVol()); music.play().catch(() => { unlocked = false; });
   }, 2500);
   function startMusic() {
     whenAllowed(() => {
       if (!musicDesired()) return;
-      if (ready('music')) {                       // desde memoria: bucle sin cortes
-        const t = ctx.currentTime;
-        if (musicNode) { musicNode.g.gain.cancelScheduledValues(t); musicNode.g.gain.setValueAtTime(musicNode.g.gain.value, t); musicNode.g.gain.linearRampToValueAtTime(musicVol(), t + .6); return; }
-        const sr = ctx.createBufferSource(), g = ctx.createGain(); sr.buffer = bufs.music; sr.loop = true;
-        const off = musicPos % bufs.music.duration, first = musicPos === 0;
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(musicVol(), t + (first ? 2 : .5)); sr.connect(g); g.connect(ctx.destination); sr.start(0, off); musicNode = { sr, g, t0: t, off }; return;
-      }
-      if (!musicBlob) { bajaMusica().then(startMusic); return; }
+      if (!blobs[cur]) { const n = ++turno; bajaMusica(cur).then(() => { if (n === turno) syncMusic(); }); return; }
       if (!music) creaMusica();
+      if (puesta !== cur) { clearInterval(musicTimer); music.src = blobs[cur]; puesta = cur; antesT = -1; }
+      sonada = true; try { localStorage.setItem(ULTIMA, cur); } catch (e) {}
       if (!music.paused) { fadeMusic(music, Math.min(1, musicVol()), 600); return; }
       music.volume = 0;
       const p = music.play(), ok = () => fadeMusic(music, Math.min(1, musicVol()), 2000);
-      if (p && p.then) p.then(ok).catch(() => { unlocked = false; waiting.push(syncMusic); }); else ok();
+      if (p && p.then) p.then(ok).catch(e => { if (e && e.name === 'AbortError') return; unlocked = false; waiting.push(syncMusic); }); else ok();
     });
   }
   function stopMusic(keep) {
-    const fd = .9;
-    if (!keep) musicPos = 0;
-    if (musicNode) { const n = musicNode, t = ctx.currentTime; musicNode = null; if (keep) musicPos = (n.off + (t - n.t0)) % (n.sr.buffer ? n.sr.buffer.duration : 1e9); n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t); n.g.gain.linearRampToValueAtTime(0, t + fd); try { n.sr.stop(t + fd + .05); } catch (e) {} }
-    if (music && !music.paused) fadeMusic(music, 0, fd * 1000, () => { if (!musicDesired()) { music.pause(); if (!keep) music.currentTime = 0; } });
-    else if (music && !keep) music.currentTime = 0;
+    if (!keep && sonada) { sonada = false; elige(sortea(cur)); }   // se sale al menú: la próxima partida empieza con otra
+    if (music && !music.paused) fadeMusic(music, 0, 900, () => { if (!musicDesired()) music.pause(); });
   }
   const inGame = () => !!((pickEl && pickEl.classList.contains('show')) || (gameEl && gameEl.classList.contains('show')));
-  function syncMusic() { if (musicDesired()) startMusic(); else stopMusic(inGame()); }   // en pantalla de partida solo se pausa; al salir al menú se reinicia
+  function syncMusic() { if (musicDesired()) startMusic(); else stopMusic(inGame()); }   // en pantalla de partida solo se pausa; al salir al menú se cambia de canción
   [pickEl, gameEl, resEl].forEach(el => { if (el) new MutationObserver(syncMusic).observe(el, { attributes: true, attributeFilter: ['class'] }); });
   syncMusic();
 
@@ -324,24 +328,25 @@
   function applyLevels() {
     if (loopNode) { const t = ctx.currentTime; loopNode.g.gain.cancelScheduledValues(t); loopNode.g.gain.setValueAtTime(loopNode.g.gain.value, t); loopNode.g.gain.linearRampToValueAtTime(VOL.forge * lv.fx, t + .1); }
     else if (pool.forge && !pool.forge.paused) pool.forge.volume = Math.min(1, VOL.forge * lv.fx);
-    if (musicNode) { const t = ctx.currentTime; musicNode.g.gain.cancelScheduledValues(t); musicNode.g.gain.setValueAtTime(musicNode.g.gain.value, t); musicNode.g.gain.linearRampToValueAtTime(musicVol(), t + .1); }
-    else if (music && !music.paused) { clearInterval(musicTimer); music.volume = Math.min(1, musicVol()); }
+    if (music && !music.paused) { clearInterval(musicTimer); music.volume = Math.min(1, musicVol()); }
     syncMusic();
     try { localStorage.setItem('rop_vol3', JSON.stringify(lv)); } catch (e) {}
   }
 
   /* ---- Botones de sonido: clic = silenciar/activar; mantener pulsado = niveles de música y efectos ---- */
   const css = document.createElement('style');
-  css.textContent = '#ropVol{position:fixed;z-index:100000;width:230px;padding:12px 14px 14px;border:1px solid rgba(201,162,92,.7);border-radius:14px;background:rgba(14,10,7,.96);color:#f1dfba;font:14px Georgia,serif;box-shadow:0 10px 30px rgba(0,0,0,.6)}#ropVol[hidden]{display:none}#ropVol h4{margin:0 0 8px;font-weight:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c8b99c}#ropVol label{display:block;margin:8px 0 0}#ropVol input[type=range]{width:100%;accent-color:#d9a85a}#ropVol .rv{display:flex;justify-content:space-between}#ropVol small{color:#9c8f77}#ropVol .rv-mute{display:flex;align-items:center;gap:8px;margin:0 0 4px;cursor:pointer}#ropVol .rv-mute input{accent-color:#d9a85a;width:16px;height:16px}'
+  css.textContent = '#ropVol{position:fixed;z-index:100000;width:230px;padding:12px 14px 14px;border:1px solid rgba(201,162,92,.7);border-radius:14px;background:rgba(14,10,7,.96);color:#f1dfba;font:14px Georgia,serif;box-shadow:0 10px 30px rgba(0,0,0,.6)}#ropVol[hidden]{display:none}#ropVol h4{margin:0 0 8px;font-weight:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c8b99c}#ropVol label{display:block;margin:8px 0 0}#ropVol input[type=range]{width:100%;accent-color:#d9a85a}#ropVol .rv{display:flex;justify-content:space-between}#ropVol small{color:#9c8f77}#ropVol .rv-mute{display:flex;align-items:center;gap:8px;margin:0 0 4px;cursor:pointer}#ropVol .rv-mute input{accent-color:#d9a85a;width:16px;height:16px}#ropVol .rv-can{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 12px}#rvCan{min-width:0;font-size:12.5px;font-style:italic;color:#c8b99c;line-height:1.2}#rvPasa{flex:none;display:flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid rgba(201,162,92,.7);border-radius:999px;background:rgba(90,62,28,.55);color:#f1dfba;font:12.5px Georgia,serif;cursor:pointer}#rvPasa:hover{background:rgba(130,90,40,.7)}#rvPasa svg{width:13px;height:13px}'
     + '#game.show #gameLayer>.bar #ropMusic{width:3.1cqw!important;height:3.1cqw!important;min-width:0!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:50%!important;flex:none}#ropMusic svg{width:62%;height:62%}#ropSoundPick{position:fixed;top:12px;right:12px;z-index:70;width:38px;height:38px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(169,133,80,.7);border-radius:50%;background:rgba(14,10,7,.7);color:#f1dfba;cursor:pointer}#ropSoundPick:hover{background:rgba(60,42,20,.85)}#ropSoundPick svg{width:20px;height:20px}#game.show #gameLayer>div.bar{flex-direction:row!important;align-items:center!important;gap:.6cqw!important}';
   document.head.appendChild(css);
   const panel = document.createElement('div'); panel.id = 'ropVol'; panel.hidden = true;
-  panel.innerHTML = '<h4>Sonido</h4><label class="rv-mute"><input type="checkbox" id="rvMute"> <span>Silenciar todo</span></label><label><span class="rv"><span>Música</span><small id="rvM"></small></span><input type="range" id="rvMusic" min="0" max="100"></label><label><span class="rv"><span>Efectos</span><small id="rvF"></small></span><input type="range" id="rvFx" min="0" max="100"></label>';
+  panel.innerHTML = '<h4>Sonido</h4><label class="rv-mute"><input type="checkbox" id="rvMute"> <span>Silenciar todo</span></label><label><span class="rv"><span>Música</span><small id="rvM"></small></span><input type="range" id="rvMusic" min="0" max="100"></label><div class="rv-can"><span id="rvCan" translate="no"></span><button type="button" id="rvPasa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5v14l10-7zM16.5 5h2.5v14h-2.5z"/></svg><span>Pasar canción</span></button></div><label><span class="rv"><span>Efectos</span><small id="rvF"></small></span><input type="range" id="rvFx" min="0" max="100"></label>';
   document.body.appendChild(panel);
   const sM = panel.querySelector('#rvMusic'), sF = panel.querySelector('#rvFx');
   const mu = panel.querySelector('#rvMute');
   mu.onchange = () => { window.GameSound.mute(mu.checked); try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (x) {} paintButtons(); };
   const paintPanel = () => { mu.checked = muted; sM.value = Math.round(lv.music * 100); sF.value = Math.round(lv.fx * 100); panel.querySelector('#rvM').textContent = sM.value + '%'; panel.querySelector('#rvF').textContent = sF.value + '%'; };
+  const paintCan = () => { panel.querySelector('#rvCan').textContent = CANCIONES[cur].n; }; oyeCancion.push(paintCan); paintCan();
+  panel.querySelector('#rvPasa').onclick = pasaCancion;
   sM.oninput = () => { lv.music = sM.value / 100; paintPanel(); applyLevels(); };
   sF.oninput = () => { lv.fx = sF.value / 100; paintPanel(); applyLevels(); };
   const closePanel = () => { panel.hidden = true; };
@@ -385,6 +390,6 @@
     },
     mute(m) { muted = !!m; if (muted) { stopLoop(); waveLoop(false); } else if (inForge()) startLoop(); syncMusic(); },
     isMuted: () => muted,
-    _dbg: dbg, _music: () => !!(musicNode || (music && !music.paused)), _off: () => musicNode ? +musicNode.off.toFixed(2) : null
+    _dbg: dbg, _music: () => !!(music && !music.paused), _can: () => ({ cur, puesta, t: music ? music.currentTime : 0, v: music ? music.volume : 0, music })
   };
 })();
