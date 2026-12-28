@@ -11,6 +11,7 @@
     '7d0158fd4e14a002a8bef3e3d35e5b9757d89971f6e48cb40cfefab141b02191': { t: 'coins', n: 5000 },
     '94a19ba9240aa5bad43fa4b427f460c1dc8f07fa467a47e2dd673145e496fd05': { t: 'max' },
     '45f01cf891ade72de9cc364bfdecaedca659dabba1f1fd0cdeb40051c71468aa': { t: 'all' },
+    '2cfe2be8a3e52cf92bd7cff129b61ddf44fcce0c693b3a2f590a91ebabaf921e': { t: 'coins', n: 6000 },
     '19060ef8a8455ea807986591a776abb9f3d533b6679cfa97f750709b901b2a76': { t: 'admin', n: 1000 }
   };
 
