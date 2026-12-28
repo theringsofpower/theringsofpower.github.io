@@ -79,3 +79,14 @@
   .expGran{padding:10px 20px;gap:5px 16px}.expHeroe{width:92px}.expRes p{margin:2px 0 5px;font-size:12.5px;line-height:1.25}.expRes h3{font-size:21px}.expCifras b{font-size:18px}.expRes .expDatos{margin-top:4px}.expBotin{padding-top:3px}.expBotin h4{display:none}#expedicion .expSobre{flex-direction:row}.expSobre img{height:72px}
 }
 @media(prefers-reduced-motion:reduce){#modos .modoP,.expFacs button,.expOps button,.expAviso{transition:none}.expRayos,.expSobre img,.expN.ya::before{animation:none!important}}
+
+/* Con quién juegas (js/juego/equipo.js) */
+#eligeDlg{text-align:center}#eligeDlg .fd-btns{margin-top:14px;grid-template-columns:minmax(0,260px);justify-content:center}
+#senda>.bar .equipo{display:flex;align-items:center;gap:10px;min-width:0;margin-left:auto;padding:3px 6px 3px 4px!important;border:1px solid #e5c783;border-radius:999px;background:linear-gradient(#5b4122,#22170c);text-align:left;box-shadow:0 0 16px rgba(255,190,90,.25);animation:none}
+.equipo img{width:40px;height:40px;margin:-4px 0}.equipo small{display:block;font-size:11px;line-height:1.1;color:#d4b77f}.equipo b{display:block;max-width:27vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:normal;font-size:15px;line-height:1.2;color:#fff0c9}.equipo i{padding:6px 14px;border-radius:999px;background:linear-gradient(#a8763a,#5a3816);color:#fff3d6;font-style:normal;font-size:13px}
+@media(max-height:520px){.equipo img{width:30px;height:30px}.equipo small{display:none}.equipo b{font-size:12px;max-width:24vw}.equipo i{padding:4px 10px;font-size:11.5px}#senda>.bar h2{flex:0 1 auto;min-width:0}}
+/* Fundido entre modos */
+#modoVelo{position:fixed;inset:0;z-index:900;background:radial-gradient(circle,#2a1a0c,#0b0704 75%);opacity:0;visibility:hidden;transition:opacity .38s ease-out,visibility 0s .38s;pointer-events:none}#modoVelo.ve{opacity:1;visibility:visible;transition:opacity .28s ease-in;pointer-events:auto}
+#modos .modoP.entra{transform:scale(1.07);filter:brightness(1.25);transition:transform .32s ease-in,filter .32s}
+.screen.modo-entra{animation:modoEntra .6s cubic-bezier(.2,.7,.2,1) both!important}@keyframes modoEntra{from{scale:1.035}to{scale:1}}
+@media(prefers-reduced-motion:reduce){.screen.modo-entra{animation:none!important}#modoVelo{display:none}}

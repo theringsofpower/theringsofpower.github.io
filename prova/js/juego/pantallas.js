@@ -25,12 +25,14 @@ function returnToForge(){
   };
   setTimeout(finish, reduced ? 0 : 600);
 }
+const MODALES = new Set(['modos', 'senda', 'expedicion']);
 const show = id => {
+  const antes = document.querySelector('.screen.show'), suave = MODALES.has(id) && antes && (MODALES.has(antes.id) || antes.id === 'game');   // entre modos (y al volver de un combate) no corre la losa
   const wasWing = document.body.classList.contains('wing-mode');
   if(id === 'menu'){ const fv = document.getElementById('forgeViewport'); if(fv) fv.classList.add('ready'); }
   if(id === 'menu' && typeof resetForgeMenu === 'function') resetForgeMenu();
   const side = WING_SIDE[id] || '';
-  if (side && !wasWing) snd('slide');
+  if (side && !wasWing && !suave) snd('slide');
   document.body.classList.toggle('wing-mode', !!side);
   document.body.classList.toggle('wing-left', side === 'left');
   document.body.classList.toggle('wing-right', side === 'right');
@@ -38,7 +40,8 @@ const show = id => {
     const active = el.id === id;
     el.classList.toggle('show', active);
     el.classList.toggle('wing-screen', active && !!side);
-    if(active && side) {
+    el.classList.toggle('modo-entra', !!(active && suave));
+    if(active && side && !suave) {
       el.classList.remove('wing-enter-left','wing-enter-right');
       el.classList.add(side === 'left' ? 'wing-enter-left' : 'wing-enter-right');
     } else {

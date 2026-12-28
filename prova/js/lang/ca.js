@@ -5460,5 +5460,21 @@ window.ROP_LANG.ca = [
 [
 "Al empezar tu 4.º turno, 2 de daño a todas las unidades enemigas.",
 "En començar el teu 4t torn, 2 de dany a totes les unitats enemigues."
+],
+[
+"Juegas con",
+"Jugues amb"
+],
+[
+"Cambiar",
+"Canvia"
+],
+[
+"¿Con quién juegas?",
+"Amb qui jugues?"
+],
+[
+"Listo",
+"Llest"
 ]
 ];

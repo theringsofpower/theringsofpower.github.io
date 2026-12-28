@@ -150,6 +150,6 @@ oyentes.push((t, x) => {
 /* Botón de vuelta en la ventana de resultado */
 (() => {
   const b = document.createElement('button'); b.type = 'button'; b.id = 'rSenda'; $('rAgain').after(b);
-  b.onclick = () => { gid++; ow('reset'); $('result').className = ''; abrirSenda(); };
+  b.onclick = () => { gid++; ow('reset'); Velo(() => { $('result').className = ''; abrirSenda(); }); };
   uiHooks.push(() => { b.hidden = !reto; $('rShop').hidden = !!reto; if (reto) b.textContent = G.over === 'p' && reto.id < SENDA.length ? 'Siguiente capítulo' : 'Volver a la Senda'; });
 })();

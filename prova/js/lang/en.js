@@ -5468,5 +5468,21 @@ window.ROP_LANG.en = [
 [
 "Al empezar tu 4.º turno, 2 de daño a todas las unidades enemigas.",
 "At the start of your 4th turn, 2 damage to all enemy units."
+],
+[
+"Juegas con",
+"Playing as"
+],
+[
+"Cambiar",
+"Change"
+],
+[
+"¿Con quién juegas?",
+"Who are you playing as?"
+],
+[
+"Listo",
+"Done"
 ]
 ];
