@@ -5908,5 +5908,9 @@ window.ROP_LANG.ca = [
 [
 "Obsidiana, estrellas y palabras que brillan.",
 "Obsidiana, estrelles i paraules que brillen."
+],
+[
+"La roca se abre, el fuego respira y el Ojo lo ve todo.",
+"La roca s’obre, el foc respira i l’Ull ho veu tot."
 ]
 ];

@@ -5916,5 +5916,9 @@ window.ROP_LANG.en = [
 [
 "Obsidiana, estrellas y palabras que brillan.",
 "Obsidian, stars and glowing words."
+],
+[
+"La roca se abre, el fuego respira y el Ojo lo ve todo.",
+"The rock splits, the fire breathes and the Eye sees all."
 ]
 ];
