@@ -1285,10 +1285,10 @@ body:has(#game.show){overflow:hidden!important}
 
 /* hoja que gira */
 #coll .bk-turn{position:absolute;top:0;bottom:0;width:50%;z-index:5;pointer-events:none;transform-style:preserve-3d;will-change:transform;transition:transform .95s cubic-bezier(.5,.05,.25,1)}
-#coll .bk-turn.next{right:0;transform-origin:left center}
-#coll .bk-turn.prev{left:0;transform-origin:right center}
-#coll .bk-turn.next.go{transform:rotateY(-180deg)}
-#coll .bk-turn.prev.go{transform:rotateY(180deg)}
+#coll .bk-turn.bk-sig{right:0;transform-origin:left center}
+#coll .bk-turn.bk-ant{left:0;transform-origin:right center}
+#coll .bk-turn.bk-sig.go{transform:rotateY(-180deg)}
+#coll .bk-turn.bk-ant.go{transform:rotateY(180deg)}
 #coll .bk-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:visible}
 #coll .bk-face.back{transform:rotateY(180deg)}
 #coll .bk-face .leaf{position:absolute;inset:0;height:100%;width:100%}

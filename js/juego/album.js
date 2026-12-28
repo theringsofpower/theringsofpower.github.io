@@ -30,9 +30,10 @@ const SORTS = {
 CARDS.forEach(c => { if (RETRATOS[c.id]) owned.add(c.id); });
 function retratoFallido(id){ if (owned.delete(id) && $('coll').classList.contains('show')) queueRender(); }
 
-let bookTurning = false, lastBook = '', rq = 0;
+let bookTurning = false, finTurn = null, lastBook = '', rq = 0;
 const queueRender = () => { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; if (bookTurning) return setTimeout(queueRender, 300); render(); }); };
 function render(dir){
+  if (!dir && finTurn) finTurn();   // si cambias el filtro o el orden a medio girar, la hoja termina antes
   const view = filtered().sort(SORTS[sortKey]);
   if (pg > pagesN() - 1) pg = pagesN() - 1;
   list = view.filter(c => owned.has(c.id));
@@ -72,12 +73,13 @@ function render(dir){
 function turnPage(dir, nL, nR){
   const page = $('page'), spread = $('spread'), oldL = page.children[0].outerHTML, oldR = page.children[1].outerHTML;
   const next = dir > 0, t = document.createElement('div');
-  t.className = 'bk-turn ' + (next ? 'next' : 'prev');
+  t.className = 'bk-turn ' + (next ? 'bk-sig' : 'bk-ant');
   t.innerHTML = `<div class="bk-face front">${next ? oldR : oldL}</div><div class="bk-face back">${next ? nL : nR}</div>`;
   page.innerHTML = next ? oldL + nR : nL + oldR;      // debajo de la hoja que gira: la página que se descubre
   spread.appendChild(t); bookTurning = true; snd('flip');
   void t.offsetWidth; t.classList.add('go');
-  setTimeout(() => { page.innerHTML = nL + nR; t.remove(); bookTurning = false; }, 980);
+  finTurn = () => { clearTimeout(reloj); page.innerHTML = nL + nR; t.remove(); bookTurning = false; finTurn = null; };
+  const reloj = setTimeout(() => finTurn && finTurn(), 980);
 }
 addEventListener('resize', () => { if ($('coll').classList.contains('show')) { const st = $('strip'); if (st) st.dataset.h = ''; queueRender(); } });
 let collectionLongPress = false;
