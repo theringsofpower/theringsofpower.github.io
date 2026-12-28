@@ -5320,5 +5320,153 @@ window.ROP_LANG.en = [
 [
 "Cada rival empieza con 4 de VIDA menos.",
 "Each rival starts with 4 less HP."
+],
+[
+"Ocho combates seguidos con un mazo pequeño que crece por el camino. Tu VIDA pasa de un combate a otro: si caes, vuelves a empezar.",
+"Eight battles in a row with a small deck that grows along the way. Your HP carries over between battles: if you fall, you start again."
+],
+[
+"Elige tu mazo",
+"Choose your deck"
+],
+[
+"No necesitas tener las cartas: cada expedición te da {n} distintas. Premio al completarla: {n} 🪙 y {n} sobres.",
+"You do not need to own the cards: each expedition gives you {1} different ones. Prize for completing it: {2} 🪙 and {3} packs."
+],
+[
+"Carta",
+"Card"
+],
+[
+"Reliquia",
+"Relic"
+],
+[
+"Premio",
+"Prize"
+],
+[
+"¡Expedición completada!",
+"Expedition completed!"
+],
+[
+"Los ocho rivales han caído. En la Tierra Media se hablará de este camino.",
+"All eight rivals have fallen. Middle-earth will speak of this road."
+],
+[
+"{x} te cierra el paso. El próximo camino será distinto.",
+"{1} bars your way. The next road will be different."
+],
+[
+"combates",
+"battles"
+],
+[
+"reliquias",
+"relics"
+],
+[
+"Tu recompensa",
+"Your reward"
+],
+[
+"Abrir",
+"Open"
+],
+[
+"Abierto",
+"Opened"
+],
+[
+"Abre tus sobres",
+"Open your packs"
+],
+[
+"Manzana del camino",
+"Apple of the road"
+],
+[
+"Bendición del Árbol",
+"Blessing of the Tree"
+],
+[
+"Mensaje cifrado",
+"Coded message"
+],
+[
+"Fuego del campamento",
+"Campfire"
+],
+[
+"Amiga de las Águilas",
+"Friend of the Eagles"
+],
+[
+"Filo de Narsil",
+"Edge of Narsil"
+],
+[
+"Temple del herrero",
+"Smith’s temper"
+],
+[
+"Farol de Sadoc",
+"Sadoc’s lantern"
+],
+[
+"Estrella caída",
+"Fallen star"
+],
+[
+"Elige 2 cartas para tu mazo",
+"Choose 2 cards for your deck"
+],
+[
+"Elige una reliquia para el camino",
+"Choose a relic for the road"
+],
+[
+"Cartas",
+"Cards"
+],
+[
+"Palantír agrietado",
+"Cracked palantír"
+],
+[
+"Cada {n} turnos tuyos robas {n} carta más.",
+"Every {1} of your turns you draw {2} extra card."
+],
+[
+"Anillo tentador",
+"Tempting ring"
+],
+[
+"Tus unidades entran con +2 de ATQ, pero empiezas cada combate con 4 de VIDA menos.",
+"Your units enter with +2 ATK, but you start each battle with 4 less HP."
+],
+[
+"Compañeros de viaje",
+"Travelling companions"
+],
+[
+"Al empezar tu 3.er turno acuden dos Pelosos 1/1.",
+"At the start of your 3rd turn, two 1/1 Harfoots join you."
+],
+[
+"Estrella de Eärendil",
+"Star of Eärendil"
+],
+[
+"La primera unidad que juegas en cada combate entra con +2/+2.",
+"The first unit you play in each battle enters with +2/+2."
+],
+[
+"Tormenta en la mano",
+"Storm in hand"
+],
+[
+"Al empezar tu 4.º turno, 2 de daño a todas las unidades enemigas.",
+"At the start of your 4th turn, 2 damage to all enemy units."
 ]
 ];

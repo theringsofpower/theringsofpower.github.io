@@ -5312,5 +5312,153 @@ window.ROP_LANG.ca = [
 [
 "Cada rival empieza con 4 de VIDA menos.",
 "Cada rival comença amb 4 de VIDA menys."
+],
+[
+"Ocho combates seguidos con un mazo pequeño que crece por el camino. Tu VIDA pasa de un combate a otro: si caes, vuelves a empezar.",
+"Vuit combats seguits amb una baralla petita que creix pel camí. La teva VIDA passa d’un combat a l’altre: si caus, tornes a començar."
+],
+[
+"Elige tu mazo",
+"Tria la teva baralla"
+],
+[
+"No necesitas tener las cartas: cada expedición te da {n} distintas. Premio al completarla: {n} 🪙 y {n} sobres.",
+"No cal que tinguis les cartes: cada expedició te’n dona {1} de diferents. Premi per completar-la: {2} 🪙 i {3} sobres."
+],
+[
+"Carta",
+"Carta"
+],
+[
+"Reliquia",
+"Relíquia"
+],
+[
+"Premio",
+"Premi"
+],
+[
+"¡Expedición completada!",
+"Expedició completada!"
+],
+[
+"Los ocho rivales han caído. En la Tierra Media se hablará de este camino.",
+"Els vuit rivals han caigut. A la Terra Mitjana es parlarà d’aquest camí."
+],
+[
+"{x} te cierra el paso. El próximo camino será distinto.",
+"{1} et barra el pas. El pròxim camí serà diferent."
+],
+[
+"combates",
+"combats"
+],
+[
+"reliquias",
+"relíquies"
+],
+[
+"Tu recompensa",
+"La teva recompensa"
+],
+[
+"Abrir",
+"Obre"
+],
+[
+"Abierto",
+"Obert"
+],
+[
+"Abre tus sobres",
+"Obre els teus sobres"
+],
+[
+"Manzana del camino",
+"Poma del camí"
+],
+[
+"Bendición del Árbol",
+"Benedicció de l’Arbre"
+],
+[
+"Mensaje cifrado",
+"Missatge xifrat"
+],
+[
+"Fuego del campamento",
+"Foc del campament"
+],
+[
+"Amiga de las Águilas",
+"Amiga de les Àguiles"
+],
+[
+"Filo de Narsil",
+"Tall de Narsil"
+],
+[
+"Temple del herrero",
+"Tremp del ferrer"
+],
+[
+"Farol de Sadoc",
+"Fanal d’en Sadoc"
+],
+[
+"Estrella caída",
+"Estel caigut"
+],
+[
+"Elige 2 cartas para tu mazo",
+"Tria 2 cartes per a la teva baralla"
+],
+[
+"Elige una reliquia para el camino",
+"Tria una relíquia per al camí"
+],
+[
+"Cartas",
+"Cartes"
+],
+[
+"Palantír agrietado",
+"Palantír esquerdat"
+],
+[
+"Cada {n} turnos tuyos robas {n} carta más.",
+"Cada {1} torns teus robes {2} carta més."
+],
+[
+"Anillo tentador",
+"Anell temptador"
+],
+[
+"Tus unidades entran con +2 de ATQ, pero empiezas cada combate con 4 de VIDA menos.",
+"Les teves unitats entren amb +2 d’ATC, però comences cada combat amb 4 de VIDA menys."
+],
+[
+"Compañeros de viaje",
+"Companys de viatge"
+],
+[
+"Al empezar tu 3.er turno acuden dos Pelosos 1/1.",
+"En començar el teu 3r torn acudeixen dos Peu-pilosos 1/1."
+],
+[
+"Estrella de Eärendil",
+"Estel d’Eärendil"
+],
+[
+"La primera unidad que juegas en cada combate entra con +2/+2.",
+"La primera unitat que jugues a cada combat entra amb +2/+2."
+],
+[
+"Tormenta en la mano",
+"Tempesta a la mà"
+],
+[
+"Al empezar tu 4.º turno, 2 de daño a todas las unidades enemigas.",
+"En començar el teu 4t torn, 2 de dany a totes les unitats enemigues."
 ]
 ];

@@ -128,7 +128,7 @@ oyentes.push((t, x) => {
   if (!reto){ if (t === 'prepara') $('mullReto').textContent = ''; return; }
   const c = reto;
   if (t === 'prepara'){
-    G.nP = G.nE = 0; G.dif = !!c.dif; G.p.pw = heroId; if (c.pw) G.e.pw = c.pw;
+    G.nP = G.nE = 0; G.dif = !!c.dif; G.p.pw = c.heroe || heroId; if (c.pw) G.e.pw = c.pw;
     if (c.hp) G.e.hp = c.hp;
     G.e.n = c.quien + ' (IA)'; G.rivalImg = imgReto(c);
     if (c.mazo) G.e.deck = rnd(c.mazo.flatMap(([id, q]) => Array(q).fill(byId(id))));

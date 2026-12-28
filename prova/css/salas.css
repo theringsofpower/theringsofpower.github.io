@@ -99,7 +99,7 @@
 /* Portátiles bajos */
 @media(max-height:760px){
   #shop>.shopnote:first-of-type{display:none}#shop .packChoice b+small{display:none}
-  .sf-img>img{width:min(56%,130px)}.sf-img{min-height:0}.sf-txt p{margin-bottom:7px;font-size:15px}.sf-txt ul{margin-bottom:7px}.sf-txt h3{font-size:22px}.sendaFicha{border-width:34px;border-image-width:46px}
+  .sf-img>img{width:min(56%,130px)}.sf-img{min-height:0}.sf-txt p{margin-bottom:7px;font-size:15px}.sf-txt ul{margin-bottom:7px}.sf-txt h3{font-size:22px}.sendaFicha{padding:34px;--e:0.19}
   .bdLado{padding:12px;gap:7px}#bdCurva .barras{height:62px}#bdCurva .barras i{max-height:30px}
 }
 @media(max-height:660px) and (min-height:521px){.fjYunque{padding:10px!important;gap:6px!important}.fjYunque .card{width:min(100%,calc(24*var(--uvh)))!important}}
@@ -125,7 +125,7 @@
   .bdMesa{padding:6px}.bdMesa .bdctl{height:24px;gap:2px}.bdMesa .bdctl button{padding:0 9px;font-size:16px}.bdMesa .bdn{min-width:26px;font-size:12px}#bdFil{gap:4px}#bdFil button{padding:3px 8px!important;font-size:11.5px!important}
   #shop>.shopnote{display:none}#shop .packChoice{padding:6px;gap:3px}#shop .packChoice b{font-size:13px}#shop .packChoice small{display:none}#shop .packQtys button{padding:4px;font-size:12px}
   .shopPie{grid-template-columns:190px 1fr;gap:7px}.shopPie .shopbuy,.shopPie .poolbox{padding:6px 8px}.shopbuy{gap:4px}#btnBuy{padding:7px 10px;font-size:13px}#shopMsg{font-size:10.5px;min-height:0}.shopPie .pooltit{display:none}.shopPie .pthumb{flex-basis:38px}.shopPie .pool{gap:4px}.shopPie .odds{font-size:9.5px;margin-top:5px}
-  #senda .sendaMapa{flex:0 0 100px;min-height:0;margin:0}.hito{width:54px}.sf-txt h3{font-size:18px}.sf-txt p,.sf-txt ul{font-size:13px;margin-bottom:4px}.sf-txt .regla{padding:3px 9px}#senda .sendaFicha{border-width:18px 46px 16px;border-image-width:26px}
+  #senda .sendaMapa{flex:0 0 100px;min-height:0;margin:0}.hito{width:54px}.sf-txt h3{font-size:18px}.sf-txt p,.sf-txt ul{font-size:13px;margin-bottom:4px}.sf-txt .regla{padding:3px 9px}#senda .sendaFicha{padding:18px 46px 16px;--e:0.11}
   .gestasCaja h3{font-size:14px;margin:0}.gestasCaja{gap:5px}#gestasNota{display:none}.encargos{gap:7px}.encargo{padding:4px 9px}.encargo b{font-size:12.5px}.encargo i{margin:3px 0 2px;height:5px}.encargo small{font-size:11px}.encargo>span{font-size:16px}
   .gesta{padding:3px 9px;gap:8px}.gesta i{font-size:18px}.gesta b{font-size:12.5px}.gesta small{font-size:10.5px}.gesta>span{font-size:11px}
   .fjPanel{padding:6px}.fjPanel .sorts{margin-bottom:5px}
@@ -134,8 +134,8 @@
 @media(max-width:760px) and (max-height:520px){.chSala{grid-template-columns:170px 1fr}#shopForja{font-size:11px!important}.fjSala{grid-template-columns:215px 1fr!important}.fjCarta{width:88px}.fjPanel .sorts{padding:3px 6px}.fjPanel .sorts>*{min-height:28px!important;padding:3px 10px!important;font-size:12px!important}}
 
 /* Senda con dos filas: el pergamino, más recogido, para que quepa siempre entero */
-@media(min-height:521px){#senda .sendaFicha{border-width:34px 46px 30px;border-image-width:50px}#senda .sf-txt p{margin-bottom:8px}#senda .sf-txt ul{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:8px}#senda .sf-txt h3{margin:0 0 4px}#senda .sf-txt .regla{padding:6px 12px}}
-@media(min-height:521px) and (max-height:700px){#senda .sf-txt>small{display:none}#senda .sf-txt p{font-size:14px;margin-bottom:5px}#senda .sf-txt ul{font-size:14px;margin-bottom:5px}#senda .sendaFicha{border-width:26px 40px 22px;border-image-width:40px}}
+@media(min-height:521px){#senda .sendaFicha{padding:34px 46px 30px;--e:0.20}#senda .sf-txt p{margin-bottom:8px}#senda .sf-txt ul{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:8px}#senda .sf-txt h3{margin:0 0 4px}#senda .sf-txt .regla{padding:6px 12px}}
+@media(min-height:521px) and (max-height:700px){#senda .sf-txt>small{display:none}#senda .sf-txt p{font-size:14px;margin-bottom:5px}#senda .sf-txt ul{font-size:14px;margin-bottom:5px}#senda .sendaFicha{padding:26px 40px 22px;--e:0.16}}
 #sendaMapa .hito .est{font-size:clamp(11px,calc(1.7*var(--uvh)),16px);bottom:-7px}#sendaMapa .hito b{width:clamp(19px,calc(2.9*var(--uvh)),26px);height:clamp(19px,calc(2.9*var(--uvh)),26px);font-size:clamp(11px,calc(1.7*var(--uvh)),14px)}
 /* La carta que regala el último capítulo de cada senda */
 .sf-img{position:relative}.sf-premio{all:unset;position:absolute;right:5%;bottom:5%;width:34%;cursor:pointer;rotate:5deg;filter:drop-shadow(0 6px 12px #000) drop-shadow(0 0 10px rgba(150,190,255,.7));transition:scale .2s,rotate .2s}.sf-premio:hover,.sf-premio:focus-visible{scale:1.08;rotate:0deg}

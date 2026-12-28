@@ -63,8 +63,9 @@ const HEROES = [
   {id:'extrano', n:'El Extraño', img:EXTRANO}
 ];
 let heroId = 'galadriel';
+const miLider = () => typeof reto !== 'undefined' && reto && reto.heroe && $('game').classList.contains('show') ? reto.heroe : heroId;   // la Expedición tiene su propio personaje, sin cambiar el tuyo
 try { const h = localStorage.getItem('heroe'); if (HEROES.some(x => x.id === h)) heroId = h; } catch (e) {}
-const hero = () => HEROES.find(x => x.id === heroId);
+const hero = () => HEROES.find(x => x.id === miLider());
 function renderChar(){
   $('btnChar').innerHTML = `<img src="${hero().img}" alt=""><span>Personaje: ${esc(hero().n)}</span>`;
 }

@@ -105,10 +105,11 @@ $('packs').onclick = e => { const b = e.target.closest('button[data-faction]'), 
 $('packs').addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
 
 function buyPack(){
-  if (!packSel) return;
-  const qty = packSel.qty, faction = packSel.faccion, cost = qty * PACK_COST;
-  if (SAVE.pts < cost) return;
-  SAVE.pts -= cost;
+  if (!packSel || SAVE.pts < packSel.qty * PACK_COST) return;
+  SAVE.pts -= packSel.qty * PACK_COST; $('opAgain').hidden = false; abreSobres(packSel.faccion, packSel.qty);
+}
+/* Genera y abre los sobres (comprados o ganados en la Expedición) */
+function abreSobres(faction, qty){
 
   const cards = [], news = [];
   let mithrilGanado = 0, olaSalida = false, racha = +Progreso.lee('racha') || 0;
