@@ -156,6 +156,7 @@ const Red = (() => {
       return;
     }
     if (m.j !== R.j || !viva()) return;
+    if (m.t === 'emo') return Emotes.recibe(m.i);
     if (m.t === 'mull'){
       if (R.mullEl) return lat(); R.mullEl = true; if (!R.n){ G.e.hand = m.hand.map(decC).filter(Boolean); G.e.deck = m.deck.map(decC).filter(Boolean); }
       lat(); if (R.mullYo) G.busy = false; if (!G.mull) ui(); pildora();
@@ -275,5 +276,5 @@ const Red = (() => {
       if (conCuenta()){ clearInterval(reloj); pinta(); } else if (!avisado){ avisado = true; pinta(); }
     }, 300);
   }
-  return {get sala(){ return R; }, ventana: pinta, abre, sal, encG, recibe};
+  return {get sala(){ return R; }, get rival(){ return R && R.el ? R.el.h : ''; }, emote(i){ if (viva() && !R.fuera) manda({t:'emo', j:R.j, i}); }, ventana: pinta, abre, sal, encG, recibe};
 })();

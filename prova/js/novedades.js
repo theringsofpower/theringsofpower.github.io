@@ -1,6 +1,9 @@
 /* Novedades: lo que se lee en el papel de la derecha de la portada. La más nueva, arriba.
    Cada entrada lleva su texto en los tres idiomas: fecha (AAAA-MM-DD), t = título, l = lista. */
 const NOVEDADES = [
+  {f:'2026-12-28', es:{t:'Tu líder tiene algo que decir', l:['Durante la partida, pulsa tu retrato y elige una frase. Cada personaje tiene las suyas.', 'En los duelos la ve tu amigo, y los rivales de la máquina te contestan.', 'Si prefieres silencio, en el menú de sonido puedes ocultar las frases del rival.']},
+    ca:{t:'El teu líder té alguna cosa a dir', l:['Durant la partida, prem el teu retrat i tria una frase. Cada personatge té les seves.', 'Als duels la veu el teu amic, i els rivals de la màquina et contesten.', 'Si prefereixes silenci, al menú de so pots amagar les frases del rival.']},
+    en:{t:'Your leader has something to say', l:['During a match, press your portrait and choose a phrase. Each character has their own.', 'In duels your friend sees it, and computer rivals answer you.', 'If you prefer silence, you can hide the rival’s phrases in the sound menu.']}},
   {f:'2026-12-28', es:{t:'Más música', l:['Dos canciones nuevas para tus partidas: «Crafting of Eregion» y «Eregion Dawn».', 'Cada vez que entras a jugar suena una distinta. Con «Pasar canción», en el menú de sonido, cambias cuando quieras.']},
     ca:{t:'Més música', l:['Dues cançons noves per a les teves partides: «Crafting of Eregion» i «Eregion Dawn».', 'Cada vegada que entres a jugar en sona una de diferent. Amb «Passar cançó», al menú de so, canvies quan vulguis.']},
     en:{t:'More music', l:['Two new songs for your matches: “Crafting of Eregion” and “Eregion Dawn”.', 'A different one plays each time you start playing. Use “Next song” in the sound menu to switch whenever you like.']}},

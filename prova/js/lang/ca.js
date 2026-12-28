@@ -4928,5 +4928,125 @@ window.ROP_LANG.ca = [
 [
 "Inicia sesión con tu cuenta para crear un duelo o unirte a uno.",
 "Inicia sessió amb el teu compte per crear un duel o unir-te a un."
+],
+[
+"Saludos.",
+"Salutacions."
+],
+[
+"Bien jugado.",
+"Ben jugat."
+],
+[
+"Gracias.",
+"Gràcies."
+],
+[
+"¡Vaya!",
+"Vaja!"
+],
+[
+"La luz no se apaga.",
+"La llum no s'apaga."
+],
+[
+"Ya he visto cómo acaba esto.",
+"Ja he vist com acaba això."
+],
+[
+"Arrodíllate y te perdonaré.",
+"Agenolla't i t'ho perdonaré."
+],
+[
+"Todo esto ya estaba previsto.",
+"Tot això ja estava previst."
+],
+[
+"¡Por las barbas de mi padre!",
+"Per les barbes del meu pare!"
+],
+[
+"¡Esto merece una cerveza!",
+"Això mereix una cervesa!"
+],
+[
+"Númenor no se inclina.",
+"Númenor no s'inclina."
+],
+[
+"El mar es mío.",
+"El mar és meu."
+],
+[
+"Huelo tu miedo.",
+"Sento la teva por."
+],
+[
+"La oscuridad tiene hambre.",
+"La foscor té gana."
+],
+[
+"Uy. ¿Eso lo he hecho yo?",
+"Ui. Això ho he fet jo?"
+],
+[
+"¿Tienes algo de comer?",
+"Tens alguna cosa per menjar?"
+],
+[
+"Hay otra manera.",
+"Hi ha una altra manera."
+],
+[
+"Esto lo escribiré.",
+"Això ho escriuré."
+],
+[
+"Cuidado con mi lanza.",
+"Compte amb la meva llança."
+],
+[
+"No me impresionas.",
+"No m'impressiones."
+],
+[
+"Nunca fallo.",
+"No fallo mai."
+],
+[
+"Te tengo a tiro.",
+"Et tinc a tir."
+],
+[
+"Mis hijos no retroceden.",
+"Els meus fills no reculen."
+],
+[
+"Nadie nos echará de aquí.",
+"Ningú no ens farà fora d'aquí."
+],
+[
+"¡Carne fresca!",
+"Carn fresca!"
+],
+[
+"¡Romped sus filas!",
+"Trenqueu les seves files!"
+],
+[
+"Arderás.",
+"Cremaràs."
+],
+[
+"Has cavado demasiado hondo.",
+"Has cavat massa endins."
+],
+[
+"Ocultar las frases del rival",
+"Amaga les frases del rival"
+],
+[
+"Frases",
+"Frases"
 ]
 ];

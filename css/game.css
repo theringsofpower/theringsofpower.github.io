@@ -1459,3 +1459,16 @@ body:has(#game.show){overflow:hidden!important}
 /* Neutrales: piedra y plata */
 .neutral .front{background:linear-gradient(160deg,#6b757c,#14181b)}
 .neutral .name{color:#1d2326}.neutral .meta{color:#4a545a}
+
+/* ---------- Frases del líder (js/juego/emotes.js) ---------- */
+#game.show #gameLayer #oP{pointer-events:auto!important;cursor:pointer}
+.emo{position:absolute;z-index:60;max-width:26cqw;padding:max(.75cqw,7px) max(1.25cqw,12px);border:2px solid #8a6230;border-radius:max(1.5cqw,14px);background:linear-gradient(#f7e9c8,#e2c993);color:#3a2410;font:max(1.3cqw,14px)/1.2 Georgia,serif;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1),visibility 0s .25s;pointer-events:none}
+.emo.ve{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.emo::after{content:"";position:absolute;width:.9cqw;height:.9cqw;min-width:9px;min-height:9px;box-sizing:border-box;border:solid #8a6230;rotate:45deg}
+.emo-e{left:11cqw;top:10.6cqw;transform-origin:0 0}.emo-e::after{left:1.6cqw;top:calc(max(.45cqw,5px)*-1 - 1.5px);border-width:2px 0 0 2px;background:#f7e9c8}
+.emo-p{right:11cqw;bottom:11cqw;transform-origin:100% 100%}.emo-p::after{right:1.6cqw;bottom:calc(max(.45cqw,5px)*-1 - 1.5px);border-width:0 2px 2px 0;background:#e2c993}
+#emoMenu{position:absolute;z-index:61;right:11cqw;bottom:11.5cqw;display:grid;grid-template-columns:1fr 1fr;gap:max(.5cqw,5px);animation:emoAbre .18s ease-out}#emoMenu[hidden]{display:none}
+#emoMenu button{min-height:max(2.5cqw,34px);padding:.3cqw max(1.1cqw,11px);border:1px solid #a98550;border-radius:999px;background:rgba(20,13,8,.95);color:#f4e2bb;font:max(1.1cqw,13px)/1.15 Georgia,serif;cursor:pointer}
+#emoMenu button:hover,#emoMenu button:focus-visible{background:#4a3119;border-color:#ffd98a}#emoMenu button:disabled{opacity:.5;cursor:default}
+@keyframes emoAbre{from{opacity:0;transform:translateY(.8cqw)}}
+@media(prefers-reduced-motion:reduce){.emo,#emoMenu{transition:none;animation:none}}

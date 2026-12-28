@@ -4936,5 +4936,125 @@ window.ROP_LANG.en = [
 [
 "Inicia sesión con tu cuenta para crear un duelo o unirte a uno.",
 "Log in to your account to create a duel or join one."
+],
+[
+"Saludos.",
+"Greetings."
+],
+[
+"Bien jugado.",
+"Well played."
+],
+[
+"Gracias.",
+"Thank you."
+],
+[
+"¡Vaya!",
+"Oh my!"
+],
+[
+"La luz no se apaga.",
+"The light does not go out."
+],
+[
+"Ya he visto cómo acaba esto.",
+"I have already seen how this ends."
+],
+[
+"Arrodíllate y te perdonaré.",
+"Kneel, and I shall forgive you."
+],
+[
+"Todo esto ya estaba previsto.",
+"All of this was foreseen."
+],
+[
+"¡Por las barbas de mi padre!",
+"By my father's beard!"
+],
+[
+"¡Esto merece una cerveza!",
+"This calls for an ale!"
+],
+[
+"Númenor no se inclina.",
+"Númenor does not bow."
+],
+[
+"El mar es mío.",
+"The sea is mine."
+],
+[
+"Huelo tu miedo.",
+"I smell your fear."
+],
+[
+"La oscuridad tiene hambre.",
+"The darkness is hungry."
+],
+[
+"Uy. ¿Eso lo he hecho yo?",
+"Oops. Did I do that?"
+],
+[
+"¿Tienes algo de comer?",
+"Do you have anything to eat?"
+],
+[
+"Hay otra manera.",
+"There is another way."
+],
+[
+"Esto lo escribiré.",
+"I shall write this down."
+],
+[
+"Cuidado con mi lanza.",
+"Mind my spear."
+],
+[
+"No me impresionas.",
+"You do not impress me."
+],
+[
+"Nunca fallo.",
+"I never miss."
+],
+[
+"Te tengo a tiro.",
+"I have you in my sights."
+],
+[
+"Mis hijos no retroceden.",
+"My children do not retreat."
+],
+[
+"Nadie nos echará de aquí.",
+"No one will drive us out."
+],
+[
+"¡Carne fresca!",
+"Fresh meat!"
+],
+[
+"¡Romped sus filas!",
+"Break their ranks!"
+],
+[
+"Arderás.",
+"You will burn."
+],
+[
+"Has cavado demasiado hondo.",
+"You dug too deep."
+],
+[
+"Ocultar las frases del rival",
+"Hide the rival's phrases"
+],
+[
+"Frases",
+"Phrases"
 ]
 ];
