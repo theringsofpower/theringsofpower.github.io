@@ -158,7 +158,7 @@ const Expedicion = (() => {
         ${g ? `<div class="expBotin"><h4>Tu recompensa</h4><div class="expPremios"><span class="expMon"><i>🪙</i><b>+${PREMIO}</b></span>${(e.p || []).map((f, i) => `<button type="button" class="expSobre${f < 0 ? ' abierto' : ''}" data-p="${i}"${f < 0 ? ' disabled' : ''}><img draggable="false" src="${SOBRE[FACS[f < 0 ? -f - 1 : f]]}" alt=""><span>${f < 0 ? 'Abierto' : 'Abrir'}</span></button>`).join('')}</div></div>` : ''}
         <div class="expPie"><button type="button" class="expDeja" data-x="mazo">Ver mazo · <b>${total(e.d)}</b></button><button type="button" class="expGo" data-x="otra"${q ? ' disabled' : ''}>${q ? 'Abre tus sobres' : 'Nueva expedición'}</button></div></div>`;
     }
-    enteras(caja);
+    enteras(caja); $('expedicion').scrollTop = 0;
   }
   const dlg = document.createElement('dialog'); dlg.className = 'forja-dlg'; dlg.id = 'expDlg'; document.body.appendChild(dlg);
   dlg.addEventListener('click', ev => { const b = ev.target.closest('[data-d]'); if (ev.target === dlg || (b && b.dataset.d === 'no')) return dlg.close(); if (b && b.dataset.d === 'si'){ dlg.close(); const e = lee(); if (e){ e.s = 'cae'; guarda(e); } pinta(); } });

@@ -18,7 +18,7 @@
 .expPod{margin:0;font-size:clamp(13px,1.15vw,16px);color:#d9c79c}.expPod b{font-weight:normal;color:#ffcf6a}
 #expedicion .expGo{padding:12px 44px;border:1px solid #ffdf9a;border-radius:999px;background:linear-gradient(#a8763a,#5a3816);color:#fff3d6;font:clamp(17px,1.6vw,22px) Georgia,serif;cursor:pointer;box-shadow:0 8px 22px #0009}#expedicion .expGo:disabled{opacity:.45;filter:grayscale(.6);cursor:default}
 /* Mapa: .expTela cubre la pantalla en 16:9; .expFoto se acerca al trozo del camino (centro 1340,600 · ampliación 1.6, como CAMINO en el JS) */
-#expedicion.screen{background:#1a110a!important}#expedicion.screen::before{display:none!important}#expedicion>.bar,#expedicion>.expCaja{position:relative;z-index:1}
+#expedicion.screen{background:#1a110a!important}#expedicion.screen[data-vista=ruta]{overflow:hidden!important}#expedicion.screen::before{display:none!important}#expedicion>.bar,#expedicion>.expCaja{position:relative;z-index:1}
 .expMapa{position:fixed;inset:0;overflow:hidden}.expTela{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100vw,calc(177.78*var(--uvh)));aspect-ratio:16/9}
 .expFoto{position:absolute;inset:0;background:url("../img/expedicion/mapa.webp") center/100% 100%;transform:translate(-3.23%,13.75%) scale(1.6);transition:transform 1.4s cubic-bezier(.4,0,.2,1),filter .8s}
 [data-vista=lejos] .expFoto{transform:none;filter:brightness(.27) saturate(.9)}[data-vista=tenue] .expFoto{filter:brightness(.27) saturate(.9)}[data-vista=ruta] .expFoto{filter:brightness(.92)}
