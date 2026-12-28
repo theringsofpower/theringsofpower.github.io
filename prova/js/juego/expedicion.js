@@ -131,11 +131,6 @@ const Expedicion = (() => {
   }
   const chapas = e => e.r.map(i => `<span class="expRel" tabindex="0"><img draggable="false" src="${imgRel(i)}" alt=""><span><b>${esc(RELIQUIAS[i].n)}</b><small>${esc(RELIQUIAS[i].d)}</small></span></span>`).join('');
   const datos = e => `<div class="expDatos"><span class="expVida"><img draggable="false" src="${heroe(e).img}" alt="${esc(heroe(e).n)}"><b>${e.hp}</b><small>VIDA</small></span><button type="button" data-x="mazo">Ver mazo · <b>${total(e.d)}</b></button>${chapas(e)}</div>`;
-  /* La misma chapa que en la Senda: antes de partir cambia personaje y mazo; por el camino, solo el personaje */
-  const chapa = document.createElement('button'); chapa.type = 'button'; chapa.id = 'expEquipo'; chapa.className = 'equipo'; $('expRec').after(chapa);
-  const pintaChapa = e => { chapa.hidden = !!e && ['gana', 'cae'].includes(e.s); const h = e ? heroe(e) : HEROES.find(x => x.id === lid); chapa.innerHTML = `<img src="${h.img}" alt=""><span><small>Juegas con</small><b><span>${esc(h.n)}</span> · <span>${esc(nomBando(FACS[e ? e.f : fac]))}</span></b></span><i>Cambiar</i>`; };
-  chapa.onclick = () => { snd('click'); const e = lee(); Equipo.abre({h:() => { const q = lee(); return q ? heroe(q).id : lid; }, usaH:id => { const q = lee(); if (q){ q.h = id; guarda(q); } else lid = id; pinta(); },
-    D:e ? null : FACS.map((f, i) => ({id:i, nombre:nomBando(f), clase:factionClass(f)})), d:() => fac, usaD:i => { fac = +i; pinta(); }, clase:() => factionClass(FACS[lee().f]), nota:'En la Expedición el mazo crece contigo por el camino: no se puede cambiar hasta que termine.'}); };
   function pinta(){
     const e = lee(), R = record(); $('expedicion').dataset.vista = !e ? 'lejos' : e.s === 'ruta' ? 'ruta' : 'tenue'; $('expNodos').innerHTML = e ? ruta(e) : ''; $('expRec').textContent = R.veces ? `Completada: ${R.veces}` : R.mejor ? `Récord: ${R.mejor} / ${ETAPAS}` : '';
     if (!e){
@@ -163,7 +158,7 @@ const Expedicion = (() => {
         ${g ? `<div class="expBotin"><h4>Tu recompensa</h4><div class="expPremios"><span class="expMon"><i>🪙</i><b>+${PREMIO}</b></span>${(e.p || []).map((f, i) => `<button type="button" class="expSobre${f < 0 ? ' abierto' : ''}" data-p="${i}"${f < 0 ? ' disabled' : ''}><img draggable="false" src="${SOBRE[FACS[f < 0 ? -f - 1 : f]]}" alt=""><span>${f < 0 ? 'Abierto' : 'Abrir'}</span></button>`).join('')}</div></div>` : ''}
         <div class="expPie"><button type="button" class="expDeja" data-x="mazo">Ver mazo · <b>${total(e.d)}</b></button><button type="button" class="expGo" data-x="otra"${q ? ' disabled' : ''}>${q ? 'Abre tus sobres' : 'Nueva expedición'}</button></div></div>`;
     }
-    pintaChapa(e); enteras(caja); $('expedicion').scrollTop = 0;
+    enteras(caja); $('expedicion').scrollTop = 0;
   }
   const dlg = document.createElement('dialog'); dlg.className = 'forja-dlg'; dlg.id = 'expDlg'; document.body.appendChild(dlg);
   dlg.addEventListener('click', ev => { const b = ev.target.closest('[data-d]'); if (ev.target === dlg || (b && b.dataset.d === 'no')) return dlg.close(); if (b && b.dataset.d === 'si'){ dlg.close(); const e = lee(); if (e){ e.s = 'cae'; guarda(e); } pinta(); } });
@@ -199,7 +194,9 @@ const Expedicion = (() => {
 
   /* ---- Selector de modos ---- */
   const adelanta = n => { new Image().src = `${IMG_DIR}expedicion/${n}.webp`; };   // el mapa empieza a bajar al abrir los modos, antes de entrar
-  $('forgeSenda').onclick = () => { adelanta(innerHeight <= 520 ? 'mapa_p' : 'mapa_g'); const e = lee(); $('modoExpEst').textContent = e && !['gana', 'cae'].includes(e.s) ? `En curso: combate ${e.n + 1} de ${ETAPAS}` : record().mejor ? `Récord: ${record().mejor} / ${ETAPAS}` : 'Nuevo'; $('modoSendaEst').textContent = `★ ${totalEst()} / ${SENDA.length * 3}`; $('modoSenda').classList.toggle('con-aviso', sinReclamar().length > 0); show('modos'); };
+  $('forgeSenda').onclick = () => { adelanta(innerHeight <= 520 ? 'mapa_p' : 'mapa_g'); const e = lee(); const viva = e && !['gana', 'cae'].includes(e.s), k = SENDA.findIndex((c, i) => abierto(i) && !(estrellas(c.id) & 1)), c = k >= 0 ? SENDA[k] : null, cara = (id, src, n) => { $(id).innerHTML = src ? `<img draggable="false" src="${src}" alt="${esc(n)}">` : `<img draggable="false" src="${IMG_DIR}expedicion/aro.webp" alt=""><i>?</i>`; $(id).title = n || ''; };
+    cara('modoSendaCara', c ? imgReto(c) : SAURON, c ? c.quien : 'Sauron'); cara('modoExpCara', viva ? foto(e.v[e.n]) : '', viva ? RIV[e.v[e.n]][0] : '');   // el rival que toca ahora
+    $('modoExpEst').innerHTML = viva ? `<span>Combate ${e.n + 1} de ${ETAPAS}</span> · <span>${esc(RIV[e.v[e.n]][0])}</span>` : record().mejor ? `<span>Récord: ${record().mejor} / ${ETAPAS}</span>` : '<span>Nuevo</span>'; $('modoSendaEst').innerHTML = `${c ? `<span>Capítulo ${k + 1}</span> · <span>${esc(c.n)}</span> · ` : ''}★ ${totalEst()} / ${SENDA.length * 3}`; $('modoSenda').classList.toggle('con-aviso', sinReclamar().length > 0); show('modos'); };
   $('modosBack').onclick = returnToForge; $('sendaBack').onclick = () => Velo(() => $('forgeSenda').onclick());
   $('modoSenda').onclick = () => { snd('click'); Velo(() => abrirSenda(), $('modoSenda')); }; $('modoExp').onclick = () => { snd('click'); Velo(abre, $('modoExp')); };
   return {abre, lee, record, combate, empieza, ofreceCartas, mazoSalida, ofreceReliquias, NIVEL, RELIQUIAS, REGLAS, RIV, mas, FACS};

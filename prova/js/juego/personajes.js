@@ -1,13 +1,13 @@
 /* ---------- Personajes que se desbloquean ----------
    Galadriel y Sauron son de todos. El resto se compra con puntos o se gana jugando. Los comprados viajan con la cuenta: Progreso 'per' = ids.
-   El invitado y el administrador los tienen todos. */
+   La regla es la misma para todos, también para el invitado y el administrador. */
 const Personajes = (() => {
   const LIBRES = ['galadriel', 'sauron'], PRECIO = 1500, CAMBIO = Date.parse('2026-12-29T00:00:00+01:00');
   const RETO = {
     brujo:{d:'Completa una Expedición.', b:'Ir a la Expedición', ok:() => Expedicion.record().veces >= 1, va:() => Expedicion.abre(), v:() => [Expedicion.record().mejor, 8]},
     extrano:{d:'Completa la primera línea de La Senda de los Anillos.', b:'Ir a La Senda', ok:() => SENDA.slice(0, FILA).every(c => estrellas(c.id) & 1), va:() => abrirSenda(), v:() => [SENDA.slice(0, FILA).filter(c => estrellas(c.id) & 1).length, FILA]}};
   const suyos = () => Progreso.lista('per');
-  const libre = id => LIBRES.includes(id) || SAVE.invitado || esAdmin() || suyos().includes(id) || !!(RETO[id] && RETO[id].ok());
+  const libre = id => LIBRES.includes(id) || suyos().includes(id) || !!(RETO[id] && RETO[id].ok());
   const candado = '<svg class="pjCan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   const elegido = () => { try { return localStorage.getItem('heroe'); } catch (e) { return ''; } };
   /* Al cargar la cuenta: vuelve a tu último personaje si lo tienes; si no, a Galadriel. Las cuentas de antes del cambio conservan el que estaban usando */

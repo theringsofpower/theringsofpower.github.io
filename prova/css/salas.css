@@ -165,8 +165,8 @@
    Solo se mueve con transform (tarjeta gráfica); el movimiento lo hace losa() en pantallas.js. */
 #losaI,#losaD{position:fixed;inset:0;z-index:10;pointer-events:none;background:#080706 center/cover no-repeat;will-change:transform}
 #losaI{transform:translateX(-112%)}#losaD{transform:translateX(112%)}body.wing-left #losaI,body.wing-right #losaD{transform:none}
-.losas #losaI{background-image:linear-gradient(90deg,rgba(5,4,3,.18),rgba(5,4,3,.58)),url("../img/landing/parte_izquierda.webp")}.losas #losaD{background-image:linear-gradient(90deg,rgba(5,4,3,.58),rgba(5,4,3,.18)),url("../img/landing/parte_derecha.webp")}
+.losas #losaI{background-image:url("../img/salas/mesa.webp")}.losas #losaD{background-image:url("../img/salas/sala.webp")}
 #losaI::after,#losaD::after{content:"";position:absolute;top:0;bottom:0;width:7vw}#losaI::after{left:100%;border-left:3px solid #6b5a45;background:linear-gradient(90deg,rgba(0,0,0,.75),transparent)}#losaD::after{right:100%;border-right:3px solid #6b5a45;background:linear-gradient(270deg,rgba(0,0,0,.75),transparent)}
 #pool{transition:opacity .25s}#shop.corre #pool{visibility:hidden;opacity:0;transition:none} /* las miniaturas se dibujan al terminar el movimiento */
 #menu.forge-menu.bajo{display:block;position:fixed;inset:0;padding:0;overflow:hidden;background:#050302;pointer-events:none;z-index:0}
-@media(max-width:950px){.losas #losaI{background-image:linear-gradient(90deg,rgba(5,4,3,.18),rgba(5,4,3,.58)),url("../img/landing/parte_izquierda_p.webp")}.losas #losaD{background-image:linear-gradient(90deg,rgba(5,4,3,.58),rgba(5,4,3,.18)),url("../img/landing/parte_derecha_p.webp")}}
+@media(max-width:950px){.losas #losaI{background-image:url("../img/salas/mesa_p.webp")}.losas #losaD{background-image:url("../img/salas/sala_p.webp")}}

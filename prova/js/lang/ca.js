@@ -5860,5 +5860,53 @@ window.ROP_LANG.ca = [
 [
 "Fruta fresca y nadie se queda atrás.",
 "Fruita fresca i ningú es queda enrere."
+],
+[
+"Forjar un mazo",
+"Forja una baralla"
+],
+[
+"Ver cómo queda",
+"Mira com queda"
+],
+[
+"La piedra de los elfos",
+"La pedra dels elfs"
+],
+[
+"Plata, filigrana de oro y piedra de luna.",
+"Plata, filigrana d’or i pedra de lluna."
+],
+[
+"El granito de Khazad-dûm",
+"El granit de Khazad-dûm"
+],
+[
+"Hierro, cobre y runas talladas en la roca.",
+"Ferro, coure i runes tallades a la roca."
+],
+[
+"Un marco de roca que todavía arde.",
+"Un marc de roca que encara crema."
+],
+[
+"Hielo que nunca se derrite.",
+"Gel que no es fon mai."
+],
+[
+"La luz de Valinor",
+"La llum de Valinor"
+],
+[
+"Mármol blanco bajo la luz del oro y de la plata.",
+"Marbre blanc sota la llum de l’or i de la plata."
+],
+[
+"El círculo de runas",
+"El cercle de runes"
+],
+[
+"Obsidiana, estrellas y palabras que brillan.",
+"Obsidiana, estrelles i paraules que brillen."
 ]
 ];

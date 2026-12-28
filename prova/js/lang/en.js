@@ -5868,5 +5868,53 @@ window.ROP_LANG.en = [
 [
 "Fruta fresca y nadie se queda atrás.",
 "Fresh fruit, and nobody left behind."
+],
+[
+"Forjar un mazo",
+"Forge a deck"
+],
+[
+"Ver cómo queda",
+"See how it looks"
+],
+[
+"La piedra de los elfos",
+"The stone of the Elves"
+],
+[
+"Plata, filigrana de oro y piedra de luna.",
+"Silver, golden filigree and moonstone."
+],
+[
+"El granito de Khazad-dûm",
+"The granite of Khazad-dûm"
+],
+[
+"Hierro, cobre y runas talladas en la roca.",
+"Iron, copper and runes carved into the rock."
+],
+[
+"Un marco de roca que todavía arde.",
+"A frame of rock that still burns."
+],
+[
+"Hielo que nunca se derrite.",
+"Ice that never melts."
+],
+[
+"La luz de Valinor",
+"The light of Valinor"
+],
+[
+"Mármol blanco bajo la luz del oro y de la plata.",
+"White marble under gold and silver light."
+],
+[
+"El círculo de runas",
+"The circle of runes"
+],
+[
+"Obsidiana, estrellas y palabras que brillan.",
+"Obsidian, stars and glowing words."
 ]
 ];
