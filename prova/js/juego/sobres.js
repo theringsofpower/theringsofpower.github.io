@@ -106,7 +106,7 @@ $('shop').addEventListener('click', e => { if (!e.target.closest('.poolbox') || 
 (() => {
   const P = $('packs'), S = () => [...P.children], paso = () => S().length > 1 ? S()[1].offsetLeft - S()[0].offsetLeft : 0; let t = 0;
   const suave = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
-  const flechas = () => { const max = P.scrollWidth - P.clientWidth; $('pkAnt').disabled = P.scrollLeft < 4; $('pkSig').disabled = P.scrollLeft > max - 4; };
+  const flechas = () => { const max = P.scrollWidth - P.clientWidth; $('pkAnt').disabled = P.scrollLeft < 4; $('pkSig').disabled = P.scrollLeft > max - 4; P.parentElement.classList.toggle('hay-izq', !$('pkAnt').disabled); P.parentElement.classList.toggle('hay-dch', !$('pkSig').disabled); };
   const vistos = () => { const p = paso(), a = Math.round(P.scrollLeft / p), n = Math.max(1, Math.round(P.clientWidth / p)); return [a, Math.min(S().length, a + n) - 1]; };
   const quieto = () => { if (!P.clientWidth || !packSel || !S().length) return; flechas(); const [a, b] = vistos(), i = S().findIndex(c => c.dataset.f === packSel.faccion), k = Math.max(a, Math.min(b, i)); if (k !== i){ packSel = {...packSel, faccion:S()[k].dataset.f}; renderShop(); } };
   P.addEventListener('scroll', () => { flechas(); clearTimeout(t); t = setTimeout(quieto, 160); }, {passive:true});
