@@ -38,7 +38,7 @@
 .moTab{position:absolute;left:50%;bottom:0;width:min(calc(var(--H)*1.22),110%);aspect-ratio:16/9;translate:-50% 0}.moTab img{position:absolute;left:-4.167%;top:-7.407%;width:108.33%}.moTab .r,.moTab .y{width:11.4%}.moTab .r{left:1.5%;top:1.5%}.moTab .y{left:auto;right:1%;top:auto;bottom:2%}
 .moMar{position:absolute;z-index:5;left:50%;bottom:calc(var(--H)*-.02);width:min(calc(var(--H)*.92),83%);translate:-46% 0;transition:transform .4s cubic-bezier(.2,.85,.3,1.2);transform-origin:12% 88%}.mesaO.maz:is(:hover,:focus-visible,.entra) .moMar{transform:rotate(-5deg)}
 .moFoc{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 60% at 17% 46%,rgba(255,140,40,.34),transparent),radial-gradient(ellipse 34% 60% at 85% 50%,rgba(255,110,30,.26),transparent);animation:moFoc 3.7s ease-in-out infinite}@keyframes moFoc{0%,100%{opacity:.55}22%{opacity:.9}37%{opacity:.62}61%{opacity:1}78%{opacity:.7}}
-#cartas.corre .mesaO{visibility:hidden}#cartas.show:not(.corre) .mesaO{animation:moCau .5s cubic-bezier(.2,.85,.3,1) both}#cartas.show:not(.corre) .mesaO:nth-of-type(1){animation-delay:0s}#cartas.show:not(.corre) .mesaO:nth-of-type(2){animation-delay:.08s}#cartas.show:not(.corre) .mesaO:nth-of-type(3){animation-delay:.16s}@keyframes moCau{from{opacity:0;transform:translateY(-26px) scale(1.07)}}
+#cartas.corre .moFoc,#cartas.corre .moHalo::before,#cartas.corre .moHalo::after{animation-play-state:paused!important} /* los objetos viajan ya puestos en la mesa; sus luces esperan a que la losa pare */
 .moPlaca{flex:none;display:grid;place-items:center;width:min(100%,370px,calc(46*var(--uvh)));aspect-ratio:595/144;background:url("../img/landing/button.webp") center/100% 100% no-repeat;filter:drop-shadow(0 6px 9px rgba(0,0,0,.7));transition:transform .2s}.mesaO:is(:hover,:focus-visible) .moPlaca{transform:scale(1.04)}
 .moPlaca b{font-weight:normal;font-size:clamp(14px,min(1.75vw,calc(3.3*var(--uvh))),28px);letter-spacing:.04em;color:#fff3d6;text-shadow:0 2px 4px #1c0e03,0 0 8px #3a2208}
 .mesaO small{flex:none;height:1.25em;overflow:hidden;white-space:nowrap;max-width:100%;text-overflow:ellipsis;font-size:clamp(13px,1.25vw,20px);line-height:1.15;color:#ffe2a4;text-shadow:0 2px 6px #000}.mesaO em{flex:none;font-style:normal;font-size:clamp(12px,1.05vw,16px);line-height:1.2;box-sizing:border-box;height:32px}.moSub{padding:6px 0;color:#d5c096;text-shadow:0 2px 5px #000}
@@ -111,7 +111,7 @@ body[data-tablero=mordor] #game.show .game-layer::before{background-image:url(".
 .gesta:not(.ok),.encargo:not(.ok),.poolbox,.shopbuy,#shop .shopnote,#shop .packChoice:not(.sel){background:linear-gradient(150deg,rgba(24,17,11,.76),rgba(12,9,6,.66))!important}.gesta small,.encargo small,#shop .packChoice small{color:#dccba6}
 :is(#decks,#deckPick) .deck.dbox h3{color:#ffeccb!important}@media(max-height:520px){#modoSendaEst>span+span{display:none}}
 
-@media(prefers-reduced-motion:reduce){.brasas{display:none}.moHalo::before,.moHalo::after,.moFoc,#cartas.show:not(.corre) .mesaO{animation:none!important}.arFoto,.moTapa,.fan>span,.fan>span>*{transition:none}}
+@media(prefers-reduced-motion:reduce){.brasas{display:none}.moHalo::before,.moHalo::after,.moFoc{animation:none!important}.arFoto,.moTapa,.fan>span,.fan>span>*{transition:none}}
 .brasas i:nth-child(1){--n:0.4;--t:1}
 .brasas i:nth-child(2){--n:1.5;--t:3.2}
 .brasas i:nth-child(3){--n:2.3;--t:0}

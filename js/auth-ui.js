@@ -72,13 +72,12 @@ if (!bridge) {
   /* ---- Perfil (pantalla PERSONAJE): nombre de cuenta + borrar cuenta ---- */
   const prof = document.createElement('div');
   prof.id = 'ropProfile'; prof.hidden = true;
-  prof.innerHTML = '<div class="rop-prof-row"><span class="rop-prof-label">Perfil</span><b id="ropProfNick"></b><small id="ropProfMail"></small></div><button type="button" id="ropDelete" class="rop-danger">Borrar cuenta</button>';
+  prof.innerHTML = '<div class="rop-prof-row"><span class="rop-prof-label">Perfil</span><b id="ropProfNick"></b></div><button type="button" id="ropDelete" class="rop-danger">Borrar cuenta</button>';
   const charsEl = $('chars');
   if (charsEl) { ($('pfCuenta') || charsEl).appendChild(prof); }
 
   function updateBadge(player) {
     $('ropProfNick').textContent = player.profile.nickname;
-    $('ropProfMail').textContent = (currentUser && currentUser.email) || '';
     prof.hidden = false;
     $('ropNick').textContent = player.profile.nickname;
     $('ropVerify').hidden = !!player.emailVerified;

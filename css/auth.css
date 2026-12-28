@@ -63,7 +63,6 @@
 #ropProfile[hidden]{display:none}
 #ropProfile .rop-prof-label{color:#c8b99c;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-right:8px}
 #ropProfile b{color:#f1dfba;font-weight:normal;font-size:17px}
-#ropProfile small{color:#9c8f77;margin-left:8px}
 #ropProfile .rop-danger{all:unset;cursor:pointer;font:12.5px Georgia,serif;color:#d98b82;border:1px solid rgba(217,139,130,.5);border-radius:999px;padding:4px 12px}
 #ropProfile .rop-danger:hover{background:rgba(160,50,40,.25);color:#ffb3aa}
 #ropOverlay .rop-danger-solid{background:linear-gradient(#8a3228,#5a1d16)!important;border-color:#c9665a!important}
