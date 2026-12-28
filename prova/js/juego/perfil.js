@@ -85,11 +85,12 @@ const Perfil = (() => {
   /* ---- Sala de Cartas: colección y mazos ---- */
   const caja = d => DECK_IMG[d.clase] || DECK_IMG.mixed;
   const abanico = L => L.map((x, i) => `<span style="--i:${i - (L.length - 1) / 2}">${x}</span>`).join('');
+  const pon = (id, h) => { const e = $(id); if (e._h !== h){ e._h = h; e.innerHTML = h; } };   // si no ha cambiado nada no se vuelve a dibujar
   function cartas(){
     const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), todos = allDecks(), D = todos.filter(d => d.id !== act.id).slice(0, 3);
-    $('cartasFan').innerHTML = abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${IMG.dorso('Común')}" alt="">`)); $('mazosTab').innerHTML = `<img draggable="false" src="${IMG_DIR}tableros/${Tableros.uso()}_m.webp" alt=""><img class="r" draggable="false" src="${SAURON}" alt=""><img class="y" draggable="false" src="${hero().img}" alt="">`; $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`));
+    pon('cartasFan', abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${IMG.dorso('Común')}" alt="">`))); pon('mazosTab', `<img draggable="false" src="${IMG_DIR}tableros/${Tableros.uso()}_m.webp" alt=""><img class="r" draggable="false" src="${SAURON}" alt=""><img class="y" draggable="false" src="${hero().img}" alt="">`); pon('mazosFan', abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`)));
     $('cartasBar').style.width = cartasDistintas() / CARTAS_ALBUM * 100 + '%'; $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
-    $('usoFan').innerHTML = `<span><img draggable="false" src="${caja(act)}" alt=""></span>`; $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
+    pon('usoFan', `<span><img draggable="false" src="${caja(act)}" alt=""></span>`); $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
   }
   /* Acceso rápido: cambiar el mazo en uso por otro de los que ya tienes */
   const mz = document.createElement('dialog'); mz.className = 'forja-dlg'; mz.id = 'mazoDlg'; mz.setAttribute('aria-label', 'Elige tu mazo'); document.body.appendChild(mz);
@@ -100,6 +101,9 @@ const Perfil = (() => {
   };
   mz.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (d){ snd('swipe'); usaMazo(d.dataset.d); cartas(); mz.close(); $('usoFan').firstElementChild.animate([{transform:'rotateY(90deg) scale(.9)'}, {transform:'none'}], {duration:320, easing:'cubic-bezier(.2,.9,.3,1.2)'}); } else if (e.target === mz || e.target.closest('[data-x]')) mz.close(); });
   const abreCartas = () => { cartas(); show('cartas'); };
+  /* La sala se prepara mientras miras la forja: al abrirla ya está todo puesto */
+  let tc = 0; const previo = () => { clearTimeout(tc); if ($('menu').classList.contains('show')) tc = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { if (!$('menu').classList.contains('show')) return; try { cartas(); $('cartas').querySelectorAll('img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }); } catch (e) {} }), 900); };
+  new MutationObserver(previo).observe($('menu'), {attributes:true, attributeFilter:['class']}); previo();
   $('forgeCartas').onclick = abreCartas; $('cartasBack').onclick = returnToForge;
   for (const id of ['forgeCollection', 'forgeDecks']){ const _f = $(id).onclick; $(id).onclick = () => { snd('click'); Velo(_f, $(id)); }; }
   for (const id of ['btnBack', 'btnBack2']) $(id).onclick = () => Velo(abreCartas);
