@@ -31,6 +31,7 @@ const GESTAS = [
   ['sendaB3', '💫', 'Luz de la Segunda Edad', 'Consigue las 24 estrellas de la segunda Senda.', 1500],
   ['sendaC', '⛵', 'El último barco', 'Completa la tercera Senda.', 1000],
   ['sendaC3', '✨', 'Más allá de los círculos del mundo', 'Consigue las 24 estrellas de la tercera Senda.', 2000],
+  ['expe', '🧭', 'Ida y vuelta', 'Completa una Expedición.', 750],
   ['martillo', '🔨', 'El herrero secreto', 'Enciende las 14 gemas del martillo.', 50]
 ].map(([id, ico, n, d, pts]) => ({id, ico, n, d, pts}));
 const GESTA = Object.fromEntries(GESTAS.map(g => [g.id, g]));

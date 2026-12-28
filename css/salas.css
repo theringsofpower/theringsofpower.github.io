@@ -1,11 +1,11 @@
 /* ---------- Salas a pantalla completa: una sola estructura para todas las secciones, sin scroll ----------
    Cabecera fija arriba y el resto se ajusta al hueco (ver js/juego/salas.js). Se carga la última: manda sobre estilos anteriores. */
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque).screen.wing-screen{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,calc(1.6*var(--uvh)),18px);
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion).screen.wing-screen{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,calc(1.6*var(--uvh)),18px);
   height:calc(100*var(--uvh))!important;height:100dvh!important;overflow:hidden!important;padding:clamp(10px,calc(2.4*var(--uvh)),28px) clamp(12px,3vw,54px)!important;text-align:left}
 .screen.wing-screen::before{inset:clamp(4px,calc(1*var(--uvh)),12px) clamp(4px,1vw,16px)}
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar{flex:none;width:100%!important;max-width:var(--sala)!important;min-height:58px;margin:0!important;padding:7px 14px;box-sizing:border-box;flex-wrap:nowrap}
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar h2{margin:0 auto 0 6px;font-size:clamp(19px,2.3vw,30px)!important;white-space:nowrap}
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar button{flex:none;white-space:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar{flex:none;width:100%!important;max-width:var(--sala)!important;min-height:58px;margin:0!important;padding:7px 14px;box-sizing:border-box;flex-wrap:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar h2{margin:0 auto 0 6px;font-size:clamp(19px,2.3vw,30px)!important;white-space:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar button{flex:none;white-space:nowrap}
 
 :root{--sala:1560px}
 .wing-screen .bar .bal{display:inline-flex;align-items:center;gap:.35em}
@@ -99,7 +99,7 @@
 /* Portátiles bajos */
 @media(max-height:760px){
   #shop>.shopnote:first-of-type{display:none}#shop .packChoice b+small{display:none}
-  .sf-img>img{width:min(56%,130px)}.sf-img{min-height:0}.sf-txt p{margin-bottom:7px;font-size:15px}.sf-txt ul{margin-bottom:7px}.sf-txt h3{font-size:22px}.sendaFicha{border-width:34px;border-image-width:46px}
+  .sf-img>img{width:min(56%,130px)}.sf-img{min-height:0}.sf-txt p{margin-bottom:7px;font-size:15px}.sf-txt ul{margin-bottom:7px}.sf-txt h3{font-size:22px}.sendaFicha{padding:34px;--e:0.19}
   .bdLado{padding:12px;gap:7px}#bdCurva .barras{height:62px}#bdCurva .barras i{max-height:30px}
 }
 @media(max-height:660px) and (min-height:521px){.fjYunque{padding:10px!important;gap:6px!important}.fjYunque .card{width:min(100%,calc(24*var(--uvh)))!important}}
@@ -107,10 +107,10 @@
 
 /* Móvil apaisado */
 @media(max-height:520px){
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque).screen.wing-screen{padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))!important;gap:6px}
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar{min-height:40px;padding:3px 8px;gap:8px;border-radius:12px}
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar h2{font-size:16px!important;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque)>.bar button,.bar .bal{min-height:32px;padding:4px 12px!important;font-size:12.5px!important}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion).screen.wing-screen{padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))!important;gap:6px}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar{min-height:40px;padding:3px 8px;gap:8px;border-radius:12px}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar h2{font-size:16px!important;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar button,.bar .bal{min-height:32px;padding:4px 12px!important;font-size:12.5px!important}
   .paginas{height:28px;gap:9px}.paginas .nav{width:28px;height:28px;font-size:17px}
   .chSala{grid-template-columns:210px 1fr;gap:8px}#chars.wing-screen .hero-selection-status{padding:8px;gap:5px}#chars.wing-screen .hero-selection-status>img{width:auto;height:min(calc(30*var(--uvh)),110px)}#chars.wing-screen .hero-selection-status small{font-size:9.5px}#chars.wing-screen .hero-selection-status strong{font-size:19px;margin:0 0 4px}
   .chPw{padding:5px 8px;gap:7px}.chPw svg{width:22px;height:22px}.chPw b{font-size:13px}.chPw em{font-size:11.5px}
@@ -125,7 +125,7 @@
   .bdMesa{padding:6px}.bdMesa .bdctl{height:24px;gap:2px}.bdMesa .bdctl button{padding:0 9px;font-size:16px}.bdMesa .bdn{min-width:26px;font-size:12px}#bdFil{gap:4px}#bdFil button{padding:3px 8px!important;font-size:11.5px!important}
   #shop>.shopnote{display:none}#shop .packChoice{padding:6px;gap:3px}#shop .packChoice b{font-size:13px}#shop .packChoice small{display:none}#shop .packQtys button{padding:4px;font-size:12px}
   .shopPie{grid-template-columns:190px 1fr;gap:7px}.shopPie .shopbuy,.shopPie .poolbox{padding:6px 8px}.shopbuy{gap:4px}#btnBuy{padding:7px 10px;font-size:13px}#shopMsg{font-size:10.5px;min-height:0}.shopPie .pooltit{display:none}.shopPie .pthumb{flex-basis:38px}.shopPie .pool{gap:4px}.shopPie .odds{font-size:9.5px;margin-top:5px}
-  #senda .sendaMapa{flex:0 0 100px;min-height:0;margin:0}.hito{width:54px}.sf-txt h3{font-size:18px}.sf-txt p,.sf-txt ul{font-size:13px;margin-bottom:4px}.sf-txt .regla{padding:3px 9px}#senda .sendaFicha{border-width:18px 46px 16px;border-image-width:26px}
+  #senda .sendaMapa{flex:0 0 100px;min-height:0;margin:0}.hito{width:54px}.sf-txt h3{font-size:18px}.sf-txt p,.sf-txt ul{font-size:13px;margin-bottom:4px}.sf-txt .regla{padding:3px 9px}#senda .sendaFicha{padding:18px 46px 16px;--e:0.11}
   .gestasCaja h3{font-size:14px;margin:0}.gestasCaja{gap:5px}#gestasNota{display:none}.encargos{gap:7px}.encargo{padding:4px 9px}.encargo b{font-size:12.5px}.encargo i{margin:3px 0 2px;height:5px}.encargo small{font-size:11px}.encargo>span{font-size:16px}
   .gesta{padding:3px 9px;gap:8px}.gesta i{font-size:18px}.gesta b{font-size:12.5px}.gesta small{font-size:10.5px}.gesta>span{font-size:11px}
   .fjPanel{padding:6px}.fjPanel .sorts{margin-bottom:5px}
@@ -134,8 +134,8 @@
 @media(max-width:760px) and (max-height:520px){.chSala{grid-template-columns:170px 1fr}#shopForja{font-size:11px!important}.fjSala{grid-template-columns:215px 1fr!important}.fjCarta{width:88px}.fjPanel .sorts{padding:3px 6px}.fjPanel .sorts>*{min-height:28px!important;padding:3px 10px!important;font-size:12px!important}}
 
 /* Senda con dos filas: el pergamino, más recogido, para que quepa siempre entero */
-@media(min-height:521px){#senda .sendaFicha{border-width:34px 46px 30px;border-image-width:50px}#senda .sf-txt p{margin-bottom:8px}#senda .sf-txt ul{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:8px}#senda .sf-txt h3{margin:0 0 4px}#senda .sf-txt .regla{padding:6px 12px}}
-@media(min-height:521px) and (max-height:700px){#senda .sf-txt>small{display:none}#senda .sf-txt p{font-size:14px;margin-bottom:5px}#senda .sf-txt ul{font-size:14px;margin-bottom:5px}#senda .sendaFicha{border-width:26px 40px 22px;border-image-width:40px}}
+@media(min-height:521px){#senda .sendaFicha{padding:34px 46px 30px;--e:0.20}#senda .sf-txt p{margin-bottom:8px}#senda .sf-txt ul{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:8px}#senda .sf-txt h3{margin:0 0 4px}#senda .sf-txt .regla{padding:6px 12px}}
+@media(min-height:521px) and (max-height:700px){#senda .sf-txt>small{display:none}#senda .sf-txt p{font-size:14px;margin-bottom:5px}#senda .sf-txt ul{font-size:14px;margin-bottom:5px}#senda .sendaFicha{padding:26px 40px 22px;--e:0.16}}
 #sendaMapa .hito .est{font-size:clamp(11px,calc(1.7*var(--uvh)),16px);bottom:-7px}#sendaMapa .hito b{width:clamp(19px,calc(2.9*var(--uvh)),26px);height:clamp(19px,calc(2.9*var(--uvh)),26px);font-size:clamp(11px,calc(1.7*var(--uvh)),14px)}
 /* La carta que regala el último capítulo de cada senda */
 .sf-img{position:relative}.sf-premio{all:unset;position:absolute;right:5%;bottom:5%;width:34%;cursor:pointer;rotate:5deg;filter:drop-shadow(0 6px 12px #000) drop-shadow(0 0 10px rgba(150,190,255,.7));transition:scale .2s,rotate .2s}.sf-premio:hover,.sf-premio:focus-visible{scale:1.08;rotate:0deg}
@@ -156,3 +156,7 @@
 
 /* Mazos guardados con menos cartas de las que tocan */
 .deck .sub .corto{color:#ffb39e}.dfoot button.pide{border-color:#ffcf5a;color:#ffe3a0;box-shadow:0 0 12px rgba(255,190,80,.35)}
+
+/* Lo que hace cada personaje, a la vista sin tener que pulsarlo */
+.hero-ef{display:block;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.22;color:#cdbb95}#chars.wing-screen .chopt img{max-height:calc(100% - 118px)}
+@media(max-height:520px){.hero-ef{display:none}#chars.wing-screen .chopt img{max-height:calc(100% - 34px)}}

@@ -97,7 +97,7 @@ const nEst = m => (m & 1) + (m >> 1 & 1) + (m >> 2 & 1);
 const abierto = i => i === 0 || (estrellas(SENDA[i - 1].id) & 1) > 0;
 const FILA = 8, filas = () => Math.ceil(SENDA.length / FILA), filaDe = i => Math.floor(i / FILA), estFila = f => SENDA.slice(f * FILA, f * FILA + FILA).reduce((n, c) => n + nEst(estrellas(c.id)), 0);
 const totalEst = () => SENDA.reduce((n, c) => n + nEst(estrellas(c.id)), 0);
-const imgReto = c => c.img ? PFP + c.img + '.webp' : ({sauron:SAURON, durin:DURIN, pharazon:PHARAZON, galadriel:GALADRIEL})[c.riv];
+const imgReto = c => c.foto ? c.foto : c.img ? PFP + c.img + '.webp' : ({sauron:SAURON, durin:DURIN, pharazon:PHARAZON, galadriel:GALADRIEL})[c.riv];
 let capSel = 0;
 
 function renderSenda(){
@@ -123,23 +123,21 @@ function jugarReto(i){ capSel = i; reto = SENDA[i]; selectedOpponent = reto.riv;
 $('sendaMapa').onclick = e => { const o = e.target.closest('[data-fila]'); if (o){ const f = +o.dataset.fila, s = SENDA.findIndex((c, i) => filaDe(i) === f && abierto(i) && !(estrellas(c.id) & 1)); capSel = s < 0 ? f * FILA : s; renderSenda(); return snd('click'); } const b = e.target.closest('[data-c]'); if (b){ capSel = +b.dataset.c; renderSenda(); snd('click'); } };
 $('sendaFicha').onclick = e => { if (e.target.closest('[data-reclama]')) return reclamaPremio(PREMIOS[SENDA[capSel].id / FILA - 1], $('sendaFicha').querySelector('.sf-premio'));
   if (e.target.closest('.sf-premio')){ list = [byId(PREMIOS[SENDA[capSel].id / FILA - 1])]; return open(0); } if (e.target.closest('#sendaIr') && abierto(capSel)) jugarReto(capSel); };
-$('sendaBack').onclick = returnToForge;
-$('forgeSenda').onclick = () => abrirSenda();
 
 oyentes.push((t, x) => {
   if (!reto){ if (t === 'prepara') $('mullReto').textContent = ''; return; }
   const c = reto;
   if (t === 'prepara'){
-    G.nP = G.nE = 0; G.dif = !!c.dif; G.p.pw = heroId; if (c.pw) G.e.pw = c.pw;
+    G.nP = G.nE = 0; G.dif = !!c.dif; G.p.pw = c.heroe || heroId; if (c.pw) G.e.pw = c.pw;
     if (c.hp) G.e.hp = c.hp;
     G.e.n = c.quien + ' (IA)'; G.rivalImg = imgReto(c);
     if (c.mazo) G.e.deck = rnd(c.mazo.flatMap(([id, q]) => Array(q).fill(byId(id))));
     if (c.prep) c.prep(G);
     $('mullReto').textContent = c.regla;
-    lg(`La Senda · Capítulo ${c.id}: ${c.n}`); lg(c.regla);
+    lg(c.titulo || `La Senda · Capítulo ${c.id}: ${c.n}`); if (c.regla) lg(c.regla);
   } else if (t === 'turno'){ x.k === 'p' ? G.nP++ : G.nE++; if (c.turno) c.turno(G, x.k); }
   else if (t === 'fin'){
-    if (x.r !== 'p') return;
+    if (x.r !== 'p' || c.exp) return;   // la Expedición lleva sus propias cuentas
     const antes = estrellas(c.id), m = antes | 1 | (G.p.hp >= 10 ? 2 : 0) | (G.nP <= c.turnos ? 4 : 0), extra = (antes & 1 ? 0 : c.pts) + (nEst(m) - nEst(antes)) * PTS_ESTRELLA;
     if (m !== antes) Progreso.pon('senda' + c.id, m);
     SAVE.pts += extra; G.gain += extra; G.estrellas = m;
@@ -152,6 +150,6 @@ oyentes.push((t, x) => {
 /* Botón de vuelta en la ventana de resultado */
 (() => {
   const b = document.createElement('button'); b.type = 'button'; b.id = 'rSenda'; $('rAgain').after(b);
-  b.onclick = () => { gid++; ow('reset'); $('result').className = ''; abrirSenda(); };
+  b.onclick = () => { gid++; ow('reset'); Velo(() => { $('result').className = ''; abrirSenda(); }); };
   uiHooks.push(() => { b.hidden = !reto; $('rShop').hidden = !!reto; if (reto) b.textContent = G.over === 'p' && reto.id < SENDA.length ? 'Siguiente capítulo' : 'Volver a la Senda'; });
 })();

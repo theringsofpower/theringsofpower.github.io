@@ -1,6 +1,6 @@
 /* ---------- Pantallas ---------- */
 const $ = id => document.getElementById(id);
-const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',gestas:'right',yunque:'right',coll:'right',shop:'right'};
+const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',modos:'left',expedicion:'left',gestas:'right',yunque:'right',coll:'right',shop:'right'};
 let forgeReturnRunning = false;
 function returnToForge(){
   if(forgeReturnRunning) return;
@@ -25,12 +25,14 @@ function returnToForge(){
   };
   setTimeout(finish, reduced ? 0 : 600);
 }
+const MODALES = new Set(['modos', 'senda', 'expedicion']);
 const show = id => {
+  const antes = document.querySelector('.screen.show'), suave = MODALES.has(id) && antes && (MODALES.has(antes.id) || antes.id === 'game');   // entre modos (y al volver de un combate) no corre la losa
   const wasWing = document.body.classList.contains('wing-mode');
   if(id === 'menu'){ const fv = document.getElementById('forgeViewport'); if(fv) fv.classList.add('ready'); }
   if(id === 'menu' && typeof resetForgeMenu === 'function') resetForgeMenu();
   const side = WING_SIDE[id] || '';
-  if (side && !wasWing) snd('slide');
+  if (side && !wasWing && !suave) snd('slide');
   document.body.classList.toggle('wing-mode', !!side);
   document.body.classList.toggle('wing-left', side === 'left');
   document.body.classList.toggle('wing-right', side === 'right');
@@ -38,7 +40,8 @@ const show = id => {
     const active = el.id === id;
     el.classList.toggle('show', active);
     el.classList.toggle('wing-screen', active && !!side);
-    if(active && side) {
+    el.classList.toggle('modo-entra', !!(active && suave));
+    if(active && side && !suave) {
       el.classList.remove('wing-enter-left','wing-enter-right');
       el.classList.add(side === 'left' ? 'wing-enter-left' : 'wing-enter-right');
     } else {
@@ -63,8 +66,9 @@ const HEROES = [
   {id:'extrano', n:'El Extraño', img:EXTRANO}
 ];
 let heroId = 'galadriel';
+const miLider = () => typeof reto !== 'undefined' && reto && reto.heroe && $('game').classList.contains('show') ? reto.heroe : heroId;   // la Expedición tiene su propio personaje, sin cambiar el tuyo
 try { const h = localStorage.getItem('heroe'); if (HEROES.some(x => x.id === h)) heroId = h; } catch (e) {}
-const hero = () => HEROES.find(x => x.id === heroId);
+const hero = () => HEROES.find(x => x.id === miLider());
 function renderChar(){
   $('btnChar').innerHTML = `<img src="${hero().img}" alt=""><span>Personaje: ${esc(hero().n)}</span>`;
 }
@@ -72,7 +76,7 @@ function renderChars(){
   const selected = hero();
   const P = PODERES[selected.id];
   $('heroSelectionStatus').innerHTML = `<img src="${selected.img}" alt=""><div><small>PERSONAJE ACTUAL</small><strong>${esc(selected.n)}</strong><p class="chPw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P.ico}</svg><span><b>${esc(P.n)}</b> <em>${esc(P.d)}</em></span></p></div>`;
-  $('chgrid').innerHTML = HEROES.map(h => `<button type="button" class="chopt${h.id === heroId ? ' sel' : ''}" data-h="${h.id}" aria-pressed="${h.id === heroId}" aria-label="${esc(h.n)}${h.id === heroId ? ', personaje seleccionado' : ', seleccionar personaje'}"><span class="hero-picked">✓ SELECCIONADO</span><img src="${h.img}" alt="Retrato de ${esc(h.n)}"><span class="hero-name">${esc(h.n)}</span><small class="hero-pw">${esc(PODERES[h.id].n)}</small></button>`).join('');
+  $('chgrid').innerHTML = HEROES.map(h => `<button type="button" class="chopt${h.id === heroId ? ' sel' : ''}" data-h="${h.id}" aria-pressed="${h.id === heroId}" aria-label="${esc(h.n)}${h.id === heroId ? ', personaje seleccionado' : ', seleccionar personaje'}"><span class="hero-picked">✓ SELECCIONADO</span><img src="${h.img}" alt="Retrato de ${esc(h.n)}"><span class="hero-name">${esc(h.n)}</span><small class="hero-pw">${esc(PODERES[h.id].n)}</small><small class="hero-ef">${esc(PODERES[h.id].d)}</small></button>`).join('');
 }
 const usaHeroe = id => { heroId = id; try { localStorage.setItem('heroe', heroId); } catch (e) {} renderChar(); renderChars(); };
 $('chgrid').onclick = e => {

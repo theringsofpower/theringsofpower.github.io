@@ -5056,5 +5056,433 @@ window.ROP_LANG.en = [
 [
 "Frases",
 "Phrases"
+],
+[
+"MODOS",
+"MODES"
+],
+[
+"Modos de juego",
+"Game modes"
+],
+[
+"↶ Volver",
+"↶ Back"
+],
+[
+"Una campaña de 24 capítulos con tu propio mazo. Cada duelo tiene su regla y sus estrellas.",
+"A 24-chapter campaign with your own deck. Every duel has its own rule and stars."
+],
+[
+"Expedición",
+"Expedition"
+],
+[
+"Ocho combates seguidos con un mazo que crece por el camino. ¿Hasta dónde llegarás?",
+"Eight battles in a row with a deck that grows along the way. How far will you get?"
+],
+[
+"En curso: combate {n} de {n}",
+"In progress: battle {1} of {2}"
+],
+[
+"Récord: {n} / {n}",
+"Best: {1} / {2}"
+],
+[
+"Nuevo",
+"New"
+],
+[
+"Completada: {n}",
+"Completed: {1}"
+],
+[
+"Ocho combates seguidos con un mazo pequeño que crece por el camino. Tu VIDA se arrastra de un combate a otro: si caes, vuelves a empezar.",
+"Eight battles in a row with a small deck that grows along the way. Your HP carries over between battles: if you fall, you start again."
+],
+[
+"Elige tu facción",
+"Choose your faction"
+],
+[
+"No necesitas tener las cartas: cada expedición te da un mazo distinto. Premio al completarla: {n} 🪙",
+"You do not need to own the cards: each expedition gives you a different deck. Prize for completing it: {1} 🪙"
+],
+[
+"Partir",
+"Set out"
+],
+[
+"Combate {n} de {n}",
+"Battle {1} of {2}"
+],
+[
+"Expedición · Combate {n} de {n}",
+"Expedition · Battle {1} of {2}"
+],
+[
+"El último obstáculo. Después de este, el camino es tuyo.",
+"The last obstacle. After this one, the road is yours."
+],
+[
+"Los primeros pasos son los más tranquilos. Aprovecha para guardar fuerzas.",
+"The first steps are the calmest. Use them to save your strength."
+],
+[
+"El camino se empina. Mira bien la regla antes de entrar.",
+"The road grows steep. Read the rule carefully before you go in."
+],
+[
+"El rival tiene {n} de VIDA",
+"Your rival has {1} HP"
+],
+[
+"Abandonar",
+"Abandon"
+],
+[
+"Ver mazo ·",
+"View deck ·"
+],
+[
+"Tu mazo ·",
+"Your deck ·"
+],
+[
+"Elige una carta para tu mazo",
+"Choose a card for your deck"
+],
+[
+"Elige una reliquia",
+"Choose a relic"
+],
+[
+"{n} copias",
+"{1} copies"
+],
+[
+"{n} copia",
+"{1} copy"
+],
+[
+"No quiero ninguna",
+"I want none"
+],
+[
+"Elegir",
+"Choose"
+],
+[
+"Has llegado al final del camino",
+"You have reached the end of the road"
+],
+[
+"La expedición termina aquí",
+"The expedition ends here"
+],
+[
+"Ocho rivales vencidos. Te llevas {n} 🪙.",
+"Eight rivals defeated. You earn {1} 🪙."
+],
+[
+"Has vencido {n} de {n} combates. El próximo camino será distinto.",
+"You won {1} of {2} battles. The next road will be different."
+],
+[
+"Nueva expedición",
+"New expedition"
+],
+[
+"¿Abandonar la expedición?",
+"Abandon the expedition?"
+],
+[
+"Perderás el mazo y las reliquias de este camino.",
+"You will lose the deck and relics from this road."
+],
+[
+"Seguir",
+"Keep going"
+],
+[
+"Dejaste un combate a medias: pierdes {n} de VIDA.",
+"You left a battle unfinished: you lose {1} HP."
+],
+[
+"Seguir la expedición",
+"Continue the expedition"
+],
+[
+"Ida y vuelta",
+"There and back"
+],
+[
+"Completa una Expedición.",
+"Complete an Expedition."
+],
+[
+"El rival empieza con un Warg 3/1 en el campo.",
+"Your rival starts with a 3/1 Warg on the field."
+],
+[
+"El rival empieza con 1 de maná más.",
+"Your rival starts with 1 extra mana."
+],
+[
+"El rival empieza con 1 carta más en la mano.",
+"Your rival starts with 1 extra card in hand."
+],
+[
+"Al empezar cada turno del rival, sus unidades se curan 1.",
+"At the start of each rival turn, their units heal 1."
+],
+[
+"Camino helado: cada 3 turnos tuyos, tu líder pierde 1 de VIDA.",
+"Frozen road: every 3 of your turns, your leader loses 1 HP."
+],
+[
+"Acude un Orco de Mordor 2/2 al lado del rival",
+"A 2/2 Mordor Orc joins your rival"
+],
+[
+"El frío del camino: pierdes 1 de VIDA",
+"The cold of the road: you lose 1 HP"
+],
+[
+"Pan de lembas",
+"Lembas bread"
+],
+[
+"Tras cada victoria recuperas 4 de VIDA más.",
+"After each victory you recover 4 extra HP."
+],
+[
+"Cota de mithril",
+"Mithril coat"
+],
+[
+"Empiezas cada combate con 5 de VIDA más.",
+"You start each battle with 5 extra HP."
+],
+[
+"Mapa del camino",
+"Map of the road"
+],
+[
+"Empiezas cada combate con 1 carta más.",
+"You start each battle with 1 extra card."
+],
+[
+"Ascua de la forja",
+"Ember of the forge"
+],
+[
+"Empiezas cada combate con 1 de maná más.",
+"You start each battle with 1 extra mana."
+],
+[
+"Silbato de plata",
+"Silver whistle"
+],
+[
+"Empiezas cada combate con una Gran Águila 2/3 en el campo.",
+"You start each battle with a 2/3 Great Eagle on the field."
+],
+[
+"Piedra de afilar",
+"Whetstone"
+],
+[
+"Tus unidades entran con +1 de ATQ.",
+"Your units enter with +1 ATK."
+],
+[
+"Escudo de roble",
+"Oaken shield"
+],
+[
+"Tus unidades entran con +1 de VIDA.",
+"Your units enter with +1 HP."
+],
+[
+"Frasco de luz",
+"Phial of light"
+],
+[
+"Al empezar cada turno tuyo, tu líder se cura 1.",
+"At the start of each of your turns, your leader heals 1."
+],
+[
+"Hierbas de athelas",
+"Athelas herbs"
+],
+[
+"Cada rival empieza con 4 de VIDA menos.",
+"Each rival starts with 4 less HP."
+],
+[
+"Ocho combates seguidos con un mazo pequeño que crece por el camino. Tu VIDA pasa de un combate a otro: si caes, vuelves a empezar.",
+"Eight battles in a row with a small deck that grows along the way. Your HP carries over between battles: if you fall, you start again."
+],
+[
+"Elige tu mazo",
+"Choose your deck"
+],
+[
+"No necesitas tener las cartas: cada expedición te da {n} distintas. Premio al completarla: {n} 🪙 y {n} sobres.",
+"You do not need to own the cards: each expedition gives you {1} different ones. Prize for completing it: {2} 🪙 and {3} packs."
+],
+[
+"Carta",
+"Card"
+],
+[
+"Reliquia",
+"Relic"
+],
+[
+"Premio",
+"Prize"
+],
+[
+"¡Expedición completada!",
+"Expedition completed!"
+],
+[
+"Los ocho rivales han caído. En la Tierra Media se hablará de este camino.",
+"All eight rivals have fallen. Middle-earth will speak of this road."
+],
+[
+"{x} te cierra el paso. El próximo camino será distinto.",
+"{1} bars your way. The next road will be different."
+],
+[
+"combates",
+"battles"
+],
+[
+"reliquias",
+"relics"
+],
+[
+"Tu recompensa",
+"Your reward"
+],
+[
+"Abrir",
+"Open"
+],
+[
+"Abierto",
+"Opened"
+],
+[
+"Abre tus sobres",
+"Open your packs"
+],
+[
+"Manzana del camino",
+"Apple of the road"
+],
+[
+"Bendición del Árbol",
+"Blessing of the Tree"
+],
+[
+"Mensaje cifrado",
+"Coded message"
+],
+[
+"Fuego del campamento",
+"Campfire"
+],
+[
+"Amiga de las Águilas",
+"Friend of the Eagles"
+],
+[
+"Filo de Narsil",
+"Edge of Narsil"
+],
+[
+"Temple del herrero",
+"Smith’s temper"
+],
+[
+"Farol de Sadoc",
+"Sadoc’s lantern"
+],
+[
+"Estrella caída",
+"Fallen star"
+],
+[
+"Elige 2 cartas para tu mazo",
+"Choose 2 cards for your deck"
+],
+[
+"Elige una reliquia para el camino",
+"Choose a relic for the road"
+],
+[
+"Cartas",
+"Cards"
+],
+[
+"Palantír agrietado",
+"Cracked palantír"
+],
+[
+"Cada {n} turnos tuyos robas {n} carta más.",
+"Every {1} of your turns you draw {2} extra card."
+],
+[
+"Anillo tentador",
+"Tempting ring"
+],
+[
+"Tus unidades entran con +2 de ATQ, pero empiezas cada combate con 4 de VIDA menos.",
+"Your units enter with +2 ATK, but you start each battle with 4 less HP."
+],
+[
+"Compañeros de viaje",
+"Travelling companions"
+],
+[
+"Al empezar tu 3.er turno acuden dos Pelosos 1/1.",
+"At the start of your 3rd turn, two 1/1 Harfoots join you."
+],
+[
+"Estrella de Eärendil",
+"Star of Eärendil"
+],
+[
+"La primera unidad que juegas en cada combate entra con +2/+2.",
+"The first unit you play in each battle enters with +2/+2."
+],
+[
+"Tormenta en la mano",
+"Storm in hand"
+],
+[
+"Al empezar tu 4.º turno, 2 de daño a todas las unidades enemigas.",
+"At the start of your 4th turn, 2 damage to all enemy units."
+],
+[
+"Juegas con",
+"Playing as"
+],
+[
+"Cambiar",
+"Change"
+],
+[
+"¿Con quién juegas?",
+"Who are you playing as?"
+],
+[
+"Listo",
+"Done"
 ]
 ];

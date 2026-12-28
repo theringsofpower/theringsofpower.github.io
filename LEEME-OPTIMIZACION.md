@@ -40,6 +40,8 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 | Probabilidades de los sobres (`PESO`) | `js/juego/sobres.js` |
 | Cartas neutrales (reglas, IA, frecuencia en sobres) | `js/juego/neutrales.js` |
 | Frases del líder (emotes) | `js/juego/emotes.js` |
+| Expedición y selector de modos | `js/juego/expedicion.js` |
+| Personaje y mazo desde la Senda, fundido entre modos | `js/juego/equipo.js` |
 | Tutorial (pasos y textos) | `js/juego/tutorial.js` |
 | Estilos | `css/expansion.css` |
 
