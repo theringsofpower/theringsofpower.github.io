@@ -1461,7 +1461,7 @@ body:has(#game.show){overflow:hidden!important}
 .neutral .name{color:#1d2326}.neutral .meta{color:#4a545a}
 
 /* ---------- Frases del líder (js/juego/emotes.js) ---------- */
-#game.show #gameLayer #oP{pointer-events:auto!important;cursor:pointer}
+.en-red #game.show #gameLayer #oP{pointer-events:auto!important;cursor:pointer}
 .emo{position:absolute;z-index:60;max-width:26cqw;padding:max(.75cqw,7px) max(1.25cqw,12px);border:2px solid #8a6230;border-radius:max(1.5cqw,14px);background:linear-gradient(#f7e9c8,#e2c993);color:#3a2410;font:max(1.3cqw,14px)/1.2 Georgia,serif;box-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:scale(.7);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1),visibility 0s .25s;pointer-events:none}
 .emo.ve{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .emo::after{content:"";position:absolute;width:.9cqw;height:.9cqw;min-width:9px;min-height:9px;box-sizing:border-box;border:solid #8a6230;rotate:45deg}
