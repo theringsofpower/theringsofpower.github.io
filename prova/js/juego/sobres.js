@@ -177,7 +177,7 @@ $('opClose').onclick = () => { opTok++; limpiaApertura(); $('opSkip').hidden = t
 $('packZoomClose').onclick = () => $('packZoom').classList.remove('show');
 $('packZoom').onclick = e => { if (e.target === $('packZoom')) $('packZoom').classList.remove('show'); };
 $('packZoomCard').onclick = e => { if (!e.target.closest('.tag')) { const f = $('packZoomCard').querySelector('.flip'); if (f) f.classList.toggle('is-back'); } };
-$('btnShop').onclick = () => { show('shop'); renderShop(); };
+$('btnShop').onclick = () => { renderShop(); show('shop'); };
 $('btnBack5').onclick = returnToForge;
 $('rShop').onclick = () => { gid++; $('result').className = ''; show('shop'); renderShop(); };
 updateBal();

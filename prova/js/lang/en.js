@@ -5644,5 +5644,33 @@ window.ROP_LANG.en = [
 [
 "↶ Volver a la forja",
 "↶ Back to the forge"
+],
+[
+"Mazo en uso",
+"Deck in use"
+],
+[
+"Cambiar de mazo",
+"Change deck"
+],
+[
+"Crea mazos nuevos y cambia los que ya tienes.",
+"Create new decks and edit the ones you have."
+],
+[
+"¿Con qué mazo juegas?",
+"Which deck will you play?"
+],
+[
+"Solo tienes este mazo. Puedes crear más en «Tus mazos».",
+"This is your only deck. You can create more in “Your decks”."
+],
+[
+"1 mazo",
+"1 deck"
+],
+[
+"{n} mazos",
+"{1} decks"
 ]
 ];

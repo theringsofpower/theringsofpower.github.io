@@ -86,7 +86,7 @@
 .equipo img{width:40px;height:40px;margin:-4px 0}.equipo small{display:block;font-size:11px;line-height:1.1;color:#d4b77f}.equipo b{display:block;max-width:27vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:normal;font-size:15px;line-height:1.2;color:#fff0c9}.equipo i{padding:6px 14px;border-radius:999px;background:linear-gradient(#a8763a,#5a3816);color:#fff3d6;font-style:normal;font-size:13px}
 @media(max-height:520px){.equipo img{width:30px;height:30px}.equipo small{display:none}.equipo b{font-size:12px;max-width:24vw}.equipo i{padding:4px 10px;font-size:11.5px}#senda>.bar h2{flex:0 1 auto;min-width:0}}
 /* Fundido entre modos */
-#modoVelo{position:fixed;inset:0;z-index:900;background:radial-gradient(circle,#2a1a0c,#0b0704 75%);opacity:0;visibility:hidden;transition:opacity .38s ease-out,visibility 0s .38s;pointer-events:none}#modoVelo.ve{opacity:1;visibility:visible;transition:opacity .28s ease-in;pointer-events:auto}
-.modosCaja .modoP.entra{transform:scale(1.07);filter:brightness(1.25);transition:transform .32s ease-in,filter .32s}
-.screen.modo-entra{animation:modoEntra .6s cubic-bezier(.2,.7,.2,1) both!important}@keyframes modoEntra{from{scale:1.035}to{scale:1}}
+#modoVelo{position:fixed;inset:0;z-index:900;background:radial-gradient(circle,#2a1a0c,#0b0704 75%);opacity:0;visibility:hidden;transition:opacity .24s ease-out,visibility 0s .24s;pointer-events:none}#modoVelo.ve{opacity:1;visibility:visible;transition:opacity .16s ease-in;pointer-events:auto}
+.modosCaja .modoP.entra{transform:scale(1.07);filter:brightness(1.25);transition:transform .2s ease-in,filter .2s}
+.screen.modo-entra{animation:modoEntra .42s cubic-bezier(.2,.7,.2,1) both!important}@keyframes modoEntra{from{scale:1.035}to{scale:1}}
 @media(prefers-reduced-motion:reduce){.screen.modo-entra{animation:none!important}#modoVelo{display:none}}

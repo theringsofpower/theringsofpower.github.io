@@ -77,12 +77,22 @@ const Perfil = (() => {
   $('forgePerfil').onclick = abre; $('perfilBack').onclick = returnToForge;
 
   /* ---- Sala de Cartas: colección y mazos ---- */
+  const caja = d => DECK_IMG[d.clase] || DECK_IMG.mixed;
   const abanico = L => L.map((x, i) => `<span style="--i:${i - (L.length - 1) / 2}">${x}</span>`).join('');
   function cartas(){
-    const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), D = [act, ...allDecks().filter(d => d.id !== act.id)].slice(0, 3);
-    $('cartasFan').innerHTML = abanico(L.map(c => cardHTML(c))); $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? DECK_IMG[d.clase] || DECK_IMG.mixed : IMG.dorso(i ? 'Rara' : 'Común')}" alt="">`));
-    $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').innerHTML = `<span>En uso:</span> <span>${esc(act.nombre || '')}</span>`; enteras($('cartas'));
+    const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), todos = allDecks(), D = todos.filter(d => d.id !== act.id).slice(0, 3);
+    $('cartasFan').innerHTML = abanico(L.map(c => cardHTML(c))); $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`));
+    $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
+    $('usoFan').innerHTML = `<span><img draggable="false" src="${caja(act)}" alt=""></span>`; $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
   }
+  /* Acceso rápido: cambiar el mazo en uso por otro de los que ya tienes */
+  const mz = document.createElement('dialog'); mz.className = 'forja-dlg'; mz.id = 'mazoDlg'; mz.setAttribute('aria-label', 'Elige tu mazo'); document.body.appendChild(mz);
+  $('cartasUso').onclick = () => {
+    const act = activeDeck().id, L = allDecks(); snd('click');
+    mz.innerHTML = `<h2>¿Con qué mazo juegas?</h2><div class="mzL">${L.map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"><img draggable="false" src="${caja(d)}" alt=""><span${d.user ? ' translate="no"' : ''}>${esc(d.nombre || '')}</span></button>`).join('')}</div>${L.length === 1 ? '<p>Solo tienes este mazo. Puedes crear más en «Tus mazos».</p>' : ''}<div class="fd-btns"><button type="button" data-x>Cerrar</button></div>`; mz.showModal();
+    const s = mz.querySelector('[aria-pressed=true]'); if (s) s.focus({preventScroll:false});
+  };
+  mz.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (d){ snd('swipe'); usaMazo(d.dataset.d); cartas(); mz.close(); $('usoFan').firstElementChild.animate([{transform:'rotateY(90deg) scale(.9)'}, {transform:'none'}], {duration:320, easing:'cubic-bezier(.2,.9,.3,1.2)'}); } else if (e.target === mz || e.target.closest('[data-x]')) mz.close(); });
   const abreCartas = () => { cartas(); show('cartas'); };
   $('forgeCartas').onclick = abreCartas; $('cartasBack').onclick = returnToForge;
   for (const id of ['forgeCollection', 'forgeDecks']){ const _f = $(id).onclick; $(id).onclick = () => { snd('click'); Velo(_f, $(id)); }; }

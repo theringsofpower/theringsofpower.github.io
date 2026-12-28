@@ -5636,5 +5636,33 @@ window.ROP_LANG.ca = [
 [
 "↶ Volver a la forja",
 "↶ Torna a la farga"
+],
+[
+"Mazo en uso",
+"Baralla en ús"
+],
+[
+"Cambiar de mazo",
+"Canvia de baralla"
+],
+[
+"Crea mazos nuevos y cambia los que ya tienes.",
+"Crea baralles noves i canvia les que ja tens."
+],
+[
+"¿Con qué mazo juegas?",
+"Amb quina baralla jugues?"
+],
+[
+"Solo tienes este mazo. Puedes crear más en «Tus mazos».",
+"Només tens aquesta baralla. En pots crear més a «Les teves baralles»."
+],
+[
+"1 mazo",
+"1 baralla"
+],
+[
+"{n} mazos",
+"{1} baralles"
 ]
 ];

@@ -20,7 +20,7 @@
     waveCast: BASE + 'great_Wave_loop.mp3', waveHit: BASE + 'grat_wave_hit.mp3', sell: BASE + 'sell_duplicate_cards.mp3', buy: BASE + 'buy_with_coins.mp3',
     shield: BASE + 'hit_shield.mp3', legend: BASE + 'legendary_Card_entrance.mp3', summon: BASE + 'fantasy_summon_spell.mp3', leader: BASE + 'hit_on_leader.mp3',
     death: BASE + 'death_unit.mp3', flip: BASE + 'carp_flip_whoosh.mp3', legendReveal: BASE + 'legendary_card_reveal.mp3', packOpen: BASE + 'opening_trading_card.mp3',
-    slide: BASE + 'transicion_lateral_ida_vuelta.mp3'
+    slide: BASE + 'losa.mp3'
   };
   const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3, waveCast: .7, waveHit: .8, sell: .5, buy: .5, shield: .5, legend: .6, summon: .5, leader: .6, death: .5, flip: .4, legendReveal: .6, packOpen: .6, slide: .8 };
 

@@ -30,6 +30,6 @@ const Velo = (() => {
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (hacer, desde) => {
     if (on) return; if (quieto()) return hacer(); on = true; v.classList.add('ve'); if (desde) desde.classList.add('entra');
-    setTimeout(() => { try { hacer(); } finally { if (desde) desde.classList.remove('entra'); requestAnimationFrame(() => requestAnimationFrame(() => { v.classList.remove('ve'); setTimeout(() => { on = false; }, 380); })); } }, 300);
+    setTimeout(() => { try { hacer(); } finally { if (desde) desde.classList.remove('entra'); requestAnimationFrame(() => requestAnimationFrame(() => { v.classList.remove('ve'); setTimeout(() => { on = false; }, 220); })); } }, 170);
   };
 })();
