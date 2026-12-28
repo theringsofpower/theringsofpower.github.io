@@ -1,38 +1,34 @@
 /* ---------- Pantallas ---------- */
 const $ = id => document.getElementById(id);
-const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',modos:'left',expedicion:'left',gestas:'right',yunque:'right',coll:'right',shop:'right'};
+const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',perfil:'left',cartas:'left',coll:'left',yunque:'left',modos:'right',senda:'right',expedicion:'right',gestas:'right',shop:'right'};
+/* La losa: el fondo de la sala y su contenido se deslizan juntos por encima de la forja, que sigue quieta debajo (nunca hay un momento en negro).
+   Arranca deprisa, frena y asienta con un golpecito. Dura lo mismo que su sonido. */
+for (const x of ['losaI', 'losaD']){ const d = document.createElement('div'); d.id = x; d.setAttribute('aria-hidden', 'true'); document.body.prepend(d); }
+const losaLista = () => document.body.classList.add('losas');
+addEventListener('load', () => setTimeout(losaLista, 1500));   // se dibujan con calma cuando la forja ya se ve
+const LOSA_MS = 620; let losaAnim = [];
+function losa(el, side, entra, fin){
+  losaAnim.forEach(a => a.cancel()); losaAnim = [];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fin && fin();
+  const s = side === 'left' ? -1 : 1, x = v => ({transform:`translate3d(${v}%,0,0)`});
+  const K = entra ? [{...x(100 * s), easing:'cubic-bezier(.3,.32,.2,1)'}, {...x(0), offset:.82, easing:'ease-out'}, {...x(.35 * s), offset:.9, easing:'ease-in'}, x(0)] : [{...x(0), easing:'cubic-bezier(.45,.05,.35,1)'}, x(108 * s)];
+  losaAnim = [el, $(side === 'left' ? 'losaI' : 'losaD')].map(n => n.animate(K, {duration:entra ? LOSA_MS : 520, fill:entra ? 'none' : 'forwards'}));
+  if (fin) losaAnim[0].onfinish = fin;
+}
 let forgeReturnRunning = false;
 function returnToForge(){
   if(forgeReturnRunning) return;
   const active = [...document.querySelectorAll('.screen')].find(el => el.classList.contains('show') && WING_SIDE[el.id]);
   if(!active){ show('menu'); return; }
-  forgeReturnRunning = true; snd('slide');   // sonido de la losa deslizándose (ida y vuelta)
-  const side = WING_SIDE[active.id];
-  active.classList.remove('wing-enter-left','wing-enter-right');
-  active.classList.add(side === 'left' ? 'wing-leave-left' : 'wing-leave-right');
-  document.body.classList.add('wing-return');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finish = () => {
-    active.classList.remove('wing-leave-left','wing-leave-right');
-    document.body.classList.remove('wing-return');
-    show('menu');
-    const menu = $('menu');
-    menu.classList.add(side === 'left' ? 'returning-from-left' : 'returning-from-right');
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      menu.classList.remove('returning-from-left','returning-from-right');
-      forgeReturnRunning = false;
-    }));
-  };
-  setTimeout(finish, reduced ? 0 : 600);
+  forgeReturnRunning = true; snd('slide');
+  resetForgeMenu(); $('menu').classList.add('bajo');
+  losa(active, WING_SIDE[active.id], false, () => { show('menu'); losaAnim.forEach(a => a.cancel()); losaAnim = []; forgeReturnRunning = false; });
 }
-const MODALES = new Set(['modos', 'senda', 'expedicion']);
 const show = id => {
-  const antes = document.querySelector('.screen.show'), suave = MODALES.has(id) && antes && (MODALES.has(antes.id) || antes.id === 'game');   // entre modos (y al volver de un combate) no corre la losa
-  const wasWing = document.body.classList.contains('wing-mode');
+  const antes = document.querySelector('.screen.show'), side = WING_SIDE[id] || '', suave = !!(side && antes && antes.id !== id && antes.id !== 'menu'), corre = !!(side && antes && antes.id === 'menu');   // la losa solo corre entre la forja y las salas; de una sala a otra (o al volver de un combate) hay un fundido
   if(id === 'menu'){ const fv = document.getElementById('forgeViewport'); if(fv) fv.classList.add('ready'); }
-  if(id === 'menu' && typeof resetForgeMenu === 'function') resetForgeMenu();
-  const side = WING_SIDE[id] || '';
-  if (side && !wasWing && !suave) snd('slide');
+  if(id === 'menu' && !forgeReturnRunning && typeof resetForgeMenu === 'function') resetForgeMenu();
+  if (side) losaLista(); if (corre) snd('slide');
   document.body.classList.toggle('wing-mode', !!side);
   document.body.classList.toggle('wing-left', side === 'left');
   document.body.classList.toggle('wing-right', side === 'right');
@@ -41,13 +37,9 @@ const show = id => {
     el.classList.toggle('show', active);
     el.classList.toggle('wing-screen', active && !!side);
     el.classList.toggle('modo-entra', !!(active && suave));
-    if(active && side && !suave) {
-      el.classList.remove('wing-enter-left','wing-enter-right');
-      el.classList.add(side === 'left' ? 'wing-enter-left' : 'wing-enter-right');
-    } else {
-      el.classList.remove('wing-enter-left','wing-enter-right');
-    }
   });
+  $('menu').classList.toggle('bajo', corre);
+  if (corre){ $(id).classList.add('corre'); losa($(id), side, true, () => { $('menu').classList.remove('bajo'); $(id).classList.remove('corre'); }); }
   if (id === 'menu') forgeWake();   // la forja solo se dibuja mientras se ve
 };
 

@@ -197,5 +197,5 @@ const Expedicion = (() => {
   $('forgeSenda').onclick = () => { adelanta(innerHeight <= 520 ? 'mapa_p' : 'mapa_g'); const e = lee(); $('modoExpEst').textContent = e && !['gana', 'cae'].includes(e.s) ? `En curso: combate ${e.n + 1} de ${ETAPAS}` : record().mejor ? `Récord: ${record().mejor} / ${ETAPAS}` : 'Nuevo'; $('modoSendaEst').textContent = `★ ${totalEst()} / ${SENDA.length * 3}`; $('modoSenda').classList.toggle('con-aviso', sinReclamar().length > 0); show('modos'); };
   $('modosBack').onclick = returnToForge; $('sendaBack').onclick = () => Velo(() => $('forgeSenda').onclick());
   $('modoSenda').onclick = () => { snd('click'); Velo(() => abrirSenda(), $('modoSenda')); }; $('modoExp').onclick = () => { snd('click'); Velo(abre, $('modoExp')); };
-  return {abre, lee, combate, empieza, ofreceCartas, mazoSalida, ofreceReliquias, NIVEL, RELIQUIAS, REGLAS, RIV, mas, FACS};
+  return {abre, lee, record, combate, empieza, ofreceCartas, mazoSalida, ofreceReliquias, NIVEL, RELIQUIAS, REGLAS, RIV, mas, FACS};
 })();

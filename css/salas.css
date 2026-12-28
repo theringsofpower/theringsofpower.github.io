@@ -1,11 +1,11 @@
 /* ---------- Salas a pantalla completa: una sola estructura para todas las secciones, sin scroll ----------
    Cabecera fija arriba y el resto se ajusta al hueco (ver js/juego/salas.js). Se carga la última: manda sobre estilos anteriores. */
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion).screen.wing-screen{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,calc(1.6*var(--uvh)),18px);
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil).screen.wing-screen{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,calc(1.6*var(--uvh)),18px);
   height:calc(100*var(--uvh))!important;height:100dvh!important;overflow:hidden!important;padding:clamp(10px,calc(2.4*var(--uvh)),28px) clamp(12px,3vw,54px)!important;text-align:left}
 .screen.wing-screen::before{inset:clamp(4px,calc(1*var(--uvh)),12px) clamp(4px,1vw,16px)}
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar{flex:none;width:100%!important;max-width:var(--sala)!important;min-height:58px;margin:0!important;padding:7px 14px;box-sizing:border-box;flex-wrap:nowrap}
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar h2{margin:0 auto 0 6px;font-size:clamp(19px,2.3vw,30px)!important;white-space:nowrap}
-:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar button{flex:none;white-space:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil)>.bar{flex:none;width:100%!important;max-width:var(--sala)!important;min-height:58px;margin:0!important;padding:7px 14px;box-sizing:border-box;flex-wrap:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil)>.bar h2{margin:0 auto 0 6px;font-size:clamp(19px,2.3vw,30px)!important;white-space:nowrap}
+:is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil)>.bar button{flex:none;white-space:nowrap}
 
 :root{--sala:1560px}
 .wing-screen .bar .bal{display:inline-flex;align-items:center;gap:.35em}
@@ -107,10 +107,10 @@
 
 /* Móvil apaisado */
 @media(max-height:520px){
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion).screen.wing-screen{padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))!important;gap:6px}
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar{min-height:40px;padding:3px 8px;gap:8px;border-radius:12px}
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar h2{font-size:16px!important;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
-  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion)>.bar button,.bar .bal{min-height:32px;padding:4px 12px!important;font-size:12.5px!important}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil).screen.wing-screen{padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))!important;gap:6px}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil)>.bar{min-height:40px;padding:3px 8px;gap:8px;border-radius:12px}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil)>.bar h2{font-size:16px!important;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}
+  :is(#chars,#decks,#deckPick,#builder,#shop,#senda,#gestas,#yunque,#modos,#expedicion,#cartas,#perfil)>.bar button,.bar .bal{min-height:32px;padding:4px 12px!important;font-size:12.5px!important}
   .paginas{height:28px;gap:9px}.paginas .nav{width:28px;height:28px;font-size:17px}
   .chSala{grid-template-columns:210px 1fr;gap:8px}#chars.wing-screen .hero-selection-status{padding:8px;gap:5px}#chars.wing-screen .hero-selection-status>img{width:auto;height:min(calc(30*var(--uvh)),110px)}#chars.wing-screen .hero-selection-status small{font-size:9.5px}#chars.wing-screen .hero-selection-status strong{font-size:19px;margin:0 0 4px}
   .chPw{padding:5px 8px;gap:7px}.chPw svg{width:22px;height:22px}.chPw b{font-size:13px}.chPw em{font-size:11.5px}
@@ -160,3 +160,13 @@
 /* Lo que hace cada personaje, a la vista sin tener que pulsarlo */
 .hero-ef{display:block;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.22;color:#cdbb95}#chars.wing-screen .chopt img{max-height:calc(100% - 118px)}
 @media(max-height:520px){.hero-ef{display:none}#chars.wing-screen .chopt img{max-height:calc(100% - 34px)}}
+
+/* Losas de la forja: el fondo de cada lado es una capa fija, ya dibujada fuera de la pantalla, que entra tapando la forja y sale destapándola.
+   Solo se mueve con transform (tarjeta gráfica); el movimiento lo hace losa() en pantallas.js. */
+#losaI,#losaD{position:fixed;inset:0;z-index:10;pointer-events:none;background:#080706 center/cover no-repeat;will-change:transform}
+#losaI{transform:translateX(-112%)}#losaD{transform:translateX(112%)}body.wing-left #losaI,body.wing-right #losaD{transform:none}
+.losas #losaI{background-image:linear-gradient(90deg,rgba(5,4,3,.18),rgba(5,4,3,.58)),url("../img/landing/parte_izquierda.webp")}.losas #losaD{background-image:linear-gradient(90deg,rgba(5,4,3,.58),rgba(5,4,3,.18)),url("../img/landing/parte_derecha.webp")}
+#losaI::after,#losaD::after{content:"";position:absolute;top:0;bottom:0;width:7vw}#losaI::after{left:100%;border-left:3px solid #6b5a45;background:linear-gradient(90deg,rgba(0,0,0,.75),transparent)}#losaD::after{right:100%;border-right:3px solid #6b5a45;background:linear-gradient(270deg,rgba(0,0,0,.75),transparent)}
+#pool{transition:opacity .25s}#shop.corre #pool{visibility:hidden;opacity:0;transition:none} /* las miniaturas se dibujan al terminar el movimiento */
+#menu.forge-menu.bajo{display:block;position:fixed;inset:0;padding:0;overflow:hidden;background:#050302;pointer-events:none;z-index:0}
+@media(max-width:950px){.losas #losaI{background-image:linear-gradient(90deg,rgba(5,4,3,.18),rgba(5,4,3,.58)),url("../img/landing/parte_izquierda_p.webp")}.losas #losaD{background-image:linear-gradient(90deg,rgba(5,4,3,.58),rgba(5,4,3,.18)),url("../img/landing/parte_derecha_p.webp")}}

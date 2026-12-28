@@ -1,0 +1,111 @@
+/* ---------- Perfil, títulos y sala de Cartas ----------
+   Todo viaja con la cuenta en Progreso: 'tit' = título puesto, 'fav' = hasta 4 cartas favoritas (ids). En el duelo con un amigo se envían
+   solo sus claves (nunca texto) y cada navegador las comprueba aquí. */
+const TITULOS = [   // clave, texto, cómo se consigue ('' = de regalo), condición
+  ['viajero', 'Viajero de la Tierra Media', ''], ['aprendiz', 'Aprendiz de herrero', ''], ['caminante', 'Caminante sin rumbo', ''], ['amigo', 'Amigo de los Pelosos', ''],
+  ['veterano', 'Veterano de mil batallas', 'Gana 10 duelos.', () => tieneGesta('diez')],
+  ['estratega', 'Mente maestra', 'Vence a la IA difícil.', () => tieneGesta('dificil')],
+  ['intocable', 'El Intocable', 'Gana con 20 de VIDA o más.', () => tieneGesta('intacto')],
+  ['ola', 'Señor de las mareas', 'Destruye 3 unidades enemigas con tu Gran Ola.', () => tieneGesta('ola')],
+  ['gandalf', 'Amigo de Gandalf', 'Convierte a El Extraño en Gandalf.', () => tieneGesta('gandalf')],
+  ['cazador', 'Cazador de Nazgûl', 'Vence a Nazganol.', () => tieneGesta('bru')],
+  ['herrero', 'Heredero de Celebrimbor', 'Forja una carta Legendaria.', () => tieneGesta('mithril')],
+  ['coleccion', 'Guardián de reliquias', 'Consigue la mitad de las cartas.', () => tieneGesta('mitad')],
+  ['album', 'Señor de todas las cartas', 'Consigue todas las cartas.', () => tieneGesta('todas')],
+  ['anillo', 'Portador del Anillo', 'Completa La Senda de los Anillos.', () => tieneGesta('senda')],
+  ['luz', 'Luz de la Segunda Edad', 'Completa la segunda Senda.', () => tieneGesta('sendaB')],
+  ['valinor', 'El que volvió de Valinor', 'Completa la tercera Senda.', () => tieneGesta('sendaC')],
+  ['mordor', 'Superviviente de Mordor', 'Completa una Expedición.', () => Expedicion.record().veces >= 1],
+  ['leyenda', 'Leyenda de los caminos', 'Completa 5 Expediciones.', () => Expedicion.record().veces >= 5],
+  ['forja', 'Señor de la Forja', 'Solo para el creador del juego.', () => esAdmin()]
+].map(([id, n, d, ok]) => ({id, n, d, ok:ok || (() => true)}));
+const Perfil = (() => {
+  const FAVS = 4, NT_TIT = 'viajero', titulo = id => TITULOS.find(t => t.id === id);
+  const mio = () => { const t = titulo(Progreso.lee('tit')); return t && t.ok() ? t.id : esAdmin() && !Progreso.lee('tit') ? 'forja' : NT_TIT; };
+  const favs = () => Progreso.lista('fav').map(Number).filter(id => byId(id) && copiesOf(id) > 0).slice(0, FAVS);
+  const enLinea = () => !!(window.GameBridge && GameBridge.online), nombre = () => (enLinea() && $('ropNick') && $('ropNick').textContent.trim()) || 'Invitado';
+  const capitulo = () => SENDA.filter(c => estrellas(c.id) & 1).length;
+
+  function pinta(){
+    const h = hero(), t = titulo(mio()), f = favs(), n = cartasDistintas(), W = enLinea() ? GameBridge.stats : {wins:+Progreso.lee('victorias') || 0, losses:null}, cap = capitulo(), sig = SENDA[Math.min(cap, SENDA.length - 1)], X = Expedicion.record();
+    $('pfYo').innerHTML = `<button type="button" class="pfCara" id="pfCara" aria-label="Cambiar personaje"><img draggable="false" src="${h.img}" alt=""><span>Cambiar</span></button>
+      <h3${enLinea() ? ' translate="no"' : ''}>${esc(nombre())}</h3>
+      <div class="pfTit"><button type="button" id="pfTitB" aria-haspopup="listbox" aria-expanded="false"><span>${esc(t.n)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="pfTitL" role="listbox" aria-label="Títulos" hidden></div></div>
+      <p class="pfPod"><b>${esc(h.n)}</b><span>${esc(PODERES[h.id].n)}</span></p>`;
+    $('pfFavs').innerHTML = Array.from({length:FAVS}, (_, i) => f[i] ? `<button type="button" data-fav="${i}" aria-label="Cambiar carta favorita">${cardHTML(byId(f[i]))}</button>` : `<button type="button" class="pfHueco" data-fav="${i}"><span>+</span><small>Elegir carta</small></button>`).join('');
+    const dato = (v, k, extra, pc) => `<div class="pfDato"><b>${v}</b><small>${k}</small>${pc !== undefined ? `<i><u style="width:${pc}%"></u></i>` : ''}<em>${extra || ''}</em></div>`;
+    $('pfDatos').innerHTML = dato(`${cap} / ${SENDA.length}`, 'La Senda', cap >= SENDA.length ? 'Completada' : esc(sig.n), cap / SENDA.length * 100)
+      + dato(X.veces, 'Expediciones completadas', X.mejor ? `Récord: ${X.mejor} / 8` : 'Aún sin empezar', X.mejor / 8 * 100)
+      + dato(W.wins | 0, 'Victorias', W.losses === null ? '' : `${W.losses | 0} derrotas`)
+      + dato(`${n} / ${CARTAS_ALBUM}`, 'Colección', '', n / CARTAS_ALBUM * 100)
+      + dato(`${Progreso.lista('gestas').length} / ${GESTAS.length}`, 'Gestas', '', Progreso.lista('gestas').length / GESTAS.length * 100);
+    $('pfSalir').hidden = !enLinea(); $('pfNota').hidden = enLinea(); enteras($('perfil'));
+  }
+  const lista = si => {
+    const L = $('pfTitL'), m = mio(), tengo = TITULOS.filter(t => t.ok()); if (si === undefined) si = L.hidden;
+    if (si) L.innerHTML = [...tengo, ...TITULOS.filter(t => !t.ok() && t.id !== 'forja')].map(t => t.ok() ? `<button type="button" role="option" data-t="${t.id}" aria-selected="${t.id === m}">${esc(t.n)}</button>` : `<div class="cerrado"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></div>`).join('');
+    L.hidden = !si; $('pfTitB').setAttribute('aria-expanded', si);
+  };
+  /* Elegir carta favorita */
+  const dlg = document.createElement('dialog'); dlg.className = 'forja-dlg'; dlg.id = 'favDlg'; dlg.setAttribute('aria-label', 'Elige una carta favorita'); document.body.appendChild(dlg);
+  let hueco = 0, fac = '';
+  const elige = () => {
+    const F = favs(), L = CARDS.filter(c => copiesOf(c.id) > 0 && (!fac || c.bando === fac)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza] || a.id - b.id);
+    dlg.innerHTML = `<h2>Elige una carta favorita</h2><div class="favF">${['', E, O, D, N, Z, H, NT].map(f => `<button type="button" data-f="${f}" aria-pressed="${f === fac}">${f ? esc(nomBando(f)) : 'Todas'}</button>`).join('')}</div>
+      <div class="favL">${L.map(c => `<button type="button" data-c="${c.id}"${F.includes(c.id) ? ' class="ya"' : ''} aria-label="${esc(c.nombre)}">${cardHTML(c)}</button>`).join('')}</div>
+      <div class="fd-btns">${F[hueco] ? '<button type="button" data-q>Quitar</button>' : ''}<button type="button" data-x>Cerrar</button></div>`; if (!dlg.open) dlg.showModal();
+  };
+  dlg.addEventListener('click', e => {
+    const f = e.target.closest('[data-f]'), c = e.target.closest('[data-c]'); if (e.target === dlg || e.target.closest('[data-x]')) return dlg.close();
+    if (f){ fac = f.dataset.f; snd('click'); return elige(); }
+    const L = favs(); if (e.target.closest('[data-q]')) L.splice(hueco, 1); else if (c){ const id = +c.dataset.c, ya = L.indexOf(id); if (ya >= 0 && L[hueco]) L[ya] = L[hueco]; else if (ya >= 0) L.splice(ya, 1); if (hueco < L.length) L[hueco] = id; else L.push(id); } else return;
+    snd('swipe'); Progreso.pon('fav', [...new Set(L)].join(',')); saveGame(); dlg.close(); pinta();
+  });
+  dlg.addEventListener('close', () => { dlg.innerHTML = ''; });
+  $('perfil').addEventListener('click', e => {
+    const t = e.target.closest('[data-t]'), f = e.target.closest('[data-fav]');
+    if (t){ Progreso.pon('tit', t.dataset.t); saveGame(); snd('click'); return pinta(); }
+    if (e.target.closest('#pfTitB')){ snd('click'); return lista(); } if (!e.target.closest('#pfTitL') && $('pfTitL') && !$('pfTitL').hidden) lista(false);
+    if (e.target.closest('#pfCara')){ snd('click'); renderChars(); vuelta = 'perfil'; return show('chars'); }
+    if (f){ snd('click'); hueco = Math.min(+f.dataset.fav, favs().length); fac = ''; elige(); }
+  });
+  $('pfSalir').onclick = () => $('ropLogout').click();
+  /* Personaje se abre desde la forja o desde aquí: «Volver» lleva a donde estabas */
+  let vuelta = ''; const _p = $('forgeCharacter').onclick; $('forgeCharacter').onclick = () => { vuelta = ''; _p(); };
+  $('btnBack4').onclick = () => { if (vuelta){ vuelta = ''; return Velo(abre); } returnToForge(); };
+  const abre = () => { pinta(); show('perfil'); };
+  $('forgePerfil').onclick = abre; $('perfilBack').onclick = returnToForge;
+
+  /* ---- Sala de Cartas: colección y mazos ---- */
+  const caja = d => DECK_IMG[d.clase] || DECK_IMG.mixed;
+  const abanico = L => L.map((x, i) => `<span style="--i:${i - (L.length - 1) / 2}">${x}</span>`).join('');
+  function cartas(){
+    const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), todos = allDecks(), D = todos.filter(d => d.id !== act.id).slice(0, 3);
+    $('cartasFan').innerHTML = abanico(L.map(c => cardHTML(c))); $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`));
+    $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
+    $('usoFan').innerHTML = `<span><img draggable="false" src="${caja(act)}" alt=""></span>`; $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
+  }
+  /* Acceso rápido: cambiar el mazo en uso por otro de los que ya tienes */
+  const mz = document.createElement('dialog'); mz.className = 'forja-dlg'; mz.id = 'mazoDlg'; mz.setAttribute('aria-label', 'Elige tu mazo'); document.body.appendChild(mz);
+  $('cartasUso').onclick = () => {
+    const act = activeDeck().id, L = allDecks(); snd('click');
+    mz.innerHTML = `<h2>¿Con qué mazo juegas?</h2><div class="mzL">${L.map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"><img draggable="false" src="${caja(d)}" alt=""><span${d.user ? ' translate="no"' : ''}>${esc(d.nombre || '')}</span></button>`).join('')}</div>${L.length === 1 ? '<p>Solo tienes este mazo. Puedes crear más en «Tus mazos».</p>' : ''}<div class="fd-btns"><button type="button" data-x>Cerrar</button></div>`; mz.showModal();
+    const s = mz.querySelector('[aria-pressed=true]'); if (s) s.focus({preventScroll:false});
+  };
+  mz.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (d){ snd('swipe'); usaMazo(d.dataset.d); cartas(); mz.close(); $('usoFan').firstElementChild.animate([{transform:'rotateY(90deg) scale(.9)'}, {transform:'none'}], {duration:320, easing:'cubic-bezier(.2,.9,.3,1.2)'}); } else if (e.target === mz || e.target.closest('[data-x]')) mz.close(); });
+  const abreCartas = () => { cartas(); show('cartas'); };
+  $('forgeCartas').onclick = abreCartas; $('cartasBack').onclick = returnToForge;
+  for (const id of ['forgeCollection', 'forgeDecks']){ const _f = $(id).onclick; $(id).onclick = () => { snd('click'); Velo(_f, $(id)); }; }
+  for (const id of ['btnBack', 'btnBack2']) $(id).onclick = () => Velo(abreCartas);
+
+  /* ---- Presentación del duelo: quién juega contra quién ---- */
+  const vs = document.createElement('div'); vs.id = 'versus'; vs.hidden = true; vs.setAttribute('role', 'status'); document.body.appendChild(vs); let tv = 0;
+  const lado = (y, c) => { const h = HEROES.find(x => x.id === y.h) || HEROES[0], t = titulo(y.t); return `<div class="vsL ${c}"><img class="vsCara" src="${h.img}" alt=""><b translate="no">${esc(y.n)}</b>${t ? `<small>${esc(t.n)}</small>` : ''}<div class="vsF">${(y.f || []).map(id => `<span>${cardHTML(byId(id))}</span>`).join('')}</div></div>`; };
+  const cierraVs = () => { clearTimeout(tv); vs.classList.remove('ve'); tv = setTimeout(() => { vs.hidden = true; vs.innerHTML = ''; }, 420); };
+  vs.addEventListener('click', cierraVs);
+  return {
+    abre, pinta, titulo, mio, favs,
+    ficha:() => ({t:mio(), f:favs()}), limpia:y => ({t:titulo(y && y.t) ? y.t : '', f:(Array.isArray(y && y.f) ? y.f : []).map(Number).filter(id => byId(id)).slice(0, FAVS)}),
+    versus(yo, el){ clearTimeout(tv); vs.innerHTML = lado(yo, 'yo') + '<div class="vsX">VS</div>' + lado(el, 'el'); vs.hidden = false; void vs.offsetWidth; vs.classList.add('ve'); snd('legend'); tv = setTimeout(cierraVs, 4200); }
+  };
+})();

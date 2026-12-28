@@ -5484,5 +5484,193 @@ window.ROP_LANG.en = [
 [
 "Listo",
 "Done"
+],
+[
+"PERFIL",
+"PROFILE"
+],
+[
+"CARTAS",
+"CARDS"
+],
+[
+"TIENDA",
+"SHOP"
+],
+[
+"Tienda",
+"Shop"
+],
+[
+"Tu colección",
+"Your collection"
+],
+[
+"Todas las cartas que has conseguido y las que aún te faltan.",
+"All the cards you have earned and the ones still missing."
+],
+[
+"Tus mazos",
+"Your decks"
+],
+[
+"Crea, cambia y elige el mazo con el que juegas.",
+"Create, edit and choose the deck you play with."
+],
+[
+"En uso:",
+"In use:"
+],
+[
+"Cartas favoritas",
+"Favourite cards"
+],
+[
+"Elegir carta",
+"Choose a card"
+],
+[
+"Elige una carta favorita",
+"Choose a favourite card"
+],
+[
+"Modo prueba: lo que cambies aquí no se guarda.",
+"Trial mode: changes here are not saved."
+],
+[
+"Expediciones completadas",
+"Expeditions completed"
+],
+[
+"Aún sin empezar",
+"Not started yet"
+],
+[
+"Victorias",
+"Wins"
+],
+[
+"{n} derrotas",
+"{1} losses"
+],
+[
+"Completada",
+"Completed"
+],
+[
+"Invitado",
+"Guest"
+],
+[
+"La Senda",
+"The Path"
+],
+[
+"Viajero de la Tierra Media",
+"Traveller of Middle-earth"
+],
+[
+"Aprendiz de herrero",
+"Smith’s apprentice"
+],
+[
+"Caminante sin rumbo",
+"Aimless wanderer"
+],
+[
+"Amigo de los Pelosos",
+"Friend of the Harfoots"
+],
+[
+"Veterano de mil batallas",
+"Veteran of a thousand battles"
+],
+[
+"Mente maestra",
+"Mastermind"
+],
+[
+"El Intocable",
+"The Untouchable"
+],
+[
+"Señor de las mareas",
+"Lord of the tides"
+],
+[
+"Amigo de Gandalf",
+"Friend of Gandalf"
+],
+[
+"Cazador de Nazgûl",
+"Nazgûl hunter"
+],
+[
+"Heredero de Celebrimbor",
+"Heir of Celebrimbor"
+],
+[
+"Guardián de reliquias",
+"Keeper of relics"
+],
+[
+"Señor de todas las cartas",
+"Lord of all cards"
+],
+[
+"Portador del Anillo",
+"Ring-bearer"
+],
+[
+"El que volvió de Valinor",
+"Returned from Valinor"
+],
+[
+"Superviviente de Mordor",
+"Survivor of Mordor"
+],
+[
+"Leyenda de los caminos",
+"Legend of the roads"
+],
+[
+"Señor de la Forja",
+"Lord of the Forge"
+],
+[
+"Completa {n} Expediciones.",
+"Complete {1} Expeditions."
+],
+[
+"↶ Volver a la forja",
+"↶ Back to the forge"
+],
+[
+"Mazo en uso",
+"Deck in use"
+],
+[
+"Cambiar de mazo",
+"Change deck"
+],
+[
+"Crea mazos nuevos y cambia los que ya tienes.",
+"Create new decks and edit the ones you have."
+],
+[
+"¿Con qué mazo juegas?",
+"Which deck will you play?"
+],
+[
+"Solo tienes este mazo. Puedes crear más en «Tus mazos».",
+"This is your only deck. You can create more in “Your decks”."
+],
+[
+"1 mazo",
+"1 deck"
+],
+[
+"{n} mazos",
+"{1} decks"
 ]
 ];

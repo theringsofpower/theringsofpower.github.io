@@ -5476,5 +5476,193 @@ window.ROP_LANG.ca = [
 [
 "Listo",
 "Llest"
+],
+[
+"PERFIL",
+"PERFIL"
+],
+[
+"CARTAS",
+"CARTES"
+],
+[
+"TIENDA",
+"BOTIGA"
+],
+[
+"Tienda",
+"Botiga"
+],
+[
+"Tu colección",
+"La teva col·lecció"
+],
+[
+"Todas las cartas que has conseguido y las que aún te faltan.",
+"Totes les cartes que has aconseguit i les que encara et falten."
+],
+[
+"Tus mazos",
+"Les teves baralles"
+],
+[
+"Crea, cambia y elige el mazo con el que juegas.",
+"Crea, canvia i tria la baralla amb què jugues."
+],
+[
+"En uso:",
+"En ús:"
+],
+[
+"Cartas favoritas",
+"Cartes preferides"
+],
+[
+"Elegir carta",
+"Tria una carta"
+],
+[
+"Elige una carta favorita",
+"Tria una carta preferida"
+],
+[
+"Modo prueba: lo que cambies aquí no se guarda.",
+"Mode prova: el que canviïs aquí no es desa."
+],
+[
+"Expediciones completadas",
+"Expedicions completades"
+],
+[
+"Aún sin empezar",
+"Encara per començar"
+],
+[
+"Victorias",
+"Victòries"
+],
+[
+"{n} derrotas",
+"{1} derrotes"
+],
+[
+"Completada",
+"Completada"
+],
+[
+"Invitado",
+"Convidat"
+],
+[
+"La Senda",
+"La Senda"
+],
+[
+"Viajero de la Tierra Media",
+"Viatger de la Terra Mitjana"
+],
+[
+"Aprendiz de herrero",
+"Aprenent de ferrer"
+],
+[
+"Caminante sin rumbo",
+"Caminant sense rumb"
+],
+[
+"Amigo de los Pelosos",
+"Amic dels Peu-pilosos"
+],
+[
+"Veterano de mil batallas",
+"Veterà de mil batalles"
+],
+[
+"Mente maestra",
+"Ment mestra"
+],
+[
+"El Intocable",
+"L’Intocable"
+],
+[
+"Señor de las mareas",
+"Senyor de les marees"
+],
+[
+"Amigo de Gandalf",
+"Amic d’en Gandalf"
+],
+[
+"Cazador de Nazgûl",
+"Caçador de Nazgûl"
+],
+[
+"Heredero de Celebrimbor",
+"Hereu de Celebrimbor"
+],
+[
+"Guardián de reliquias",
+"Guardià de relíquies"
+],
+[
+"Señor de todas las cartas",
+"Senyor de totes les cartes"
+],
+[
+"Portador del Anillo",
+"Portador de l’Anell"
+],
+[
+"El que volvió de Valinor",
+"El que va tornar de Valinor"
+],
+[
+"Superviviente de Mordor",
+"Supervivent de Mordor"
+],
+[
+"Leyenda de los caminos",
+"Llegenda dels camins"
+],
+[
+"Señor de la Forja",
+"Senyor de la Farga"
+],
+[
+"Completa {n} Expediciones.",
+"Completa {1} Expedicions."
+],
+[
+"↶ Volver a la forja",
+"↶ Torna a la farga"
+],
+[
+"Mazo en uso",
+"Baralla en ús"
+],
+[
+"Cambiar de mazo",
+"Canvia de baralla"
+],
+[
+"Crea mazos nuevos y cambia los que ya tienes.",
+"Crea baralles noves i canvia les que ja tens."
+],
+[
+"¿Con qué mazo juegas?",
+"Amb quina baralla jugues?"
+],
+[
+"Solo tienes este mazo. Puedes crear más en «Tus mazos».",
+"Només tens aquesta baralla. En pots crear més a «Les teves baralles»."
+],
+[
+"1 mazo",
+"1 baralla"
+],
+[
+"{n} mazos",
+"{1} baralles"
 ]
 ];
