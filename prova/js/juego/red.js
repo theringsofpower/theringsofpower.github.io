@@ -96,14 +96,15 @@ const Red = (() => {
   };
 
   /* ---- Preparar la partida (la monta quien crea la sala) ---- */
-  const miFicha = () => { const h = hero(), on = window.GameBridge && GameBridge.online, nk = on && $('ropNick') ? $('ropNick').textContent.trim() : ''; return {n:(nk || h.n).slice(0, 20), h:h.id, c:activeDeck().cartas.map(([a, b]) => [a, b])}; };
-  const limpia = y => { const h = HEROES.find(q => q.id === (y && y.h)) || HEROES[0]; return {n:String((y && y.n) || h.n).slice(0, 20), h:h.id, c:((y && y.c) || []).map(([a, b]) => [+a, Math.min(5, +b || 0)]).filter(([a, b]) => byId(a) && b > 0)}; };
+  const miFicha = () => { const h = hero(), on = window.GameBridge && GameBridge.online, nk = on && $('ropNick') ? $('ropNick').textContent.trim() : ''; return {...Perfil.ficha(), n:(nk || h.n).slice(0, 20), h:h.id, c:activeDeck().cartas.map(([a, b]) => [a, b])}; };
+  const limpia = y => { const h = HEROES.find(q => q.id === (y && y.h)) || HEROES[0]; return {...Perfil.limpia(y), n:String((y && y.n) || h.n).slice(0, 20), h:h.id, c:((y && y.c) || []).map(([a, b]) => [+a, Math.min(5, +b || 0)]).filter(([a, b]) => byId(a) && b > 0)}; };
   const lado = (y, otro) => ({n:y.n === otro.n && y === R.el ? y.n + ' (rival)' : y.n, hp:20, f:0, max:0, mana:0, board:[], hand:[], lugares:[], olas:[], deck:[]});
   const tablero = () => {
     dlg.close(); $('magePick').classList.remove('show'); $('result').className = ''; $('endpop').classList.remove('show'); document.body.classList.remove('fighting');
     const z = activeDeck().clase; $('game').classList.toggle('dark-zone', z === 'dark'); $('game').classList.toggle('dwarf-zone', z === 'dwarf'); $('game').classList.toggle('numenor-zone', z === 'numenor'); $('game').classList.toggle('nazgul-zone', z === 'nazgul'); $('game').classList.toggle('harfoot-zone', z === 'harfoot');
     gid++; sel = pend = null; note = ''; ow('reset'); reto = null; tuto = null; pistas = [];
     G = {p:lado(R.yo, R.el), e:lado(R.el, R.yo), turn:'p', over:null, log:[], mull:true, red:true}; show('game'); suceso('prepara', {opponent:'red'});
+    if (!R.j || R.j === 1 || R.presenta !== R.elId){ R.presenta = R.elId; Perfil.versus(R.yo, R.el); }   // quién contra quién, al empezar el primer duelo con cada rival
     G.dif = false; G.bonus = 0; G.p.pw = G.e.pw = undefined; G.rivalImg = HEROES.find(h => h.id === R.el.h).img;
     Object.assign(R, {gid, n:0, visN:0, visM:false, str:'', ult:null, mullYo:null, mullEl:false, cola:[], ocupa:false, aplica:false, revan:false, otraYo:false, otraEl:false, mando:false, abandono:false});
   };
@@ -213,7 +214,7 @@ const Red = (() => {
   const estado = () => {
     const e = dlg.querySelector('.sr-vs'); if (!e || !enPrep()) return; const h = HEROES.find(x => x.id === R.el.h), solo = !R.j && Date.now() - R.visto > PERDIDO;
     const t = solo ? 'Se ha desconectado. Esperando a que vuelva…' : R.otraEl ? '✓ Listo' : R.j ? 'Aún no ha pedido la revancha' : 'Está eligiendo…', f = R.el.h + R.el.n + t; if (e._f === f) return; e._f = f;
-    e.classList.toggle('ok', R.otraEl && !solo); e.innerHTML = `<img src="${h.img}" alt=""><span><b translate="no">${esc(R.el.n)}</b><small>${t}</small></span>`;
+    e.classList.toggle('ok', R.otraEl && !solo); e.innerHTML = `<img src="${h.img}" alt=""><span><b translate="no">${esc(R.el.n)}</b>${Perfil.titulo(R.el.t) ? `<em>${esc(Perfil.titulo(R.el.t).n)}</em>` : ''}<small>${t}</small></span>`;
   };
   const pintaPrep = () => {
     const ya = !!R.otraYo, act = activeDeck().id, P = PODERES[heroId], pos = [...dlg.querySelectorAll('.sr-hs,.sr-ds')].map(x => x.scrollTop);

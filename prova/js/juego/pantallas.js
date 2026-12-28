@@ -1,6 +1,6 @@
 /* ---------- Pantallas ---------- */
 const $ = id => document.getElementById(id);
-const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',modos:'left',expedicion:'left',gestas:'right',yunque:'right',coll:'right',shop:'right'};
+const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',perfil:'left',cartas:'left',coll:'left',yunque:'left',modos:'right',senda:'right',expedicion:'right',gestas:'right',shop:'right'};
 let forgeReturnRunning = false;
 function returnToForge(){
   if(forgeReturnRunning) return;
@@ -25,9 +25,8 @@ function returnToForge(){
   };
   setTimeout(finish, reduced ? 0 : 600);
 }
-const MODALES = new Set(['modos', 'senda', 'expedicion']);
 const show = id => {
-  const antes = document.querySelector('.screen.show'), suave = MODALES.has(id) && antes && (MODALES.has(antes.id) || antes.id === 'game');   // entre modos (y al volver de un combate) no corre la losa
+  const antes = document.querySelector('.screen.show'), suave = !!(WING_SIDE[id] && antes && antes.id !== id && (WING_SIDE[antes.id] || antes.id === 'game'));   // la losa solo corre entre la forja y las salas; de una sala a otra (o al volver de un combate) hay un fundido
   const wasWing = document.body.classList.contains('wing-mode');
   if(id === 'menu'){ const fv = document.getElementById('forgeViewport'); if(fv) fv.classList.add('ready'); }
   if(id === 'menu' && typeof resetForgeMenu === 'function') resetForgeMenu();

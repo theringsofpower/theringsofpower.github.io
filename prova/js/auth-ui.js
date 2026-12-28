@@ -74,7 +74,7 @@ if (!bridge) {
   prof.id = 'ropProfile'; prof.hidden = true;
   prof.innerHTML = '<div class="rop-prof-row"><span class="rop-prof-label">Perfil</span><b id="ropProfNick"></b><small id="ropProfMail"></small></div><button type="button" id="ropDelete" class="rop-danger">Borrar cuenta</button>';
   const charsEl = $('chars');
-  if (charsEl) { ($('chPie') || charsEl).appendChild(prof); }
+  if (charsEl) { ($('pfCuenta') || charsEl).appendChild(prof); }
 
   function updateBadge(player) {
     $('ropProfNick').textContent = player.profile.nickname;
