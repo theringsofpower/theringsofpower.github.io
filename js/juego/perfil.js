@@ -40,8 +40,10 @@ const Perfil = (() => {
       <p class="pfPod"><b>${esc(h.n)}</b><span>${esc(PODERES[h.id].n)}</span></p>`;
     $('pfFavs').innerHTML = Array.from({length:FAVS}, (_, i) => f[i] ? `<button type="button" data-fav="${i}" aria-label="Cambiar carta favorita">${cardHTML(byId(f[i]))}</button>` : `<button type="button" class="pfHueco" data-fav="${i}"><span>+</span><small>Elegir carta</small></button>`).join('');
     $('pfDatos').innerHTML = datos({senda:cap, exp:X, w:W.wins | 0, l:W.losses, col:n, ges:Progreso.lista('gestas').length});
-    $('pfSalir').hidden = !enLinea(); $('pfNota').hidden = enLinea(); enteras($('perfil'));
+    pintaTab(); $('pfSalir').hidden = !enLinea(); $('pfNota').hidden = enLinea(); enteras($('perfil'));
   }
+  const pintaTab = () => { const t = Tableros.uso(); $('pfTab').innerHTML = `<img draggable="false" src="${Tableros.vista(t)}" alt=""><b>${esc(Tableros.nombre(t))}</b><span>Cambiar</span>`; };
+  Tableros.alCambiar(pintaTab); $('pfTab').onclick = () => { snd('click'); Tableros.abre(); };
   const lista = si => {
     const L = $('pfTitL'), m = mio(), tengo = TITULOS.filter(t => t.ok()); if (si === undefined) si = L.hidden;
     if (si) L.innerHTML = [...tengo, ...TITULOS.filter(t => !t.ok() && t.id !== 'forja')].map(t => t.ok() ? `<button type="button" role="option" data-t="${t.id}" aria-selected="${t.id === m}">${esc(t.n)}</button>` : `<div class="cerrado"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></div>`).join('');
@@ -85,7 +87,7 @@ const Perfil = (() => {
   const abanico = L => L.map((x, i) => `<span style="--i:${i - (L.length - 1) / 2}">${x}</span>`).join('');
   function cartas(){
     const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), todos = allDecks(), D = todos.filter(d => d.id !== act.id).slice(0, 3);
-    $('cartasFan').innerHTML = abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${IMG.dorso('Común')}" alt="">`)); $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`));
+    $('cartasFan').innerHTML = abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${IMG.dorso('Común')}" alt="">`)); $('mazosTab').innerHTML = `<img draggable="false" src="${IMG_DIR}tableros/${Tableros.uso()}_m.webp" alt=""><img class="r" draggable="false" src="${SAURON}" alt=""><img class="y" draggable="false" src="${hero().img}" alt="">`; $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`));
     $('cartasBar').style.width = cartasDistintas() / CARTAS_ALBUM * 100 + '%'; $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
     $('usoFan').innerHTML = `<span><img draggable="false" src="${caja(act)}" alt=""></span>`; $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
   }

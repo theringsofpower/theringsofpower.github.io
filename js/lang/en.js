@@ -5788,5 +5788,137 @@ window.ROP_LANG.en = [
 [
 "Aquí verás las cartas de cada jugada.",
 "The cards from each play will appear here."
+],
+[
+"Sobres",
+"Packs"
+],
+[
+"Tableros",
+"Boards"
+],
+[
+"Tablero",
+"Board"
+],
+[
+"Usar",
+"Use"
+],
+[
+"Comprar",
+"Buy"
+],
+[
+"Elige tu tablero",
+"Choose your board"
+],
+[
+"La mesa de la forja",
+"The forge table"
+],
+[
+"El tablero de siempre.",
+"The original board."
+],
+[
+"Los Dos Árboles",
+"The Two Trees"
+],
+[
+"La luz que iluminó Valinor.",
+"The light that shone on Valinor."
+],
+[
+"El trono de Mordor",
+"The throne of Mordor"
+],
+[
+"La roca arde bajo el Señor Oscuro.",
+"The rock burns beneath the Dark Lord."
+],
+[
+"Los salones de Khazad-dûm",
+"The halls of Khazad-dûm"
+],
+[
+"Mil faroles en el corazón de la montaña.",
+"A thousand lanterns in the heart of the mountain."
+],
+[
+"La isla de Númenor",
+"The isle of Númenor"
+],
+[
+"La ciudad blanca a orillas del mar.",
+"The white city by the sea."
+],
+[
+"Las torres de Gundabad",
+"The towers of Gundabad"
+],
+[
+"Donde los Nueve aguardan en la niebla.",
+"Where the Nine wait in the mist."
+],
+[
+"La cosecha de los Pelosos",
+"The Harfoot harvest"
+],
+[
+"Fruta fresca y nadie se queda atrás.",
+"Fresh fruit, and nobody left behind."
+],
+[
+"Forjar un mazo",
+"Forge a deck"
+],
+[
+"Ver cómo queda",
+"See how it looks"
+],
+[
+"La piedra de los elfos",
+"The stone of the Elves"
+],
+[
+"Plata, filigrana de oro y piedra de luna.",
+"Silver, golden filigree and moonstone."
+],
+[
+"El granito de Khazad-dûm",
+"The granite of Khazad-dûm"
+],
+[
+"Hierro, cobre y runas talladas en la roca.",
+"Iron, copper and runes carved into the rock."
+],
+[
+"Un marco de roca que todavía arde.",
+"A frame of rock that still burns."
+],
+[
+"Hielo que nunca se derrite.",
+"Ice that never melts."
+],
+[
+"La luz de Valinor",
+"The light of Valinor"
+],
+[
+"Mármol blanco bajo la luz del oro y de la plata.",
+"White marble under gold and silver light."
+],
+[
+"El círculo de runas",
+"The circle of runes"
+],
+[
+"Obsidiana, estrellas y palabras que brillan.",
+"Obsidian, stars and glowing words."
+],
+[
+"La roca se abre, el fuego respira y el Ojo lo ve todo.",
+"The rock splits, the fire breathes and the Eye sees all."
 ]
 ];

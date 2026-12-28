@@ -16,11 +16,11 @@ const Amigos = (() => {
   /* ---- Perfiles ---- */
   const P = new Map(); let estado = '';
   const deCodigos = L => { const o = {}; (L || []).forEach(c => { const m = /^x:(\w+)=(.*)$/.exec(String(c)); if (m) o[m[1]] = m[2]; }); return o; };
-  const limpia = r => {   // todo lo que llega se comprueba: ids y números, nunca texto libre salvo los nombres
+  const limpia = r => {   // todo lo que llega se comprueba: ids y números, nunca texto libre salvo el nickname (el nombre del mazo no se enseña: podría ser ofensivo)
     const c = deCodigos(r.marks), [m, v] = String(c.expR || '').split('-').map(Number), F = [E, O, D, N, Z, H];
     return {n:String(r.nickname).slice(0, 20), h:HEROES.some(h => h.id === c.her) ? c.her : 'galadriel', t:Perfil.titulo(c.tit) ? c.tit : 'viajero', f:String(c.fav || '').split(',').map(Number).filter(id => byId(id)).slice(0, 4),
       w:r.wins | 0, l:r.losses | 0, col:Math.min(CARTAS_ALBUM, r.cards | 0), senda:SENDA.filter(s => +c['senda' + s.id] & 1).length, exp:{mejor:Math.min(8, m || 0), veces:v || 0}, ges:String(c.gestas || '').split(',').filter(g => GESTAS.some(q => q.id === g)).length,
-      maz:r.deck_name ? {n:String(r.deck_name).slice(0, 40), f:F.includes(r.deck_faction) ? r.deck_faction : ''} : null};
+      maz:r.deck_name ? {f:F.includes(r.deck_faction) ? r.deck_faction : ''} : null};
   };
   async function pide(nicks){
     const {supabase} = await import('../auth.js'), {data, error} = await supabase.rpc('public_profiles', {p_nicks:nicks});
@@ -59,7 +59,7 @@ const Amigos = (() => {
     let p = P.get(bajo(n)); if (!p){ try { await pide([n]); } catch (e) { console.warn('[amigos]', e); } p = P.get(bajo(n)); if (!dlg.open) return; if (!p){ estado = LISTO; return pinta(); } }
     const h = HEROES.find(x => x.id === p.h), M = p.maz; dlg.classList.add('ficha');
     dlg.innerHTML = `<div class="pfSala"><div class="pfYo marcoP"><div class="pfCara"><img draggable="false" src="${h.img}" alt=""></div><h3 translate="no">${esc(p.n)}</h3><p class="amT">${esc(Perfil.titulo(p.t).n)}</p><p class="pfPod"><b>${esc(h.n)}</b><span>${esc(PODERES[h.id].n)}</span></p></div>
-      <div class="pfDcha"><h4>Cartas favoritas</h4><div class="amFila"><div class="pfFavs">${p.f.map(id => `<span>${cardHTML(byId(id))}</span>`).join('') || '<p class="amN">Aún no ha elegido sus cartas favoritas.</p>'}</div><div class="amM"><small>Mazo en uso</small><img draggable="false" src="${DECK_IMG[M ? (M.f ? factionClass(M.f) : 'mixed') : 'elf'] || DECK_IMG.mixed}" alt=""><b${M ? ' translate="no"' : ''}>${esc(M ? M.n : 'Mazo inicial: Elfos')}</b></div></div>
+      <div class="pfDcha"><h4>Cartas favoritas</h4><div class="amFila"><div class="pfFavs">${p.f.map(id => `<span>${cardHTML(byId(id))}</span>`).join('') || '<p class="amN">Aún no ha elegido sus cartas favoritas.</p>'}</div><div class="amM"><small>Mazo en uso</small><img draggable="false" src="${DECK_IMG[M ? (M.f ? factionClass(M.f) : 'mixed') : 'elf'] || DECK_IMG.mixed}" alt=""></div></div>
       <div class="pfDatos">${Perfil.datos(p)}</div><p class="amC">${marca(n)}</p><div class="fd-btns"><button type="button" data-atras>Volver</button><button type="button" data-x>Cerrar</button></div></div></div>`; enteras(dlg);
   }
   $('pfAmigos').onclick = () => { snd('click'); abre(); };

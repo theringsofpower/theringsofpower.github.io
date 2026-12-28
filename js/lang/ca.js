@@ -5780,5 +5780,137 @@ window.ROP_LANG.ca = [
 [
 "Aquí verás las cartas de cada jugada.",
 "Aquí veuràs les cartes de cada jugada."
+],
+[
+"Sobres",
+"Sobres"
+],
+[
+"Tableros",
+"Taulers"
+],
+[
+"Tablero",
+"Tauler"
+],
+[
+"Usar",
+"Fes servir"
+],
+[
+"Comprar",
+"Compra"
+],
+[
+"Elige tu tablero",
+"Tria el teu tauler"
+],
+[
+"La mesa de la forja",
+"La taula de la farga"
+],
+[
+"El tablero de siempre.",
+"El tauler de sempre."
+],
+[
+"Los Dos Árboles",
+"Els Dos Arbres"
+],
+[
+"La luz que iluminó Valinor.",
+"La llum que va il·luminar Valinor."
+],
+[
+"El trono de Mordor",
+"El tron de Mordor"
+],
+[
+"La roca arde bajo el Señor Oscuro.",
+"La roca crema sota el Senyor Fosc."
+],
+[
+"Los salones de Khazad-dûm",
+"Els salons de Khazad-dûm"
+],
+[
+"Mil faroles en el corazón de la montaña.",
+"Mil fanals al cor de la muntanya."
+],
+[
+"La isla de Númenor",
+"L’illa de Númenor"
+],
+[
+"La ciudad blanca a orillas del mar.",
+"La ciutat blanca a la vora del mar."
+],
+[
+"Las torres de Gundabad",
+"Les torres de Gundabad"
+],
+[
+"Donde los Nueve aguardan en la niebla.",
+"On els Nou esperen entre la boira."
+],
+[
+"La cosecha de los Pelosos",
+"La collita dels Peu-pilosos"
+],
+[
+"Fruta fresca y nadie se queda atrás.",
+"Fruita fresca i ningú es queda enrere."
+],
+[
+"Forjar un mazo",
+"Forja una baralla"
+],
+[
+"Ver cómo queda",
+"Mira com queda"
+],
+[
+"La piedra de los elfos",
+"La pedra dels elfs"
+],
+[
+"Plata, filigrana de oro y piedra de luna.",
+"Plata, filigrana d’or i pedra de lluna."
+],
+[
+"El granito de Khazad-dûm",
+"El granit de Khazad-dûm"
+],
+[
+"Hierro, cobre y runas talladas en la roca.",
+"Ferro, coure i runes tallades a la roca."
+],
+[
+"Un marco de roca que todavía arde.",
+"Un marc de roca que encara crema."
+],
+[
+"Hielo que nunca se derrite.",
+"Gel que no es fon mai."
+],
+[
+"La luz de Valinor",
+"La llum de Valinor"
+],
+[
+"Mármol blanco bajo la luz del oro y de la plata.",
+"Marbre blanc sota la llum de l’or i de la plata."
+],
+[
+"El círculo de runas",
+"El cercle de runes"
+],
+[
+"Obsidiana, estrellas y palabras que brillan.",
+"Obsidiana, estrelles i paraules que brillen."
+],
+[
+"La roca se abre, el fuego respira y el Ojo lo ve todo.",
+"La roca s’obre, el foc respira i l’Ull ho veu tot."
 ]
 ];

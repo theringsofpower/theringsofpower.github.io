@@ -38,8 +38,8 @@ const Precarga = (() => {
   /* Con el menú a la vista: marcos, dorsos, tablero, rivales, salas laterales y, por último, todos los retratos */
   const menu = () => {
     if (ahorro) return;
-    pedir([...rarezas.map(IMG.marco), ...HEROES.map(h => h.img), ...['uruk', 'adar', 'balrog', 'ola'].map(n => PFP + n + '.webp'), ...['pergamino', 'pergamino_marco'].map(n => IMG_DIR + 'marcos/' + n + '.webp'), ...['../salas/arco', '../salas/mesa', '../salas/pedestal', '../salas/libro', '../salas/martillo', 'modo_senda', 'modo_expedicion', innerHeight <= 520 ? 'mapa_p' : 'mapa_g', 'aro'].map(n => IMG_DIR + 'expedicion/' + n + '.webp'),
-      T + 'tablero_imagenes.webp', T + 'fondo-tablero.webp', T + 'turno_on.webp', T + 'turno_off.webp', ...rarezas.map(IMG.dorso), IMG_DIR + 'hammer/hammer-feanor_nd.webp',
+    pedir([...rarezas.map(IMG.marco), ...HEROES.map(h => h.img), ...['uruk', 'adar', 'balrog', 'ola'].map(n => PFP + n + '.webp'), ...['pergamino', 'pergamino_marco'].map(n => IMG_DIR + 'marcos/' + n + '.webp'), ...['../salas/arco', '../salas/mesa', '../salas/pedestal', '../salas/llibre_cos', '../salas/llibre_tapa', '../salas/placa_b', '../salas/martell_taula', 'modo_senda', 'modo_expedicion', innerHeight <= 520 ? 'mapa_p' : 'mapa_g', 'aro'].map(n => IMG_DIR + 'expedicion/' + n + '.webp'),
+      T + 'tablero_imagenes_2.webp', T + 'fondo-tablero.webp', T + 'turno_on.webp', T + 'turno_off.webp', ...rarezas.map(IMG.dorso), IMG_DIR + 'hammer/hammer-feanor_nd.webp',
       ...['valinor', 'sauron', 'khazad', 'numenor', 'gundabad', 'harfoots'].map(n => F + 'fondo_' + n + '.webp'), IMG.efecto, ...['humo_espectro', 'velo_espectro'].map(n => IMG_DIR + 'effects/' + n + '.webp'),
       ...retratos(activeDeck().cartas.map(([id]) => id)), IMG.sobre, IMG.sobreOscuro, IMG.sobreEnanos, IMG.sobreNumenor, IMG.sobreNazgul, IMG.sobreHarfoot,
       ...retratos(CARDS.map(c => c.id)), ...retratos(['marinero', 'orco', 'dwarf-token']), IMG.embestida, IMG.marcoCarta({especial:true}), IMG.dorsoCarta({especial:true}), IMG.marcoCarta({bando:TM}), IMG.dorsoCarta({bando:TM}), IMG.marcoCarta({bando:NT}), IMG.dorsoCarta({bando:NT}), ...Object.values(DECK_IMG)]);
