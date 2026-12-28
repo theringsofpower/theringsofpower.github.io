@@ -38,6 +38,7 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 | IA difícil del duelo rápido (ensaya jugadas) | `js/juego/estratega.js` |
 | Forja de cartas (costes, mithril) | `js/juego/yunque.js` |
 | Probabilidades de los sobres (`PESO`) | `js/juego/sobres.js` |
+| Cartas neutrales (reglas, IA, frecuencia en sobres) | `js/juego/neutrales.js` |
 | Tutorial (pasos y textos) | `js/juego/tutorial.js` |
 | Estilos | `css/expansion.css` |
 

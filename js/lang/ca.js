@@ -4684,5 +4684,233 @@ window.ROP_LANG.ca = [
 [
 "Elegiréis personaje y mazo cuando estéis los dos. Es amistoso: no da puntos.",
 "Triareu personatge i baralla quan hi sigueu tots dos. És amistós: no dona punts."
+],
+[
+"Semillas de alfirin",
+"Llavors d'alfirin"
+],
+[
+"Vaca enferma",
+"Vaca malalta"
+],
+[
+"Gran Águila",
+"Gran Àguila"
+],
+[
+"Cazadores",
+"Caçadors"
+],
+[
+"Jinete oriental",
+"Genet oriental"
+],
+[
+"Tumularios",
+"Tumularis"
+],
+[
+"Espectros místicos",
+"Espectres místics"
+],
+[
+"Las Místicas",
+"Les Místiques"
+],
+[
+"Trol de las nieves",
+"Trol de les neus"
+],
+[
+"Martillo de Fëanor",
+"Martell de Fëanor"
+],
+[
+"Torre de Ostirith",
+"Torre d'Ostirith"
+],
+[
+"Cura 2 VIDA a una unidad aliada y roba 1 carta.",
+"Cura 2 VIDA a una unitat aliada i roba 1 carta."
+],
+[
+"descubre a las unidades enemigas escondidas.",
+"descobreix les unitats enemigues amagades."
+],
+[
+"quita la última mejora a la unidad enemiga que más lleve.",
+"treu l'última millora a la unitat enemiga que més en porti."
+],
+[
+"cura 3 VIDA a tu líder.",
+"cura 3 VIDA al teu líder."
+],
+[
+"Hacen 2 de daño más a las unidades con Guardia.",
+"Fan 2 de dany més a les unitats amb Guàrdia."
+],
+[
+"Hace 2 de daño más al atacar a un líder.",
+"Fa 2 de dany més quan ataca un líder."
+],
+[
+"los Espectros místicos llegan a tu mano.",
+"els Espectres místics arriben a la teva mà."
+],
+[
+"Después de atacar, descansa un turno.",
+"Després d'atacar, descansa un torn."
+],
+[
+"Al atacar a una unidad, hace 2 de daño a las dos de al lado.",
+"Quan ataca una unitat, fa 2 de dany a les dues del costat."
+],
+[
+"+1/+1, y otro +1/+1 por cada mejora que ya lleve.",
+"+1/+1, i un altre +1/+1 per cada millora que ja porti."
+],
+[
+"Una unidad enemiga pierde Guardia y sufre 1 de daño.",
+"Una unitat enemiga perd Guàrdia i rep 1 de dany."
+],
+[
+"Durante 3 turnos, al empezar tu turno hace 1 de daño a la unidad enemiga con más ATQ.",
+"Durant 3 torns, en començar el teu torn fa 1 de dany a la unitat enemiga amb més ATC."
+],
+[
+"Hace 2 de daño a todas las unidades, también a las tuyas.",
+"Fa 2 de dany a totes les unitats, també a les teves."
+],
+[
+"SEMILLAS DE ALFIRIN",
+"LLAVORS D'ALFIRIN"
+],
+[
+"VACA ENFERMA",
+"VACA MALALTA"
+],
+[
+"GRAN ÁGUILA",
+"GRAN ÀGUILA"
+],
+[
+"CAZADORES",
+"CAÇADORS"
+],
+[
+"JINETE ORIENTAL",
+"GENET ORIENTAL"
+],
+[
+"TUMULARIOS",
+"TUMULARIS"
+],
+[
+"ESPECTROS MÍSTICOS",
+"ESPECTRES MÍSTICS"
+],
+[
+"LAS MÍSTICAS",
+"LES MÍSTIQUES"
+],
+[
+"TROL DE LAS NIEVES",
+"TROL DE LES NEUS"
+],
+[
+"MARTILLO DE FËANOR",
+"MARTELL DE FËANOR"
+],
+[
+"TORRE DE OSTIRITH",
+"TORRE D'OSTIRITH"
+],
+[
+"Neutrales",
+"Neutrals"
+],
+[
+"Uno de cada dos sobres trae además una carta neutral en lugar de una Común",
+"Un de cada dos sobres porta a més una carta neutral en lloc d’una Comuna"
+],
+[
+"Semillas de alfirin: {x} se cura y {x} roba 1 carta",
+"Llavors d'alfirin: {1} es cura i {2} roba 1 carta"
+],
+[
+"Marca de Sauron: {x} sufre 1 de daño y pierde Guardia",
+"Marca de Sauron: {1} rep 1 de dany i perd Guàrdia"
+],
+[
+"Marca de Sauron: {x} sufre 1 de daño",
+"Marca de Sauron: {1} rep 1 de dany"
+],
+[
+"Orodruin entra en erupción: {n} de daño a todas las unidades",
+"Orodruin entra en erupció: {1} de dany a totes les unitats"
+],
+[
+"La Gran Águila descubre a las unidades escondidas",
+"La Gran Àguila descobreix les unitats amagades"
+],
+[
+"Estrid le quita {x} a {x}",
+"L’Estrid li treu {1} a {2}"
+],
+[
+"Estrid: no hay ninguna mejora que quitar",
+"Estrid: no hi ha cap millora per treure"
+],
+[
+"Bronwyn cuida de {x}",
+"La Bronwyn cuida {1}"
+],
+[
+"Vaca enferma: su leche negra hace 2 de daño a todas las unidades enemigas",
+"Vaca malalta: la seva llet negra fa 2 de dany a totes les unitats enemigues"
+],
+[
+"Las Místicas muestran quiénes son: sus Espectros llegan a la mano de {x}",
+"Les Místiques mostren qui són: els seus Espectres arriben a la mà de {1}"
+],
+[
+"El mûmak aplasta a {x}: 2 de daño",
+"El mûmak aixafa {1}: 2 de dany"
+],
+[
+"Los arqueros de Ostirith hacen 1 de daño a {x}",
+"Els arquers d’Ostirith fan 1 de dany a {1}"
+],
+[
+"hace 2 de daño a todas las unidades enemigas.",
+"fa 2 de dany a totes les unitats enemigues."
+],
+[
+"Actualizar",
+"Actualitzar"
+],
+[
+"Los mazos ahora son de 30 cartas",
+"Les baralles ara són de 30 cartes"
+],
+[
+"Los mazos iniciales ya están actualizados.",
+"Les baralles inicials ja estan actualitzades."
+],
+[
+"Si has creado mazos tuyos, pulsa «Actualizar» en cada uno y añade las cartas que le faltan. El botón «Completar mazo» puede hacerlo por ti.",
+"Si has creat baralles teves, prem «Actualitzar» a cadascuna i afegeix les cartes que li falten. El botó «Completa la baralla» ho pot fer per tu."
+],
+[
+"Hasta que lo hagas, se completarán solos en cada partida.",
+"Fins que ho facis, es completaran soles a cada partida."
+],
+[
+"Neutral",
+"Neutral"
+],
+[
+"OK",
+"D'acord"
 ]
 ];

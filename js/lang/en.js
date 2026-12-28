@@ -4684,5 +4684,241 @@ window.ROP_LANG.en = [
 [
 "Elegiréis personaje y mazo cuando estéis los dos. Es amistoso: no da puntos.",
 "You'll both choose a character and a deck once you're in. It's a friendly match: no points."
+],
+[
+"Semillas de alfirin",
+"Alfirin Seeds"
+],
+[
+"Vaca enferma",
+"Sick Cow"
+],
+[
+"Gran Águila",
+"Great Eagle"
+],
+[
+"Cazadores",
+"Hunters"
+],
+[
+"Jinete oriental",
+"Easterling Rider"
+],
+[
+"Tumularios",
+"Barrow-wights"
+],
+[
+"Espectros místicos",
+"Mystic Wraiths"
+],
+[
+"Las Místicas",
+"The Mystics"
+],
+[
+"Trol de las nieves",
+"Snow Troll"
+],
+[
+"Martillo de Fëanor",
+"Hammer of Fëanor"
+],
+[
+"Marca de Sauron",
+"Mark of Sauron"
+],
+[
+"Torre de Ostirith",
+"Tower of Ostirith"
+],
+[
+"Cura 2 VIDA a una unidad aliada y roba 1 carta.",
+"Heal an allied unit for 2 HP and draw 1 card."
+],
+[
+"descubre a las unidades enemigas escondidas.",
+"reveal hidden enemy units."
+],
+[
+"quita la última mejora a la unidad enemiga que más lleve.",
+"remove the last upgrade from the enemy unit wearing the most."
+],
+[
+"cura 3 VIDA a tu líder.",
+"heal your leader for 3 HP."
+],
+[
+"Hacen 2 de daño más a las unidades con Guardia.",
+"They deal 2 more damage to units with Guard."
+],
+[
+"Hace 2 de daño más al atacar a un líder.",
+"Deals 2 more damage when attacking a leader."
+],
+[
+"los Espectros místicos llegan a tu mano.",
+"the Mystic Wraiths come to your hand."
+],
+[
+"Después de atacar, descansa un turno.",
+"After attacking, it rests for a turn."
+],
+[
+"Al atacar a una unidad, hace 2 de daño a las dos de al lado.",
+"When attacking a unit, it deals 2 damage to the two next to it."
+],
+[
+"+1/+1, y otro +1/+1 por cada mejora que ya lleve.",
+"+1/+1, plus another +1/+1 for each upgrade already worn."
+],
+[
+"Una unidad enemiga pierde Guardia y sufre 1 de daño.",
+"An enemy unit loses Guard and takes 1 damage."
+],
+[
+"Durante 3 turnos, al empezar tu turno hace 1 de daño a la unidad enemiga con más ATQ.",
+"For 3 turns, at the start of your turn it deals 1 damage to the enemy unit with the most ATK."
+],
+[
+"Hace 2 de daño a todas las unidades, también a las tuyas.",
+"Deal 2 damage to all units, including your own."
+],
+[
+"SEMILLAS DE ALFIRIN",
+"ALFIRIN SEEDS"
+],
+[
+"VACA ENFERMA",
+"SICK COW"
+],
+[
+"GRAN ÁGUILA",
+"GREAT EAGLE"
+],
+[
+"CAZADORES",
+"HUNTERS"
+],
+[
+"JINETE ORIENTAL",
+"EASTERLING RIDER"
+],
+[
+"TUMULARIOS",
+"BARROW-WIGHTS"
+],
+[
+"ESPECTROS MÍSTICOS",
+"MYSTIC WRAITHS"
+],
+[
+"LAS MÍSTICAS",
+"THE MYSTICS"
+],
+[
+"TROL DE LAS NIEVES",
+"SNOW TROLL"
+],
+[
+"MARTILLO DE FËANOR",
+"HAMMER OF FËANOR"
+],
+[
+"MARCA DE SAURON",
+"MARK OF SAURON"
+],
+[
+"TORRE DE OSTIRITH",
+"TOWER OF OSTIRITH"
+],
+[
+"Neutrales",
+"Neutral"
+],
+[
+"Uno de cada dos sobres trae además una carta neutral en lugar de una Común",
+"One in two packs also has a neutral card instead of a Common"
+],
+[
+"Semillas de alfirin: {x} se cura y {x} roba 1 carta",
+"Alfirin Seeds: {1} heals and {2} draws 1 card"
+],
+[
+"Marca de Sauron: {x} sufre 1 de daño y pierde Guardia",
+"Mark of Sauron: {1} takes 1 damage and loses Guard"
+],
+[
+"Marca de Sauron: {x} sufre 1 de daño",
+"Mark of Sauron: {1} takes 1 damage"
+],
+[
+"Orodruin entra en erupción: {n} de daño a todas las unidades",
+"Orodruin erupts: {1} damage to all units"
+],
+[
+"La Gran Águila descubre a las unidades escondidas",
+"The Great Eagle reveals the hidden units"
+],
+[
+"Estrid le quita {x} a {x}",
+"Estrid takes {1} away from {2}"
+],
+[
+"Estrid: no hay ninguna mejora que quitar",
+"Estrid: there is no upgrade to remove"
+],
+[
+"Bronwyn cuida de {x}",
+"Bronwyn looks after {1}"
+],
+[
+"Vaca enferma: su leche negra hace 2 de daño a todas las unidades enemigas",
+"Sick Cow: its black milk deals 2 damage to all enemy units"
+],
+[
+"Las Místicas muestran quiénes son: sus Espectros llegan a la mano de {x}",
+"The Mystics show who they are: their Wraiths come to {1}'s hand"
+],
+[
+"El mûmak aplasta a {x}: 2 de daño",
+"The mûmak crushes {1}: 2 damage"
+],
+[
+"Los arqueros de Ostirith hacen 1 de daño a {x}",
+"The archers of Ostirith deal 1 damage to {1}"
+],
+[
+"hace 2 de daño a todas las unidades enemigas.",
+"deal 2 damage to all enemy units."
+],
+[
+"Actualizar",
+"Update"
+],
+[
+"Los mazos ahora son de 30 cartas",
+"Decks now hold 30 cards"
+],
+[
+"Los mazos iniciales ya están actualizados.",
+"Starter decks are already updated."
+],
+[
+"Si has creado mazos tuyos, pulsa «Actualizar» en cada uno y añade las cartas que le faltan. El botón «Completar mazo» puede hacerlo por ti.",
+"If you have built your own decks, press “Update” on each one and add the missing cards. The “Complete deck” button can do it for you."
+],
+[
+"Hasta que lo hagas, se completarán solos en cada partida.",
+"Until you do, they will be completed automatically in every match."
+],
+[
+"Neutral",
+"Neutral"
+],
+[
+"OK",
+"OK"
 ]
 ];

@@ -8,6 +8,7 @@ function valorCarta(c, s, o){
   if (c.bando === Z) return valorNaz(c, s, o, base);
   if (c.bando === H) return valorH(c, s, o, base);
   if (c.bando === TM) return valorP(c, s);
+  if (c.bando === NT) return valorNT(c, s, o, base);
   switch (c.id){
     case 1: return base + s.board.filter(x => x.c.bando === E && has(x, 'GUARDIA')).length * 1.6 - .4;
     case 8: case 12: return base + aliados(E) * .9;
@@ -38,7 +39,7 @@ function planMana(s, o, tope = s.mana){   // el grupo de cartas que mejor aprove
     if (!mejor || v > mejor.v) mejor = {v, g};
   }
   if (!mejor) return null;
-  const orden = c => c.id === 76 || c.id === 93 || c.id === 97 ? 4 : [98, 101, 102, 103, 104, 107, 64, 68, 77, 78, 14, 16, 21, 25, 44, 47].includes(c.id) ? 0 : c.id === 48 ? 0 : [1, 8, 12, 27, 29].includes(c.id) ? 2 : c.tipo === 'Unidad' ? 1 : 3;   // los refuerzos, cuando ya hay a quién reforzar
+  const orden = c => c.id === 76 || c.id === 93 || c.id === 97 ? 4 : [98, 101, 102, 103, 104, 107, 113, 128, 130, 117, 64, 68, 77, 78, 14, 16, 21, 25, 44, 47].includes(c.id) ? 0 : c.id === 48 ? 0 : [1, 8, 12, 27, 29].includes(c.id) ? 2 : c.tipo === 'Unidad' ? 1 : 3;   // los refuerzos, cuando ya hay a quién reforzar
   return mejor.g.sort((a, b) => orden(a) - orden(b) || b.coste - a.coste)[0];
 }
 function objetivoAliado(c, s){

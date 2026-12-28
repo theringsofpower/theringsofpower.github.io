@@ -31,7 +31,7 @@ function pintarYunque(){
     box._id = c.id; box.innerHTML = `<div class="fjCarta">${cardHTML(c)}<i class="fjCalor"></i></div><div class="fjDatos"><p class="fjN"></p><div class="fjB"><button type="button" id="fjForjar"></button><button type="button" id="fjFundir"></button></div><small class="fjPor" role="status"></small></div>`;
   }
   box.querySelector('.fjCarta').classList.toggle('no', !n);
-  box.querySelector('.fjN').innerHTML = `<b>${esc(c.nombre)}</b><br><span>${esc(c.rareza)}</span> · <span>Tienes ${n} de ${mx}</span>`;
+  box.querySelector('.fjN').innerHTML = `<b>${esc(c.nombre)}</b><br><span>${c.bando === NT ? 'Neutral' : esc(c.rareza)}</span> · <span>Tienes ${n} de ${mx}</span>`;
   const F = $('fjForjar'), D = $('fjFundir');
   F.innerHTML = `<span>Forjar</span> ${k} ${MTH}`; D.innerHTML = `<span>Fundir una</span> +${FUNDIR[c.rareza]} ${MTH}`;
   F.disabled = fjBusy || n >= mx || m < k; D.disabled = fjBusy || !s;

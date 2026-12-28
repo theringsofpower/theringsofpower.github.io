@@ -4,7 +4,7 @@
    junto con lo que ha pasado (golpes, cartas, muertes…) para que el rival lo vea animado. Cada jugada se confirma y, si se pierde, se repite hasta que llega.
    Es amistoso: no da puntos, ni gestas, ni cuenta como victoria. */
 const Red = (() => {
-  const PROTO = '7.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
+  const PROTO = '8.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
   const yoId = Math.floor(performance.now() * 1000 % 1e6).toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36)).join('');
   const LATIDO = 4000, PERDIDO = 13000;
   let R = null;   // sala actual
@@ -14,7 +14,7 @@ const Red = (() => {
   const encC = c => { const t = TOK.indexOf(c); if (t >= 0) return 't' + t; if (byId(c.id) === c) return c.id; const o = {i:c.id}; EXTRA.forEach(k => { if (c[k] !== undefined) o[k] = c[k]; }); return o; };
   const decC = x => { if (typeof x === 'string') return TOK[+x.slice(1)] || ORCO; if (typeof x === 'number') return byId(x); const o = {...(x.i === 'gandalf' ? GANDALF : byId(+x.i))}; EXTRA.forEach(k => { if (x[k] !== undefined) o[k] = k[0] === '_' ? !!x[k] : +x[k]; }); return o; };
   const encS = s => ({hp:s.hp, f:s.f, max:s.max, mana:s.mana, pw:s.pw, pwT:s.pwT, hz:s.hz || 0, hand:s.hand.map(encC), deck:s.deck.map(encC), lugares:s.lugares.map(x => [x.id, x.n]), olas:s.olas.map(o => o.n), cem:s.cem || [],
-    board:s.board.map(u => ({i:u.id, c:encC(u.c), a:u.atk, v:u.vid, d:u.dmg, r:+!!u.rdy, e:+!!u.emb, m:u.mej, s:+!!u.shield, l:u.lockedUntil, t:u.tmp || 0, sp:+!!u.esp, fa:+!!u.fan, es:+!!u.esc}))});
+    board:s.board.map(u => ({i:u.id, c:encC(u.c), a:u.atk, v:u.vid, d:u.dmg, r:+!!u.rdy, e:+!!u.emb, m:u.mej, s:+!!u.shield, l:u.lockedUntil, t:u.tmp || 0, sp:+!!u.esp, fa:+!!u.fan, es:+!!u.esc, sg:+!!u.sinG}))});
   const encG = () => ({p:encS(G.p), e:encS(G.e), turn:G.turn, tn:G.tn, over:G.over, uid, log:G.log.slice(0, 80)});
   const gira = k => k === 'p' ? 'e' : k === 'e' ? 'p' : k;
   const decS = (x, s, viejas) => {
@@ -23,7 +23,7 @@ const Red = (() => {
     s.lugares = x.lugares.map(([id, n]) => { const o = s.lugares.find(y => y.id === id) || {...byId(id)}; o.n = +n; return o; });
     const libres = s.olas.slice(); s.olas = x.olas.map(n => { const j = libres.findIndex(o => o.n === n || o.n === n + 1), o = j >= 0 ? libres.splice(j, 1)[0] : {}; o.n = +n; return o; });
     s.board = x.board.map(u => { const o = viejas.get(+u.i) || {id:+u.i, c:decC(u.c), nw:true};   // la misma unidad conserva su objeto (y su carta en pantalla)
-      return Object.assign(o, {atk:+u.a, vid:+u.v, dmg:+u.d, rdy:!!u.r, emb:!!u.e, mej:(u.m || []).map(Number), shield:!!u.s, lockedUntil:u.l == null ? undefined : +u.l, tmp:+u.t || 0, esp:!!u.sp, fan:!!u.fa, esc:!!u.es}); });
+      return Object.assign(o, {atk:+u.a, vid:+u.v, dmg:+u.d, rdy:!!u.r, emb:!!u.e, mej:(u.m || []).map(Number), shield:!!u.s, lockedUntil:u.l == null ? undefined : +u.l, tmp:+u.t || 0, esp:!!u.sp, fan:!!u.fa, esc:!!u.es, sinG:!!u.sg}); });
   };
   const pon = x => {   // el mensaje viene desde el punto de vista del rival: se le da la vuelta
     const viejas = new Map([...G.p.board, ...G.e.board].map(u => [u.id, u]));
@@ -97,7 +97,7 @@ const Red = (() => {
 
   /* ---- Preparar la partida (la monta quien crea la sala) ---- */
   const miFicha = () => { const h = hero(), on = window.GameBridge && GameBridge.online, nk = on && $('ropNick') ? $('ropNick').textContent.trim() : ''; return {n:(nk || h.n).slice(0, 20), h:h.id, c:activeDeck().cartas.map(([a, b]) => [a, b])}; };
-  const limpia = y => { const h = HEROES.find(q => q.id === (y && y.h)) || HEROES[0]; return {n:String((y && y.n) || h.n).slice(0, 20), h:h.id, c:((y && y.c) || []).map(([a, b]) => [+a, Math.min(4, +b || 0)]).filter(([a, b]) => byId(a) && b > 0)}; };
+  const limpia = y => { const h = HEROES.find(q => q.id === (y && y.h)) || HEROES[0]; return {n:String((y && y.n) || h.n).slice(0, 20), h:h.id, c:((y && y.c) || []).map(([a, b]) => [+a, Math.min(5, +b || 0)]).filter(([a, b]) => byId(a) && b > 0)}; };
   const lado = (y, otro) => ({n:y.n === otro.n && y === R.el ? y.n + ' (rival)' : y.n, hp:20, f:0, max:0, mana:0, board:[], hand:[], lugares:[], olas:[], deck:[]});
   const tablero = () => {
     dlg.close(); $('magePick').classList.remove('show'); $('result').className = ''; $('endpop').classList.remove('show'); document.body.classList.remove('fighting');

@@ -88,8 +88,8 @@ function renderShop(){
   $('packs').innerHTML = available; enteras($('packs'));
   const faction = packSel?.faccion || E;
   $('shopTodas').hidden = !SAVE.invitado;
-  if (!$('pool').dataset.faction || $('pool').dataset.faction !== faction){ $('pool').dataset.faction = faction; $('pool').innerHTML = poolList(faction).map(c => `<button class="pthumb pr-${RAREZA[c.rareza]}" data-id="${c.id}" aria-label="${esc(c.nombre)} (${esc(c.rareza)})">${cardHTML(c)}</button>`).join(''); }
-  $('odds').textContent = 'Probabilidad por carta: ' + oddsDe(faction).map(([n, p]) => `${n} ${Math.round(p)}%`).join(' · ') + ' · Al menos una Rara o mejor en cada sobre' + (faction === N ? ' · La Gran Ola es muy difícil de conseguir (al comprar 10 sobres de Númenor, al menos 1 es segura)' : '');
+  if (!$('pool').dataset.faction || $('pool').dataset.faction !== faction){ $('pool').dataset.faction = faction; $('pool').innerHTML = [...poolList(faction), ...poolList(NT)].map(c => `<button class="pthumb pr-${RAREZA[c.rareza]}" data-id="${c.id}" aria-label="${esc(c.nombre)} (${c.bando === NT ? 'Neutral' : esc(c.rareza)})">${cardHTML(c)}</button>`).join(''); }
+  $('odds').textContent = 'Probabilidad por carta: ' + oddsDe(faction).map(([n, p]) => `${n} ${Math.round(p)}%`).join(' · ') + ' · Al menos una Rara o mejor en cada sobre' + ' · Uno de cada dos sobres trae además una carta neutral en lugar de una Común' + (faction === N ? ' · La Gran Ola es muy difícil de conseguir (al comprar 10 sobres de Númenor, al menos 1 es segura)' : '');
   const qty = packSel?.qty || 1;
   $('packCant').innerHTML = PACK_BATCHES.map(q => `<button type="button" data-q="${q}" class="${q === qty ? 'sel' : ''}" aria-pressed="${q === qty}">×${q}</button>`).join('');
   const cost = qty * PACK_COST, falta = cost - SAVE.pts;
@@ -116,13 +116,14 @@ function buyPack(){
   // Se generan los sobres de dos en dos: no pueden contener dos copias
   // de la misma carta. La protección de cartas nuevas se aplica en cada sobre.
   for (let p = 0; p < qty; p++) {
-    const usadasEnSobre = new Set(); let buena = false, leg = false;
+    const usadasEnSobre = new Set(); let buena = false, leg = false, neutras = neutralesDe();
     for (let slot = 0; slot < PACK_CARDS; slot++) {
       const ultima = slot === PACK_CARDS - 1;
       let c = pullCard(faction, usadasEnSobre, SAVE.inv, ultima && !leg && racha >= SIN_LEGENDARIA ? 'Legendaria' : ultima && !buena ? 'Rara' : '');
       if (forzada && forzada.p === p && forzada.s === slot && !olaSalida && !usadasEnSobre.has(GRAN_OLA)) c = byId(GRAN_OLA);
+      if (neutras && !ultima && c.rareza === 'Común'){ neutras--; c = pullCard(NT, usadasEnSobre); }
       if (c.id === GRAN_OLA) olaSalida = true;
-      usadasEnSobre.add(c.id); if (c.rareza !== 'Común') buena = true; if (c.rareza === 'Legendaria') leg = true;
+      usadasEnSobre.add(c.id); if (c.rareza !== 'Común' && c.bando !== NT) buena = true; if (c.rareza === 'Legendaria') leg = true;
       cards.push(c);
 
       const actuales = SAVE.inv[c.id] || 0;

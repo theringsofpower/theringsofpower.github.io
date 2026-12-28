@@ -245,7 +245,7 @@ if (!bridge) {
         }
       }
       currentUser = user;
-      bridge.online = true;
+      bridge.online = true; bridge.alta = (player && player.profile && player.profile.created_at) || (user && user.created_at) || '';
       persistence.attach(user.id, cloud.save, cloud.stats);
       bridge.applySave(cloud.save);
       updateBadge(player); setDot('saved');
@@ -256,7 +256,7 @@ if (!bridge) {
 
   function goOffline(note) {
     persistence && persistence.detach(); currentUser = null;
-    bridge.online = false; bridge.stats = { wins: 0, losses: 0 };
+    bridge.online = false; bridge.alta = ''; bridge.stats = { wins: 0, losses: 0 };
     bridge.applySave(bridge.defaultSave());
     badge.hidden = true; prof.hidden = true; document.body.classList.remove('es-admin'); closeModal();
     bridge.returnToStart(note);

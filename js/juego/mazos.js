@@ -2,7 +2,7 @@
 // [id carta, copias]. Los iniciales no se pueden editar.
 const MAZOS = [
   // El jugador empieza únicamente con el mazo de Elfos. El mazo oscuro queda reservado a la IA.
-  {id:'elfos', clase:'elf', nombre:'Mazo inicial: Elfos', cartas:[[1,4],[2,1],[3,2],[4,4],[5,1],[6,1],[7,2],[8,2],[9,2],[10,2],[11,2],[12,1],[13,1]]}
+  {id:'elfos', clase:'elf', nombre:'Mazo inicial: Elfos', cartas:[[1,4],[2,1],[3,2],[4,4],[5,2],[6,1],[7,2],[8,2],[9,2],[10,2],[11,2],[12,1],[13,1],[113,1],[116,1],[118,1],[125,1]]}
 ];
 const CARD_BY_ID = new Map(CARDS.map(c => [c.id, c]));
 const byId = id => CARD_BY_ID.get(id);
@@ -10,7 +10,7 @@ const byId = id => CARD_BY_ID.get(id);
 const ACTIVAS = new Set(MAZOS.flatMap(m => m.cartas.map(([id]) => id)));
 
 /* Mazos propios: cada mazo pertenece a una facción y se puede seleccionar para jugar. */
-const DECK_SIZE = 25, MIN_DECK_SIZE = 25, MAX_COPIES = 3, MAX_USER_DECKS = 4;
+const DECK_SIZE = 30, MIN_DECK_SIZE = 30, MAX_COPIES = 3, MAX_USER_DECKS = 4;
 // Límites especiales por carta: Mirdania x5, Guardias de Lindon x4, Elrond x2 y El Extraño x1.
 const maxCopiesFor = id => byId(id)?.bando === TM || id === 87 ? 1 : ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
@@ -18,8 +18,8 @@ const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'nume
 /* El invitado (modo prueba) y el administrador (clase es-admin, la pone auth-ui.js) tienen además un mazo completo de cada facción,
    los mismos que usa la IA. No se guardan en la cuenta ni tocan su colección: una facción nueva aparece sola. */
 const esAdmin = () => document.body.classList.contains('es-admin'), MAZO_ADMIN = 'rop_admin_mazo';
-/* Solo para el administrador: el mazo mixto más fuerte que salió de probar unos 11.800 en partidas simuladas (gana el 92 % contra los seis de la IA) */
-const MAZO_DEL_ANILLO = [[4,1],[46,3],[47,2],[49,3],[68,1],[82,1],[87,1],[91,2],[95,1],[99,2],[102,1],[104,2],[105,3],[110,1],[111,1]];
+/* Solo para el administrador: el mazo mixto más fuerte que salió de probar unos 3.000 en partidas simuladas (gana el 94 % contra los seis de la IA) */
+const MAZO_DEL_ANILLO = [[4,2],[14,1],[46,3],[47,2],[49,2],[68,3],[80,1],[82,2],[87,1],[91,2],[95,2],[97,1],[99,2],[102,1],[104,2],[105,1],[110,1],[128,1]];
 const mazosInvitado = () => SAVE.invitado || esAdmin() ? [['inv-oscuro', 'Fuerzas Oscuras', O, IA_OSCURO], ['inv-enanos', 'Enanos', D, IA_ENANOS], ['inv-numenor', 'Númenor', N, IA_NUMENOR], ['inv-nazgul', 'Nazgûl', Z, IA_NAZGUL], ['inv-harfoot', 'Pelosos', H, IA_HARFOOT]]
   .map(([id, n, f, cartas]) => ({id, nombre:'Mazo completo: ' + n, clase:factionClass(f), cartas})).concat(esAdmin() ? [{id:'inv-admin', nombre:'El mazo del Anillo', clase:'mixed', cartas:MAZO_DEL_ANILLO}] : []) : [];
 /* Mazos guardados antes del límite de El Extraño: las copias de más se juegan como «El Extraño caído» (y si no cabe, Largo o Poppy). No se toca lo guardado. */
@@ -28,7 +28,17 @@ function ajustado(cartas){
   for (const id of [102, 82, 81]) while (n > 0 && (q[id] || 0) < maxCopiesFor(id)){ q[id] = (q[id] || 0) + 1; n--; }
   return Object.entries(q).map(([id, c]) => [+id, c]);
 }
-const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, cartas:ajustado(d.cartas), clase:factionClass(d.faccion || E), user:true}))];
+/* Mazos guardados cuando eran de 25: para jugar se completan solos hasta 30 (primero con tus cartas; si no llegan, con Comunes prestadas). Lo guardado no se toca: el jugador lo edita cuando quiera. */
+const cuantas = cartas => cartas.reduce((n, [, q]) => n + q, 0), COMPLETOS = new Map();
+function completo(d){
+  const base = ajustado(d.cartas), t = cuantas(base); if (!t || t >= DECK_SIZE) return base;
+  const llave = JSON.stringify([d.faccion, base, SAVE.inv, legacyBase()]), ya = COMPLETOS.get(d.id); if (ya && ya[0] === llave) return ya[1];
+  const q = Object.fromEntries(base), f = d.faccion || E;
+  rellena(q, f, c => Math.min(copiesOf(c.id), maxCopiesFor(c.id)));
+  rellena(q, f, c => c.rareza === 'Común' && !c.especial ? maxCopiesFor(c.id) : 0);
+  const r = Object.entries(q).map(([id, n]) => [+id, n]); COMPLETOS.set(d.id, [llave, r]); return r;
+}
+const allDecks = () => [...MAZOS, ...mazosInvitado(), ...SAVE.decks.map(d => ({...d, guardadas:cuantas(d.cartas), cartas:completo(d), clase:factionClass(d.faccion || E), user:true}))];
 /* El mazo completo que el administrador dejó elegido en este dispositivo */
 function recuperaMazoAdmin(){ if (!esAdmin()) return; try { const id = localStorage.getItem(MAZO_ADMIN); if (id && mazosInvitado().some(m => m.id === id)) SAVE.sel = id; } catch (e) {} }
 const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
@@ -36,7 +46,7 @@ const activeDeck = () => allDecks().find(d => d.id === SAVE.sel) || MAZOS[0];
    Las cuentas nuevas y el invitado no: solo cuenta lo que hay en la colección (SAVE.inv). */
 const LEGACY_TAG = 'legacy-base-v1';
 const legacyBase = () => Array.isArray(SAVE.codes) && SAVE.codes.includes(LEGACY_TAG);
-const copiesOf = id => { const c = byId(id); if (!c) return 0; const base = (legacyBase() && c.bando === E) ? MAZOS.find(m => m.id === 'elfos') : null; return (base?.cartas.find(([x]) => x === id)?.[1] || 0) + (SAVE.inv[id] || 0); };
+const copiesOf = id => { const c = byId(id); if (!c) return 0; const base = legacyBase() ? MAZOS.find(m => m.id === 'elfos') : null; return (base?.cartas.find(([x]) => x === id)?.[1] || 0) + (SAVE.inv[id] || 0); };
 const usaMazo = id => { SAVE.sel = id; if (esAdmin()) try { id.startsWith('inv-') ? localStorage.setItem(MAZO_ADMIN, id) : localStorage.removeItem(MAZO_ADMIN); } catch (e) {} saveGame(); updateBal(); };
 let delArm = null;
 const DECK_IMG = Object.fromEntries(Object.entries({elf:'elfos',dark:'fuerzas_oscuras',dwarf:'enanos',numenor:'numenor',nazgul:'nueve',harfoot:'harfoots',mixed:'mixto'}).map(([k,v]) => [k, `${IMG_DIR}creamazo/mazo_${v}.webp`]));
@@ -47,12 +57,12 @@ function renderDecks(){
     const cartas = m.cartas.map(([id, q]) => ({c: byId(id), q}));
     const coste = (cartas.reduce((n, x) => n + x.c.coste * x.q, 0) / total).toFixed(1);
     const enUso = m.id === act;
-    const foot = `<div class="dfoot"><button data-act="use" data-deck="${m.id}"${enUso ? ' class="on" aria-pressed="true"' : ''}>${enUso ? '&#10004; En uso' : 'Usar para jugar'}</button>${m.user ? `<button data-act="edit" data-deck="${m.id}">Editar</button><button data-act="del" data-deck="${m.id}">${delArm === m.id ? '¿Seguro? Borrar' : 'Borrar'}</button>` : ''}</div>`;
+    const foot = `<div class="dfoot"><button data-act="use" data-deck="${m.id}"${enUso ? ' class="on" aria-pressed="true"' : ''}>${enUso ? '&#10004; En uso' : 'Usar para jugar'}</button>${m.user ? `<button data-act="edit" data-deck="${m.id}"${m.guardadas < DECK_SIZE ? ' class="pide"' : ''}>${m.guardadas < DECK_SIZE ? 'Actualizar' : 'Editar'}</button><button data-act="del" data-deck="${m.id}">${delArm === m.id ? '¿Seguro? Borrar' : 'Borrar'}</button>` : ''}</div>`;
     const img = DECK_IMG[m.clase] || DECK_IMG.mixed;
     return `<div class="deck dbox ${m.clase}${enUso ? ' use' : ''}">
       <button class="dimg" data-act="view" data-deck="${m.id}" aria-label="Ver las cartas de ${esc(m.nombre)}"><img draggable="false" src="${img}" alt=""></button>
       <h3>${esc(m.nombre)}</h3>
-      <div class="sub"><span class="lock">${m.user ? 'MAZO PROPIO' : '&#128274; INICIAL'}</span><span>${total} cartas</span><span>Coste medio ${coste}</span></div>
+      <div class="sub"><span class="lock">${m.user ? 'MAZO PROPIO' : '&#128274; INICIAL'}</span>${m.user && m.guardadas < DECK_SIZE ? `<span class="corto">${m.guardadas} / ${DECK_SIZE} cartas</span>` : `<span>${total} cartas</span>`}<span>Coste medio ${coste}</span></div>
       ${foot}
     </div>`;
   });
@@ -95,7 +105,9 @@ $('decklist').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.t
 let bd = null;
 const bdTotal = () => Object.values(bd.q).reduce((n, x) => n + x, 0);
 /* Cartas que caben en el mazo que se está haciendo: las de su facción y los premios de la Senda que ya tengas */
-const cabe = c => bd.faccion === 'Mixto' && c.bando !== TM || c.bando === bd.faccion || c.bando === TM && copiesOf(c.id) > 0;
+const cabeEn = (c, f) => f === 'Mixto' && c.bando !== TM || c.bando === f || c.bando === NT || c.bando === TM && copiesOf(c.id) > 0, cabe = c => cabeEn(c, bd.faccion);
+/* En el constructor salen primero las de la facción, después los premios de la Senda y al final las neutrales */
+const ordenCaja = (x, y) => (x.bando === NT) - (y.bando === NT) || (x.bando === TM) - (y.bando === TM) || x.id - y.id;
 const bdBoxTotal = () => CARDS
   .filter(cabe)
   .reduce((n, c) => n + copiesOf(c.id), 0);
@@ -115,12 +127,12 @@ function openBuilder(id, fac){
   $('bdFaction').value = bd.faccion;
   $('bdFacTag').textContent = nomBando(bd.faccion);
   $('bdTitle').textContent = d ? 'Editar mazo' : 'Crear mazo';
-  renderBuilderPool();
+  bd.fil = ''; renderBuilderPool();
   updateBd(); show('builder'); window.scrollTo(0, 0);
 }
 function renderBuilderPool(){
-  const pool = CARDS.filter(cabe).sort((x, y) => (y.bando === TM) - (x.bando === TM) || x.id - y.id);
-  const F = bd.faccion === 'Mixto' ? ['', E, O, D, N, Z, H] : [];
+  const pool = CARDS.filter(cabe).sort(ordenCaja);
+  const F = bd.faccion === 'Mixto' ? ['', E, O, D, N, Z, H, NT] : ['', bd.faccion, NT];
   $('bdFil').innerHTML = F.map(f => `<button type="button" data-f="${f}"${(bd.fil || '') === f ? ' class="on"' : ''}>${nomBando(f) || 'Todas'}</button>`).join('');
   bdPag.set(pool.filter(c => !bd.fil || c.bando === bd.fil), true);
 }
@@ -148,13 +160,13 @@ $('bdSum').innerHTML = Object.keys(bd.q).map(Number).sort((x, y) => byId(x).cost
 $('bdPool').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.disabled || !bd) return;
   const id = +b.closest('.bdc').dataset.id;
-  if (b.dataset.act === 'view'){ list = CARDS.filter(cabe); return open(list.findIndex(c => c.id === id)); }
+  if (b.dataset.act === 'view'){ list = CARDS.filter(c => cabe(c) && (!bd.fil || c.bando === bd.fil)).sort(ordenCaja); return open(list.findIndex(c => c.id === id)); }
   if (b.dataset.act === 'add' && (bd.q[id] || 0) >= Math.min(copiesOf(id), maxCopiesFor(id))) return;
   bd.q[id] = (bd.q[id] || 0) + (b.dataset.act === 'add' ? 1 : -1);
   if (!bd.q[id]) delete bd.q[id];
   updateBd();
 };
-$('bdFaction').onchange = () => { if (!bd) return; bd.faccion = $('bdFaction').value; if (bd.faccion !== 'Mixto') Object.keys(bd.q).forEach(id => { if (![bd.faccion, TM].includes(byId(+id)?.bando)) delete bd.q[id]; }); renderBuilderPool(); updateBd(); };
+$('bdFaction').onchange = () => { if (!bd) return; bd.faccion = $('bdFaction').value; if (bd.faccion !== 'Mixto') Object.keys(bd.q).forEach(id => { if (![bd.faccion, TM, NT].includes(byId(+id)?.bando)) delete bd.q[id]; }); bd.fil = ''; renderBuilderPool(); updateBd(); };
 $('bdName').oninput = () => { if (bd) updateBd(); };
 $('bdSave').onclick = () => {
   if (!bd || (!bd.id && SAVE.decks.length >= MAX_USER_DECKS) || bdTotal() < MIN_DECK_SIZE || bdTotal() > DECK_SIZE || !$('bdName').value.trim()) return;
