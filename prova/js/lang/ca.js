@@ -4916,5 +4916,17 @@ window.ROP_LANG.ca = [
 [
 "Pasar canción",
 "Passar cançó"
+],
+[
+"Los duelos con amigos son solo para jugadores registrados.",
+"Els duels amb amics són només per a jugadors registrats."
+],
+[
+"Inicia sesión y entrarás al duelo con tu código.",
+"Inicia sessió i entraràs al duel amb el teu codi."
+],
+[
+"Inicia sesión con tu cuenta para crear un duelo o unirte a uno.",
+"Inicia sessió amb el teu compte per crear un duel o unir-te a un."
 ]
 ];

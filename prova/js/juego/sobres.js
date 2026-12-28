@@ -30,7 +30,7 @@ function enterMenuCinematic(note){
   const ph = $('prehome'), veil = $('cinematicVeil'), corto = matchMedia('(prefers-reduced-motion:reduce)').matches || document.documentElement.classList.contains('ligero') || !ph.classList.contains('show');
   const T = corto ? 0 : 1500;   // lo que tarda la verja
   document.querySelectorAll('dialog.pergamino[open]').forEach(d => d.close());
-  if (corto) ph.classList.add('cinematic-exit'); else { ph.classList.add('abre'); snd('shield'); setTimeout(() => snd('slide'), 260); }
+  if (corto) ph.classList.add('cinematic-exit'); else { ph.classList.add('abre'); snd('slide'); }
   setTimeout(() => { veil.classList.remove('play'); void veil.offsetWidth; veil.classList.add('play'); }, T);
   setTimeout(() => {
     show('menu');

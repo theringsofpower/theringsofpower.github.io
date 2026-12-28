@@ -4924,5 +4924,17 @@ window.ROP_LANG.en = [
 [
 "Pasar canción",
 "Next song"
+],
+[
+"Los duelos con amigos son solo para jugadores registrados.",
+"Duels with friends are for registered players only."
+],
+[
+"Inicia sesión y entrarás al duelo con tu código.",
+"Log in and you will join the duel with your code."
+],
+[
+"Inicia sesión con tu cuenta para crear un duelo o unirte a uno.",
+"Log in to your account to create a duel or join one."
 ]
 ];

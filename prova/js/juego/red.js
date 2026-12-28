@@ -163,7 +163,10 @@ const Red = (() => {
   };
 
   /* ---- Sala ---- */
+  /* Los duelos (crear y unirse) son solo para jugadores con la sesión iniciada; el invitado ve el candado */
+  const conCuenta = () => !!(window.GameBridge && GameBridge.online);
   const abre = async (rol, code) => {
+    if (!conCuenta()) return pinta();
     sal(); const S = R = {rol, code, j:0, n:0, cola:[], visto:Date.now(), yo:miFicha(), el:null, elId:null, gid:-1, otros:{}, otraYo:false, otraEl:false, pod:MODO.pod}; pinta();
     try {
       const {supabase} = await import('../auth.js'); if (R !== S) return;
@@ -223,6 +226,10 @@ const Red = (() => {
   const listo = () => { if (!enPrep() || R.otraYo || R.fuera) return; R.otraYo = true; R.yo = miFicha(); if (R.j){ lat(); ui(); } else prepara(); pinta(); ambos(); };
   const pinta = () => {
     if (enPrep()){ pintaPrep(); if (!dlg.open) dlg.showModal(); return; } dlg.classList.remove('prep');
+    if (!R && !conCuenta()){
+      dlg.innerHTML = `<h2>Duelo con un amigo</h2><div class="sr-cand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><p>Los duelos con amigos son solo para jugadores registrados.</p><p class="sr-nota">${previo ? 'Inicia sesión y entrarás al duelo con tu código.' : 'Inicia sesión con tu cuenta para crear un duelo o unirte a uno.'}</p><div class="fd-btns"><button type="button" data-s="entra">Iniciar sesión</button><button type="button" data-s="alta">Registrarme</button><button type="button" data-s="cierra">Cerrar</button></div>`;
+      if (!dlg.open) dlg.showModal(); return;
+    }
     const h = hero(), d = activeDeck(), pie = `<p class="sr-yo"><img src="${h.img}" alt=""><span><b>${esc(h.n)}</b><small>${esc(d.nombre || '')}</small></span></p>`;
     dlg.innerHTML = '<h2>Duelo con un amigo</h2>' + (!R ? `${pie}<div class="sr-dos"><div><p>Crea la sala y pásale el enlace a tu amigo.</p><button type="button" data-s="crea">Crear duelo</button></div><form><p>¿Te han pasado un código?</p><input name="c" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" aria-label="Código del duelo" value="${esc(previo)}"><button>Unirme</button></form></div><p class="sr-nota">Elegiréis personaje y mazo cuando estéis los dos. Es amistoso: no da puntos.</p><div class="fd-btns"><button type="button" data-s="cierra">Cerrar</button></div>`
       : R.error ? `<p class="sr-mal">${esc(R.error)}</p><div class="fd-btns"><button type="button" data-s="vuelve">Volver</button></div>`
@@ -238,6 +245,7 @@ const Red = (() => {
   dlg.addEventListener('click', async e => {
     const k = e.target.dataset && e.target.dataset.s; if (!k) return; _snd('click');
     if (k === 'crea') abre('h', [...crypto.getRandomValues(new Uint8Array(5))].map(x => LETRAS[x % LETRAS.length]).join(''));
+    else if (k === 'entra' || k === 'alta'){ dlg.close(); $(k === 'entra' ? 'btnLogin' : 'btnRegister').click(); }
     else if (k === 'listo') listo();
     else if (k === 'vuelve'){ sal(); pinta(); }
     else if (k === 'cierra') dlg.close();
@@ -258,10 +266,14 @@ const Red = (() => {
   $('rAgain').onclick = () => { if (!viva()) return otra(); if (R.fuera) return; R.revan = true; pinta(); };
   uiHooks.push(() => { if (!viva() && $('rAgain')._red !== 0){ $('rAgain').disabled = false; $('rAgain').textContent = 'Jugar de nuevo'; } $('rAgain')._red = viva() ? 1 : 0; });
 
-  /* Enlace de invitación (?duelo=CODIGO): al llegar al menú se abre la ventana con el código puesto */
+  /* Enlace de invitación (?duelo=CODIGO): al llegar al menú se abre la ventana con el código puesto. Al invitado se le avisa una vez y, si inicia sesión, se abre entonces */
   const inv = norma(new URLSearchParams((window.__ropInitialUrl || location).search).get('duelo'));
   if (inv.length === 5){
-    previo = inv; const ob = new MutationObserver(() => { if ($('menu').classList.contains('show')){ ob.disconnect(); setTimeout(() => { if (!R && !dlg.open) pinta(); }, 900); } }); ob.observe($('menu'), {attributes:true, attributeFilter:['class']});
+    previo = inv; let avisado = false, listoDesde = 0;
+    const reloj = setInterval(() => {
+      if (!$('menu').classList.contains('show') || R || dlg.open){ listoDesde = 0; return; } if (++listoDesde < 4) return;   // ~1 s en el menú, tranquilo
+      if (conCuenta()){ clearInterval(reloj); pinta(); } else if (!avisado){ avisado = true; pinta(); }
+    }, 300);
   }
   return {get sala(){ return R; }, ventana: pinta, abre, sal, encG, recibe};
 })();
