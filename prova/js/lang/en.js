@@ -3446,8 +3446,8 @@ window.ROP_LANG.en = [
 "Enemy units with 2 ATK or less cannot attack it."
 ],
 [
-"si hay un Nazgûl en tu cementerio, roba 1 carta.",
-"if there is a Nazgûl in your graveyard, draw 1 card."
+"si hay otro Nazgûl en tu cementerio, roba 1 carta.",
+"if there is another Nazgûl in your graveyard, draw 1 card."
 ],
 [
 "Hace 2 de daño más a las unidades heridas.",

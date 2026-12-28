@@ -213,7 +213,7 @@ const CARDS = [
 [54,'Barco Explorador',N,'Unidad','Común',2,2,3,['ENTRADA'],'[Entrada: busca un barco en tu mazo y añádelo a tu mano.]'],
 [53,'La Gran Ola',N,'Cataclismo','Legendaria',6,'','',['SINERGIA'],'[Sinergia: cuenta atrás de 3 turnos. Después, destruye todas las unidades del campo, pero todos los barcos se quedan con 1 VIDA.]'],
 [55,"Exploradores Nazgûl",Z,"Unidad","Común",2,3,2,["ESPECTRO"],"[Espectro]"],
-[56,"Mensajero Nazgûl",Z,"Unidad","Común",2,2,3,["ENTRADA"],"[Entrada: si hay un Nazgûl en tu cementerio, roba 1 carta.]"],
+[56,"Mensajero Nazgûl",Z,"Unidad","Común",2,2,3,["ULTIMO_ALIENTO"],"[Último aliento: si hay otro Nazgûl en tu cementerio, roba 1 carta.]"],
 [57,"Cazador Nazgûl",Z,"Unidad","Común",3,3,4,[],"Hace 2 de daño más a las unidades heridas."],
 [58,"Jinete Nazgûl",Z,"Unidad","Común",3,3,2,["EMBESTIR"],"[Embestir]"],
 [59,"Pícaro Nazgûl",Z,"Unidad","Rara",3,4,2,[],"Cuando ataca a una unidad, no recibe daño."],

@@ -169,7 +169,7 @@ function caidos(){
       if (u.esp) continue;   // Espectro: ya ha vuelto a su sitio
       lg(`${u.c.nombre} (${s.n}) muere`); snd('death'); suceso('muere', {k, u});
       sueltaMejoras(s, u); alCem(s, u.c.id === 12 && !u.c._galadrielReturned ? null : u.c.id === 'gandalf' ? 87 : u.c.id);   // Galadriel, la primera vez, vuelve a la mano; Gandalf descansa como El Extraño (87)
-      muereNT(k, u);
+      muereNT(k, u); muereNaz(k, u);
       if (u.c.id === 12 && !u.c._galadrielReturned) {
         s.hand.push({...u.c, extra:undefined, _galadrielReturned:true});
         lg('Último aliento de Galadriel: vuelve a la mano (una vez por partida)');

@@ -58,9 +58,12 @@ function hechizoNaz(k, c, tgt){
   if (c.id === 78){ const h = hp(tgt, o) - 1; tgt.dmg += h; fx(tgt, '-' + h, 'dmg'); lg(`La Prueba: ${tgt.c.nombre} se queda con 1 VIDA`); }
 }
 
+/* Al morir. El Mensajero ya está en el cementerio cuando se llama: él mismo no cuenta, hace falta otro */
+function muereNaz(k, u){
+  const s = G[k]; if (u.c.id === 56 && nazCaidos(s).length > 1){ drawC(s); lg('Mensajero Nazgûl: roba 1 carta'); }
+}
 function entradaNaz(k, c, u){
   const s = G[k], o = G[foe(k)];
-  if (c.id === 56 && nazCaidos(s).length){ drawC(s); lg('Mensajero Nazgûl: roba 1 carta'); }
   if (c.id === 63){
     const L = [...new Set(nazCaidos(s))];
     if (!L.length) lg('Señor Buscador: no hay ningún Nazgûl en el cementerio');
@@ -110,7 +113,7 @@ function objetivoNaz(s, c){
 function valorNaz(c, s, o, base){
   if (OBJETIVO[c.id] && !objetivoNaz(s, c)) return -1;
   switch (c.id){
-    case 56: return base + (nazCaidos(s).length ? 1.4 : 0);
+    case 56: return base + (nazCaidos(s).length ? .8 : .3);
     case 63: return base + (nazCaidos(s).length ? 1.6 : -1.5);
     case 64: return base + (debiles(o).length ? 1 + Math.max(...debiles(o).map(t => valorU(t, o))) * .4 : -1.6);
     case 66: return base + Math.min(2, MAXB - 1 - s.board.length) * .5;
