@@ -3,6 +3,7 @@ const GLIFO = Object.fromEntries(Object.entries({
   zzz:'<path d="M3 12h8.500L3 21.500h9M12.500 6.500h6L12.500 13.500h6.500M18.500 2.500h4L18.500 7.500h4.300"/>',
   ancla:'<circle cx="12" cy="4.500" r="2.300"/><path d="M12 7v14.500M7.500 10.500h9M3 13.500c.4 5 4 8 9 8s8.600-3 9-8M1.500 16 3 13.200l2.800 1.600M22.500 16 21 13.200l-2.800 1.600"/>',
   ola:'<path d="M1.500 19.500c2-9 7-14.500 13-14.500 4.300 0 7 2.700 7 6-1.300-1.700-3-2.300-4.700-1.900-2.600.6-3.500 3.600-1.500 5.900 1.700 2 4.700 2.700 7.200 2.200M1.500 19.500c2.500-1.600 4.500-1.600 7 0s4.500 1.600 7 0 4.500-1.600 7 0"/>',
+  torre:'<path d="M7.500 21.500V9.500M16.500 21.500V9.500M5.500 9.500h13V3.500h-3v2.500h-2V3.500h-3v2.500h-2V3.500h-3zM4 21.500h16M10.500 21.500v-4a1.500 1.500 0 0 1 3 0v4M12 12v2"/>',
   hoja:'<path d="M4 20C3 10 9 3 21 3c0 12-6 18-14 16.500M4 21.500C7 15 11 11 15.500 8.500M9 14.500V10M12.500 11.500h4"/>',
   calavera:'<path d="M7.500 17.500C4.700 16 3 13.500 3 10.500 3 5.700 7 2.500 12 2.500s9 3.200 9 8c0 3-1.700 5.500-4.500 7v3.500h-9zM10.500 21v-2.500M13.500 21v-2.500"/><path class="ll" d="M6.800 10.800c1.700-.8 3.300-.4 4 .9-.3 2-1.600 2.800-3 2.400-1-.5-1.400-1.800-1-3.300zM17.200 10.800c-1.700-.8-3.300-.4-4 .9.300 2 1.600 2.800 3 2.400 1-.5 1.400-1.800 1-3.300z"/>'
 }).map(([k, d]) => [k, `<svg class="gli g-${k}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`]));
@@ -131,7 +132,7 @@ function capa(n, k, on, crear){
 /* Lugares y Grandes Olas en marcha: miniaturas al margen izquierdo de cada bando, fuera del carril de las unidades.
    Se reutiliza cada miniatura y solo cambia su contador. Con tres o más, se solapan para no ocupar más sitio. */
 function pintarFichas(box, s){
-  const L = [...s.lugares.map(x => ({c:x, n:x.n, ico:x.id === 79 ? 'calavera' : x.bando === H ? 'hoja' : 'ancla', t:x.bando === H ? `${x.nombre}: quedan ${x.n} turno(s)` : x.id === 79 ? `${x.nombre}: recupera al último Nazgûl caído durante ${x.n} turno(s)` : `${x.nombre}: tus barcos cuestan 1 menos durante ${x.n > 50 ? '∞' : x.n} turno(s)`})),
+  const L = [...s.lugares.map(x => ({c:x, n:x.n, ico:x.id === 79 ? 'calavera' : x.bando === H ? 'hoja' : x.bando === NT ? 'torre' : 'ancla', t:x.bando === H || x.bando === NT ? `${x.nombre}: quedan ${x.n} turno(s)` : x.id === 79 ? `${x.nombre}: recupera al último Nazgûl caído durante ${x.n} turno(s)` : `${x.nombre}: tus barcos cuestan 1 menos durante ${x.n > 50 ? '∞' : x.n} turno(s)`})),
     ...s.olas.map(o => ({c:byId(53), n:o.n, ico:'ola', ola:true, t:`La Gran Ola llega en ${o.n} turno(s) y destruye todas las unidades del campo (todos los barcos se quedan con 1 VIDA)`}))];
   if (box._g !== gid){ box._g = gid; box._m = new Map(); box.innerHTML = ''; }
   const vistos = new Set();
@@ -197,7 +198,7 @@ function pintarManoRival(e){
   if (!box){ box = document.createElement('div'); box.id = 'enemyHand'; $('gameLayer').appendChild(box); }
   while (box.children.length > e.hand.length) box.lastChild.remove();
   while (box.children.length < e.hand.length) box.appendChild(elDe('<span class="enemy-back"><img draggable="false" alt="Carta rival"></span>'));
-  e.hand.forEach((c, i) => setAttr(box.children[i].firstChild, 'src', IMG.dorso(c.rareza)));
+  e.hand.forEach((c, i) => setAttr(box.children[i].firstChild, 'src', IMG.dorsoCarta(c)));
   box.style.setProperty('--n', Math.max(1, e.hand.length));
 }
 

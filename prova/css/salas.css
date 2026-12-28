@@ -153,3 +153,6 @@
 @keyframes rcEn{from{opacity:0}}@keyframes rcGira{to{transform:rotate(360deg)}}
 @media(max-height:520px){.pie-reclama{display:inline-block;margin-left:auto;margin-right:8px;border-color:#eaf2ff!important;background:linear-gradient(#5d86d8,#22408c)!important;color:#fff!important}}
 @media(prefers-reduced-motion:reduce){.con-aviso::after,.sf-reclama,.rc-luz,.sendaOtra::after{animation:none!important}}
+
+/* Mazos guardados con menos cartas de las que tocan */
+.deck .sub .corto{color:#ffb39e}.dfoot button.pide{border-color:#ffcf5a;color:#ffe3a0;box-shadow:0 0 12px rgba(255,190,80,.35)}

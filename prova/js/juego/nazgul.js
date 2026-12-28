@@ -15,7 +15,7 @@ const asustada = (u, s) => (s === G.p ? G.e : G.p).board.some(t => teme(u, s, t)
 
 /* Daño que hace u al atacar a t, y el que recibe de vuelta */
 const danoA = (u, s, t) => { const a = curAtk(u, s) + (u.esc ? 2 : 0);   // desde el escondite, por sorpresa
-  return t === 'L' ? a : a * (u.c.id === 47 && SHIPS.has(t.c.id) ? 2 : 1) + (u.c.id === 57 && t.dmg > 0 ? 2 : 0); };
+  const m = danoNT(u, t); return t === 'L' ? a + m : m + a * (u.c.id === 47 && SHIPS.has(t.c.id) ? 2 : 1) + (u.c.id === 57 && t.dmg > 0 ? 2 : 0); };
 const represalia = t => (t.c.tags.includes('REPRESALIA') ? (t.c.id === 65 ? 2 : 1) : 0) + (t.mej.includes(73) ? 1 : 0);
 const vuelta = (u, t, o, sobrevive) => u.c.id === 59 ? 0 : curAtk(t, o) + (sobrevive ? represalia(t) : 0);
 
@@ -99,6 +99,7 @@ function gundabad(s){
 /* ---- Para la IA: a quién apuntar (null = mejor no jugarla ahora) y cuánto vale cada carta ---- */
 function objetivoNaz(s, c){
   if (c.bando === TM) return objetivoP(s);
+  if (c.bando === NT) return objetivoNT(s, c);
   if (c.bando === H) return objetivoH(s, c);
   const o = s === G.p ? G.e : G.p, L = ladoObj(s, c).board.filter(t => valeObj(s, c, t)), por = f => L.slice().sort((a, b) => f(b) - f(a))[0] || null;
   if (c.id === 78) { const v = t => (hp(t, o) - 1) * 1.1 + curAtk(t, o) * .5, t = por(v); return t && hp(t, o) >= 4 ? t : null; }   // merece la pena con las que tienen mucha vida

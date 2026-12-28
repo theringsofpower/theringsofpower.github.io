@@ -1455,3 +1455,7 @@ body:has(#game.show){overflow:hidden!important}
 #lb.con-mej .lbrow{gap:26px}#lb.con-mej .lbcard{width:min(40vw,calc((100svh - 150px)*808/1116))}
 @media(max-height:520px){#lbmej{--w:min(calc((100svh - 118px)*808/1116),calc(46vw/var(--n)))}#lbmej h3{font-size:13px;margin-bottom:4px}#lbmej>div{gap:8px}#lb.con-mej .lbrow{gap:10px}#lb.con-mej .lbcard{width:min(34vw,calc((100svh - 104px)*808/1116))}}
 @media(max-width:620px) and (orientation:portrait){#lb.con-mej .lbrow{flex-wrap:wrap}#lb.con-mej .lbcard{width:min(56vw,calc((100svh - 330px)*808/1116))}#lbmej{flex-basis:100%;--w:min(150px,calc(84vw/var(--n)))}}
+
+/* Neutrales: piedra y plata */
+.neutral .front{background:linear-gradient(160deg,#6b757c,#14181b)}
+.neutral .name{color:#1d2326}.neutral .meta{color:#4a545a}
