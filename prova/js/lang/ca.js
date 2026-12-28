@@ -5948,5 +5948,13 @@ window.ROP_LANG.ca = [
 [
 "Si no ves «Compartir», pon el teléfono en vertical un momento o abre el menú del navegador.",
 "Si no veus «Comparteix», posa el telèfon en vertical un moment o obre el menú del navegador."
+],
+[
+"Sobres anteriores",
+"Sobres anteriors"
+],
+[
+"Más sobres",
+"Més sobres"
 ]
 ];

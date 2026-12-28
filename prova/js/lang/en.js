@@ -5956,5 +5956,13 @@ window.ROP_LANG.en = [
 [
 "Si no ves «Compartir», pon el teléfono en vertical un momento o abre el menú del navegador.",
 "If you can’t see “Share”, turn your phone upright for a moment or open the browser menu."
+],
+[
+"Sobres anteriores",
+"Previous packs"
+],
+[
+"Más sobres",
+"More packs"
 ]
 ];

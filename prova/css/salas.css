@@ -62,7 +62,15 @@
 
 /* ---- Tienda ---- */
 #shop>.shopnote{flex:none;margin:0!important;padding:7px 18px;font-size:15px;max-width:var(--sala)}
-#shop .packs{flex:1 1 0;min-height:0;width:100%;max-width:var(--sala);margin:0;gap:clamp(8px,1.4vw,20px)}
+/* Estante de sobres: cuatro a la vista y flechas a los lados */
+.pkV{flex:1 1 0;min-height:0;width:100%;max-width:min(100%,calc(172*var(--uvh)));display:flex;align-items:center;gap:clamp(6px,1vw,16px)}
+#shop .packs{--g:clamp(8px,1.4vw,20px);--b:12px;flex:1 1 0;min-width:0;height:100%;max-width:none;box-sizing:border-box;margin:0;padding:var(--b);scroll-padding:var(--b);display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*var(--g))/4);grid-template-rows:minmax(0,1fr);justify-content:start;gap:var(--g);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}#shop .packs::-webkit-scrollbar{display:none}
+#shop .packChoice{scroll-snap-align:start;cursor:pointer}
+#shop .pkF{flex:none;display:grid;place-items:center;width:54px;height:54px;min-height:0;padding:0 0 4px;border:1px solid #e5c783;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7d5829,#2b1b0c);color:#ffe9b8;font:34px/1 Georgia,serif;box-shadow:0 5px 16px rgba(0,0,0,.6);transition:transform .18s,opacity .2s,filter .18s}#shop .pkF:not(:disabled):hover{transform:scale(1.1);filter:brightness(1.2)}#shop .pkF:disabled{opacity:.22;box-shadow:none;cursor:default}
+/* El sobre saluda: se levanta y se balancea un poco al pasar el ratón (en táctil, al elegirlo) */
+@keyframes pkSaluda{0%{rotate:0deg;translate:0 0}22%{rotate:-2.6deg;translate:0 -9px}46%{rotate:2.1deg;translate:0 -9px}70%{rotate:-1.1deg;translate:0 -7px}100%{rotate:0deg;translate:0 -6px}}
+@keyframes pkElige{0%,100%{rotate:0deg}25%{rotate:-2.4deg}55%{rotate:1.8deg}80%{rotate:-.8deg}}
+@media(hover:hover){#shop .packChoice:hover>img{animation:pkSaluda .75s ease-out both}}@media(hover:none){#shop .packChoice.sel>img{animation:pkElige .6s ease-out}}@media(prefers-reduced-motion:reduce){#shop .packChoice>img{animation:none!important}}
 #shop .packChoice{min-height:0;padding:12px;gap:6px;justify-content:center;text-align:center}
 #shop .packChoice>img{flex:1 1 0;min-height:0;height:auto;width:100%}#shop .packChoice>*:not(img){flex:none}#shop .packChoice small{min-height:0;font-size:13px}#shop .packQtys button{padding:7px 5px}
 .shopPie{flex:none;width:100%;max-width:var(--sala);display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:clamp(10px,1.4vw,20px);align-items:stretch}

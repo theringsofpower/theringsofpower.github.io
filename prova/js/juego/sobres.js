@@ -83,9 +83,11 @@ let packSel = null, opTok = 0;
 function renderShop(){
   updateBal(); if (!packSel) packSel = {faccion:E, qty:1};
   const choices = [{f:E,title:'Elfos',cls:'elf',img:IMG.sobre,desc:'Cartas de los pueblos élficos'},{f:O,title:'Oscuridad',cls:'dark',img:IMG.sobreOscuro,desc:'Cartas de las Fuerzas Oscuras'},{f:D,title:'Enanos',cls:'dwarf',img:IMG.sobreEnanos,desc:'Los clanes y reyes de Khazad-dûm'},{f:N,title:'Númenor',cls:'numenor',img:IMG.sobreNumenor,desc:'Los reyes marinos de Númenor'},{f:Z,title:'Nazgûl',cls:'nazgul',img:IMG.sobreNazgul,desc:'Los Nueve, esclavos de los anillos'},{f:H,title:'Pelosos',cls:'harfoot',img:IMG.sobreHarfoot,desc:'Nadie se queda atrás'}];
-  const available = choices.map(x => `<div class="packChoice ${x.cls}${packSel?.faccion===x.f ? ' sel' : ''}" data-f="${x.f}"><img draggable="false" src="${x.img}" alt="Sobre ${x.title}"><b>${x.title}</b><small>${x.desc}</small><div class="packQtys">${PACK_BATCHES.map(q => `<button class="${packSel?.faccion===x.f && packSel?.qty===q?'sel':''}" data-faction="${x.f}" data-qty="${q}" aria-pressed="${packSel?.faccion===x.f && packSel?.qty===q}">${q}</button>`).join('')}</div><small>🪙 ${PACK_COST} / sobre</small></div>`).join('');
-  // Por ahora solo se muestran los tres sobres principales.
-  $('packs').innerHTML = available; enteras($('packs'));
+  if ($('packs').children.length !== choices.length){   // se dibujan una sola vez: así el sobre no da un salto al elegirlo
+    $('packs').innerHTML = choices.map(x => `<div class="packChoice ${x.cls}" data-f="${x.f}"><img draggable="false" src="${x.img}" alt="Sobre ${x.title}"><b>${x.title}</b><small>${x.desc}</small><div class="packQtys">${PACK_BATCHES.map(q => `<button data-faction="${x.f}" data-qty="${q}" aria-pressed="false">${q}</button>`).join('')}</div><small>🪙 ${PACK_COST} / sobre</small></div>`).join('');
+    enteras($('packs'));
+  }
+  document.querySelectorAll('#packs .packChoice').forEach(c => { const si = c.dataset.f === packSel.faccion; c.classList.toggle('sel', si); c.querySelectorAll('button').forEach(b => { const q = si && +b.dataset.qty === packSel.qty; b.classList.toggle('sel', q); b.setAttribute('aria-pressed', q); }); });
   const faction = packSel?.faccion || E;
   $('shopTodas').hidden = !SAVE.invitado;
   if (!$('pool').dataset.faction || $('pool').dataset.faction !== faction){ $('pool').dataset.faction = faction; $('pool').innerHTML = [...poolList(faction), ...poolList(NT)].map(c => `<button class="pthumb pr-${RAREZA[c.rareza]}" data-id="${c.id}" aria-label="${esc(c.nombre)} (${c.bando === NT ? 'Neutral' : esc(c.rareza)})">${cardHTML(c)}</button>`).join(''); }
@@ -100,6 +102,18 @@ function renderShop(){
 $('packCant').onclick = e => { const b = e.target.closest('[data-q]'); if (b){ packSel.qty = +b.dataset.q; snd('click'); renderShop(); } };
 $('btnPool').onclick = e => { e.stopPropagation(); $('shop').classList.toggle('hoja'); };
 $('shop').addEventListener('click', e => { if (!e.target.closest('.poolbox') || e.target.closest('.hojaX')) $('shop').classList.remove('hoja'); });
+/* Estante de sobres: se ven cuatro y las flechas (o el dedo) traen los demás. El sobre elegido siempre está a la vista: si se queda fuera, se elige el más cercano */
+(() => {
+  const P = $('packs'), S = () => [...P.children], paso = () => S().length > 1 ? S()[1].offsetLeft - S()[0].offsetLeft : 0; let t = 0;
+  const suave = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+  const flechas = () => { const max = P.scrollWidth - P.clientWidth; $('pkAnt').disabled = P.scrollLeft < 4; $('pkSig').disabled = P.scrollLeft > max - 4; };
+  const vistos = () => { const p = paso(), a = Math.round(P.scrollLeft / p), n = Math.max(1, Math.round(P.clientWidth / p)); return [a, Math.min(S().length, a + n) - 1]; };
+  const quieto = () => { if (!P.clientWidth || !packSel || !S().length) return; flechas(); const [a, b] = vistos(), i = S().findIndex(c => c.dataset.f === packSel.faccion), k = Math.max(a, Math.min(b, i)); if (k !== i){ packSel = {...packSel, faccion:S()[k].dataset.f}; renderShop(); } };
+  P.addEventListener('scroll', () => { flechas(); clearTimeout(t); t = setTimeout(quieto, 160); }, {passive:true});
+  const mueve = d => { snd('swipe'); P.scrollBy({left:d * 2 * paso(), behavior:suave()}); };
+  $('pkAnt').onclick = () => mueve(-1); $('pkSig').onclick = () => mueve(1);
+  new ResizeObserver(() => { if (!P.clientWidth || !packSel || !S().length) return; const i = S().findIndex(c => c.dataset.f === packSel.faccion), [a, b] = vistos(); if (i < a || i > b) P.scrollTo({left:(i > b ? i - (b - a) : i) * paso(), behavior:'instant'}); flechas(); }).observe(P);
+})();
 $('packs').onclick = e => { const b = e.target.closest('button[data-faction]'), c = e.target.closest('.packChoice'); if (!c || !b && c.dataset.f === packSel.faccion) return; packSel = b ? {faccion:b.dataset.faction, qty:+b.dataset.qty} : {faccion:c.dataset.f, qty:packSel.qty}; $('pool').dataset.faction = ''; renderShop(); };
 // Si una imagen del sobre no carga, se ve un icono en su lugar
 $('packs').addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);

@@ -30,7 +30,7 @@
   #game .field .gu .stat.buf{color:#b9ffb0!important}#game .field .gu .stat.hurt{color:#ffe27a!important}
 
   /* ==== Tienda: los sobres mandan ==== */
-  #shop .packs{flex:1 1 0;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,2vw,22px);align-items:stretch}
+  #shop .packs{--g:clamp(8px,2vw,22px);align-items:stretch}#shop .pkF{width:40px;height:40px;font-size:24px}.pkV{gap:4px!important}
   #shop .packChoice{position:relative;padding:4px 4px 6px;gap:2px;justify-content:flex-end;background:none!important;border:0!important;box-shadow:none!important}
   #shop .packChoice>img{flex:none;width:100%;height:calc(calc(100*var(--uvh)) - 152px);height:calc(100dvh - 152px);min-height:92px;object-fit:contain;filter:brightness(.72) drop-shadow(0 6px 10px #000);transition:filter .2s,transform .2s}
   #shop .packChoice.sel>img{filter:brightness(1.08) drop-shadow(0 0 13px rgba(255,205,100,.95));transform:scale(1.05)}
