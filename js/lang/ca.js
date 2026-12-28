@@ -5912,5 +5912,41 @@ window.ROP_LANG.ca = [
 [
 "La roca se abre, el fuego respira y el Ojo lo ve todo.",
 "La roca s’obre, el foc respira i l’Ull ho veu tot."
+],
+[
+"¿Te quedas con esta mano o la cambias entera? Toca una carta para ampliarla.",
+"Et quedes amb aquesta mà o la canvies sencera? Toca una carta per ampliar-la."
+],
+[
+"Jugar sin la barra del navegador",
+"Jugar sense la barra del navegador"
+],
+[
+"Pulsa",
+"Prem"
+],
+[
+"Compartir",
+"Comparteix"
+],
+[
+", el cuadrado con la flecha hacia arriba.",
+", el quadrat amb la fletxa cap amunt."
+],
+[
+"Elige",
+"Tria"
+],
+[
+"Añadir a pantalla de inicio",
+"Afegeix a la pantalla d’inici"
+],
+[
+"Abre el juego desde ese icono nuevo.",
+"Obre el joc des d’aquesta icona nova."
+],
+[
+"Si no ves «Compartir», pon el teléfono en vertical un momento o abre el menú del navegador.",
+"Si no veus «Comparteix», posa el telèfon en vertical un moment o obre el menú del navegador."
 ]
 ];

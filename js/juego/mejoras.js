@@ -39,10 +39,10 @@
   const pausa = document.createElement('dialog'); pausa.className = 'forja-dlg'; pausa.setAttribute('aria-label', 'Partida en pausa');
   pausa.innerHTML = `<h2>Partida en pausa</h2><div class="fd-btns"><button type="button" data-p="seguir" autofocus>Continuar partida</button><button type="button" data-p="full">Pantalla completa</button><button type="button" data-p="gfx"></button><button type="button" data-p="otra">Reiniciar partida</button><button type="button" data-p="salir">Salir al menú</button></div><p>Si sales, pierdes esta partida y sus puntos.</p>`;
   document.body.appendChild(pausa);
-  const bt = k => pausa.querySelector(`[data-p="${k}"]`), puedeFull = !!(document.fullscreenEnabled && raiz.requestFullscreen);
+  const bt = k => pausa.querySelector(`[data-p="${k}"]`);
   const pintar = () => {
     bt('gfx').textContent = raiz.classList.contains('ligero') ? 'Gráficos: ligeros' : 'Gráficos: completos';
-    bt('full').hidden = !puedeFull; bt('full').textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
+    bt('full').hidden = Completa.app || !Completa.puede && !matchMedia('(pointer:coarse)').matches; bt('full').textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
   };
   const abrirPausa = () => { if (!enVivo() || pausa.open) return; pintar(); enPausa = true; pausa.showModal(); };
   pausa.addEventListener('close', () => { enPausa = false; });
@@ -53,7 +53,7 @@
     if (e.target === pausa) return pausa.close();
     const k = e.target.dataset.p;
     if (k === 'seguir') pausa.close();
-    else if (k === 'full') (document.fullscreenElement ? document.exitFullscreen() : raiz.requestFullscreen()).catch(() => {});
+    else if (k === 'full') Completa.alterna();
     else if (k === 'gfx'){ const on = raiz.classList.toggle('ligero'); try { localStorage.setItem(GFX, on ? 'ligero' : 'completo'); } catch (x) {} pintar(); }
     else if (k === 'otra'){ pausa.close(); newGame(); }
     else if (k === 'salir'){ pausa.close(); salir(); }
