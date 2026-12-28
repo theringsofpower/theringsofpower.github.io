@@ -134,9 +134,9 @@ const Expedicion = (() => {
   function pinta(){
     const e = lee(), R = record(); $('expedicion').dataset.vista = !e ? 'lejos' : e.s === 'ruta' ? 'ruta' : 'tenue'; $('expNodos').innerHTML = e ? ruta(e) : ''; $('expRec').textContent = R.veces ? `Completada: ${R.veces}` : R.mejor ? `Récord: ${R.mejor} / ${ETAPAS}` : '';
     if (!e){
-      if (!lid || !Personajes.libre(lid)) lid = heroId; const P = PODERES[lid]; caja.className = 'expCaja inicio';
+      if (!lid) lid = heroId; const P = PODERES[lid]; caja.className = 'expCaja inicio';
       caja.innerHTML = `<p class="expTxt">Ocho combates seguidos con un mazo pequeño que crece por el camino. Tu VIDA pasa de un combate a otro: si caes, vuelves a empezar.</p>
-        <h3><i>1</i> <span>Elige tu personaje</span></h3><div class="expLid">${HEROES.map(h => `<button type="button"${Personajes.cls(h.id)} data-l="${h.id}" aria-pressed="${h.id === lid}"><img draggable="false" src="${h.img}" alt=""><span>${esc(h.n)}</span><small><b>${esc(PODERES[h.id].n)}</b><em>${Personajes.libre(h.id) ? esc(PODERES[h.id].d) : Personajes.pie(h.id)}</em></small>${Personajes.can(h.id)}</button>`).join('')}</div><p class="expPod"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>
+        <h3><i>1</i> <span>Elige tu personaje</span></h3><div class="expLid">${HEROES.map(h => `<button type="button" data-l="${h.id}" aria-pressed="${h.id === lid}"><img draggable="false" src="${h.img}" alt=""><span>${esc(h.n)}</span><small><b>${esc(PODERES[h.id].n)}</b><em>${esc(PODERES[h.id].d)}</em></small></button>`).join('')}</div><p class="expPod"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>
         <h3><i>2</i> <span>Elige tu mazo</span></h3><div class="expFacs">${FACS.map((f, i) => `<button type="button" data-f="${i}" aria-pressed="${i === fac}"><img draggable="false" src="${DECK_IMG[factionClass(f)]}" alt=""><span>${esc(nomBando(f))}</span></button>`).join('')}</div>
         <div class="expPie"><p class="expTxt menos">No necesitas tener las cartas: cada expedición te da 15 distintas. Premio al completarla: ${PREMIO} 🪙 y ${SOBRES} sobres.</p><button type="button" class="expGo" data-x="parte">Partir</button></div>`;
     } else if (e.s === 'ruta'){
@@ -165,7 +165,7 @@ const Expedicion = (() => {
   const verMazo = e => { dlg.classList.add('ancho'); dlg.innerHTML = `<h2>Tu mazo · <span>${total(e.d)}</span></h2><div class="expMazo">${e.d.slice().sort((a, b) => byId(a[0]).coste - byId(b[0]).coste || a[0] - b[0]).map(([id, n]) => `<div>${cardHTML(byId(id))}${n > 1 ? `<b>×${n}</b>` : ''}</div>`).join('')}</div><div class="fd-btns"><button type="button" data-d="no">Cerrar</button></div>`; dlg.showModal(); };
   caja.addEventListener('click', ev => {
     const e = lee(), f = ev.target.closest('[data-f]'), l = ev.target.closest('[data-l]'), s = ev.target.closest('[data-p]'), o = ev.target.closest('[data-o]'), b = ev.target.closest('[data-x]'), x = b && b.dataset.x;
-    if (l){ if (!Personajes.libre(l.dataset.l)){ snd('click'); return Personajes.abre(l.dataset.l, id => { lid = id; pinta(); }); } lid = l.dataset.l; snd('click'); return pinta(); }
+    if (l){ lid = l.dataset.l; snd('click'); return pinta(); }
     if (s && e && e.s === 'gana'){ const i = +s.dataset.p, x = e.p[i]; if (!(x >= 0)) return; e.p[i] = -x - 1; Progreso.pon('exp', JSON.stringify(e)); $('opAgain').hidden = true; abreSobres(FACS[x], 1); return pinta(); }
     if (f){ fac = +f.dataset.f; snd('click'); return pinta(); }
     if (o){ const i = +o.dataset.o, max = e.s === 'carta' ? 2 : 1; snd('click'); if (elegidas.includes(i)) elegidas = elegidas.filter(q => q !== i); else elegidas = [...elegidas, i].slice(-max); caja.querySelectorAll('[data-o]').forEach(q => q.setAttribute('aria-pressed', elegidas.includes(+q.dataset.o))); caja.querySelector('[data-x=coge]').disabled = !elegidas.length; return; }
