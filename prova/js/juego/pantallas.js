@@ -1,6 +1,6 @@
 /* ---------- Pantallas ---------- */
 const $ = id => document.getElementById(id);
-const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',gestas:'right',yunque:'right',coll:'right',shop:'right'};
+const WING_SIDE = {chars:'left',decks:'left',deckPick:'left',builder:'left',senda:'left',modos:'left',expedicion:'left',gestas:'right',yunque:'right',coll:'right',shop:'right'};
 let forgeReturnRunning = false;
 function returnToForge(){
   if(forgeReturnRunning) return;

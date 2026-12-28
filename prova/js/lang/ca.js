@@ -5048,5 +5048,269 @@ window.ROP_LANG.ca = [
 [
 "Frases",
 "Frases"
+],
+[
+"MODOS",
+"MODES"
+],
+[
+"Modos de juego",
+"Modes de joc"
+],
+[
+"↶ Volver",
+"↶ Torna"
+],
+[
+"Una campaña de 24 capítulos con tu propio mazo. Cada duelo tiene su regla y sus estrellas.",
+"Una campanya de 24 capítols amb la teva pròpia baralla. Cada duel té la seva regla i les seves estrelles."
+],
+[
+"Expedición",
+"Expedició"
+],
+[
+"Ocho combates seguidos con un mazo que crece por el camino. ¿Hasta dónde llegarás?",
+"Vuit combats seguits amb una baralla que creix pel camí. Fins on arribaràs?"
+],
+[
+"En curso: combate {n} de {n}",
+"En curs: combat {1} de {2}"
+],
+[
+"Récord: {n} / {n}",
+"Rècord: {1} / {2}"
+],
+[
+"Nuevo",
+"Nou"
+],
+[
+"Completada: {n}",
+"Completada: {1}"
+],
+[
+"Ocho combates seguidos con un mazo pequeño que crece por el camino. Tu VIDA se arrastra de un combate a otro: si caes, vuelves a empezar.",
+"Vuit combats seguits amb una baralla petita que creix pel camí. La teva VIDA passa d’un combat a l’altre: si caus, tornes a començar."
+],
+[
+"Elige tu facción",
+"Tria la teva facció"
+],
+[
+"No necesitas tener las cartas: cada expedición te da un mazo distinto. Premio al completarla: {n} 🪙",
+"No cal que tinguis les cartes: cada expedició et dona una baralla diferent. Premi per completar-la: {1} 🪙"
+],
+[
+"Partir",
+"Partim"
+],
+[
+"Combate {n} de {n}",
+"Combat {1} de {2}"
+],
+[
+"Expedición · Combate {n} de {n}",
+"Expedició · Combat {1} de {2}"
+],
+[
+"El último obstáculo. Después de este, el camino es tuyo.",
+"L’últim obstacle. Després d’aquest, el camí és teu."
+],
+[
+"Los primeros pasos son los más tranquilos. Aprovecha para guardar fuerzas.",
+"Els primers passos són els més tranquils. Aprofita per guardar forces."
+],
+[
+"El camino se empina. Mira bien la regla antes de entrar.",
+"El camí s’enfila. Mira bé la regla abans d’entrar."
+],
+[
+"El rival tiene {n} de VIDA",
+"El rival té {1} de VIDA"
+],
+[
+"Abandonar",
+"Abandona"
+],
+[
+"Ver mazo ·",
+"Veure baralla ·"
+],
+[
+"Tu mazo ·",
+"La teva baralla ·"
+],
+[
+"Elige una carta para tu mazo",
+"Tria una carta per a la teva baralla"
+],
+[
+"Elige una reliquia",
+"Tria una relíquia"
+],
+[
+"{n} copias",
+"{1} còpies"
+],
+[
+"{n} copia",
+"{1} còpia"
+],
+[
+"No quiero ninguna",
+"No en vull cap"
+],
+[
+"Elegir",
+"Tria"
+],
+[
+"Has llegado al final del camino",
+"Has arribat al final del camí"
+],
+[
+"La expedición termina aquí",
+"L’expedició acaba aquí"
+],
+[
+"Ocho rivales vencidos. Te llevas {n} 🪙.",
+"Vuit rivals vençuts. T’emportes {1} 🪙."
+],
+[
+"Has vencido {n} de {n} combates. El próximo camino será distinto.",
+"Has guanyat {1} de {2} combats. El pròxim camí serà diferent."
+],
+[
+"Nueva expedición",
+"Nova expedició"
+],
+[
+"¿Abandonar la expedición?",
+"Abandonar l’expedició?"
+],
+[
+"Perderás el mazo y las reliquias de este camino.",
+"Perdràs la baralla i les relíquies d’aquest camí."
+],
+[
+"Seguir",
+"Continua"
+],
+[
+"Dejaste un combate a medias: pierdes {n} de VIDA.",
+"Vas deixar un combat a mitges: perds {1} de VIDA."
+],
+[
+"Seguir la expedición",
+"Continua l’expedició"
+],
+[
+"Ida y vuelta",
+"Anada i tornada"
+],
+[
+"Completa una Expedición.",
+"Completa una Expedició."
+],
+[
+"El rival empieza con un Warg 3/1 en el campo.",
+"El rival comença amb un Warg 3/1 al camp."
+],
+[
+"El rival empieza con 1 de maná más.",
+"El rival comença amb 1 de mana més."
+],
+[
+"El rival empieza con 1 carta más en la mano.",
+"El rival comença amb 1 carta més a la mà."
+],
+[
+"Al empezar cada turno del rival, sus unidades se curan 1.",
+"En començar cada torn del rival, les seves unitats es curen 1."
+],
+[
+"Camino helado: cada 3 turnos tuyos, tu líder pierde 1 de VIDA.",
+"Camí glaçat: cada 3 torns teus, el teu líder perd 1 de VIDA."
+],
+[
+"Acude un Orco de Mordor 2/2 al lado del rival",
+"Acudeix un Orc de Mordor 2/2 al costat del rival"
+],
+[
+"El frío del camino: pierdes 1 de VIDA",
+"El fred del camí: perds 1 de VIDA"
+],
+[
+"Pan de lembas",
+"Pa de lembas"
+],
+[
+"Tras cada victoria recuperas 4 de VIDA más.",
+"Després de cada victòria recuperes 4 de VIDA més."
+],
+[
+"Cota de mithril",
+"Cota de mithril"
+],
+[
+"Empiezas cada combate con 5 de VIDA más.",
+"Comences cada combat amb 5 de VIDA més."
+],
+[
+"Mapa del camino",
+"Mapa del camí"
+],
+[
+"Empiezas cada combate con 1 carta más.",
+"Comences cada combat amb 1 carta més."
+],
+[
+"Ascua de la forja",
+"Brasa de la farga"
+],
+[
+"Empiezas cada combate con 1 de maná más.",
+"Comences cada combat amb 1 de mana més."
+],
+[
+"Silbato de plata",
+"Xiulet de plata"
+],
+[
+"Empiezas cada combate con una Gran Águila 2/3 en el campo.",
+"Comences cada combat amb una Gran Àguila 2/3 al camp."
+],
+[
+"Piedra de afilar",
+"Pedra d’esmolar"
+],
+[
+"Tus unidades entran con +1 de ATQ.",
+"Les teves unitats entren amb +1 d’ATC."
+],
+[
+"Escudo de roble",
+"Escut de roure"
+],
+[
+"Tus unidades entran con +1 de VIDA.",
+"Les teves unitats entren amb +1 de VIDA."
+],
+[
+"Frasco de luz",
+"Flascó de llum"
+],
+[
+"Al empezar cada turno tuyo, tu líder se cura 1.",
+"En començar cada torn teu, el teu líder es cura 1."
+],
+[
+"Hierbas de athelas",
+"Herbes d’athelas"
+],
+[
+"Cada rival empieza con 4 de VIDA menos.",
+"Cada rival comença amb 4 de VIDA menys."
 ]
 ];
