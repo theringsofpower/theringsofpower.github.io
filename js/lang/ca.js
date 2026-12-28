@@ -5664,5 +5664,121 @@ window.ROP_LANG.ca = [
 [
 "{n} mazos",
 "{1} baralles"
+],
+[
+"Crear y editar",
+"Crear i editar"
+],
+[
+"Completa la primera línea de La Senda de los Anillos.",
+"Completa la primera línia de La Senda dels Anells."
+],
+[
+"Ir a la Expedición",
+"Ves a l’Expedició"
+],
+[
+"Ir a La Senda",
+"Ves a La Senda"
+],
+[
+"Te faltan {n} puntos. Ganas más jugando partidas.",
+"Et falten {1} punts. En guanyes més jugant partides."
+],
+[
+"Tienes {n} puntos.",
+"Tens {1} punts."
+],
+[
+"Desbloquear",
+"Desbloquejar"
+],
+[
+"Personaje desbloqueado",
+"Personatge desbloquejat"
+],
+[
+"En la Expedición el mazo crece contigo por el camino: no se puede cambiar hasta que termine.",
+"A l’Expedició la baralla creix amb tu pel camí: no es pot canviar fins que acabi."
+],
+[
+"Amigos",
+"Amics"
+],
+[
+"Nombre de la cuenta",
+"Nom del compte"
+],
+[
+"1 duelo",
+"1 duel"
+],
+[
+"{n} duelos",
+"{1} duels"
+],
+[
+"{n} ganados",
+"{1} guanyats"
+],
+[
+"{n} perdidos",
+"{1} perduts"
+],
+[
+"Aún no habéis jugado",
+"Encara no heu jugat"
+],
+[
+"Añade a tus amigos con el nombre de su cuenta. Podrás ver su perfil y cuántos duelos habéis jugado.",
+"Afegeix els teus amics amb el nom del seu compte. Podràs veure el seu perfil i quants duels heu jugat."
+],
+[
+"Inicia sesión para añadir amigos.",
+"Inicia sessió per afegir amics."
+],
+[
+"No se ha podido buscar ahora. Vuelve a probarlo dentro de un rato.",
+"Ara no s’ha pogut buscar. Torna-ho a provar d’aquí a una estona."
+],
+[
+"Escribe el nombre de la cuenta (3-20 caracteres).",
+"Escriu el nom del compte (3-20 caràcters)."
+],
+[
+"¡Ese eres tú!",
+"Aquest ets tu!"
+],
+[
+"Ya está en tu lista.",
+"Ja és a la teva llista."
+],
+[
+"Tu lista de amigos está llena.",
+"La teva llista d’amics és plena."
+],
+[
+"Buscando…",
+"Buscant…"
+],
+[
+"No hay ninguna cuenta con ese nombre.",
+"No hi ha cap compte amb aquest nom."
+],
+[
+"Aún no ha elegido sus cartas favoritas.",
+"Encara no ha triat les seves cartes preferides."
+],
+[
+"1 ganado",
+"1 guanyat"
+],
+[
+"1 perdido",
+"1 perdut"
+],
+[
+"Aquí verás las cartas de cada jugada.",
+"Aquí veuràs les cartes de cada jugada."
 ]
 ];

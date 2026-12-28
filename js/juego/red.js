@@ -184,7 +184,8 @@ const Red = (() => {
   };
   const prepara = () => { if (R && R.elId && !R.j && !R.error){ if (!R.otraYo) R.yo = miFicha(); manda({t:'sala', para:R.elId, y:R.yo, o:+!!R.otraYo, p:R.rol === 'h' ? +!!MODO.pod : undefined}); } };
   const hola = () => { if (R && R.rol === 'g' && !R.j && !R.elId && !R.error){ R.yo = miFicha(); manda({t:'hola', v:PROTO, y:R.yo}); R.intentos = (R.intentos || 0) + 1; if (R.intentos === 5) pinta(); } };
-  const sal = () => { if (!R) return; const S = R; if (S.elId && !S.fuera) manda({t:'adios'}); R = null; if (S.ch) setTimeout(() => { try { S.sb.removeChannel(S.ch); } catch (e) {} }, 400); if (G) G.red = G.red && 'fin'; document.body.classList.remove('en-red'); pildora(); };
+  const sal = () => { if (!R) return; const S = R; if (S.j && S.el && !S.fuera && G && G.red === true && !G.over && !G.mull && S.gid >= 0 && Date.now() - S.visto < PERDIDO) Amigos.anota(S.el.n, false);   // irse a medias cuenta como derrota
+    if (S.elId && !S.fuera) manda({t:'adios'}); R = null; if (S.ch) setTimeout(() => { try { S.sb.removeChannel(S.ch); } catch (e) {} }, 400); if (G) G.red = G.red && 'fin'; document.body.classList.remove('en-red'); pildora(); };
   const falla = t => { const S = R; S.error = t; if (S.ch) try { S.sb.removeChannel(S.ch); } catch (e) {} S.ch = null; pinta(); };
   let tic = 0;
   setInterval(() => {
@@ -220,7 +221,7 @@ const Red = (() => {
     const ya = !!R.otraYo, act = activeDeck().id, P = PODERES[heroId], pos = [...dlg.querySelectorAll('.sr-hs,.sr-ds')].map(x => x.scrollTop);
     dlg.classList.add('prep');
     dlg.innerHTML = `<h2>${R.j ? 'Revancha' : 'Prepara tu duelo'}</h2><div class="sr-prep${ya ? ' ya' : ''}">
-      <section><h3>Tu personaje</h3><div class="sr-hs">${HEROES.map(h => `<button type="button" data-h="${h.id}" aria-pressed="${h.id === heroId}" title="${esc(h.n)}"${ya ? ' disabled' : ''}><img src="${h.img}" alt=""><span>${esc(h.n)}</span></button>`).join('')}</div>${R.pod ? `<p class="sr-pw"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>` : '<p class="sr-pw">Jugaréis sin poderes de líder.</p>'}</section>
+      <section><h3>Tu personaje</h3><div class="sr-hs">${HEROES.map(h => `<button type="button"${Personajes.cls(h.id)} data-h="${h.id}" aria-pressed="${h.id === heroId}" title="${esc(h.n)}"${ya ? ' disabled' : ''}><img src="${h.img}" alt=""><span>${esc(h.n)}</span>${Personajes.can(h.id)}</button>`).join('')}</div>${R.pod ? `<p class="sr-pw"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>` : '<p class="sr-pw">Jugaréis sin poderes de líder.</p>'}</section>
       <section><h3>Tu mazo</h3><div class="sr-ds">${allDecks().map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"${ya ? ' disabled' : ''}><img src="${DECK_IMG[d.clase] || DECK_IMG.mixed}" alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
       <div class="sr-fin"><div class="sr-vs"></div><button type="button" class="sr-ok" data-s="listo"${ya ? ' disabled' : ''}>${ya ? 'Esperando a tu amigo…' : '¡Listo!'}</button><button type="button" data-s="${R.j ? 'cierra' : 'vuelve'}">${R.j ? 'Cerrar' : 'Salir'}</button></div>`;
     dlg.querySelectorAll('.sr-hs,.sr-ds').forEach((x, i) => { if (pos[i] !== undefined) x.scrollTop = pos[i]; else { const s = x.querySelector('[aria-pressed="true"]'); if (s) x.scrollTop = s.offsetTop - x.offsetTop - 20; } }); estado();
@@ -242,6 +243,7 @@ const Red = (() => {
   const norma = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
   dlg.addEventListener('click', e => {
     const h = e.target.closest('[data-h]'), d = e.target.closest('[data-d]'); if (!(h || d) || !enPrep() || R.otraYo) return; _snd('click');
+    if (h && !Personajes.libre(h.dataset.h)) return Personajes.abre(h.dataset.h, () => { if (!enPrep() || R.otraYo) return; pinta(); prepara(); });
     if (h) usaHeroe(h.dataset.h); else usaMazo(d.dataset.d); pinta(); prepara();
   });
   dlg.addEventListener('click', async e => {
@@ -277,5 +279,5 @@ const Red = (() => {
       if (conCuenta()){ clearInterval(reloj); pinta(); } else if (!avisado){ avisado = true; pinta(); }
     }, 300);
   }
-  return {get sala(){ return R; }, get rival(){ return R && R.el ? R.el.h : ''; }, emote(i){ if (viva() && !R.fuera) manda({t:'emo', j:R.j, i}); }, ventana: pinta, abre, sal, encG, recibe};
+  return {get sala(){ return R; }, get nick(){ return R && R.el ? R.el.n : ''; }, get rival(){ return R && R.el ? R.el.h : ''; }, emote(i){ if (viva() && !R.fuera) manda({t:'emo', j:R.j, i}); }, ventana: pinta, abre, sal, encG, recibe};
 })();

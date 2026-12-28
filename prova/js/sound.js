@@ -20,9 +20,9 @@
     waveCast: BASE + 'great_Wave_loop.mp3', waveHit: BASE + 'grat_wave_hit.mp3', sell: BASE + 'sell_duplicate_cards.mp3', buy: BASE + 'buy_with_coins.mp3',
     shield: BASE + 'hit_shield.mp3', legend: BASE + 'legendary_Card_entrance.mp3', summon: BASE + 'fantasy_summon_spell.mp3', leader: BASE + 'hit_on_leader.mp3',
     death: BASE + 'death_unit.mp3', flip: BASE + 'carp_flip_whoosh.mp3', legendReveal: BASE + 'legendary_card_reveal.mp3', packOpen: BASE + 'opening_trading_card.mp3',
-    slide: BASE + 'losa.mp3'
+    slide: BASE + 'losa.mp3', verja: BASE + 'verja.mp3'
   };
-  const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3, waveCast: .7, waveHit: .8, sell: .5, buy: .5, shield: .5, legend: .6, summon: .5, leader: .6, death: .5, flip: .4, legendReveal: .6, packOpen: .6, slide: .8 };
+  const VOL = { welcome: .6, forge: .35, play: .7, whispers: .6, lose: .8, win: .8, cling: .3, final: .3, attack1: .35, attack2: .3, attack3: .38, heal: .5, click: .5, swipe: .35, magic: .5, button: .5, music: .3, waveCast: .7, waveHit: .8, sell: .5, buy: .5, shield: .5, legend: .6, summon: .5, leader: .6, death: .5, flip: .4, legendReveal: .6, packOpen: .6, slide: .8, verja: .8 };
 
   let muted = false;
   const lv = { music: .13, fx: 1 };   // niveles que elige el jugador (0-1)
@@ -37,7 +37,7 @@
   try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC({ latencyHint: 'interactive' }); } catch (e) {}
   /* Los efectos se traen de uno en uno y sin competir con las imágenes: primero los del menú, luego los de la partida.
      La música (4 MB) NO se decodifica en memoria: ocuparía más de 80 MB de RAM. Se reproduce en streaming con <audio>. */
-  const ORDEN = ['forge', 'welcome', 'slide', 'play', 'whispers', 'click', 'swipe', 'button', 'attack1', 'attack2', 'attack3'];
+  const ORDEN = ['verja', 'forge', 'welcome', 'slide', 'play', 'whispers', 'click', 'swipe', 'button', 'attack1', 'attack2', 'attack3'];
   let cargando = false;
   const inicio = {};   // segundos de silencio con los que empieza cada archivo: se saltan, para que el golpe suene al momento
   /* Prepara un sonido que se repite: el final se funde con el principio dentro del propio bucle, así no se nota la costura */

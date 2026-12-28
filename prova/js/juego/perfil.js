@@ -26,19 +26,20 @@ const Perfil = (() => {
   const enLinea = () => !!(window.GameBridge && GameBridge.online), nombre = () => (enLinea() && $('ropNick') && $('ropNick').textContent.trim()) || 'Invitado';
   const capitulo = () => SENDA.filter(c => estrellas(c.id) & 1).length;
 
+  const dato = (v, k, extra, pc) => `<div class="pfDato"><b>${v}</b><small>${k}</small>${pc !== undefined ? `<i><u style="width:${pc}%"></u></i>` : ''}<em>${extra || ''}</em></div>`;
+  const datos = p => dato(`${p.senda} / ${SENDA.length}`, 'La Senda', p.senda >= SENDA.length ? 'Completada' : esc(SENDA[p.senda].n), p.senda / SENDA.length * 100)
+    + dato(p.exp.veces, 'Expediciones completadas', p.exp.mejor ? `Récord: ${p.exp.mejor} / 8` : 'Aún sin empezar', p.exp.mejor / 8 * 100)
+    + dato(p.w, 'Victorias', p.l === null ? '' : `${p.l | 0} derrotas`)
+    + dato(`${p.col} / ${CARTAS_ALBUM}`, 'Colección', '', p.col / CARTAS_ALBUM * 100)
+    + dato(`${p.ges} / ${GESTAS.length}`, 'Gestas', '', p.ges / GESTAS.length * 100);
   function pinta(){
-    const h = hero(), t = titulo(mio()), f = favs(), n = cartasDistintas(), W = enLinea() ? GameBridge.stats : {wins:+Progreso.lee('victorias') || 0, losses:null}, cap = capitulo(), sig = SENDA[Math.min(cap, SENDA.length - 1)], X = Expedicion.record();
+    const h = hero(), t = titulo(mio()), f = favs(), n = cartasDistintas(), W = enLinea() ? GameBridge.stats : {wins:+Progreso.lee('victorias') || 0, losses:null}, cap = capitulo(), X = Expedicion.record();
     $('pfYo').innerHTML = `<button type="button" class="pfCara" id="pfCara" aria-label="Cambiar personaje"><img draggable="false" src="${h.img}" alt=""><span>Cambiar</span></button>
       <h3${enLinea() ? ' translate="no"' : ''}>${esc(nombre())}</h3>
       <div class="pfTit"><button type="button" id="pfTitB" aria-haspopup="listbox" aria-expanded="false"><span>${esc(t.n)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="pfTitL" role="listbox" aria-label="Títulos" hidden></div></div>
       <p class="pfPod"><b>${esc(h.n)}</b><span>${esc(PODERES[h.id].n)}</span></p>`;
     $('pfFavs').innerHTML = Array.from({length:FAVS}, (_, i) => f[i] ? `<button type="button" data-fav="${i}" aria-label="Cambiar carta favorita">${cardHTML(byId(f[i]))}</button>` : `<button type="button" class="pfHueco" data-fav="${i}"><span>+</span><small>Elegir carta</small></button>`).join('');
-    const dato = (v, k, extra, pc) => `<div class="pfDato"><b>${v}</b><small>${k}</small>${pc !== undefined ? `<i><u style="width:${pc}%"></u></i>` : ''}<em>${extra || ''}</em></div>`;
-    $('pfDatos').innerHTML = dato(`${cap} / ${SENDA.length}`, 'La Senda', cap >= SENDA.length ? 'Completada' : esc(sig.n), cap / SENDA.length * 100)
-      + dato(X.veces, 'Expediciones completadas', X.mejor ? `Récord: ${X.mejor} / 8` : 'Aún sin empezar', X.mejor / 8 * 100)
-      + dato(W.wins | 0, 'Victorias', W.losses === null ? '' : `${W.losses | 0} derrotas`)
-      + dato(`${n} / ${CARTAS_ALBUM}`, 'Colección', '', n / CARTAS_ALBUM * 100)
-      + dato(`${Progreso.lista('gestas').length} / ${GESTAS.length}`, 'Gestas', '', Progreso.lista('gestas').length / GESTAS.length * 100);
+    $('pfDatos').innerHTML = datos({senda:cap, exp:X, w:W.wins | 0, l:W.losses, col:n, ges:Progreso.lista('gestas').length});
     $('pfSalir').hidden = !enLinea(); $('pfNota').hidden = enLinea(); enteras($('perfil'));
   }
   const lista = si => {
@@ -69,6 +70,9 @@ const Perfil = (() => {
     if (e.target.closest('#pfCara')){ snd('click'); renderChars(); vuelta = 'perfil'; return show('chars'); }
     if (f){ snd('click'); hueco = Math.min(+f.dataset.fav, favs().length); fac = ''; elige(); }
   });
+  $('pfNov').onclick = () => { snd('click'); $('papelNovedades').click(); avisoNov(); };
+  const avisoNov = () => ['pfNov', 'forgePerfil'].forEach(id => $(id).classList.toggle('con-aviso', $('papelNovedades').classList.contains('nuevo')));
+  $('papelNovedades').addEventListener('click', avisoNov); avisoNov();
   $('pfSalir').onclick = () => $('ropLogout').click();
   /* Personaje se abre desde la forja o desde aquí: «Volver» lleva a donde estabas */
   let vuelta = ''; const _p = $('forgeCharacter').onclick; $('forgeCharacter').onclick = () => { vuelta = ''; _p(); };
@@ -81,8 +85,8 @@ const Perfil = (() => {
   const abanico = L => L.map((x, i) => `<span style="--i:${i - (L.length - 1) / 2}">${x}</span>`).join('');
   function cartas(){
     const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), todos = allDecks(), D = todos.filter(d => d.id !== act.id).slice(0, 3);
-    $('cartasFan').innerHTML = abanico(L.map(c => cardHTML(c))); $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`));
-    $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
+    $('cartasFan').innerHTML = abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${IMG.dorso('Común')}" alt="">`)); $('mazosFan').innerHTML = abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`));
+    $('cartasBar').style.width = cartasDistintas() / CARTAS_ALBUM * 100 + '%'; $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
     $('usoFan').innerHTML = `<span><img draggable="false" src="${caja(act)}" alt=""></span>`; $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
   }
   /* Acceso rápido: cambiar el mazo en uso por otro de los que ya tienes */
@@ -104,7 +108,7 @@ const Perfil = (() => {
   const cierraVs = () => { clearTimeout(tv); vs.classList.remove('ve'); tv = setTimeout(() => { vs.hidden = true; vs.innerHTML = ''; }, 420); };
   vs.addEventListener('click', cierraVs);
   return {
-    abre, pinta, titulo, mio, favs,
+    abre, pinta, titulo, mio, favs, datos,
     ficha:() => ({t:mio(), f:favs()}), limpia:y => ({t:titulo(y && y.t) ? y.t : '', f:(Array.isArray(y && y.f) ? y.f : []).map(Number).filter(id => byId(id)).slice(0, FAVS)}),
     versus(yo, el){ clearTimeout(tv); vs.innerHTML = lado(yo, 'yo') + '<div class="vsX">VS</div>' + lado(el, 'el'); vs.hidden = false; void vs.offsetWidth; vs.classList.add('ve'); snd('legend'); tv = setTimeout(cierraVs, 4200); }
   };

@@ -5672,5 +5672,121 @@ window.ROP_LANG.en = [
 [
 "{n} mazos",
 "{1} decks"
+],
+[
+"Crear y editar",
+"Create and edit"
+],
+[
+"Completa la primera línea de La Senda de los Anillos.",
+"Complete the first line of the Path of the Rings."
+],
+[
+"Ir a la Expedición",
+"Go to the Expedition"
+],
+[
+"Ir a La Senda",
+"Go to the Path"
+],
+[
+"Te faltan {n} puntos. Ganas más jugando partidas.",
+"You need {1} more points. Play games to earn them."
+],
+[
+"Tienes {n} puntos.",
+"You have {1} points."
+],
+[
+"Desbloquear",
+"Unlock"
+],
+[
+"Personaje desbloqueado",
+"Character unlocked"
+],
+[
+"En la Expedición el mazo crece contigo por el camino: no se puede cambiar hasta que termine.",
+"In the Expedition your deck grows with you along the way: it can’t be changed until the end."
+],
+[
+"Amigos",
+"Friends"
+],
+[
+"Nombre de la cuenta",
+"Account name"
+],
+[
+"1 duelo",
+"1 duel"
+],
+[
+"{n} duelos",
+"{1} duels"
+],
+[
+"{n} ganados",
+"{1} won"
+],
+[
+"{n} perdidos",
+"{1} lost"
+],
+[
+"Aún no habéis jugado",
+"You haven’t played yet"
+],
+[
+"Añade a tus amigos con el nombre de su cuenta. Podrás ver su perfil y cuántos duelos habéis jugado.",
+"Add your friends using their account name. You’ll be able to see their profile and how many duels you’ve played."
+],
+[
+"Inicia sesión para añadir amigos.",
+"Log in to add friends."
+],
+[
+"No se ha podido buscar ahora. Vuelve a probarlo dentro de un rato.",
+"We couldn’t search right now. Please try again in a while."
+],
+[
+"Escribe el nombre de la cuenta (3-20 caracteres).",
+"Type the account name (3-20 characters)."
+],
+[
+"¡Ese eres tú!",
+"That’s you!"
+],
+[
+"Ya está en tu lista.",
+"Already on your list."
+],
+[
+"Tu lista de amigos está llena.",
+"Your friends list is full."
+],
+[
+"Buscando…",
+"Searching…"
+],
+[
+"No hay ninguna cuenta con ese nombre.",
+"There is no account with that name."
+],
+[
+"Aún no ha elegido sus cartas favoritas.",
+"No favourite cards chosen yet."
+],
+[
+"1 ganado",
+"1 won"
+],
+[
+"1 perdido",
+"1 lost"
+],
+[
+"Aquí verás las cartas de cada jugada.",
+"The cards from each play will appear here."
 ]
 ];

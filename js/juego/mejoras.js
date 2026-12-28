@@ -60,19 +60,37 @@
   });
   $('btnBack3').onclick = () => enVivo() ? abrirPausa() : salir();   // con la partida viva se pregunta antes de perderla
 
-  /* 4 · Historial */
+  /* 4 · Historial: al tocar una línea se ven las cartas de las que habla (se reconocen por su nombre en el texto original) */
+  const FICHAS = [ORCO, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF], OTROS = {Marigold:83, 'mûmak':126, 'arqueros de Ostirith':129, Largo:82};
+  let nombres = null;
+  const cartasDe = (t, i, L) => {
+    nombres = nombres || [...CARDS.map(c => [c.nombre, c]), ...FICHAS.map(c => [c.nombre, c]), ...Object.entries(OTROS).map(([n, id]) => [n, byId(id)])].sort((a, b) => b[0].length - a[0].length);
+    let s = t.replace(/\((s|es)\)/g, ''); [G.p.n, G.e.n].forEach(n => { if (n) s = s.split(n).join('·'.repeat(3)); });
+    const R = []; nombres.forEach(([n, c]) => { let k; while ((k = s.search(new RegExp('(^|[^\\p{L}])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^\\p{L}])', 'u'))) >= 0){ k = s.indexOf(n, k); R.push([k, c]); s = s.slice(0, k) + '·'.repeat(n.length) + s.slice(k + n.length); } });
+    if (t.startsWith('[Entrada]') && L) for (let j = i + 1; j < L.length && !L[j].startsWith('—'); j++) if (/ juega /.test(L[j])){ const q = cartasDe(L[j])[0]; if (q) R.push([-1, q]); break; }   // la carta que acababa de entrar
+    return [...new Set(R.sort((a, b) => a[0] - b[0]).map(x => x[1]))].slice(0, 3);
+  };
+  const poderDe = t => { const m = / usa «(.+)»$/.exec(t), id = m && Object.keys(PODERES).find(k => PODERES[k].n === m[1]), h = id && HEROES.find(x => x.id === id); return h ? {h, P:PODERES[id]} : null; };
+  const mini = (C, P) => P ? `<img draggable="false" src="${P.h.img}" alt="">` : C[0] && RETRATOS[C[0].id] ? `<img draggable="false" src="${IMG_DIR + RETRATOS[C[0].id]}" alt="">` : '<s></s>';
   const hist = document.createElement('dialog'); hist.className = 'forja-dlg forja-hist'; hist.setAttribute('aria-label', 'Historial de la partida');
-  hist.innerHTML = '<h2>Historial de la partida</h2><div class="fh-n"><span></span><span></span></div><ol tabindex="0"></ol><div class="fd-btns"><button type="button" autofocus>Cerrar</button></div>';
+  hist.innerHTML = '<h2>Historial de la partida</h2><div class="fh-n"><span></span><span></span></div><div class="fh-c"><ol tabindex="0"></ol><div class="fh-v" aria-live="polite"></div></div><div class="fd-btns"><button type="button" autofocus>Cerrar</button></div>';
   document.body.appendChild(hist);
+  const ver = i => {
+    const t = G.log[i], C = cartasDe(t, i, G.log), P = poderDe(t); hist.querySelectorAll('[data-i]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    const v = hist.querySelector('.fh-v'); v.innerHTML = `<div class="fh-k n${P ? 1 : C.length}">${P ? `<div class="fh-p"><img draggable="false" src="${P.h.img}" alt=""><b>${esc(P.P.n)}</b><small>${esc(P.P.d)}</small></div>` : C.map(c => `<div>${cardHTML(c)}</div>`).join('')}</div><p>${esc(t)}</p>`; enteras(v);
+  };
   const abrirHist = () => {
     if (!G || hist.open) return;
     const [a, b] = hist.querySelectorAll('.fh-n span');
     a.textContent = `Tú: ${G.p.hand.length} en la mano, ${G.p.deck.length} en el mazo`; b.textContent = `Rival: ${G.e.hand.length} en la mano, ${G.e.deck.length} en el mazo`;
-    hist.querySelector('ol').innerHTML = G.log.map(t => `<li${t.startsWith('—') ? ' class="t"' : ''}>${esc(t)}</li>`).join('');
+    hist.querySelector('ol').innerHTML = G.log.map((t, i) => {
+      if (t.startsWith('—')) return `<li class="t">${esc(t)}</li>`; const C = cartasDe(t, i, G.log), P = poderDe(t), d = t.includes(G.p.n) ? ' mio' : t.includes(G.e.n) ? ' suyo' : '';
+      return C.length || P ? `<li class="v${d}"><button type="button" data-i="${i}">${mini(C, P)}<span>${esc(t)}</span></button></li>` : `<li class="${d.trim()}"><s></s><span>${esc(t)}</span></li>`; }).join('');
+    const p = hist.querySelector('[data-i]'); if (p) ver(+p.dataset.i); else hist.querySelector('.fh-v').innerHTML = '<p>Aquí verás las cartas de cada jugada.</p>';
     enPausa = true; hist.showModal();
   };
   hist.addEventListener('close', () => { enPausa = false; });
-  hist.addEventListener('click', e => { if (e.target === hist || e.target.closest('button')) hist.close(); });
+  hist.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b){ snd('click'); return ver(+b.dataset.i); } if (e.target === hist || e.target.closest('button')) hist.close(); });
 
   const barra = document.querySelector('#gameLayer>.bar');
   const icono = (id, titulo, d, f) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'btn-ico'; b.title = titulo; b.setAttribute('aria-label', titulo);

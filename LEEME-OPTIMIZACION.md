@@ -42,6 +42,9 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 | Frases del líder (emotes) | `js/juego/emotes.js` |
 | Expedición y selector de modos | `js/juego/expedicion.js` |
 | Personaje y mazo desde la Senda, fundido entre modos | `js/juego/equipo.js` |
+| Amigos y marcador de duelos | `js/juego/amigos.js` + `supabase/migration_004_amigos.sql` |
+| Personajes por desbloquear (precio y retos) | `js/juego/personajes.js` |
+| Menús de Modos y Cartas | `css/menus.css`, imágenes en `img/salas/` |
 | Losa entre la forja y las salas | `losa()` en `js/juego/pantallas.js`, `#losaI/#losaD` en `css/salas.css` |
 | Perfil, títulos, cartas favoritas, sala de Cartas y presentación del duelo | `js/juego/perfil.js` |
 | Tutorial (pasos y textos) | `js/juego/tutorial.js` |
