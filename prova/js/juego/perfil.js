@@ -40,8 +40,10 @@ const Perfil = (() => {
       <p class="pfPod"><b>${esc(h.n)}</b><span>${esc(PODERES[h.id].n)}</span></p>`;
     $('pfFavs').innerHTML = Array.from({length:FAVS}, (_, i) => f[i] ? `<button type="button" data-fav="${i}" aria-label="Cambiar carta favorita">${cardHTML(byId(f[i]))}</button>` : `<button type="button" class="pfHueco" data-fav="${i}"><span>+</span><small>Elegir carta</small></button>`).join('');
     $('pfDatos').innerHTML = datos({senda:cap, exp:X, w:W.wins | 0, l:W.losses, col:n, ges:Progreso.lista('gestas').length});
-    $('pfSalir').hidden = !enLinea(); $('pfNota').hidden = enLinea(); enteras($('perfil'));
+    pintaTab(); $('pfSalir').hidden = !enLinea(); $('pfNota').hidden = enLinea(); enteras($('perfil'));
   }
+  const pintaTab = () => { const t = Tableros.uso(); $('pfTab').innerHTML = `<img draggable="false" src="${Tableros.vista(t)}" alt=""><b>${esc(Tableros.nombre(t))}</b><span>Cambiar</span>`; };
+  Tableros.alCambiar(pintaTab); $('pfTab').onclick = () => { snd('click'); Tableros.abre(); };
   const lista = si => {
     const L = $('pfTitL'), m = mio(), tengo = TITULOS.filter(t => t.ok()); if (si === undefined) si = L.hidden;
     if (si) L.innerHTML = [...tengo, ...TITULOS.filter(t => !t.ok() && t.id !== 'forja')].map(t => t.ok() ? `<button type="button" role="option" data-t="${t.id}" aria-selected="${t.id === m}">${esc(t.n)}</button>` : `<div class="cerrado"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></div>`).join('');

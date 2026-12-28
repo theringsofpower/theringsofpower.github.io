@@ -5788,5 +5788,85 @@ window.ROP_LANG.en = [
 [
 "Aquí verás las cartas de cada jugada.",
 "The cards from each play will appear here."
+],
+[
+"Sobres",
+"Packs"
+],
+[
+"Tableros",
+"Boards"
+],
+[
+"Tablero",
+"Board"
+],
+[
+"Usar",
+"Use"
+],
+[
+"Comprar",
+"Buy"
+],
+[
+"Elige tu tablero",
+"Choose your board"
+],
+[
+"La mesa de la forja",
+"The forge table"
+],
+[
+"El tablero de siempre.",
+"The original board."
+],
+[
+"Los Dos Árboles",
+"The Two Trees"
+],
+[
+"La luz que iluminó Valinor.",
+"The light that shone on Valinor."
+],
+[
+"El trono de Mordor",
+"The throne of Mordor"
+],
+[
+"La roca arde bajo el Señor Oscuro.",
+"The rock burns beneath the Dark Lord."
+],
+[
+"Los salones de Khazad-dûm",
+"The halls of Khazad-dûm"
+],
+[
+"Mil faroles en el corazón de la montaña.",
+"A thousand lanterns in the heart of the mountain."
+],
+[
+"La isla de Númenor",
+"The isle of Númenor"
+],
+[
+"La ciudad blanca a orillas del mar.",
+"The white city by the sea."
+],
+[
+"Las torres de Gundabad",
+"The towers of Gundabad"
+],
+[
+"Donde los Nueve aguardan en la niebla.",
+"Where the Nine wait in the mist."
+],
+[
+"La cosecha de los Pelosos",
+"The Harfoot harvest"
+],
+[
+"Fruta fresca y nadie se queda atrás.",
+"Fresh fruit, and nobody left behind."
 ]
 ];
