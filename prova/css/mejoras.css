@@ -51,8 +51,8 @@
 
 /* Móvil apaisado: los controles de arriba tenían un tamaño imposible de tocar con el dedo */
 @media (max-height:520px){
-  #game.show #gameLayer>div.bar{right:-92px!important;top:2px!important;display:grid!important;grid-template-columns:38px 38px;gap:6px!important;justify-content:end}
-  #game.show #gameLayer>div.bar #ropMusic,#game.show #gameLayer>.bar .btn-ico{width:38px!important;height:38px!important}
+  #game.show #gameLayer>div.bar{right:calc((var(--layer-w) - 100vw)/2 + 6px)!important;top:4px!important;flex-direction:row!important;gap:5px!important}
+  #game.show #gameLayer>div.bar #ropMusic,#game.show #gameLayer>.bar .btn-ico{width:36px!important;height:36px!important}
   #game.show #gameLayer>.bar #btnBack3{display:none!important}
   .aviso{bottom:14px}
   .forja-dlg{padding:14px 18px;width:min(520px,92vw)}

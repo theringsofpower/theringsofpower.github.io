@@ -5912,5 +5912,9 @@ window.ROP_LANG.ca = [
 [
 "La roca se abre, el fuego respira y el Ojo lo ve todo.",
 "La roca s’obre, el foc respira i l’Ull ho veu tot."
+],
+[
+"¿Te quedas con esta mano o la cambias entera? Toca una carta para ampliarla.",
+"Et quedes amb aquesta mà o la canvies sencera? Toca una carta per ampliar-la."
 ]
 ];

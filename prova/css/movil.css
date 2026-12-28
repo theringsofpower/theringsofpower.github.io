@@ -4,9 +4,8 @@
 #shop .packChoice{cursor:pointer;transition:transform .2s,box-shadow .2s}
 
 @media(max-height:520px){
-  /* ==== Partida: el tablero sube un poco y la mano queda siempre a la vista ==== */
-  #game.show #gameLayer{translate:0 calc(-5.5*var(--uvh))}
-  #game.show #mano{display:block;position:fixed;z-index:62;left:max(10px,env(safe-area-inset-left));bottom:calc(var(--mw)*-.16);height:calc(var(--mw)*1.381);--mw:max(56px,calc(20.5*var(--uvh)));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  /* ==== Partida: el tablero centrado y entero, igual que en el ordenador; la mano asoma por abajo, desde el borde izquierdo de la pantalla ==== */
+  #game.show #mano{display:block;position:fixed;z-index:62;left:max(8px,env(safe-area-inset-left));bottom:calc(19.5*var(--uvh) - var(--mw)*1.381);height:calc(var(--mw)*1.381);--mw:max(58px,calc(22*var(--uvh)));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   #game.show #mano.no{display:none!important}
   #mano::before{content:"";position:absolute;inset:-10px -10px 0}
   .mc{position:absolute;bottom:0;width:var(--mw);rotate:var(--r,0deg);transform-origin:50% 130%;border-radius:6%;transition:transform .16s,filter .16s;box-shadow:0 3px 10px rgba(0,0,0,.75)}
@@ -15,15 +14,15 @@
   .mc.dim .card{filter:brightness(.62) saturate(.6)}
   .mc.on{transform:translateY(-14%);z-index:2}.mc.ida{opacity:.25}
   .mc.pend{transform:translateY(-22%);box-shadow:0 0 0 3px #8be8c4,0 0 18px rgba(110,230,180,.9);z-index:2}
-  #game.show #manoVe{position:fixed;z-index:125;top:6px;width:calc((calc(100*var(--uvh)) - var(--b))/1.381);--b:calc(max(56px,calc(20.5*var(--uvh)))*1.22 + 22px);display:block;visibility:hidden;opacity:0;scale:.86;transform-origin:50% 100%;transition:opacity .12s,scale .14s;pointer-events:none;filter:drop-shadow(0 10px 26px #000)}
-  #game.show #manoVe{width:calc((100dvh - var(--b))/1.381)}
-  #game.show #manoVe.ve{visibility:visible;opacity:1;scale:1}#game.show #manoVe.fija{pointer-events:auto}
-  #manoVe>button{display:none;position:absolute;left:calc(100% + 12px);bottom:14%;min-width:112px;padding:13px 20px;border:2px solid #ffe3a0;border-radius:999px;background:linear-gradient(#c08f45,#6b451c);color:#fff4d8;font:bold 17px Georgia,serif;box-shadow:0 4px 14px #000}
-  #manoVe.izq>button{left:auto;right:calc(100% + 12px)}#manoVe.fija>button{display:block}#manoVe>button:disabled{filter:grayscale(.9) brightness(.7)}
+  /* La carta que tocas se ve a toda altura en el lado derecho, lejos del dedo; «Jugar» queda a su izquierda */
+  #game.show #manoVe{position:fixed;z-index:125;right:max(8px,env(safe-area-inset-right));top:6px;width:calc((100*var(--uvh) - 12px)/1.381);width:calc((100dvh - 12px)/1.381);display:block;visibility:hidden;opacity:0;translate:26px 0;transition:opacity .12s,translate .16s;pointer-events:none;filter:drop-shadow(0 10px 26px #000)}
+  #game.show #manoVe.ve{visibility:visible;opacity:1;translate:0 0}#game.show #manoVe.fija{pointer-events:auto}
+  #manoVe>button{display:none;position:absolute;right:calc(100% + 12px);bottom:9%;min-width:112px;padding:13px 20px;border:2px solid #ffe3a0;border-radius:999px;background:linear-gradient(#c08f45,#6b451c);color:#fff4d8;font:bold 17px Georgia,serif;box-shadow:0 4px 14px #000}
+  #manoVe.fija>button{display:block}#manoVe>button:disabled{filter:grayscale(.9) brightness(.7)}
   body.mano-ve .tuto-caja,body.soltar .tuto-caja{opacity:0;pointer-events:none}
   .fantasma.movil{filter:drop-shadow(0 14px 18px rgba(0,0,0,.8))}
   body.soltar #gameLayer #fP{border-radius:14px;box-shadow:0 0 0 2px rgba(255,220,130,.65),inset 0 0 40px rgba(255,205,100,.28)}
-  .aviso{bottom:auto;top:4px;max-width:min(620px,74vw);padding:6px 16px;font-size:13px}#game.show #mull{pointer-events:none}#game.show #mull>*{pointer-events:auto}
+  .aviso{bottom:auto;top:4px;max-width:min(620px,74vw);padding:6px 16px;font-size:13px}
   /* Ataque y vida legibles en el tablero */
   #game .field .gu .stat.attack,#game .field .gu .stat.health{display:grid;place-items:center;font-size:27cqw!important;width:1.5em;height:1.5em;translate:0 -3px;line-height:1;box-sizing:border-box;border-radius:50%;border:1px solid #ffe7ad;font-weight:bold;box-shadow:0 2px 5px #000;-webkit-text-stroke:0}
   #game .field .gu .stat.attack{background:radial-gradient(circle at 40% 30%,#e9b445,#8a5510)}#game .field .gu .stat.health{background:radial-gradient(circle at 40% 30%,#d9473b,#7a1210)}
@@ -31,9 +30,9 @@
   #game .field .gu .stat.buf{color:#b9ffb0!important}#game .field .gu .stat.hurt{color:#ffe27a!important}
 
   /* ==== Tienda: los sobres mandan ==== */
-  #shop .packs{flex:1 1 0;gap:clamp(8px,2vw,22px);align-items:stretch}
+  #shop .packs{flex:1 1 0;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,2vw,22px);align-items:stretch}
   #shop .packChoice{position:relative;padding:4px 4px 6px;gap:2px;justify-content:flex-end;background:none!important;border:0!important;box-shadow:none!important}
-  #shop .packChoice>img{flex:none;width:100%;height:calc(calc(100*var(--uvh)) - 152px);height:calc(100dvh - 152px);min-height:92px;filter:brightness(.72) drop-shadow(0 6px 10px #000);transition:filter .2s,transform .2s}
+  #shop .packChoice>img{flex:none;width:100%;height:calc(calc(100*var(--uvh)) - 152px);height:calc(100dvh - 152px);min-height:92px;object-fit:contain;filter:brightness(.72) drop-shadow(0 6px 10px #000);transition:filter .2s,transform .2s}
   #shop .packChoice.sel>img{filter:brightness(1.08) drop-shadow(0 0 13px rgba(255,205,100,.95));transform:scale(1.05)}
   #shop .packChoice b{font-size:15px;color:#c8b99c}#shop .packChoice.sel b{color:#ffe3a0;text-shadow:0 0 10px rgba(255,190,80,.8)}
   #shop .packQtys,#shop .packChoice small{display:none}
@@ -68,15 +67,22 @@
 /* Entrar / registrarse: sin el adorno, para que quepa todo lo posible */
 @media(max-height:520px){.rop-box h2::before{display:none!important}.rop-box{padding-top:12px!important;padding-bottom:10px!important}.rop-box h2{margin-top:0!important}}
 
-/* ---------- Móvil: tablero más grande y centrado ----------
-   Más ancho que alto (17:8), porque la mano vive fuera; así las cartas crecen casi un 20 %. El martillo asoma solo por el borde. */
+/* ---------- Móvil: el mismo tablero que en el ordenador, centrado ---------- */
+#mullCartas,.mullM{display:none}
 @media(max-height:520px){
-  #game.show #gameLayer{--layer-w:min(calc(100vw - 118px),calc(177*var(--uvh)),177dvh)!important;height:calc(var(--layer-w)*.47)!important;left:calc(50% - 26px)!important}
-  #game.show #gameLayer #hammer{right:calc(-13cqw - 112px);height:112%;top:-4%}
-  #game.show #gameLayer #pwP{left:103%;top:84%}
-  #game.show #gameLayer .field .gu{flex-basis:11.4cqw!important;width:11.4cqw!important}
+  #game.show #gameLayer{--layer-w:min(100vw,calc(177.7778*var(--uvh)),177.7778dvh)!important}
+  #game.show #gameLayer>.grow{right:min(3.4%,calc(8.3% - 30px))!important;width:auto!important}
+  #game.show #gameLayer #gEnd{width:max(9.2cqw,60px)!important;height:max(7.2cqw,46px)!important;font-size:max(1.35cqw,10.5px)!important;padding:0 4px!important}
+  #game.show #gameLayer #pwP{top:max(69%,calc(50% + 46px))}#game.show #gameLayer #pwE{scale:1;top:30%}
+  #game.show #gameLayer .field .gu{flex-basis:11.4cqw!important;width:11.4cqw!important}#game.show #gameLayer #fP{bottom:19.8%!important}
+  #game.show #gameLayer .sidechips{--w:6cqw}
+  /* Mano inicial: las cartas grandes en el centro, y debajo los dos botones */
+  #mull{inset:0;top:0;left:0;transform:none;width:auto;box-sizing:border-box;padding:6px 10px 8px;border:0;border-radius:0;justify-content:center;gap:7px;background:radial-gradient(ellipse at 50% 45%,rgba(30,21,13,.8),rgba(8,6,4,.95));box-shadow:none}
+  #mull>p:first-child{display:none}#mull .mullM{display:block;color:#f1dfba;font-size:14px;line-height:1.2}#mull #mullReto:not(:empty){font-size:12.5px;line-height:1.2}
+  #mullCartas{display:flex;justify-content:center;gap:10px}#mullCartas button{all:unset;flex:none;width:min(calc((100dvh - 104px)/1.381),calc((100vw - 30px)/var(--n) - 10px));cursor:pointer;filter:drop-shadow(0 6px 12px #000)}#mullReto:not(:empty)~#mullCartas button{width:min(calc((100dvh - 126px)/1.381),calc((100vw - 30px)/var(--n) - 10px))}#mullCartas .card{width:100%;height:auto}
+  #mull .mb button{min-height:40px;padding:7px 22px;font-size:15px}
+  body:has(#mull.show) #mano{visibility:hidden}
   #coll.phone-list .album{align-items:stretch!important;justify-content:flex-start}#coll.phone-list #strip{width:100%;box-sizing:border-box;margin:0;justify-content:flex-start;touch-action:pan-x}#coll.phone-list #strip *{touch-action:pan-x}
-  #game.show #gameLayer .sidechips{--w:5.8cqw;--tot:12cqw;left:-7.4cqw}
 }
 
 /* Móvil: adornos que se mueven sin parar cuestan batería y tirones; se quedan quietos (los de los golpes y las entradas siguen igual) */
@@ -97,3 +103,9 @@
 
 /* Resumen del duelo en pantallas bajas: todo en una vista */
 @media(max-height:520px){.prox{margin:4px auto 8px;width:min(520px,100%);display:grid;grid-template-columns:auto 1fr 1fr;gap:0 14px;align-items:center}.prox h3{margin:0;font-size:12px;white-space:nowrap}.prox div{margin:0;gap:1px 8px;min-width:0}.prox div:last-child:nth-child(2){grid-column:span 2}.prox b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prox small{font-size:11px}.prox i{height:4px}.mvp{padding:3px 14px 3px 4px}.mvp b{font-size:14px}.mvp small,.rnum small{font-size:11px}.rnum{gap:18px}}
+
+/* Carta ampliada en el móvil: ocupa toda la altura; «Cerrar» en la esquina */
+@media(max-height:520px){#lb .hint{display:none}#lb #close{position:absolute;right:max(10px,env(safe-area-inset-right));top:8px;min-height:36px;padding:5px 16px;font-size:14px}.lbcard{width:min(58vw,calc((100svh - 20px)*808/1116))}#lb.con-mej .lbcard{width:min(34vw,calc((100svh - 20px)*808/1116))}#lbmej{--w:min(calc((100svh - 70px)*808/1116),calc(38vw/var(--n)))}}
+/* Teléfonos pequeños */
+@media(max-height:520px) and (max-width:620px){#shop>.bar h2{display:none}#shopTabs{margin-left:0!important}}
+@media(max-height:345px){.expCaja{gap:3px!important}.expLid img{width:min(100%,calc(12.5*var(--uvh)))!important}.expFacs img{height:calc(19*var(--uvh))!important}.expTxt.menos{font-size:11px!important;line-height:1.15!important}.expOps.rels img{width:calc(16*var(--uvh))!important}.expOps.rels button{gap:2px!important;padding:4px 8px!important;font-size:12.5px;line-height:1.2}#expedicion .expGo{padding:5px 28px!important;font-size:14px!important}}

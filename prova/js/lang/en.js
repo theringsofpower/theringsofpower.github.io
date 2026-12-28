@@ -5920,5 +5920,9 @@ window.ROP_LANG.en = [
 [
 "La roca se abre, el fuego respira y el Ojo lo ve todo.",
 "The rock splits, the fire breathes and the Eye sees all."
+],
+[
+"¿Te quedas con esta mano o la cambias entera? Toca una carta para ampliarla.",
+"Keep this hand or swap all of it? Tap a card to enlarge it."
 ]
 ];

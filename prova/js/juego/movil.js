@@ -21,13 +21,13 @@
 
 /* ---------- La mano en el móvil ----------
    Siempre a la vista bajo el tablero, como en los juegos de cartas de móvil:
-   · tocar una carta (o pasar el dedo por ellas) la enseña en grande encima, sin tapar el resto del tablero;
+   · tocar una carta (o pasar el dedo por ellas) la enseña en grande a la derecha de la pantalla;
    · arrastrarla hacia el tablero la juega; si es una mejora, se suelta sobre la unidad;
    · un toque corto la deja fijada, con su botón «Jugar».
    No tiene reglas propias: para jugar pulsa la carta de siempre (#gH). */
 (function(){
   const phone = () => matchMedia('(max-height:520px)').matches;
-  const game = $('game'), grow = game.querySelector('.grow'), gst = game.querySelector('.gstat');
+  const game = $('game');
   const mano = document.createElement('div'); mano.id = 'mano'; mano.setAttribute('role', 'group'); mano.setAttribute('aria-label', 'Tu mano');
   const gran = document.createElement('div'); gran.id = 'manoVe'; gran.innerHTML = '<div class="mv-c"></div><button type="button">Jugar</button>';
   game.append(mano, gran);
@@ -35,8 +35,12 @@
   const real = i => document.querySelector(`#gH [data-z="h"][data-i="${i}"]`);
   const puede = () => G && !G.over && !G.mull && G.turn === 'p' && !G.busy && !G.pendG && !G.pendP && !G.pendM;
 
-  /* Pasar turno: en móvil vive fuera del tablero (a la derecha de la pantalla) */
-  const place = () => { if (phone()){ if (grow.parentElement !== game) game.appendChild(grow); } else if (grow.parentElement === game) gst.after(grow); firma = ''; pinta(); };
+  const place = () => { firma = ''; pinta(); inicial(); };
+  /* Mano inicial: en el móvil se elige viendo las cartas grandes (en el ordenador, la mano ya se ve entera abajo) */
+  const mull = $('mull'), mc = $('mullCartas');
+  const inicial = () => { if (!phone() || !mull.classList.contains('show') || !G || !G.p) return void (mc.innerHTML = ''); const L = G.p.hand; mc.style.setProperty('--n', Math.max(3, L.length)); mc.innerHTML = L.map((c, i) => `<button type="button" data-c="${i}" aria-label="${esc(c.nombre)}">${cardHTML(c)}</button>`).join(''); };
+  mc.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b){ list = G.p.hand.map(c => costView(G.p, c)); open(+b.dataset.c); } });
+  new MutationObserver(inicial).observe(mull, {attributes:true, attributeFilter:['class']});
   const pinta = () => {
     if (!phone() || !G || !G.p) return;
     mano.classList.toggle('no', !!G.over);
@@ -57,9 +61,6 @@
     const c = mano.children[i]; if (!c) return suelta();
     gran.firstChild.innerHTML = c.innerHTML; gran.lastChild.disabled = c.classList.contains('dim') || !puede();
     gran.classList.add('ve'); gran.classList.toggle('fija', fija); document.body.classList.add('mano-ve');
-    const r = c.getBoundingClientRect(), w = gran.offsetWidth;
-    gran.classList.toggle('izq', r.left > innerWidth * .5);
-    gran.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px';
   };
   const suelta = () => { act = -1; fija = false; gran.classList.remove('ve', 'fija'); document.body.classList.remove('mano-ve'); [...mano.children].forEach(c => c.classList.remove('on')); };
   const jugar = (i, u) => {

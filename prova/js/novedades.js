@@ -1,6 +1,9 @@
 /* Novedades: lo que se lee en el papel de la derecha de la portada. La más nueva, arriba.
    Cada entrada lleva su texto en los tres idiomas: fecha (AAAA-MM-DD), t = título, l = lista. */
 const NOVEDADES = [
+  {f:'2026-12-28', es:{t:'En el móvil se juega mejor', l:['El tablero queda centrado y completo, como en el ordenador, con el martillo y «Pasar turno» en su sitio.', 'La mano inicial se elige con las cartas en grande. Al tocar una carta de tu mano, se amplía a la derecha.']},
+    ca:{t:'Al mòbil es juga millor', l:['El tauler queda centrat i complet, com a l’ordinador, amb el martell i «Passar torn» al seu lloc.', 'La mà inicial es tria amb les cartes en gran. En tocar una carta de la mà, s’amplia a la dreta.']},
+    en:{t:'Better to play on your phone', l:['The board is now centred and complete, just like on a computer, with the hammer and “End turn” where they belong.', 'You choose your opening hand with full-size cards. Tap a card in your hand to enlarge it on the right.']}},
   {f:'2026-12-28', es:{t:'Primer tablero de la Tienda: Mordor', l:['La Tienda estrena sección de tableros. El primero es Mordor: cambia el tablero y la mesa, y cuesta 5000 puntos.', 'Se elige en la Tienda o en tu perfil. Con la lupa, o manteniendo pulsado, ves cómo queda antes de comprarlo.']},
     ca:{t:'Primer tauler de la Botiga: Mordor', l:['La Botiga estrena secció de taulers. El primer és Mordor: canvia el tauler i la taula, i costa 5000 punts.', 'Es tria a la Botiga o al teu perfil. Amb la lupa, o mantenint premut, veus com queda abans de comprar-lo.']},
     en:{t:'First board in the Shop: Mordor', l:['The Shop now has a boards section. The first one is Mordor: it changes both the board and the table, and costs 5000 points.', 'Choose it in the Shop or in your profile. Use the magnifier, or press and hold, to preview it before you buy.']}},
