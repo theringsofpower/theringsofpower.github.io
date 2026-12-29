@@ -46,5 +46,5 @@ const Tableros = (() => {
   $('shopTabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b){ snd('click'); pesta(b.dataset.k); } });
   oyentes.push(t => { if (t === 'prepara') aplica(); });
   addEventListener('load', () => setTimeout(prepara, 6000));
-  return {abre, devuelve, uso, vista, aplica, prepara, nombre:id => L.find(t => t.id === id).n, alCambiar:f => { cambia = f; }, tienda:() => pesta('tableros')};
+  return {PRECIO, abre, devuelve, uso, vista, aplica, prepara, nombre:id => L.find(t => t.id === id).n, alCambiar:f => { cambia = f; }, tienda:() => pesta('tableros')};
 })();

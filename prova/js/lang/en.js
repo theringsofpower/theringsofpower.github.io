@@ -5964,5 +5964,357 @@ window.ROP_LANG.en = [
 [
 "Más sobres",
 "More packs"
+],
+[
+"Pase de batalla",
+"Battle Pass"
+],
+[
+"Logros",
+"Achievements"
+],
+[
+"Misiones",
+"Missions"
+],
+[
+"Secciones de las gestas",
+"Deeds sections"
+],
+[
+"Ruta gratuita",
+"Free track"
+],
+[
+"Pase premium",
+"Premium pass"
+],
+[
+"Niveles anteriores",
+"Previous levels"
+],
+[
+"Niveles siguientes",
+"Next levels"
+],
+[
+"Premios por nivel",
+"Rewards by level"
+],
+[
+"Recoger todo",
+"Claim all"
+],
+[
+"Misiones de hoy",
+"Today's missions"
+],
+[
+"Misiones de la semana",
+"This week's missions"
+],
+[
+"En modo prueba, el pase, los logros y la Senda se pierden al salir. Con una cuenta se guardan.",
+"In trial mode, the pass, achievements and the Path are lost when you leave. With an account they are saved."
+],
+[
+"Temporada 1: El poder de Mordor",
+"Season 1: The Power of Mordor"
+],
+[
+"Nivel {n} / {n}",
+"Level {1} / {2}"
+],
+[
+"Nivel {n}",
+"Level {1}"
+],
+[
+"Nivel {n} · Premium",
+"Level {1} · Premium"
+],
+[
+"Nivel {n} · Gratis",
+"Level {1} · Free"
+],
+[
+"Quedan {n} días",
+"{1} days left"
+],
+[
+"Último día",
+"Last day"
+],
+[
+"Temporada terminada",
+"Season over"
+],
+[
+"{n} / {n} EXP",
+"{1} / {2} XP"
+],
+[
+"+{n} EXP",
+"+{1} XP"
+],
+[
+"Completado",
+"Completed"
+],
+[
+"Premium activo",
+"Premium active"
+],
+[
+"Mejorar a premium",
+"Upgrade to premium"
+],
+[
+"Recompensa máxima",
+"Top reward"
+],
+[
+"Legendaria a elegir",
+"Legendary of your choice"
+],
+[
+"Carta Élite a elegir",
+"Elite card of your choice"
+],
+[
+"{n} de mithril",
+"{1} mithril"
+],
+[
+"Recoger",
+"Claim"
+],
+[
+"Mejorar",
+"Upgrade"
+],
+[
+"Quedármela",
+"Take this card"
+],
+[
+"Elige tu carta",
+"Choose your card"
+],
+[
+"Abre la fila de abajo hasta el final de la temporada.",
+"Unlocks the bottom row until the end of the season."
+],
+[
+"{n} personajes y el tablero de Mordor",
+"{1} characters and the Mordor board"
+],
+[
+"{n} Legendarias y {n} Élites a elegir",
+"{1} Legendaries and {2} Elites of your choice"
+],
+[
+"{n} sobres y {n} puntos",
+"{1} packs and {2} points"
+],
+[
+"Mithril y títulos",
+"Mithril and titles"
+],
+[
+"Vas por el nivel {n}: recibes al momento los premios que ya has pasado.",
+"You are on level {1}: the rewards you have already passed are yours right away."
+],
+[
+"Se paga con los puntos del juego, nunca con dinero.",
+"Paid with in-game points, never with real money."
+],
+[
+"Ya tienes todas las de esta facción.",
+"You already have them all from this faction."
+],
+[
+"Misión cumplida",
+"Mission complete"
+],
+[
+"Logro conseguido",
+"Achievement unlocked"
+],
+[
+"Premio del pase",
+"Pass reward"
+],
+[
+"Premios del pase",
+"Pass rewards"
+],
+[
+"{n} premios recogidos",
+"{1} rewards claimed"
+],
+[
+"Ya lo tenías",
+"Already yours"
+],
+[
+"Ya tienes todas",
+"You already have them all"
+],
+[
+"Carta conseguida",
+"Card obtained"
+],
+[
+"Cambian en {n} días",
+"New ones in {1} days"
+],
+[
+"Cambian mañana",
+"New ones tomorrow"
+],
+[
+"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Los duelos con amigos no cuentan.",
+"Every duel counts too: {1} XP if you win and {2} if you lose. Duels with friends don't count."
+],
+[
+"Vence 4 veces a Sauron o a Nazganol",
+"Defeat Sauron or Nazganol 4 times"
+],
+[
+"Destruye 25 unidades de Sauron o de Nazganol",
+"Destroy 25 units of Sauron or Nazganol"
+],
+[
+"Gana 8 duelos",
+"Win 8 duels"
+],
+[
+"Termina 12 duelos",
+"Finish 12 duels"
+],
+[
+"Haz 150 de daño a líderes rivales",
+"Deal 150 damage to enemy leaders"
+],
+[
+"Destruye 50 unidades enemigas",
+"Destroy 50 enemy units"
+],
+[
+"Juega 60 unidades",
+"Play 60 units"
+],
+[
+"Juega 20 hechizos o mejoras",
+"Play 20 spells or upgrades"
+],
+[
+"Juega 15 unidades con Guardia",
+"Play 15 units with Guard"
+],
+[
+"Juega 12 cartas legendarias",
+"Play 12 legendary cards"
+],
+[
+"Vence 3 veces a la IA difícil",
+"Defeat the hard AI 3 times"
+],
+[
+"Gana 4 combates en la Expedición",
+"Win 4 Expedition fights"
+],
+[
+"Carne de catapulta",
+"Catapult Fodder"
+],
+[
+"Siervo de la Sombra",
+"Servant of the Shadow"
+],
+[
+"Heraldo de Mordor",
+"Herald of Mordor"
+],
+[
+"Premio del pase de batalla, temporada 1.",
+"Battle Pass reward, season 1."
+],
+[
+"Sobre: Elfos",
+"Pack: Elves"
+],
+[
+"{n} sobres: Elfos",
+"{1} packs: Elves"
+],
+[
+"Sobre: Fuerzas Oscuras",
+"Pack: Dark Forces"
+],
+[
+"{n} sobres: Fuerzas Oscuras",
+"{1} packs: Dark Forces"
+],
+[
+"Sobre: Enanos",
+"Pack: Dwarves"
+],
+[
+"{n} sobres: Enanos",
+"{1} packs: Dwarves"
+],
+[
+"Sobre: Númenor",
+"Pack: Númenor"
+],
+[
+"{n} sobres: Númenor",
+"{1} packs: Númenor"
+],
+[
+"Sobre: Nazgûl",
+"Pack: Nazgûl"
+],
+[
+"{n} sobres: Nazgûl",
+"{1} packs: Nazgûl"
+],
+[
+"Sobre: Pelosos",
+"Pack: Harfoots"
+],
+[
+"{n} sobres: Pelosos",
+"{1} packs: Harfoots"
+],
+[
+"Título: Carne de catapulta",
+"Title: Catapult Fodder"
+],
+[
+"Título: Siervo de la Sombra",
+"Title: Servant of the Shadow"
+],
+[
+"Título: Heraldo de Mordor",
+"Title: Herald of Mordor"
+],
+[
+"Personaje: Ar-Pharazôn",
+"Character: Ar-Pharazôn"
+],
+[
+"Personaje: Durin IV",
+"Character: Durin IV"
+],
+[
+"Personaje: Gil-galad",
+"Character: Gil-galad"
+],
+[
+"Tablero: Mordor",
+"Board: Mordor"
 ]
 ];

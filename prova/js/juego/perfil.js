@@ -31,7 +31,7 @@ const Perfil = (() => {
     + dato(p.exp.veces, 'Expediciones completadas', p.exp.mejor ? `Récord: ${p.exp.mejor} / 8` : 'Aún sin empezar', p.exp.mejor / 8 * 100)
     + dato(p.w, 'Victorias', p.l === null ? '' : `${p.l | 0} derrotas`)
     + dato(`${p.col} / ${CARTAS_ALBUM}`, 'Colección', '', p.col / CARTAS_ALBUM * 100)
-    + dato(`${p.ges} / ${GESTAS.length}`, 'Gestas', '', p.ges / GESTAS.length * 100);
+    + dato(`${p.ges} / ${GESTAS.length}`, 'Logros', '', p.ges / GESTAS.length * 100);
   function pinta(){
     const h = hero(), t = titulo(mio()), f = favs(), n = cartasDistintas(), W = enLinea() ? GameBridge.stats : {wins:+Progreso.lee('victorias') || 0, losses:null}, cap = capitulo(), X = Expedicion.record();
     $('pfYo').innerHTML = `<button type="button" class="pfCara" id="pfCara" aria-label="Cambiar personaje"><img draggable="false" src="${h.img}" alt=""><span>Cambiar</span></button>

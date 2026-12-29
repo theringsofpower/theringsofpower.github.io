@@ -77,7 +77,7 @@ function pullCard(faction, excluded = new Set(), counts = SAVE.inv, minimo = '')
 }
 const poolList = (faction = E) => packPool(faction).sort((a, b) => RAR_ORD[a.rareza] - RAR_ORD[b.rareza] || a.id - b.id);
 const RAR_ORD = {'Común':0,'Rara':1,'Élite':2,'Legendaria':3};
-function updateBal(){ ['menuBal', 'shopBal'].forEach(id => { const el = $(id); if (el) el.textContent = `🪙 ${SAVE.pts} puntos`; }); $('menuDeck').textContent = `Mazo para jugar: ${activeDeck().nombre}`; }
+function updateBal(){ ['menuBal', 'shopBal', 'gestasBal'].forEach(id => { const el = $(id); if (el) el.textContent = `🪙 ${SAVE.pts} puntos`; }); $('menuDeck').textContent = `Mazo para jugar: ${activeDeck().nombre}`; }
 
 let packSel = null, opTok = 0;
 function renderShop(){

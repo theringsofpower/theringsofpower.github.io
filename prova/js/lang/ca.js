@@ -5956,5 +5956,357 @@ window.ROP_LANG.ca = [
 [
 "Más sobres",
 "Més sobres"
+],
+[
+"Pase de batalla",
+"Passi de batalla"
+],
+[
+"Logros",
+"Assoliments"
+],
+[
+"Misiones",
+"Missions"
+],
+[
+"Secciones de las gestas",
+"Seccions de les gestes"
+],
+[
+"Ruta gratuita",
+"Ruta gratuïta"
+],
+[
+"Pase premium",
+"Passi prèmium"
+],
+[
+"Niveles anteriores",
+"Nivells anteriors"
+],
+[
+"Niveles siguientes",
+"Nivells següents"
+],
+[
+"Premios por nivel",
+"Premis per nivell"
+],
+[
+"Recoger todo",
+"Recollir-ho tot"
+],
+[
+"Misiones de hoy",
+"Missions d’avui"
+],
+[
+"Misiones de la semana",
+"Missions de la setmana"
+],
+[
+"En modo prueba, el pase, los logros y la Senda se pierden al salir. Con una cuenta se guardan.",
+"En mode prova, el passi, els assoliments i la Senda es perden en sortir. Amb un compte es guarden."
+],
+[
+"Temporada 1: El poder de Mordor",
+"Temporada 1: El poder de Mordor"
+],
+[
+"Nivel {n} / {n}",
+"Nivell {1} / {2}"
+],
+[
+"Nivel {n}",
+"Nivell {1}"
+],
+[
+"Nivel {n} · Premium",
+"Nivell {1} · Prèmium"
+],
+[
+"Nivel {n} · Gratis",
+"Nivell {1} · Gratis"
+],
+[
+"Quedan {n} días",
+"Queden {1} dies"
+],
+[
+"Último día",
+"Últim dia"
+],
+[
+"Temporada terminada",
+"Temporada acabada"
+],
+[
+"{n} / {n} EXP",
+"{1} / {2} EXP"
+],
+[
+"+{n} EXP",
+"+{1} EXP"
+],
+[
+"Completado",
+"Completat"
+],
+[
+"Premium activo",
+"Prèmium actiu"
+],
+[
+"Mejorar a premium",
+"Millorar a prèmium"
+],
+[
+"Recompensa máxima",
+"Recompensa màxima"
+],
+[
+"Legendaria a elegir",
+"Llegendària a triar"
+],
+[
+"Carta Élite a elegir",
+"Carta Èlit a triar"
+],
+[
+"{n} de mithril",
+"{1} de mithril"
+],
+[
+"Recoger",
+"Recollir"
+],
+[
+"Mejorar",
+"Millorar"
+],
+[
+"Quedármela",
+"Me la quedo"
+],
+[
+"Elige tu carta",
+"Tria la teva carta"
+],
+[
+"Abre la fila de abajo hasta el final de la temporada.",
+"Obre la fila de baix fins al final de la temporada."
+],
+[
+"{n} personajes y el tablero de Mordor",
+"{1} personatges i el tauler de Mordor"
+],
+[
+"{n} Legendarias y {n} Élites a elegir",
+"{1} Llegendàries i {2} Èlits a triar"
+],
+[
+"{n} sobres y {n} puntos",
+"{1} sobres i {2} punts"
+],
+[
+"Mithril y títulos",
+"Mithril i títols"
+],
+[
+"Vas por el nivel {n}: recibes al momento los premios que ya has pasado.",
+"Vas pel nivell {1}: reps al moment els premis que ja has passat."
+],
+[
+"Se paga con los puntos del juego, nunca con dinero.",
+"Es paga amb els punts del joc, mai amb diners."
+],
+[
+"Ya tienes todas las de esta facción.",
+"Ja tens totes les d’aquesta facció."
+],
+[
+"Misión cumplida",
+"Missió complerta"
+],
+[
+"Logro conseguido",
+"Assoliment aconseguit"
+],
+[
+"Premio del pase",
+"Premi del passi"
+],
+[
+"Premios del pase",
+"Premis del passi"
+],
+[
+"{n} premios recogidos",
+"{1} premis recollits"
+],
+[
+"Ya lo tenías",
+"Ja el tenies"
+],
+[
+"Ya tienes todas",
+"Ja les tens totes"
+],
+[
+"Carta conseguida",
+"Carta aconseguida"
+],
+[
+"Cambian en {n} días",
+"Canvien en {1} dies"
+],
+[
+"Cambian mañana",
+"Canvien demà"
+],
+[
+"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Los duelos con amigos no cuentan.",
+"Cada duel també suma: {1} EXP si guanyes i {2} si perds. Els duels amb amics no compten."
+],
+[
+"Vence 4 veces a Sauron o a Nazganol",
+"Venç 4 vegades en Sauron o en Nazganol"
+],
+[
+"Destruye 25 unidades de Sauron o de Nazganol",
+"Destrueix 25 unitats d’en Sauron o d’en Nazganol"
+],
+[
+"Gana 8 duelos",
+"Guanya 8 duels"
+],
+[
+"Termina 12 duelos",
+"Acaba 12 duels"
+],
+[
+"Haz 150 de daño a líderes rivales",
+"Fes 150 de dany a líders rivals"
+],
+[
+"Destruye 50 unidades enemigas",
+"Destrueix 50 unitats enemigues"
+],
+[
+"Juega 60 unidades",
+"Juga 60 unitats"
+],
+[
+"Juega 20 hechizos o mejoras",
+"Juga 20 encanteris o millores"
+],
+[
+"Juega 15 unidades con Guardia",
+"Juga 15 unitats amb Guàrdia"
+],
+[
+"Juega 12 cartas legendarias",
+"Juga 12 cartes llegendàries"
+],
+[
+"Vence 3 veces a la IA difícil",
+"Venç 3 vegades la IA difícil"
+],
+[
+"Gana 4 combates en la Expedición",
+"Guanya 4 combats a l’Expedició"
+],
+[
+"Carne de catapulta",
+"Carn de catapulta"
+],
+[
+"Siervo de la Sombra",
+"Servent de l’Ombra"
+],
+[
+"Heraldo de Mordor",
+"Herald de Mordor"
+],
+[
+"Premio del pase de batalla, temporada 1.",
+"Premi del passi de batalla, temporada 1."
+],
+[
+"Sobre: Elfos",
+"Sobre: Elfs"
+],
+[
+"{n} sobres: Elfos",
+"{1} sobres: Elfs"
+],
+[
+"Sobre: Fuerzas Oscuras",
+"Sobre: Forces Fosques"
+],
+[
+"{n} sobres: Fuerzas Oscuras",
+"{1} sobres: Forces Fosques"
+],
+[
+"Sobre: Enanos",
+"Sobre: Nans"
+],
+[
+"{n} sobres: Enanos",
+"{1} sobres: Nans"
+],
+[
+"Sobre: Númenor",
+"Sobre: Númenor"
+],
+[
+"{n} sobres: Númenor",
+"{1} sobres: Númenor"
+],
+[
+"Sobre: Nazgûl",
+"Sobre: Nazgûl"
+],
+[
+"{n} sobres: Nazgûl",
+"{1} sobres: Nazgûl"
+],
+[
+"Sobre: Pelosos",
+"Sobre: Peu-pilosos"
+],
+[
+"{n} sobres: Pelosos",
+"{1} sobres: Peu-pilosos"
+],
+[
+"Título: Carne de catapulta",
+"Títol: Carn de catapulta"
+],
+[
+"Título: Siervo de la Sombra",
+"Títol: Servent de l’Ombra"
+],
+[
+"Título: Heraldo de Mordor",
+"Títol: Herald de Mordor"
+],
+[
+"Personaje: Ar-Pharazôn",
+"Personatge: Ar-Pharazôn"
+],
+[
+"Personaje: Durin IV",
+"Personatge: Durin IV"
+],
+[
+"Personaje: Gil-galad",
+"Personatge: Gil-galad"
+],
+[
+"Tablero: Mordor",
+"Tauler: Mordor"
 ]
 ];
