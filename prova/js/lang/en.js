@@ -3506,8 +3506,8 @@ window.ROP_LANG.en = [
 "+2/+2. When its bearer dies, the Ring returns to your hand."
 ],
 [
-"Cura del todo a un Nazgûl aliado, que recupera Espectro.",
-"Fully heal an allied Nazgûl; it regains Wraith."
+"Cura toda la VIDA de un Nazgûl aliado. Si no tiene Espectro, lo gana.",
+"Fully heal an allied Nazgûl. If it doesn't have Wraith, it gains it."
 ],
 [
 "Destruye una unidad aliada y roba 2 cartas.",
@@ -3646,8 +3646,8 @@ window.ROP_LANG.en = [
 "The Ring of the Nine returns to its owner's hand"
 ],
 [
-"Regeneración del Anillo: {x} se cura y recupera Espectro",
-"Ring Regeneration: {1} heals and regains Wraith"
+"Regeneración del Anillo: {x} se cura del todo y tiene Espectro",
+"Ring Regeneration: {1} is fully healed and has Wraith"
 ],
 [
 "Sacrificio: {x} entrega a {x} y roba 2 cartas",

@@ -3506,8 +3506,8 @@ window.ROP_LANG.ca = [
 "+2/+2. Quan mor qui el porta, l'Anell torna a la teva mà."
 ],
 [
-"Cura del todo a un Nazgûl aliado, que recupera Espectro.",
-"Cura del tot un Nazgûl aliat, que recupera Espectre."
+"Cura toda la VIDA de un Nazgûl aliado. Si no tiene Espectro, lo gana.",
+"Cura tota la VIDA d’un Nazgûl aliat. Si no té Espectre, el guanya."
 ],
 [
 "Destruye una unidad aliada y roba 2 cartas.",
@@ -3646,8 +3646,8 @@ window.ROP_LANG.ca = [
 "L'Anell dels Nou torna a la mà del seu amo"
 ],
 [
-"Regeneración del Anillo: {x} se cura y recupera Espectro",
-"Regeneració de l'Anell: {1} es cura i recupera Espectre"
+"Regeneración del Anillo: {x} se cura del todo y tiene Espectro",
+"Regeneració de l'Anell: {1} es cura del tot i té Espectre"
 ],
 [
 "Sacrificio: {x} entrega a {x} y roba 2 cartas",

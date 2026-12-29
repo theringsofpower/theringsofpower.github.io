@@ -232,7 +232,7 @@ const CARDS = [
 [72,"Máscara Nazgûl III",Z,"Mejora","Rara",2,"","",["TERROR"],"Solo para un Nazgûl: +1/+1 y gana Terror."],
 [73,"Máscara Nazgûl IV",Z,"Mejora","Rara",2,"","",["REPRESALIA"],"Solo para un Nazgûl: +1/+1 y gana Represalia."],
 [74,"Anillo de los Nueve",Z,"Mejora","Legendaria",3,"","",[],"+2/+2. Cuando muere quien lo lleva, el Anillo vuelve a tu mano."],
-[75,"Regeneración del Anillo",Z,"Hechizo","Común",2,"","",["ESPECTRO"],"Cura del todo a un Nazgûl aliado, que recupera Espectro."],
+[75,"Regeneración del Anillo",Z,"Hechizo","Común",2,"","",[],"Cura toda la VIDA de un Nazgûl aliado. Si no tiene Espectro, lo gana."],
 [76,"Sacrificio",Z,"Hechizo","Rara",1,"","",[],"Destruye una unidad aliada y roba 2 cartas."],
 [77,"Visita Nazgûl",Z,"Hechizo","Rara",2,"","",[],"La carta más cara de la mano rival cuesta 2 más."],
 [78,"La Prueba",Z,"Hechizo","Élite",3,"","",[],"Baja a 1 la VIDA de una unidad enemiga."],
