@@ -49,7 +49,7 @@ function sueltaMejoras(s, u){
 
 function hechizoNaz(k, c, tgt){
   const s = G[k], o = G[foe(k)];
-  if (c.id === 75){ const h = tgt.dmg; tgt.dmg = 0; tgt.esp = true; fx(tgt, h ? '+' + h : 'Espectro', 'buf'); lg(`Regeneración del Anillo: ${tgt.c.nombre} se cura y recupera Espectro`); }
+  if (c.id === 75){ const h = tgt.dmg; tgt.dmg = 0; tgt.esp = true; fx(tgt, h ? '+' + h : 'Espectro', 'buf'); lg(`Regeneración del Anillo: ${tgt.c.nombre} se cura del todo y tiene Espectro`); }
   if (c.id === 76){ lg(`Sacrificio: ${s.n} entrega a ${tgt.c.nombre} y roba 2 cartas`); destruye(tgt, s); drawC(s); drawC(s); }
   if (c.id === 77){
     const x = o.hand.slice().sort((a, b) => costOf(o, b) - costOf(o, a))[0], i = o.hand.indexOf(x);
