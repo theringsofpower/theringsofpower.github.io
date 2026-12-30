@@ -8,7 +8,7 @@ const Equipo = (() => {
     const act = activeDeck().id, yo = heroId, D = allDecks(), P = PODERES[yo], pos = [...dlg.querySelectorAll('.sr-hs,.sr-ds')].map(x => x.scrollTop);
     dlg.innerHTML = `<h2>¿Con quién juegas?</h2><div class="sr-prep">
       <section><h3>Tu personaje</h3><div class="sr-hs">${HEROES.map(h => `<button type="button"${Personajes.cls(h.id)} data-h="${h.id}" aria-pressed="${h.id === yo}"><img src="${h.img}" alt=""><span>${esc(h.n)}</span>${Personajes.can(h.id)}</button>`).join('')}</div><p class="sr-pw"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p></section>
-      <section><h3>Tu mazo</h3><div class="sr-ds">${D.map(d => `<button type="button" data-d="${esc(String(d.id))}" aria-pressed="${String(d.id) === String(act)}"><img src="${DECK_IMG[d.clase] || DECK_IMG.mixed}" alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
+      <section><h3>Tu mazo</h3><div class="sr-ds">${D.map(d => `<button type="button" data-d="${esc(String(d.id))}" aria-pressed="${String(d.id) === String(act)}"><img ${Marcos.img(d)} alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
       <div class="fd-btns"><button type="button" data-ok>Listo</button></div>`;
     dlg.querySelectorAll('.sr-hs,.sr-ds').forEach((x, i) => { if (pos[i] !== undefined) x.scrollTop = pos[i]; else { const s = x.querySelector('[aria-pressed="true"]'); if (s) x.scrollTop = s.offsetTop - x.offsetTop - 20; } });
     if (!dlg.open) dlg.showModal();

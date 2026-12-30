@@ -4,7 +4,7 @@
    junto con lo que ha pasado (golpes, cartas, muertes…) para que el rival lo vea animado. Cada jugada se confirma y, si se pierde, se repite hasta que llega.
    Es amistoso: no da puntos, ni gestas, ni cuenta como victoria. */
 const Red = (() => {
-  const PROTO = '9.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
+  const PROTO = '10.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
   const yoId = Math.floor(performance.now() * 1000 % 1e6).toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36)).join('');
   const LATIDO = 4000, PERDIDO = 13000;
   let R = null;   // sala actual
@@ -105,7 +105,7 @@ const Red = (() => {
     gid++; sel = pend = null; note = ''; ow('reset'); reto = null; tuto = null; pistas = [];
     G = {p:lado(R.yo, R.el), e:lado(R.el, R.yo), turn:'p', over:null, log:[], mull:true, red:true}; show('game'); suceso('prepara', {opponent:'red'});
     if (!R.j || R.j === 1 || R.presenta !== R.elId){ R.presenta = R.elId; Perfil.versus(R.yo, R.el); }   // quién contra quién, al empezar el primer duelo con cada rival
-    G.dif = false; G.bonus = 0; G.p.pw = G.e.pw = undefined; G.rivalImg = HEROES.find(h => h.id === R.el.h).img;
+    G.dif = false; G.bonus = 0; G.p.pw = G.e.pw = undefined; G.rivalImg = HEROES.find(h => h.id === R.el.h).img; G.rivalFunda = R.el.u;
     Object.assign(R, {gid, n:0, visN:0, visM:false, str:'', ult:null, mullYo:null, mullEl:false, cola:[], ocupa:false, aplica:false, revan:false, otraYo:false, otraEl:false, mando:false, abandono:false});
   };
   const mano = primero => { R.mando = primero; $('mullReto').textContent = primero ? 'Empiezas tú.' : 'Empieza tu rival: a cambio tienes 1 carta más.'; ui(); openMull(); lat(); };
@@ -222,7 +222,7 @@ const Red = (() => {
     dlg.classList.add('prep');
     dlg.innerHTML = `<h2>${R.j ? 'Revancha' : 'Prepara tu duelo'}</h2><div class="sr-prep${ya ? ' ya' : ''}">
       <section><h3>Tu personaje</h3><div class="sr-hs">${HEROES.map(h => `<button type="button"${Personajes.cls(h.id)} data-h="${h.id}" aria-pressed="${h.id === heroId}" title="${esc(h.n)}"${ya ? ' disabled' : ''}><img src="${h.img}" alt=""><span>${esc(h.n)}</span>${Personajes.can(h.id)}</button>`).join('')}</div>${R.pod ? `<p class="sr-pw"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>` : '<p class="sr-pw">Jugaréis sin poderes de líder.</p>'}</section>
-      <section><h3>Tu mazo</h3><div class="sr-ds">${allDecks().map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"${ya ? ' disabled' : ''}><img src="${DECK_IMG[d.clase] || DECK_IMG.mixed}" alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
+      <section><h3>Tu mazo</h3><div class="sr-ds">${allDecks().map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"${ya ? ' disabled' : ''}><img ${Marcos.img(d)} alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
       <div class="sr-fin"><div class="sr-vs"></div><button type="button" class="sr-ok" data-s="listo"${ya ? ' disabled' : ''}>${ya ? 'Esperando a tu amigo…' : '¡Listo!'}</button><button type="button" data-s="${R.j ? 'cierra' : 'vuelve'}">${R.j ? 'Cerrar' : 'Salir'}</button></div>`;
     dlg.querySelectorAll('.sr-hs,.sr-ds').forEach((x, i) => { if (pos[i] !== undefined) x.scrollTop = pos[i]; else { const s = x.querySelector('[aria-pressed="true"]'); if (s) x.scrollTop = s.offsetTop - x.offsetTop - 20; } }); estado();
   };

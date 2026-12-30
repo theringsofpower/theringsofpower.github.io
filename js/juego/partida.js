@@ -2,7 +2,7 @@
    Reglas: líder 20 VID · maná = nº de turno · robas 1 por turno (mazo vacío = fatiga)
    · máx. 6 unidades · una unidad no ataca el turno que entra salvo [Embestir] · [Guardia] obliga
    · [Entrada] se resuelve al jugar · las mejoras se juegan sobre una unidad aliada. */
-const MEJ = {2:[0,1], 6:[0,1], 20:[2,1]}, MAXB = 6;
+const MAXB = 6;
 const ORCO = {id:'orco', nombre:'Orco de Mordor', bando:'Fuerzas Oscuras', tipo:'Unidad', rareza:'Común', coste:0, atk:2, vid:2, tags:[], detalle:'Invocado por Adar o Sauron.'};
 const ORCO_ADAR = {...ORCO, tags:['GUARDIA'], detalle:'[Guardia]'};   // los que trae Adar protegen
 const DWARF_TOKEN = {id:'dwarf-token', nombre:'Guerrera enana', bando:D, tipo:'Unidad', rareza:'Común', coste:0, atk:1, vid:1, tags:[], detalle:'Invocada por Guerreras enanas.'};
@@ -227,7 +227,7 @@ function play(k, i, tgt){
   } else if (isSpell(c)){
     s.mana -= cost; s.hand.splice(i, 1); window.GameSound && GameSound.card(k, c.tipo, c.rareza); /* [SOUND-HOOK 3] */
     if (c.id !== 53) alCem(s, c.id);   // La Gran Ola va al cementerio cuando rompe
-    hechizoNaz(k, c, tgt); hechizoH(k, c, tgt); efectoPremio(k, c); hechizoNT(k, c, tgt);
+    hechizoNaz(k, c, tgt); hechizoH(k, c, tgt); efectoPremio(k, c); hechizoNT(k, c, tgt); cartaPase(k, c, null, tgt);
     if (c.id === 3) {
       let healed = 0;
       s.board.filter(x => x.c.bando === E && x.dmg > 0).forEach(x => { x.dmg -= 1; healed++; fx(x, '+1', 'buf'); });
@@ -271,7 +271,7 @@ function play(k, i, tgt){
     s.mana -= cost; s.hand.splice(i, 1); window.GameSound && GameSound.card(k, c.tipo, c.rareza); /* [SOUND-HOOK 3] */
     const embiste = c.tags.includes('EMBESTIR');
     const u = {c, atk:+c.atk+(c.bonusAtk||0), vid:+c.vid+(c.bonusVid||0), dmg:0, rdy:!!embiste, emb:!!embiste, mej:[], id:++uid, nw:true, esp:c.tags.includes('ESPECTRO'), esc:c.tags.includes('ESCONDIDA')};
-    s.board.push(u); lg(`${s.n} juega ${c.nombre}`); entradaNaz(k, c, u); entradaH(k, c, u); efectoPremio(k, c, u); entradaNT(k, c);
+    s.board.push(u); lg(`${s.n} juega ${c.nombre}`); entradaNaz(k, c, u); entradaH(k, c, u); efectoPremio(k, c, u); entradaNT(k, c); cartaPase(k, c, u);
     if (c.id === 8) { s.board.filter(x => x !== u && x.c.bando === E).forEach(ally => { ally.atk++; ally.vid++; fx(ally, '+1/+1', 'buf'); }); lg('Celeborn fortalece a los demás Elfos: +1/+1'); }
     if (c.id === 9) { const handBefore = s.hand.length; drawC(s); drawC(s); const drawn = s.hand.length - handBefore; if (drawn) lg(`Círdan: robas ${drawn} cartas`); }
     if (c.id === 1) {
@@ -397,7 +397,7 @@ function aiStep(){
   if (G.guion) return G.guion();   // tutorial: el rival sigue un guion
   if (G.dif){ if (!(G.sabia ? Estratega.mueve() : iaDificil())) endTurn('e'); return; }
   const s = G.e, o = G.p, lim = s.mana - iaReserva();
-  const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && costOf(s, x.c) <= lim && !(G.aiSkip && G.aiSkip.has(x.c)) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0)) && (x.c.bando !== Z || valorNaz(x.c, s, o, 1) > 0) && (x.c.bando !== H || valorH(x.c, s, o, 1) > 0) && (x.c.bando !== TM || valorP(x.c, s) > 0) && (x.c.bando !== NT || valorNT(x.c, s, o, 1) > 0)).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));
+  const opts = s.hand.map((c, i) => ({c, i})).filter(x => canPlay(s, x.c) && costOf(s, x.c) <= lim && !(G.aiSkip && G.aiSkip.has(x.c)) && (x.c.id !== 51 || s.board.some(u => u.dmg > 0)) && (x.c.bando !== Z || valorNaz(x.c, s, o, 1) > 0) && (x.c.bando !== H || valorH(x.c, s, o, 1) > 0) && (x.c.bando !== TM || valorP(x.c, s) > 0) && (x.c.bando !== NT || valorNT(x.c, s, o, 1) > 0) && (!x.c.pase || valorPase(x.c, s, o, 1) > 0)).sort((a, b) => costOf(s, b.c) - costOf(s, a.c));
   if (opts.length){
     const {c, i} = opts[0];
     const tg = OBJETIVO[c.id] ? objetivoNaz(s, c) : c.tipo === 'Equipamiento' ? objetivoAliado(c, s)

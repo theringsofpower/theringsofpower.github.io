@@ -23,5 +23,5 @@ const Fundas = (() => {
     const f = uso(); if (f === 'clasica' || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     L.forEach(c => { const d = document.createElement('img'); d.className = 'fuGira'; d.draggable = false; d.alt = ''; d.src = img(f); c.appendChild(d); const fin = () => d.remove(); d.animate([{transform:'rotateY(0)'}, {transform:'rotateY(0)', offset:.45}, {transform:'rotateY(90deg)'}], {duration:520, easing:'ease-in'}).onfinish = fin; setTimeout(fin, 700); });
   }
-  return {uso, img, nombre, valida, mia, suyas, abre, pinta, rival, roba, L};
+  return {uso, usa, img, nombre, valida, mia, suyas, abre, pinta, rival, roba, L};
 })();

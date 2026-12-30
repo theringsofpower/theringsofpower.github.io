@@ -54,7 +54,7 @@
     }
     else if (r.t === 'max') {
       let n = 0;
-      CARDS.forEach(c => { if (c.bando === O || c.bando === D) { const max = maxCopiesFor(c.id); if ((SAVE.inv[c.id] || 0) < max) { SAVE.inv[c.id] = max; n++; } } });
+      CARDS.forEach(c => { if ((c.bando === O || c.bando === D) && !c.pase) { const max = maxCopiesFor(c.id); if ((SAVE.inv[c.id] || 0) < max) { SAVE.inv[c.id] = max; n++; } } });
       msg = '¡Canjeado! Sobres de Oscuridad y Enanos desbloqueados: tienes el máximo de cada carta.';
     }
     if (!siempre) SAVE.codes.push(h);

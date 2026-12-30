@@ -5964,5 +5964,697 @@ window.ROP_LANG.en = [
 [
 "Más sobres",
 "More packs"
+],
+[
+"Pase de batalla",
+"Battle Pass"
+],
+[
+"Logros",
+"Achievements"
+],
+[
+"Misiones",
+"Missions"
+],
+[
+"Secciones de las gestas",
+"Deeds sections"
+],
+[
+"Ruta gratuita",
+"Free track"
+],
+[
+"Pase premium",
+"Premium pass"
+],
+[
+"Niveles anteriores",
+"Previous levels"
+],
+[
+"Niveles siguientes",
+"Next levels"
+],
+[
+"Premios por nivel",
+"Rewards by level"
+],
+[
+"Recoger todo",
+"Claim all"
+],
+[
+"Misiones de hoy",
+"Today's missions"
+],
+[
+"Misiones de la semana",
+"This week's missions"
+],
+[
+"En modo prueba, el pase, los logros y la Senda se pierden al salir. Con una cuenta se guardan.",
+"In trial mode, the pass, achievements and the Path are lost when you leave. With an account they are saved."
+],
+[
+"Temporada 1: El poder de Mordor",
+"Season 1: The Power of Mordor"
+],
+[
+"Nivel {n} / {n}",
+"Level {1} / {2}"
+],
+[
+"Nivel {n}",
+"Level {1}"
+],
+[
+"Nivel {n} · Premium",
+"Level {1} · Premium"
+],
+[
+"Nivel {n} · Gratis",
+"Level {1} · Free"
+],
+[
+"Quedan {n} días",
+"{1} days left"
+],
+[
+"Último día",
+"Last day"
+],
+[
+"Temporada terminada",
+"Season over"
+],
+[
+"{n} / {n} EXP",
+"{1} / {2} XP"
+],
+[
+"+{n} EXP",
+"+{1} XP"
+],
+[
+"Completado",
+"Completed"
+],
+[
+"Premium activo",
+"Premium active"
+],
+[
+"Mejorar a premium",
+"Upgrade to premium"
+],
+[
+"Recompensa máxima",
+"Top reward"
+],
+[
+"Legendaria a elegir",
+"Legendary of your choice"
+],
+[
+"Carta Élite a elegir",
+"Elite card of your choice"
+],
+[
+"{n} de mithril",
+"{1} mithril"
+],
+[
+"Recoger",
+"Claim"
+],
+[
+"Mejorar",
+"Upgrade"
+],
+[
+"Quedármela",
+"Take this card"
+],
+[
+"Elige tu carta",
+"Choose your card"
+],
+[
+"Abre la fila de abajo hasta el final de la temporada.",
+"Unlocks the bottom row until the end of the season."
+],
+[
+"{n} personajes y el tablero de Mordor",
+"{1} characters and the Mordor board"
+],
+[
+"{n} Legendarias y {n} Élites a elegir",
+"{1} Legendaries and {2} Elites of your choice"
+],
+[
+"{n} sobres y {n} puntos",
+"{1} packs and {2} points"
+],
+[
+"Mithril y títulos",
+"Mithril and titles"
+],
+[
+"Vas por el nivel {n}: recibes al momento los premios que ya has pasado.",
+"You are on level {1}: the rewards you have already passed are yours right away."
+],
+[
+"Se paga con los puntos del juego, nunca con dinero.",
+"Paid with in-game points, never with real money."
+],
+[
+"Ya tienes todas las de esta facción.",
+"You already have them all from this faction."
+],
+[
+"Misión cumplida",
+"Mission complete"
+],
+[
+"Logro conseguido",
+"Achievement unlocked"
+],
+[
+"Premio del pase",
+"Pass reward"
+],
+[
+"Premios del pase",
+"Pass rewards"
+],
+[
+"{n} premios recogidos",
+"{1} rewards claimed"
+],
+[
+"Ya lo tenías",
+"Already yours"
+],
+[
+"Ya tienes todas",
+"You already have them all"
+],
+[
+"Carta conseguida",
+"Card obtained"
+],
+[
+"Cambian en {n} días",
+"New ones in {1} days"
+],
+[
+"Cambian mañana",
+"New ones tomorrow"
+],
+[
+"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Los duelos con amigos no cuentan.",
+"Every duel counts too: {1} XP if you win and {2} if you lose. Duels with friends don't count."
+],
+[
+"Vence 4 veces a Sauron o a Nazganol",
+"Defeat Sauron or Nazganol 4 times"
+],
+[
+"Destruye 25 unidades de Sauron o de Nazganol",
+"Destroy 25 units of Sauron or Nazganol"
+],
+[
+"Gana 8 duelos",
+"Win 8 duels"
+],
+[
+"Termina 12 duelos",
+"Finish 12 duels"
+],
+[
+"Haz 150 de daño a líderes rivales",
+"Deal 150 damage to enemy leaders"
+],
+[
+"Destruye 50 unidades enemigas",
+"Destroy 50 enemy units"
+],
+[
+"Juega 60 unidades",
+"Play 60 units"
+],
+[
+"Juega 20 hechizos o mejoras",
+"Play 20 spells or upgrades"
+],
+[
+"Juega 15 unidades con Guardia",
+"Play 15 units with Guard"
+],
+[
+"Juega 12 cartas legendarias",
+"Play 12 legendary cards"
+],
+[
+"Vence 3 veces a la IA difícil",
+"Defeat the hard AI 3 times"
+],
+[
+"Gana 4 combates en la Expedición",
+"Win 4 Expedition fights"
+],
+[
+"Carne de catapulta",
+"Catapult Fodder"
+],
+[
+"Siervo de la Sombra",
+"Servant of the Shadow"
+],
+[
+"Heraldo de Mordor",
+"Herald of Mordor"
+],
+[
+"Premio del pase de batalla, temporada 1.",
+"Battle Pass reward, season 1."
+],
+[
+"Sobre: Elfos",
+"Pack: Elves"
+],
+[
+"{n} sobres: Elfos",
+"{1} packs: Elves"
+],
+[
+"Sobre: Fuerzas Oscuras",
+"Pack: Dark Forces"
+],
+[
+"{n} sobres: Fuerzas Oscuras",
+"{1} packs: Dark Forces"
+],
+[
+"Sobre: Enanos",
+"Pack: Dwarves"
+],
+[
+"{n} sobres: Enanos",
+"{1} packs: Dwarves"
+],
+[
+"Sobre: Númenor",
+"Pack: Númenor"
+],
+[
+"{n} sobres: Númenor",
+"{1} packs: Númenor"
+],
+[
+"Sobre: Nazgûl",
+"Pack: Nazgûl"
+],
+[
+"{n} sobres: Nazgûl",
+"{1} packs: Nazgûl"
+],
+[
+"Sobre: Pelosos",
+"Pack: Harfoots"
+],
+[
+"{n} sobres: Pelosos",
+"{1} packs: Harfoots"
+],
+[
+"Título: Carne de catapulta",
+"Title: Catapult Fodder"
+],
+[
+"Título: Siervo de la Sombra",
+"Title: Servant of the Shadow"
+],
+[
+"Título: Heraldo de Mordor",
+"Title: Herald of Mordor"
+],
+[
+"Personaje: Ar-Pharazôn",
+"Character: Ar-Pharazôn"
+],
+[
+"Personaje: Durin IV",
+"Character: Durin IV"
+],
+[
+"Personaje: Gil-galad",
+"Character: Gil-galad"
+],
+[
+"Tablero: Mordor",
+"Board: Mordor"
+],
+[
+"Halbrand",
+"Halbrand"
+],
+[
+"Annatar",
+"Annatar"
+],
+[
+"Magia prohibida",
+"Forbidden Magic"
+],
+[
+"Acero de herrero",
+"Smith's Steel"
+],
+[
+"Don de Annatar",
+"Gift of Annatar"
+],
+[
+"La luz solo es otra sombra.",
+"Light is only another shadow."
+],
+[
+"Tu destino ya es mío.",
+"Your fate is already mine."
+],
+[
+"Solo soy un herrero.",
+"I'm only a smith."
+],
+[
+"Las apariencias engañan.",
+"Looks can be deceiving."
+],
+[
+"Traigo dones para ti.",
+"I bring gifts for you."
+],
+[
+"Acepta mi regalo.",
+"Accept my gift."
+],
+[
+"Premio del pase premium, nivel {n}.",
+"Premium pass reward, level {1}."
+],
+[
+"Ir al pase",
+"Go to the pass"
+],
+[
+"Pase · nivel {n}",
+"Pass · level {1}"
+],
+[
+"Elige tu funda",
+"Choose your sleeve"
+],
+[
+"Es el dorso de tus cartas. Tu rival la ve en los duelos con amigos.",
+"It's the back of your cards. Your opponent sees it in duels with friends."
+],
+[
+"Clásica",
+"Classic"
+],
+[
+"Sello de Sauron",
+"Sigil of Sauron"
+],
+[
+"Rey Brujo",
+"Witch-king"
+],
+[
+"Ojo de Sauron",
+"Eye of Sauron"
+],
+[
+"Tablero y funda",
+"Board and sleeve"
+],
+[
+"Funda: Sello de Sauron",
+"Sleeve: Sigil of Sauron"
+],
+[
+"Funda: Rey Brujo",
+"Sleeve: Witch-king"
+],
+[
+"Funda: Ojo de Sauron",
+"Sleeve: Eye of Sauron"
+],
+[
+"Personaje: El Mago Oscuro",
+"Character: The Dark Mage"
+],
+[
+"Personaje: Halbrand",
+"Character: Halbrand"
+],
+[
+"Personaje: Annatar",
+"Character: Annatar"
+],
+[
+"Señor de los Dones",
+"Lord of Gifts"
+],
+[
+"Título: Señor de los Dones",
+"Title: Lord of Gifts"
+],
+[
+"{n} personajes, {n} fundas y el tablero de Mordor",
+"{1} characters, {2} sleeves and the Mordor board"
+],
+[
+"Bronce antiguo",
+"Ancient Bronze"
+],
+[
+"Hierro de Mordor",
+"Iron of Mordor"
+],
+[
+"Marco: Bronce antiguo",
+"Frame: Ancient Bronze"
+],
+[
+"Marco: Hierro de Mordor",
+"Frame: Iron of Mordor"
+],
+[
+"{n} personajes, {n} fundas, 1 marco y el tablero de Mordor",
+"{1} characters, {2} sleeves, 1 frame and the Mordor board"
+],
+[
+"Portada del mazo",
+"Deck cover"
+],
+[
+"Cambiar la portada",
+"Change cover"
+],
+[
+"Portadas",
+"Covers"
+],
+[
+"Personalizada",
+"Custom"
+],
+[
+"Marco",
+"Frame"
+],
+[
+"Foto",
+"Picture"
+],
+[
+"Foto {n}",
+"Picture {1}"
+],
+[
+"Usar esta portada",
+"Use this cover"
+],
+[
+"Pase de batalla · nivel {n}",
+"Battle Pass · level {1}"
+],
+[
+"Ver mis premios",
+"See my rewards"
+],
+[
+"Pase premium desbloqueado",
+"Premium pass unlocked"
+],
+[
+"Puntos y mithril",
+"Points and mithril"
+],
+[
+"Puntos",
+"Points"
+],
+[
+"Tu mazo y tu funda",
+"Your deck and sleeve"
+],
+[
+"Mazo",
+"Deck"
+],
+[
+"Funda",
+"Sleeve"
+],
+[
+"Cambiar mazo o funda",
+"Change deck or sleeve"
+],
+[
+"PREMIO DEL PASE",
+"BATTLE PASS REWARD"
+],
+[
+"Fuego del Orodruin",
+"Orodruin Fire"
+],
+[
+"El Hacedor de Anillos",
+"The Ring-maker"
+],
+[
+"invoca tres Sombras 1/1 con Espectro.",
+"summon three 1/1 Shadows with Wraith."
+],
+[
+"Hace 3 de daño a una unidad enemiga. Si la destruye, hace 2 de daño al líder rival.",
+"Deals 3 damage to an enemy unit. If it is destroyed, deals 2 damage to the enemy leader."
+],
+[
+"las unidades enemigas pierden 2 de ATQ.",
+"enemy units lose 2 ATK."
+],
+[
+"tus otras unidades ganan +1/+1 y robas 1 carta.",
+"your other units gain +1/+1 and you draw 1 card."
+],
+[
+"Fuego del Orodruin: {n} de daño a {x}",
+"Orodruin Fire: {1} damage to {2}"
+],
+[
+"El fuego alcanza al líder de {x}: 2 de daño",
+"The fire reaches {1}'s leader: 2 damage"
+],
+[
+"El Señor Oscuro llama a {n} Sombra(s) 1/1 con Espectro",
+"The Dark Lord calls {1} 1/1 Shadow(s) with Wraith"
+],
+[
+"El Señor de los Anillos: las unidades enemigas pierden 2 de ATQ",
+"The Lord of the Rings: enemy units lose 2 ATK"
+],
+[
+"El Hacedor de Anillos: las demás unidades de {x} ganan +1/+1 y roba 1 carta",
+"The Ring-maker: {1}'s other units gain +1/+1 and draw 1 card"
+],
+[
+"{n} cartas Legendarias de Sauron que solo da el pase",
+"{1} Legendary Sauron cards only found in the pass"
+],
+[
+"Carta: El Señor de los Anillos",
+"Card: The Lord of the Rings"
+],
+[
+"Carta: Fuego del Orodruin",
+"Card: Orodruin Fire"
+],
+[
+"Carta: El Señor Oscuro",
+"Card: The Dark Lord"
+],
+[
+"Carta: El Hacedor de Anillos",
+"Card: The Ring-maker"
+],
+[
+"Solicitudes de amistad",
+"Friend requests"
+],
+[
+"Solicitud de amistad",
+"Friend request"
+],
+[
+"Amistad aceptada",
+"Friend request accepted"
+],
+[
+"Tus amigos",
+"Your friends"
+],
+[
+"Quiere ser tu amigo",
+"Wants to be your friend"
+],
+[
+"Aceptar",
+"Accept"
+],
+[
+"Rechazar",
+"Decline"
+],
+[
+"Solicitud enviada. Falta que la acepte.",
+"Request sent. Waiting for a reply."
+],
+[
+"Retirar la solicitud",
+"Cancel request"
+],
+[
+"Ya le has enviado una solicitud.",
+"You have already sent a request."
+],
+[
+"Una de las dos listas de amigos está llena.",
+"One of the two friends lists is full."
+],
+[
+"¡Ya sois amigos!",
+"You are now friends!"
+],
+[
+"Solicitud enviada. Aparecerá en tu lista cuando la acepte.",
+"Request sent. You will be friends once it is accepted."
+],
+[
+"Temporada",
+"Season"
+],
+[
+"TEMPORADA",
+"SEASON"
+],
+[
+"Los premios se quedan en tu cuenta para siempre.",
+"The rewards stay in your account forever."
 ]
 ];

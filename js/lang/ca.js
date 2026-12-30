@@ -5956,5 +5956,697 @@ window.ROP_LANG.ca = [
 [
 "Más sobres",
 "Més sobres"
+],
+[
+"Pase de batalla",
+"Passi de batalla"
+],
+[
+"Logros",
+"Assoliments"
+],
+[
+"Misiones",
+"Missions"
+],
+[
+"Secciones de las gestas",
+"Seccions de les gestes"
+],
+[
+"Ruta gratuita",
+"Ruta gratuïta"
+],
+[
+"Pase premium",
+"Passi prèmium"
+],
+[
+"Niveles anteriores",
+"Nivells anteriors"
+],
+[
+"Niveles siguientes",
+"Nivells següents"
+],
+[
+"Premios por nivel",
+"Premis per nivell"
+],
+[
+"Recoger todo",
+"Recollir-ho tot"
+],
+[
+"Misiones de hoy",
+"Missions d’avui"
+],
+[
+"Misiones de la semana",
+"Missions de la setmana"
+],
+[
+"En modo prueba, el pase, los logros y la Senda se pierden al salir. Con una cuenta se guardan.",
+"En mode prova, el passi, els assoliments i la Senda es perden en sortir. Amb un compte es guarden."
+],
+[
+"Temporada 1: El poder de Mordor",
+"Temporada 1: El poder de Mordor"
+],
+[
+"Nivel {n} / {n}",
+"Nivell {1} / {2}"
+],
+[
+"Nivel {n}",
+"Nivell {1}"
+],
+[
+"Nivel {n} · Premium",
+"Nivell {1} · Prèmium"
+],
+[
+"Nivel {n} · Gratis",
+"Nivell {1} · Gratis"
+],
+[
+"Quedan {n} días",
+"Queden {1} dies"
+],
+[
+"Último día",
+"Últim dia"
+],
+[
+"Temporada terminada",
+"Temporada acabada"
+],
+[
+"{n} / {n} EXP",
+"{1} / {2} EXP"
+],
+[
+"+{n} EXP",
+"+{1} EXP"
+],
+[
+"Completado",
+"Completat"
+],
+[
+"Premium activo",
+"Prèmium actiu"
+],
+[
+"Mejorar a premium",
+"Millorar a prèmium"
+],
+[
+"Recompensa máxima",
+"Recompensa màxima"
+],
+[
+"Legendaria a elegir",
+"Llegendària a triar"
+],
+[
+"Carta Élite a elegir",
+"Carta Èlit a triar"
+],
+[
+"{n} de mithril",
+"{1} de mithril"
+],
+[
+"Recoger",
+"Recollir"
+],
+[
+"Mejorar",
+"Millorar"
+],
+[
+"Quedármela",
+"Me la quedo"
+],
+[
+"Elige tu carta",
+"Tria la teva carta"
+],
+[
+"Abre la fila de abajo hasta el final de la temporada.",
+"Obre la fila de baix fins al final de la temporada."
+],
+[
+"{n} personajes y el tablero de Mordor",
+"{1} personatges i el tauler de Mordor"
+],
+[
+"{n} Legendarias y {n} Élites a elegir",
+"{1} Llegendàries i {2} Èlits a triar"
+],
+[
+"{n} sobres y {n} puntos",
+"{1} sobres i {2} punts"
+],
+[
+"Mithril y títulos",
+"Mithril i títols"
+],
+[
+"Vas por el nivel {n}: recibes al momento los premios que ya has pasado.",
+"Vas pel nivell {1}: reps al moment els premis que ja has passat."
+],
+[
+"Se paga con los puntos del juego, nunca con dinero.",
+"Es paga amb els punts del joc, mai amb diners."
+],
+[
+"Ya tienes todas las de esta facción.",
+"Ja tens totes les d’aquesta facció."
+],
+[
+"Misión cumplida",
+"Missió complerta"
+],
+[
+"Logro conseguido",
+"Assoliment aconseguit"
+],
+[
+"Premio del pase",
+"Premi del passi"
+],
+[
+"Premios del pase",
+"Premis del passi"
+],
+[
+"{n} premios recogidos",
+"{1} premis recollits"
+],
+[
+"Ya lo tenías",
+"Ja el tenies"
+],
+[
+"Ya tienes todas",
+"Ja les tens totes"
+],
+[
+"Carta conseguida",
+"Carta aconseguida"
+],
+[
+"Cambian en {n} días",
+"Canvien en {1} dies"
+],
+[
+"Cambian mañana",
+"Canvien demà"
+],
+[
+"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Los duelos con amigos no cuentan.",
+"Cada duel també suma: {1} EXP si guanyes i {2} si perds. Els duels amb amics no compten."
+],
+[
+"Vence 4 veces a Sauron o a Nazganol",
+"Venç 4 vegades en Sauron o en Nazganol"
+],
+[
+"Destruye 25 unidades de Sauron o de Nazganol",
+"Destrueix 25 unitats d’en Sauron o d’en Nazganol"
+],
+[
+"Gana 8 duelos",
+"Guanya 8 duels"
+],
+[
+"Termina 12 duelos",
+"Acaba 12 duels"
+],
+[
+"Haz 150 de daño a líderes rivales",
+"Fes 150 de dany a líders rivals"
+],
+[
+"Destruye 50 unidades enemigas",
+"Destrueix 50 unitats enemigues"
+],
+[
+"Juega 60 unidades",
+"Juga 60 unitats"
+],
+[
+"Juega 20 hechizos o mejoras",
+"Juga 20 encanteris o millores"
+],
+[
+"Juega 15 unidades con Guardia",
+"Juga 15 unitats amb Guàrdia"
+],
+[
+"Juega 12 cartas legendarias",
+"Juga 12 cartes llegendàries"
+],
+[
+"Vence 3 veces a la IA difícil",
+"Venç 3 vegades la IA difícil"
+],
+[
+"Gana 4 combates en la Expedición",
+"Guanya 4 combats a l’Expedició"
+],
+[
+"Carne de catapulta",
+"Carn de catapulta"
+],
+[
+"Siervo de la Sombra",
+"Servent de l’Ombra"
+],
+[
+"Heraldo de Mordor",
+"Herald de Mordor"
+],
+[
+"Premio del pase de batalla, temporada 1.",
+"Premi del passi de batalla, temporada 1."
+],
+[
+"Sobre: Elfos",
+"Sobre: Elfs"
+],
+[
+"{n} sobres: Elfos",
+"{1} sobres: Elfs"
+],
+[
+"Sobre: Fuerzas Oscuras",
+"Sobre: Forces Fosques"
+],
+[
+"{n} sobres: Fuerzas Oscuras",
+"{1} sobres: Forces Fosques"
+],
+[
+"Sobre: Enanos",
+"Sobre: Nans"
+],
+[
+"{n} sobres: Enanos",
+"{1} sobres: Nans"
+],
+[
+"Sobre: Númenor",
+"Sobre: Númenor"
+],
+[
+"{n} sobres: Númenor",
+"{1} sobres: Númenor"
+],
+[
+"Sobre: Nazgûl",
+"Sobre: Nazgûl"
+],
+[
+"{n} sobres: Nazgûl",
+"{1} sobres: Nazgûl"
+],
+[
+"Sobre: Pelosos",
+"Sobre: Peu-pilosos"
+],
+[
+"{n} sobres: Pelosos",
+"{1} sobres: Peu-pilosos"
+],
+[
+"Título: Carne de catapulta",
+"Títol: Carn de catapulta"
+],
+[
+"Título: Siervo de la Sombra",
+"Títol: Servent de l’Ombra"
+],
+[
+"Título: Heraldo de Mordor",
+"Títol: Herald de Mordor"
+],
+[
+"Personaje: Ar-Pharazôn",
+"Personatge: Ar-Pharazôn"
+],
+[
+"Personaje: Durin IV",
+"Personatge: Durin IV"
+],
+[
+"Personaje: Gil-galad",
+"Personatge: Gil-galad"
+],
+[
+"Tablero: Mordor",
+"Tauler: Mordor"
+],
+[
+"Halbrand",
+"Halbrand"
+],
+[
+"Annatar",
+"Annatar"
+],
+[
+"Magia prohibida",
+"Màgia prohibida"
+],
+[
+"Acero de herrero",
+"Acer de ferrer"
+],
+[
+"Don de Annatar",
+"Do d’Annatar"
+],
+[
+"La luz solo es otra sombra.",
+"La llum només és una altra ombra."
+],
+[
+"Tu destino ya es mío.",
+"El teu destí ja és meu."
+],
+[
+"Solo soy un herrero.",
+"Només soc un ferrer."
+],
+[
+"Las apariencias engañan.",
+"Les aparences enganyen."
+],
+[
+"Traigo dones para ti.",
+"Porto dons per a tu."
+],
+[
+"Acepta mi regalo.",
+"Accepta el meu regal."
+],
+[
+"Premio del pase premium, nivel {n}.",
+"Premi del passi prèmium, nivell {1}."
+],
+[
+"Ir al pase",
+"Anar al passi"
+],
+[
+"Pase · nivel {n}",
+"Passi · nivell {1}"
+],
+[
+"Elige tu funda",
+"Tria la teva funda"
+],
+[
+"Es el dorso de tus cartas. Tu rival la ve en los duelos con amigos.",
+"És el dors de les teves cartes. El teu rival la veu als duels amb amics."
+],
+[
+"Clásica",
+"Clàssica"
+],
+[
+"Sello de Sauron",
+"Segell de Sauron"
+],
+[
+"Rey Brujo",
+"Rei Bruixot"
+],
+[
+"Ojo de Sauron",
+"Ull de Sauron"
+],
+[
+"Tablero y funda",
+"Tauler i funda"
+],
+[
+"Funda: Sello de Sauron",
+"Funda: Segell de Sauron"
+],
+[
+"Funda: Rey Brujo",
+"Funda: Rei Bruixot"
+],
+[
+"Funda: Ojo de Sauron",
+"Funda: Ull de Sauron"
+],
+[
+"Personaje: El Mago Oscuro",
+"Personatge: El Mag Fosc"
+],
+[
+"Personaje: Halbrand",
+"Personatge: Halbrand"
+],
+[
+"Personaje: Annatar",
+"Personatge: Annatar"
+],
+[
+"Señor de los Dones",
+"Senyor dels Dons"
+],
+[
+"Título: Señor de los Dones",
+"Títol: Senyor dels Dons"
+],
+[
+"{n} personajes, {n} fundas y el tablero de Mordor",
+"{1} personatges, {2} fundes i el tauler de Mordor"
+],
+[
+"Bronce antiguo",
+"Bronze antic"
+],
+[
+"Hierro de Mordor",
+"Ferro de Mordor"
+],
+[
+"Marco: Bronce antiguo",
+"Marc: Bronze antic"
+],
+[
+"Marco: Hierro de Mordor",
+"Marc: Ferro de Mordor"
+],
+[
+"{n} personajes, {n} fundas, 1 marco y el tablero de Mordor",
+"{1} personatges, {2} fundes, 1 marc i el tauler de Mordor"
+],
+[
+"Portada del mazo",
+"Portada de la baralla"
+],
+[
+"Cambiar la portada",
+"Canviar la portada"
+],
+[
+"Portadas",
+"Portades"
+],
+[
+"Personalizada",
+"Personalitzada"
+],
+[
+"Marco",
+"Marc"
+],
+[
+"Foto",
+"Foto"
+],
+[
+"Foto {n}",
+"Foto {1}"
+],
+[
+"Usar esta portada",
+"Fer servir aquesta portada"
+],
+[
+"Pase de batalla · nivel {n}",
+"Passi de batalla · nivell {1}"
+],
+[
+"Ver mis premios",
+"Veure els meus premis"
+],
+[
+"Pase premium desbloqueado",
+"Passi prèmium desbloquejat"
+],
+[
+"Puntos y mithril",
+"Punts i mithril"
+],
+[
+"Puntos",
+"Punts"
+],
+[
+"Tu mazo y tu funda",
+"La teva baralla i la teva funda"
+],
+[
+"Mazo",
+"Baralla"
+],
+[
+"Funda",
+"Funda"
+],
+[
+"Cambiar mazo o funda",
+"Canviar baralla o funda"
+],
+[
+"PREMIO DEL PASE",
+"PREMI DEL PASSI"
+],
+[
+"Fuego del Orodruin",
+"Foc de l’Orodruin"
+],
+[
+"El Hacedor de Anillos",
+"El Creador d’Anells"
+],
+[
+"invoca tres Sombras 1/1 con Espectro.",
+"invoca tres Ombres 1/1 amb Espectre."
+],
+[
+"Hace 3 de daño a una unidad enemiga. Si la destruye, hace 2 de daño al líder rival.",
+"Fa 3 de dany a una unitat enemiga. Si la destrueix, fa 2 de dany al líder rival."
+],
+[
+"las unidades enemigas pierden 2 de ATQ.",
+"les unitats enemigues perden 2 d’ATC."
+],
+[
+"tus otras unidades ganan +1/+1 y robas 1 carta.",
+"les teves altres unitats guanyen +1/+1 i robes 1 carta."
+],
+[
+"Fuego del Orodruin: {n} de daño a {x}",
+"Foc de l’Orodruin: {1} de dany a {2}"
+],
+[
+"El fuego alcanza al líder de {x}: 2 de daño",
+"El foc arriba al líder de {1}: 2 de dany"
+],
+[
+"El Señor Oscuro llama a {n} Sombra(s) 1/1 con Espectro",
+"El Senyor Fosc crida {1} Ombra(es) 1/1 amb Espectre"
+],
+[
+"El Señor de los Anillos: las unidades enemigas pierden 2 de ATQ",
+"El Senyor dels Anells: les unitats enemigues perden 2 d’ATC"
+],
+[
+"El Hacedor de Anillos: las demás unidades de {x} ganan +1/+1 y roba 1 carta",
+"El Creador d’Anells: les altres unitats de {1} guanyen +1/+1 i roba 1 carta"
+],
+[
+"{n} cartas Legendarias de Sauron que solo da el pase",
+"{1} cartes Llegendàries de Sauron que només dona el passi"
+],
+[
+"Carta: El Señor de los Anillos",
+"Carta: El Senyor dels Anells"
+],
+[
+"Carta: Fuego del Orodruin",
+"Carta: Foc de l’Orodruin"
+],
+[
+"Carta: El Señor Oscuro",
+"Carta: El Senyor Fosc"
+],
+[
+"Carta: El Hacedor de Anillos",
+"Carta: El Creador d’Anells"
+],
+[
+"Solicitudes de amistad",
+"Sol·licituds d’amistat"
+],
+[
+"Solicitud de amistad",
+"Sol·licitud d’amistat"
+],
+[
+"Amistad aceptada",
+"Amistat acceptada"
+],
+[
+"Tus amigos",
+"Els teus amics"
+],
+[
+"Quiere ser tu amigo",
+"Vol ser el teu amic"
+],
+[
+"Aceptar",
+"Acceptar"
+],
+[
+"Rechazar",
+"Rebutjar"
+],
+[
+"Solicitud enviada. Falta que la acepte.",
+"Sol·licitud enviada. Falta que l’accepti."
+],
+[
+"Retirar la solicitud",
+"Retirar la sol·licitud"
+],
+[
+"Ya le has enviado una solicitud.",
+"Ja li has enviat una sol·licitud."
+],
+[
+"Una de las dos listas de amigos está llena.",
+"Una de les dues llistes d’amics és plena."
+],
+[
+"¡Ya sois amigos!",
+"Ja sou amics!"
+],
+[
+"Solicitud enviada. Aparecerá en tu lista cuando la acepte.",
+"Sol·licitud enviada. Quedareu com a amics quan l’accepti."
+],
+[
+"Temporada",
+"Temporada"
+],
+[
+"TEMPORADA",
+"TEMPORADA"
+],
+[
+"Los premios se quedan en tu cuenta para siempre.",
+"Els premis es queden al teu compte per sempre."
 ]
 ];

@@ -29,12 +29,10 @@
 #chars.wing-screen .hero-selection-status strong{display:block;margin:2px 0 10px;font-size:clamp(24px,2.7vw,38px);font-weight:normal}
 .chPw{display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px;border:1px solid rgba(110,190,225,.45);border-radius:12px;background:rgba(10,30,42,.55);text-align:left}
 .chPw svg{flex:none;width:32px;height:32px;color:#9fe0ff}.chPw b{display:block;color:#9fe0ff;font-weight:normal;font-size:17px}.chPw em{font-style:normal;color:#d8cbb0;font-size:15px;line-height:1.3}
-#chars.wing-screen .chgrid{width:auto;max-width:none;margin:0!important;min-height:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
-#chars.wing-screen .chopt{grid-column:span 2;min-width:0;min-height:0;max-width:none;padding:10px 8px;box-sizing:border-box;justify-content:center;gap:5px}
-#chars.wing-screen .chopt img{flex:0 1 auto;min-height:0;width:86%;height:auto;max-width:none;max-height:calc(100% - 62px);aspect-ratio:1;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+#chars.wing-screen .chgrid{width:auto;max-width:none;margin:0!important;min-height:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
+#chars.wing-screen .chopt{min-width:0;min-height:0;max-width:none;padding:10px 8px;box-sizing:border-box;justify-content:center;gap:5px}
+#chars.wing-screen .chopt img{flex:0 1 auto;min-height:0;width:86%;height:auto;max-width:none;aspect-ratio:1;border:0;border-radius:0;box-shadow:none;object-fit:contain}
 #chars.wing-screen .chopt .hero-name{font-size:clamp(14px,1.3vw,19px)}.hero-pw{max-width:none;color:#8fd4ee;font-size:clamp(11px,.95vw,14px)}
-#chars.wing-screen .chopt:nth-child(6):nth-last-child(4){grid-column:2/span 2}   /* 9 personajes: 5 arriba y 4 centrados abajo */
-.chPie:empty{display:none}.chPie{flex:none}.chPie #ropProfile{margin:0;padding:6px 16px}
 
 /* ---- Mazos ---- */
 .deckSala{flex:1 1 0;min-height:0;width:100%;max-width:var(--sala);display:flex;flex-direction:column}
@@ -65,7 +63,7 @@
 /* Estante de sobres: cuatro a la vista y flechas a los lados */
 .pkV{flex:1 1 0;min-height:0;width:100%;max-width:min(100%,calc(172*var(--uvh)));display:flex;align-items:center;gap:clamp(6px,1vw,16px)}
 #shop .packs{--g:clamp(8px,1.4vw,20px);--b:12px;flex:1 1 0;min-width:0;height:100%;max-width:none;box-sizing:border-box;margin:0;padding:var(--b);scroll-padding:var(--b);display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 4*var(--g))/4.42);grid-template-rows:minmax(0,1fr);justify-content:start;gap:var(--g);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}#shop .packs::-webkit-scrollbar{display:none}
-#shop .packChoice{scroll-snap-align:start;cursor:pointer}
+#shop .packChoice{scroll-snap-align:start}
 #shop .pkF{flex:none;display:grid;place-items:center;width:54px;height:54px;min-height:0;padding:0 0 4px;border:1px solid #e5c783;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7d5829,#2b1b0c);color:#ffe9b8;font:34px/1 Georgia,serif;box-shadow:0 5px 16px rgba(0,0,0,.6);transition:transform .18s,opacity .2s,filter .18s}#shop .pkF:not(:disabled):hover{transform:scale(1.1);filter:brightness(1.2)}#shop .pkF:disabled{opacity:.22;box-shadow:none;cursor:default}
 /* Que se note que hay más: el siguiente sobre asoma difuminado por el borde y la flecha derecha late con luz */
 #shop .packs{--mi:0px;--md:0px;-webkit-mask:linear-gradient(90deg,transparent,#000 var(--mi),#000 calc(100% - var(--md)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--mi),#000 calc(100% - var(--md)),transparent)}.pkV.hay-izq .packs{--mi:6%!important}.pkV.hay-dch .packs{--md:6%!important}
@@ -126,18 +124,18 @@
   .paginas{height:28px;gap:9px}.paginas .nav{width:28px;height:28px;font-size:17px}
   .chSala{grid-template-columns:210px 1fr;gap:8px}#chars.wing-screen .hero-selection-status{padding:8px;gap:5px}#chars.wing-screen .hero-selection-status>img{width:auto;height:min(calc(30*var(--uvh)),110px)}#chars.wing-screen .hero-selection-status small{font-size:9.5px}#chars.wing-screen .hero-selection-status strong{font-size:19px;margin:0 0 4px}
   .chPw{padding:5px 8px;gap:7px}.chPw svg{width:22px;height:22px}.chPw b{font-size:13px}.chPw em{font-size:11.5px}
-  #chars.wing-screen .chopt{padding:4px;gap:1px;border-radius:10px}#chars.wing-screen .chopt img{max-height:calc(100% - 34px)}#chars.wing-screen .chopt .hero-name{font-size:12.5px}.hero-pw{font-size:10px;line-height:1.1}#chars.wing-screen .chopt.sel .hero-picked{display:none}
-  .chPie #ropProfile{padding:2px 12px;font-size:12px;flex-wrap:nowrap}#chars #ropTools button{padding:2px 7px!important;min-height:0}
+  #chars.wing-screen .chopt{padding:4px;gap:1px;border-radius:10px}.hero-pw{font-size:10px;line-height:1.1}#chars.wing-screen .chopt.sel .hero-picked{display:none}
+  #chars #ropTools button{padding:2px 7px!important;min-height:0}
   #decklist .deck.dbox,#decklist .newdeck{aspect-ratio:1/.62;border-radius:11px}#decklist .deck.dbox{display:grid;grid-template-columns:36% 1fr;grid-template-rows:auto auto 1fr;gap:2px 9px;padding:8px;text-align:left;align-items:start}
   #decklist .dimg{grid-row:1/4;height:100%;align-items:center}#decklist .dimg img{height:auto;max-height:100%;width:100%}#decklist .deck.dbox h3{margin:0;font-size:13px}#decklist .deck.dbox .sub{justify-content:flex-start;font-size:10.5px;gap:1px 7px}#decklist .deck.dbox .lock{display:none}#decklist .deck.dbox .dfoot{justify-content:flex-start;align-self:end;align-content:end;min-height:0;margin:0;gap:4px}#decklist .dfoot button{padding:3px 8px;font-size:11px}
   #decklist .newdeck{padding:6px;gap:2px}#decklist .newdeck b{font-size:28px}#decklist .newdeck small{font-size:10px}
   .dpgrid{grid-template-rows:none!important;gap:4px clamp(18px,5vw,60px)!important}.dpbox{gap:1px;font-size:12.5px;line-height:1.1}.dpbox img{height:calc((100dvh - 66px)/2 - 20px)}
   .bdSala{grid-template-columns:196px 1fr;gap:7px}.bdLado{padding:8px;gap:6px}.bdLado #bdName{padding:6px 10px;font-size:14px}.bdLado .bdcount{padding:2px 7px;font-size:10.5px}.bdLado .bdmsg{font-size:11.5px}.bdsum{display:none}
-  #bdCurva{margin-top:auto;padding:5px 7px;flex-direction:column;align-items:center;gap:2px}#bdCurva .barras{height:56px}#bdCurva p{font-size:11px;text-align:center}#bdCurva p br,#bdCurva p>span:first-child{display:none}.bdBot{flex-direction:column;gap:5px}.bdBot button{flex:none;padding:7px;font-size:13px}
+  #bdCurva{margin-top:auto;padding:5px 7px;flex-direction:column;align-items:center;gap:2px}#bdCurva .barras{height:56px}#bdCurva p{font-size:11px;text-align:center}#bdCurva p br,#bdCurva p>span:first-child{display:none}.bdBot{gap:5px}
   .bdMesa{padding:6px}.bdMesa .bdctl{height:24px;gap:2px}.bdMesa .bdctl button{padding:0 9px;font-size:16px}.bdMesa .bdn{min-width:26px;font-size:12px}#bdFil{gap:4px}#bdFil button{padding:3px 8px!important;font-size:11.5px!important}
-  #shop>.shopnote{display:none}#shop .packChoice{padding:6px;gap:3px}#shop .packChoice b{font-size:13px}#shop .packChoice small{display:none}#shop .packQtys button{padding:4px;font-size:12px}
-  .shopPie{grid-template-columns:190px 1fr;gap:7px}.shopPie .shopbuy,.shopPie .poolbox{padding:6px 8px}.shopbuy{gap:4px}#btnBuy{padding:7px 10px;font-size:13px}#shopMsg{font-size:10.5px;min-height:0}.shopPie .pooltit{display:none}.shopPie .pthumb{flex-basis:38px}.shopPie .pool{gap:4px}.shopPie .odds{font-size:9.5px;margin-top:5px}
-  #senda .sendaMapa{flex:0 0 100px;min-height:0;margin:0}.hito{width:54px}.sf-txt h3{font-size:18px}.sf-txt p,.sf-txt ul{font-size:13px;margin-bottom:4px}.sf-txt .regla{padding:3px 9px}#senda .sendaFicha{padding:18px 46px 16px;--e:0.11}
+  #shop>.shopnote{display:none}#shop .packChoice small{display:none}#shop .packQtys button{padding:4px;font-size:12px}
+  .shopPie{grid-template-columns:190px 1fr}.shopPie .shopbuy,.shopPie .poolbox{padding:6px 8px}.shopbuy{gap:4px}#shopMsg{font-size:10.5px;min-height:0}.shopPie .pooltit{display:none}.shopPie .pthumb{flex-basis:38px}.shopPie .pool{gap:4px}.shopPie .odds{font-size:9.5px;margin-top:5px}
+  #senda .sendaMapa{margin:0}.hito{width:54px}.sf-txt h3{font-size:18px}.sf-txt p,.sf-txt ul{font-size:13px;margin-bottom:4px}.sf-txt .regla{padding:3px 9px}#senda .sendaFicha{--e:0.11}
   .gestasCaja h3{font-size:14px;margin:0}.gestasCaja{gap:5px}#gestasNota{display:none}.encargos{gap:7px}.encargo{padding:4px 9px}.encargo b{font-size:12.5px}.encargo i{margin:3px 0 2px;height:5px}.encargo small{font-size:11px}.encargo>span{font-size:16px}
   .gesta{padding:3px 9px;gap:8px}.gesta i{font-size:18px}.gesta b{font-size:12.5px}.gesta small{font-size:10.5px}.gesta>span{font-size:11px}
   .fjPanel{padding:6px}.fjPanel .sorts{margin-bottom:5px}
@@ -153,8 +151,8 @@
 .sf-img{position:relative}.sf-premio{all:unset;position:absolute;right:5%;bottom:5%;width:34%;cursor:pointer;rotate:5deg;filter:drop-shadow(0 6px 12px #000) drop-shadow(0 0 10px rgba(150,190,255,.7));transition:scale .2s,rotate .2s}.sf-premio:hover,.sf-premio:focus-visible{scale:1.08;rotate:0deg}
 
 /* Punto de aviso: hay un premio de la Senda sin reclamar */
-.con-aviso::after,.sendaOtra[data-pend="1"]::after{content:"";position:absolute;z-index:6;width:15px;height:15px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff9d8a,#d6281c 60%,#8d0f0a);border:2px solid #fff1cf;box-shadow:0 0 0 0 rgba(255,80,50,.75),0 2px 6px #000;animation:avisoP 1.8s ease-out infinite}
-.forge-nav-btn.con-aviso::after{right:9%;top:6%}.hito.con-aviso::after{right:4%;top:2%}.sendaOtra::after{right:-3px;top:-3px}
+:is(.con-aviso,.con-pet)::after,.sendaOtra[data-pend="1"]::after{content:"";position:absolute;z-index:6;width:15px;height:15px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ff9d8a,#d6281c 60%,#8d0f0a);border:2px solid #fff1cf;box-shadow:0 0 0 0 rgba(255,80,50,.75),0 2px 6px #000;animation:avisoP 1.8s ease-out infinite}
+.forge-nav-btn:is(.con-aviso,.con-pet)::after{right:9%;top:6%}.hito.con-aviso::after{right:4%;top:2%}.sendaOtra::after{right:-3px;top:-3px}
 @keyframes avisoP{70%,100%{box-shadow:0 0 0 12px rgba(255,80,50,0),0 2px 6px #000}}
 .sf-reclama{position:absolute;right:3%;bottom:13%;width:38%;padding:9px 4px!important;z-index:3;border:2px solid #eaf2ff!important;border-radius:999px!important;background:linear-gradient(#5d86d8,#22408c)!important;color:#fff!important;font:bold clamp(13px,1.2vw,17px) Georgia,serif!important;letter-spacing:.03em;box-shadow:0 0 18px rgba(140,180,255,.9),0 4px 10px #000;animation:reclama 1.8s ease-in-out infinite}
 @keyframes reclama{50%{scale:1.06;box-shadow:0 0 30px rgba(170,205,255,1),0 4px 10px #000}}
@@ -171,7 +169,7 @@
 
 /* Lo que hace cada personaje, a la vista sin tener que pulsarlo */
 .hero-ef{display:block;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.22;color:#cdbb95}#chars.wing-screen .chopt img{max-height:calc(100% - 118px)}
-@media(max-height:520px){.hero-ef{display:none}#chars.wing-screen .chopt img{max-height:calc(100% - 34px)}}
+@media(max-height:520px){.hero-ef{display:none}}
 
 /* Losas de la forja: el fondo de cada lado es una capa fija, ya dibujada fuera de la pantalla, que entra tapando la forja y sale destapándola.
    Solo se mueve con transform (tarjeta gráfica); el movimiento lo hace losa() en pantallas.js. */
@@ -182,3 +180,6 @@
 #pool{transition:opacity .25s}#shop.corre #pool{visibility:hidden;opacity:0;transition:none} /* las miniaturas se dibujan al terminar el movimiento */
 #menu.forge-menu.bajo{display:block;position:fixed;inset:0;padding:0;overflow:hidden;background:#050302;pointer-events:none;z-index:0}
 @media(max-width:950px){.losas #losaI{background-image:url("../img/salas/mesa_p.webp")}.losas #losaD{background-image:url("../img/salas/sala_p.webp")}}
+
+#chars.wing-screen .chopt.sel .hero-picked{width:auto;max-width:none;white-space:nowrap;padding:3px 8px;font-size:9px;letter-spacing:.03em}
+@media(max-height:520px){#chars .chopt .pjPie{padding:1px 4px;font-size:9.5px;line-height:1.1;border-radius:7px}#chars .chopt:is([data-h=brujo],[data-h=extrano]) .pjPie{display:none}#chars.wing-screen .chopt.cerr .hero-pw{display:none}#chars.wing-screen .chopt .hero-name{font-size:11.5px;line-height:1.05}#chars.wing-screen .chopt img{flex:none;width:auto;height:auto;max-width:100%;max-height:calc(100% - 46px)}}

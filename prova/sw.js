@@ -1,6 +1,7 @@
 /* Service worker de La Forja de los Anillos.
-   · Imágenes y sonidos: se sirven al instante desde la caché y se revisan por detrás; si cambias un archivo, se verá en la siguiente visita.
-   · Página, código y estilos: siempre primero la red, preguntando al servidor si hay algo más nuevo (nunca se queda una versión vieja); sin conexión se usa la copia guardada.
+   · Imágenes y sonidos: se sirven al instante desde la caché y se revisan por detrás como mucho una vez al día.
+   · Código y estilos con «?v=»: al instante desde la caché; al publicar cambia la versión y se descargan los nuevos (la copia vieja se borra).
+   · Página y lo que no lleva versión: siempre primero la red; sin conexión se usa la copia guardada.
    · Supabase y cualquier otro dominio: no se tocan. */
 const CACHE = 'forja-v1';
 self.addEventListener('install', () => self.skipWaiting());
@@ -8,11 +9,18 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Prom
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range')) return;   // la música va en streaming (range)
-  const guardar = async res => { if (res.ok && res.status === 200) await (await caches.open(CACHE)).put(r, res.clone()); return res; };
-  if (/\/(img|sounds)\//.test(u.pathname)){
+  const guardar = async res => {
+    if (!res.ok || res.status !== 200) return res; const copia = res.clone(), c = await caches.open(CACHE);
+    if (u.searchParams.has('v')) for (const k of await c.keys(r, {ignoreSearch:true})) if (k.url !== r.url) await c.delete(k);
+    await c.put(r, copia); return res;
+  };
+  const vieja = (c, h) => !(Date.now() - Date.parse(c.headers.get('date')) < h * 36e5);
+  const medio = /\/(img|sounds)\//.test(u.pathname);
+  if (medio || u.searchParams.has('v')){
     e.respondWith(caches.match(r).then(c => {
-      const red = fetch(r).then(guardar);
-      if (!c) return red;
+      if (c && !vieja(c, medio ? 24 : 1)) return c;
+      const red = fetch(r, medio ? {} : {cache:'no-cache'}).then(guardar);
+      if (!c) return red.catch(async x => (await caches.match(r, {ignoreSearch:true})) || Promise.reject(x));
       e.waitUntil(red.catch(() => {})); return c;
     }));
   } else {

@@ -8,6 +8,7 @@ const Emotes = (() => {
     durin:['¡Por las barbas de mi padre!', '¡Esto merece una cerveza!'], pharazon:['Númenor no se inclina.', 'El mar es mío.'],
     brujo:['Huelo tu miedo.', 'La oscuridad tiene hambre.'], extrano:['Uy. ¿Eso lo he hecho yo?', '¿Tienes algo de comer?'],
     elrond:['Hay otra manera.', 'Esto lo escribiré.'], gilgalad:['Cuidado con mi lanza.', 'No me impresionas.'], arondir:['Nunca fallo.', 'Te tengo a tiro.'],
+    mago:['La luz solo es otra sombra.', 'Tu destino ya es mío.'], halbrand:['Solo soy un herrero.', 'Las apariencias engañan.'], annatar:['Traigo dones para ti.', 'Acepta mi regalo.'],
     adar:['Mis hijos no retroceden.', 'Nadie nos echará de aquí.'], uruk:['¡Carne fresca!', '¡Romped sus filas!'], balrog:['Arderás.', 'Has cavado demasiado hondo.']
   };
   const ESPERA = 3500, VE = 3200, CLAVE = 'rop_emotes_off';

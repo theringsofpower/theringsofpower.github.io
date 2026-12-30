@@ -44,7 +44,7 @@ const Expedicion = (() => {
   const guarda = e => { Progreso.pon('exp', e ? JSON.stringify(e) : ''); saveGame(); };
   const record = () => { const [m, v] = Progreso.lee('expR').split('-').map(Number); return {mejor:m || 0, veces:v || 0}; };
   const az = n => Math.floor(Math.random() * n), saca = a => a.splice(az(a.length), 1)[0];
-  const deFac = f => CARDS.filter(c => c.bando === f && !c.especial && c.id !== GRAN_OLA);
+  const deFac = f => CARDS.filter(c => c.bando === f && !c.especial && !c.pase && c.id !== GRAN_OLA);
   const mas = (d, id, n) => { const x = d.find(y => y[0] === id); if (x) x[1] += n; else d.push([id, n]); };
   const total = d => d.reduce((n, x) => n + x[1], 0);
   const cuantasDe = (d, id) => (d.find(y => y[0] === id) || [0, 0])[1];

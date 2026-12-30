@@ -44,7 +44,7 @@ const Expedicion = (() => {
   const guarda = e => { Progreso.pon('exp', e ? JSON.stringify(e) : ''); saveGame(); };
   const record = () => { const [m, v] = Progreso.lee('expR').split('-').map(Number); return {mejor:m || 0, veces:v || 0}; };
   const az = n => Math.floor(Math.random() * n), saca = a => a.splice(az(a.length), 1)[0];
-  const deFac = f => CARDS.filter(c => c.bando === f && !c.especial && c.id !== GRAN_OLA);
+  const deFac = f => CARDS.filter(c => c.bando === f && !c.especial && !c.pase && c.id !== GRAN_OLA);
   const mas = (d, id, n) => { const x = d.find(y => y[0] === id); if (x) x[1] += n; else d.push([id, n]); };
   const total = d => d.reduce((n, x) => n + x[1], 0);
   const cuantasDe = (d, id) => (d.find(y => y[0] === id) || [0, 0])[1];
@@ -136,7 +136,7 @@ const Expedicion = (() => {
     if (!e){
       if (!lid) lid = heroId; const P = PODERES[lid]; caja.className = 'expCaja inicio';
       caja.innerHTML = `<p class="expTxt">Ocho combates seguidos con un mazo pequeño que crece por el camino. Tu VIDA pasa de un combate a otro: si caes, vuelves a empezar.</p>
-        <h3><i>1</i> <span>Elige tu personaje</span></h3><div class="expLid">${HEROES.map(h => `<button type="button" data-l="${h.id}" aria-pressed="${h.id === lid}"><img draggable="false" src="${h.img}" alt=""><span>${esc(h.n)}</span><small><b>${esc(PODERES[h.id].n)}</b><em>${esc(PODERES[h.id].d)}</em></small></button>`).join('')}</div><p class="expPod"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>
+        <h3><i>1</i> <span>Elige tu personaje</span></h3><div class="expLid">${HEROES.filter(h => !Personajes.oculto(h.id)).map(h => `<button type="button" data-l="${h.id}" aria-pressed="${h.id === lid}"><img draggable="false" src="${h.img}" alt=""><span>${esc(h.n)}</span><small><b>${esc(PODERES[h.id].n)}</b><em>${esc(PODERES[h.id].d)}</em></small></button>`).join('')}</div><p class="expPod"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>
         <h3><i>2</i> <span>Elige tu mazo</span></h3><div class="expFacs">${FACS.map((f, i) => `<button type="button" data-f="${i}" aria-pressed="${i === fac}"><img draggable="false" src="${DECK_IMG[factionClass(f)]}" alt=""><span>${esc(nomBando(f))}</span></button>`).join('')}</div>
         <div class="expPie"><p class="expTxt menos">No necesitas tener las cartas: cada expedición te da 15 distintas. Premio al completarla: ${PREMIO} 🪙 y ${SOBRES} sobres.</p><button type="button" class="expGo" data-x="parte">Partir</button></div>`;
     } else if (e.s === 'ruta'){

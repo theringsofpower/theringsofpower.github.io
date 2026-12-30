@@ -89,12 +89,19 @@ function forgeSpawnEmber() {
 let forgeLast = performance.now(),
   forgeAccS = 0,
   forgeAccE = 0;
+/* Fluidez: en pantallas de 120 o 144 Hz el humo se dibuja como mucho a unos 70 por segundo. Si el equipo va justo (menos de 40 imágenes por segundo
+   durante un rato) la portada pasa a «suave»: humo a media cadencia y sin los giros lentos del fondo, que apenas se notan. Lo demás no cambia. */
+let forgeSum = 0, forgeN = 0, forgeCalor = '';
 function forgeFrame(now) {
-  const dt = Math.min(0.05, (now - forgeLast) / 1000);
+  const raw = now - forgeLast, suave = document.documentElement.classList.contains('suave');
+  if (raw < (suave ? 30 : 13) && raw >= 0) return requestAnimationFrame(forgeFrame);
+  if (!suave && forgeState === 'idle' && raw < 400 && (forgeSum += raw, ++forgeN) >= 150) { if (forgeSum / forgeN > 25) document.documentElement.classList.add('suave'); forgeSum = forgeN = 0; }
+  const dt = Math.min(0.05, raw / 1000);
   forgeLast = now;
   forgeHeat += (forgeHeatTarget - forgeHeat) * Math.min(1, dt * 2.2);
   const flick = 1 + Math.sin(now / 230) * 0.035 + Math.sin(now / 97) * 0.025 + Math.sin(now / 41) * 0.012;
-  if (forgeState !== 'zooming') forgeStage.style.setProperty('--heat', (forgeHeat * flick).toFixed(3));
+  const calor = (0.8 + forgeHeat * flick * 0.45).toFixed(2);
+  if (forgeState !== 'zooming' && !suave && calor !== forgeCalor) forgeLavaC.style.filter = `brightness(${(forgeCalor = calor)})`;   // solo se toca la lava, no toda la portada
   const rate = forgeEmit === 'closed' ? 7 : forgeEmit === 'open' ? 26 : 0;
   forgeAccS += rate * dt;
   while (forgeAccS >= 1) {
@@ -390,10 +397,6 @@ function resetForgeMenu() {
   forge$('hint').style.opacity = '';
 }
 
-function showForgePanel() {
-  forge$('forgePanel').classList.add('show');
-  forge$('forgePanel').setAttribute('aria-hidden', 'false');
-}
 function hideForgePanel() {
   forge$('forgePanel').classList.remove('show');
   forge$('forgePanel').setAttribute('aria-hidden', 'true');

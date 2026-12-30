@@ -48,14 +48,14 @@ function enterMenuCinematic(note){
 function startGuestGame(){
   if (guestEntryRunning) return;
   /* Invitado: como no se guarda nada, prueba el juego entero. Todas las cartas de las cuatro facciones, al máximo de copias. */
-  const giftInv = {}; CARDS.forEach(c => { if (c.bando !== TM) giftInv[c.id] = maxCopiesFor(c.id); });
+  const giftInv = {}; CARDS.forEach(c => { if (!noSale(c)) giftInv[c.id] = maxCopiesFor(c.id); });
   SAVE = {pts: PUNTOS_INICIO, inv: giftInv, decks: [], sel: 'elfos', starterGrantV1: true, invitado: true};   // modo prueba: partida nueva, sin guardado
   enterMenuCinematic('Modo prueba: tu progreso NO se guarda. Tienes todas las cartas y un mazo completo de cada facción.');
 }
 $('btnGuest').onclick = startGuestGame;
 /* [SUPABASE-HOOK 3] #btnLogin y #btnRegister los conecta js/auth-ui.js (no poner aquí otros onclick). */
 saveGame();
-const packPool = faction => CARDS.filter(c => c.bando === faction);
+const packPool = faction => CARDS.filter(c => c.bando === faction && !c.pase);
 const GRAN_OLA = 53, GRAN_OLA_PROB = 0.004;   // La Gran Ola: 0,4 % por carta; en 10 sobres de Númenor sale al menos una (ver buyPack)
 const poolRareza = (faction, r) => packPool(faction).filter(c => c.rareza === r && !c.especial);
 function oddsDe(faction){

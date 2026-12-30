@@ -43,7 +43,10 @@ Para probar en tu ordenador: `python3 -m http.server` dentro de la carpeta y abr
 | Expedición y selector de modos | `js/juego/expedicion.js` |
 | Personaje y mazo desde la Senda, fundido entre modos | `js/juego/equipo.js` |
 | Tableros (precio, nombres) | `js/juego/tableros.js`, imágenes en `img/tableros/` |
-| Amigos y marcador de duelos | `js/juego/amigos.js` + `supabase/migration_004_amigos.sql` |
+| Amigos, solicitudes y marcador de duelos | `js/juego/amigos.js` + `supabase/migration_004_amigos.sql` y `migration_005_solicitudes.sql` |
+| Temporada: niveles, premios y precio del pase | `js/juego/pase.js` (`TEMP`, `FILAS`, `PRECIO`) |
+| Fundas · portadas de mazo (marcos y fotos) · celebraciones | `js/juego/fundas.js` · `js/juego/marcos.js` · `js/juego/fiesta.js` |
+| Cartas que solo da el pase | `DEL_PASE` en `cartas.js`, reglas en `premios.js` |
 | Personajes por desbloquear (precio y retos) | `js/juego/personajes.js` |
 | Menús de Modos y Cartas | `css/menus.css`, imágenes en `img/salas/` |
 | Losa entre la forja y las salas | `losa()` en `js/juego/pantallas.js`, `#losaI/#losaD` en `css/salas.css` |

@@ -54,7 +54,6 @@
   #game.show #gameLayer>div.bar{right:calc((var(--layer-w) - 100vw)/2 + 6px)!important;top:4px!important;flex-direction:row!important;gap:5px!important}
   #game.show #gameLayer>div.bar #ropMusic,#game.show #gameLayer>.bar .btn-ico{width:36px!important;height:36px!important}
   #game.show #gameLayer>.bar #btnBack3{display:none!important}
-  .aviso{bottom:14px}
   .forja-dlg{padding:14px 18px;width:min(520px,92vw)}
   .forja-dlg h2{font-size:20px;margin-bottom:10px}.forja-dlg p{margin-top:8px}
   .fd-btns:has([data-p]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -64,6 +63,7 @@
 /* Gráficos ligeros: para equipos modestos. Quita filtros y brasas animadas; las cartas y el tablero no cambian */
 .ligero .gfx,.ligero .efx-emb{animation:none;filter:none;opacity:.9}
 .ligero #prehome .embers,.ligero #forgeStage .bruma{display:none!important}
+.suave #forgeStage .bruma *,.suave #forgeStage .eye .b{animation:none}
 .ligero #forgeStage .eye .a,.ligero #forgeStage .eye .b{animation:none}
 .ligero #gameLayer .gu::after{animation:none!important;opacity:.6!important}
 .ligero #game.show #gameLayer #gEnd.on,.ligero #game.show #gameLayer .leader .orb.tgt{animation:none!important}

@@ -37,6 +37,12 @@ const PODERES = {
   balrog:{n:'Látigo de fuego', d:'Inflige 1 de daño a una unidad enemiga.', obj:'e', ok:(s, o) => o.board.length > 0,
     ia:(s, o) => o.board.slice().sort((a, b) => hp(a, o) - hp(b, o))[0], usa:(s, o, t) => { t.dmg += 1; fx(t, '-1', 'dmg'); }, ico:'<path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-3 1-6 1-10z"/>'}
 };
+/* Personajes del pase: mismos efectos que otros líderes, con su propio nombre y dibujo. Así el pase no da ventaja */
+Object.assign(PODERES, {
+  mago:{...PODERES.arondir, n:'Magia prohibida', ico:'<path d="M12 21V10M12 10c-4 0-5-3-4-6 1 2 2 3 4 3s3-1 4-3c1 3 0 6-4 6zM8 21h8M4 13l2 1M20 13l-2 1"/>'},
+  halbrand:{...PODERES.gilgalad, n:'Acero de herrero', ico:'<path d="M4 7h10l3 3-3 3H4zM9 13v8M17 10h3"/>'},
+  annatar:{...PODERES.galadriel, n:'Don de Annatar', ico:'<circle cx="12" cy="14" r="6"/><path d="M9 8l1.500-4h3L15 8M12 11.500v5M9.500 14h5"/>'}
+});
 let apuntando = false;
 const puedePoder = k => { const s = G[k]; return !!(s.pw && s.mana >= PODER_COSTE && s.pwT !== G.tn && (PODERES[s.pw].obj !== 'e' || visibles(G[foe(k)]).length) && PODERES[s.pw].ok(s, G[foe(k)])); };
 function usarPoder(k, t){

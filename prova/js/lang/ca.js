@@ -6484,5 +6484,169 @@ window.ROP_LANG.ca = [
 [
 "Pase de batalla · nivel {n}",
 "Passi de batalla · nivell {1}"
+],
+[
+"Ver mis premios",
+"Veure els meus premis"
+],
+[
+"Pase premium desbloqueado",
+"Passi prèmium desbloquejat"
+],
+[
+"Puntos y mithril",
+"Punts i mithril"
+],
+[
+"Puntos",
+"Punts"
+],
+[
+"Tu mazo y tu funda",
+"La teva baralla i la teva funda"
+],
+[
+"Mazo",
+"Baralla"
+],
+[
+"Funda",
+"Funda"
+],
+[
+"Cambiar mazo o funda",
+"Canviar baralla o funda"
+],
+[
+"PREMIO DEL PASE",
+"PREMI DEL PASSI"
+],
+[
+"Fuego del Orodruin",
+"Foc de l’Orodruin"
+],
+[
+"El Hacedor de Anillos",
+"El Creador d’Anells"
+],
+[
+"invoca tres Sombras 1/1 con Espectro.",
+"invoca tres Ombres 1/1 amb Espectre."
+],
+[
+"Hace 3 de daño a una unidad enemiga. Si la destruye, hace 2 de daño al líder rival.",
+"Fa 3 de dany a una unitat enemiga. Si la destrueix, fa 2 de dany al líder rival."
+],
+[
+"las unidades enemigas pierden 2 de ATQ.",
+"les unitats enemigues perden 2 d’ATC."
+],
+[
+"tus otras unidades ganan +1/+1 y robas 1 carta.",
+"les teves altres unitats guanyen +1/+1 i robes 1 carta."
+],
+[
+"Fuego del Orodruin: {n} de daño a {x}",
+"Foc de l’Orodruin: {1} de dany a {2}"
+],
+[
+"El fuego alcanza al líder de {x}: 2 de daño",
+"El foc arriba al líder de {1}: 2 de dany"
+],
+[
+"El Señor Oscuro llama a {n} Sombra(s) 1/1 con Espectro",
+"El Senyor Fosc crida {1} Ombra(es) 1/1 amb Espectre"
+],
+[
+"El Señor de los Anillos: las unidades enemigas pierden 2 de ATQ",
+"El Senyor dels Anells: les unitats enemigues perden 2 d’ATC"
+],
+[
+"El Hacedor de Anillos: las demás unidades de {x} ganan +1/+1 y roba 1 carta",
+"El Creador d’Anells: les altres unitats de {1} guanyen +1/+1 i roba 1 carta"
+],
+[
+"{n} cartas Legendarias de Sauron que solo da el pase",
+"{1} cartes Llegendàries de Sauron que només dona el passi"
+],
+[
+"Carta: El Señor de los Anillos",
+"Carta: El Senyor dels Anells"
+],
+[
+"Carta: Fuego del Orodruin",
+"Carta: Foc de l’Orodruin"
+],
+[
+"Carta: El Señor Oscuro",
+"Carta: El Senyor Fosc"
+],
+[
+"Carta: El Hacedor de Anillos",
+"Carta: El Creador d’Anells"
+],
+[
+"Solicitudes de amistad",
+"Sol·licituds d’amistat"
+],
+[
+"Solicitud de amistad",
+"Sol·licitud d’amistat"
+],
+[
+"Amistad aceptada",
+"Amistat acceptada"
+],
+[
+"Tus amigos",
+"Els teus amics"
+],
+[
+"Quiere ser tu amigo",
+"Vol ser el teu amic"
+],
+[
+"Aceptar",
+"Acceptar"
+],
+[
+"Rechazar",
+"Rebutjar"
+],
+[
+"Solicitud enviada. Falta que la acepte.",
+"Sol·licitud enviada. Falta que l’accepti."
+],
+[
+"Retirar la solicitud",
+"Retirar la sol·licitud"
+],
+[
+"Ya le has enviado una solicitud.",
+"Ja li has enviat una sol·licitud."
+],
+[
+"Una de las dos listas de amigos está llena.",
+"Una de les dues llistes d’amics és plena."
+],
+[
+"¡Ya sois amigos!",
+"Ja sou amics!"
+],
+[
+"Solicitud enviada. Aparecerá en tu lista cuando la acepte.",
+"Sol·licitud enviada. Quedareu com a amics quan l’accepti."
+],
+[
+"Temporada",
+"Temporada"
+],
+[
+"TEMPORADA",
+"TEMPORADA"
+],
+[
+"Los premios se quedan en tu cuenta para siempre.",
+"Els premis es queden al teu compte per sempre."
 ]
 ];

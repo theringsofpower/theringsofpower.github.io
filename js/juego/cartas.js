@@ -122,7 +122,11 @@ const RETRATOS = {
  127:'neutrales/feanor_hammer.webp',
  128:'neutrales/marca_sauron.webp',
  129:'neutrales/ostirith.webp',
- 130:'neutrales/orodruin.webp'
+ 130:'neutrales/orodruin.webp',
+ 131:'mazo_sauron/senor_anillos.webp',
+ 132:'mazo_sauron/fuego_orodruin.webp',
+ 133:'mazo_sauron/senor_oscuro.webp',
+ 134:'mazo_sauron/hacedor.webp'
 };
 // Marcos (carpeta frames): uno por rareza, delante y detrás
 const RAREZA = {'Común':'comun','Rara':'rara','Élite':'elite','Legendaria':'legendaria'};
@@ -286,8 +290,14 @@ const CARDS = [
 [127,"Martillo de Fëanor",NT,"Mejora","Común",2,"","",[],"+1/+1, y otro +1/+1 por cada mejora que ya lleve."],
 [128,"Marca de Sauron",NT,"Hechizo","Común",1,"","",[],"Una unidad enemiga pierde Guardia y sufre 1 de daño."],
 [129,"Torre de Ostirith",NT,"Lugar","Común",2,"","",[],"Durante 3 turnos, al empezar tu turno hace 1 de daño a la unidad enemiga con más ATQ."],
-[130,"Orodruin",NT,"Hechizo","Común",4,"","",[],"Hace 2 de daño a todas las unidades, también a las tuyas."]
+[130,"Orodruin",NT,"Hechizo","Común",4,"","",[],"Hace 2 de daño a todas las unidades, también a las tuyas."],
+[131,"El Señor de los Anillos",O,"Unidad","Legendaria",8,7,8,["TERROR","ENTRADA"],"[Terror] [Entrada: las unidades enemigas pierden 2 de ATQ.]"],
+[132,"Fuego del Orodruin",O,"Hechizo","Legendaria",2,"","",[],"Hace 3 de daño a una unidad enemiga. Si la destruye, hace 2 de daño al líder rival."],
+[133,"El Señor Oscuro",O,"Unidad","Legendaria",7,5,6,["ENTRADA"],"[Entrada: invoca tres Sombras 1/1 con Espectro.]"],
+[134,"El Hacedor de Anillos",O,"Unidad","Legendaria",6,4,6,["ENTRADA"],"[Entrada: tus otras unidades ganan +1/+1 y robas 1 carta.]"]
 ].map(([id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle]) => ({id,nombre,bando,tipo,rareza,coste,atk,vid,tags,detalle}));
+const DEL_PASE = [131, 132, 133, 134]; CARDS.forEach(c => { if (DEL_PASE.includes(c.id)) c.pase = true; });   // solo se consiguen en el pase: ni sobres, ni forja, ni IA de facción
+const noSale = c => c.bando === TM || !!c.pase;   // premios: no salen en sobres ni se forjan, y solo cabe una copia
 CARDS.find(c => c.id === 53).especial = true;   // La Gran Ola: marco delantero/posterior especial de Númenor y retrato lenticular
 
 /* ---------- Descripción de efectos ---------- */

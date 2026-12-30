@@ -6492,5 +6492,169 @@ window.ROP_LANG.en = [
 [
 "Pase de batalla · nivel {n}",
 "Battle Pass · level {1}"
+],
+[
+"Ver mis premios",
+"See my rewards"
+],
+[
+"Pase premium desbloqueado",
+"Premium pass unlocked"
+],
+[
+"Puntos y mithril",
+"Points and mithril"
+],
+[
+"Puntos",
+"Points"
+],
+[
+"Tu mazo y tu funda",
+"Your deck and sleeve"
+],
+[
+"Mazo",
+"Deck"
+],
+[
+"Funda",
+"Sleeve"
+],
+[
+"Cambiar mazo o funda",
+"Change deck or sleeve"
+],
+[
+"PREMIO DEL PASE",
+"BATTLE PASS REWARD"
+],
+[
+"Fuego del Orodruin",
+"Orodruin Fire"
+],
+[
+"El Hacedor de Anillos",
+"The Ring-maker"
+],
+[
+"invoca tres Sombras 1/1 con Espectro.",
+"summon three 1/1 Shadows with Wraith."
+],
+[
+"Hace 3 de daño a una unidad enemiga. Si la destruye, hace 2 de daño al líder rival.",
+"Deals 3 damage to an enemy unit. If it is destroyed, deals 2 damage to the enemy leader."
+],
+[
+"las unidades enemigas pierden 2 de ATQ.",
+"enemy units lose 2 ATK."
+],
+[
+"tus otras unidades ganan +1/+1 y robas 1 carta.",
+"your other units gain +1/+1 and you draw 1 card."
+],
+[
+"Fuego del Orodruin: {n} de daño a {x}",
+"Orodruin Fire: {1} damage to {2}"
+],
+[
+"El fuego alcanza al líder de {x}: 2 de daño",
+"The fire reaches {1}'s leader: 2 damage"
+],
+[
+"El Señor Oscuro llama a {n} Sombra(s) 1/1 con Espectro",
+"The Dark Lord calls {1} 1/1 Shadow(s) with Wraith"
+],
+[
+"El Señor de los Anillos: las unidades enemigas pierden 2 de ATQ",
+"The Lord of the Rings: enemy units lose 2 ATK"
+],
+[
+"El Hacedor de Anillos: las demás unidades de {x} ganan +1/+1 y roba 1 carta",
+"The Ring-maker: {1}'s other units gain +1/+1 and draw 1 card"
+],
+[
+"{n} cartas Legendarias de Sauron que solo da el pase",
+"{1} Legendary Sauron cards only found in the pass"
+],
+[
+"Carta: El Señor de los Anillos",
+"Card: The Lord of the Rings"
+],
+[
+"Carta: Fuego del Orodruin",
+"Card: Orodruin Fire"
+],
+[
+"Carta: El Señor Oscuro",
+"Card: The Dark Lord"
+],
+[
+"Carta: El Hacedor de Anillos",
+"Card: The Ring-maker"
+],
+[
+"Solicitudes de amistad",
+"Friend requests"
+],
+[
+"Solicitud de amistad",
+"Friend request"
+],
+[
+"Amistad aceptada",
+"Friend request accepted"
+],
+[
+"Tus amigos",
+"Your friends"
+],
+[
+"Quiere ser tu amigo",
+"Wants to be your friend"
+],
+[
+"Aceptar",
+"Accept"
+],
+[
+"Rechazar",
+"Decline"
+],
+[
+"Solicitud enviada. Falta que la acepte.",
+"Request sent. Waiting for a reply."
+],
+[
+"Retirar la solicitud",
+"Cancel request"
+],
+[
+"Ya le has enviado una solicitud.",
+"You have already sent a request."
+],
+[
+"Una de las dos listas de amigos está llena.",
+"One of the two friends lists is full."
+],
+[
+"¡Ya sois amigos!",
+"You are now friends!"
+],
+[
+"Solicitud enviada. Aparecerá en tu lista cuando la acepte.",
+"Request sent. You will be friends once it is accepted."
+],
+[
+"Temporada",
+"Season"
+],
+[
+"TEMPORADA",
+"SEASON"
+],
+[
+"Los premios se quedan en tu cuenta para siempre.",
+"The rewards stay in your account forever."
 ]
 ];

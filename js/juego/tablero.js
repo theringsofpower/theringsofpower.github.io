@@ -190,6 +190,7 @@ function pintarMano(p){
   /* La carta robada entra desde abajo. Se anima con la carta ya colocada y sin tocar la opacidad: pase lo que pase, la carta se ve. */
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
     nuevas.forEach(c => c.animate([{translate:'0 45%'}, {translate:'0 0'}], {duration:340, easing:'cubic-bezier(.2,.8,.25,1)'}));
+  Fundas.roba(nuevas);
 }
 
 /* Mano rival visible como dorsos auténticos de cada rareza, sin revelar sus cartas. */
@@ -198,7 +199,7 @@ function pintarManoRival(e){
   if (!box){ box = document.createElement('div'); box.id = 'enemyHand'; $('gameLayer').appendChild(box); }
   while (box.children.length > e.hand.length) box.lastChild.remove();
   while (box.children.length < e.hand.length) box.appendChild(elDe('<span class="enemy-back"><img draggable="false" alt="Carta rival"></span>'));
-  e.hand.forEach((c, i) => setAttr(box.children[i].firstChild, 'src', IMG.dorsoCarta(c)));
+  e.hand.forEach((c, i) => Fundas.rival(box.children[i], c, G.rivalFunda));
   box.style.setProperty('--n', Math.max(1, e.hand.length));
 }
 

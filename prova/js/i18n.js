@@ -122,13 +122,14 @@
     if (lang !== 'es' && document.body) { walk(document.body); startObs(); }
   }
 
+  var VER = ((document.querySelector('script[src*="js/i18n.js"]') || {}).src || '').split('v=')[1] || '1';   // la misma versión que lleva la página
   function load(code, cb) {
     if (code === 'es') return cb();
     if (DICT[code]) return cb();
     if (loading[code]) { loading[code].push(cb); return; }
     loading[code] = [cb];
     var s = document.createElement('script');
-    s.src = 'js/lang/' + code + '.js?v=20261220q';
+    s.src = 'js/lang/' + code + '.js?v=' + VER;
     s.onload = s.onerror = function () {
       DICT[code] = (window.ROP_LANG && window.ROP_LANG[code]) || [];
       var l = loading[code]; delete loading[code]; l.forEach(function (f) { f(); });

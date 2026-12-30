@@ -31,7 +31,7 @@ const Perfil = (() => {
     + dato(p.exp.veces, 'Expediciones completadas', p.exp.mejor ? `Récord: ${p.exp.mejor} / 8` : 'Aún sin empezar', p.exp.mejor / 8 * 100)
     + dato(p.w, 'Victorias', p.l === null ? '' : `${p.l | 0} derrotas`)
     + dato(`${p.col} / ${CARTAS_ALBUM}`, 'Colección', '', p.col / CARTAS_ALBUM * 100)
-    + dato(`${p.ges} / ${GESTAS.length}`, 'Gestas', '', p.ges / GESTAS.length * 100);
+    + dato(`${p.ges} / ${GESTAS.length}`, 'Logros', '', p.ges / GESTAS.length * 100);
   function pinta(){
     const h = hero(), t = titulo(mio()), f = favs(), n = cartasDistintas(), W = enLinea() ? GameBridge.stats : {wins:+Progreso.lee('victorias') || 0, losses:null}, cap = capitulo(), X = Expedicion.record();
     $('pfYo').innerHTML = `<button type="button" class="pfCara" id="pfCara" aria-label="Cambiar personaje"><img draggable="false" src="${h.img}" alt=""><span>Cambiar</span></button>
@@ -79,27 +79,37 @@ const Perfil = (() => {
   /* Personaje se abre desde la forja o desde aquí: «Volver» lleva a donde estabas */
   let vuelta = ''; const _p = $('forgeCharacter').onclick; $('forgeCharacter').onclick = () => { vuelta = ''; _p(); };
   $('btnBack4').onclick = () => { if (vuelta){ vuelta = ''; return Velo(abre); } returnToForge(); };
-  const abre = () => { pinta(); show('perfil'); };
+  const abre = () => { pinta(); Fundas.pinta(); show('perfil'); };
   $('forgePerfil').onclick = abre; $('perfilBack').onclick = returnToForge;
 
   /* ---- Sala de Cartas: colección y mazos ---- */
-  const caja = d => DECK_IMG[d.clase] || DECK_IMG.mixed;
+  const caja = d => Marcos.img(d);
   const abanico = L => L.map((x, i) => `<span style="--i:${i - (L.length - 1) / 2}">${x}</span>`).join('');
   const pon = (id, h) => { const e = $(id); if (e._h !== h){ e._h = h; e.innerHTML = h; } };   // si no ha cambiado nada no se vuelve a dibujar
   function cartas(){
     const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), todos = allDecks(), D = todos.filter(d => d.id !== act.id).slice(0, 3);
-    pon('cartasFan', abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${IMG.dorso('Común')}" alt="">`))); pon('mazosTab', `<img draggable="false" src="${IMG_DIR}tableros/${Tableros.uso()}_m.webp" alt=""><img class="r" draggable="false" src="${SAURON}" alt=""><img class="y" draggable="false" src="${hero().img}" alt="">`); pon('mazosFan', abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`)));
+    pon('cartasFan', abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${Fundas.img(Fundas.uso())}" alt="">`))); pon('mazosTab', `<img draggable="false" src="${IMG_DIR}tableros/${Tableros.uso()}_m.webp" alt=""><img class="r" draggable="false" src="${SAURON}" alt=""><img class="y" draggable="false" src="${hero().img}" alt="">`); pon('mazosFan', abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} ${d ? caja(d) : `src="${Fundas.uso() !== 'clasica' ? Fundas.img(Fundas.uso()) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}"`} alt="">`)));
     $('cartasBar').style.width = cartasDistintas() / CARTAS_ALBUM * 100 + '%'; $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
-    pon('usoFan', `<span><img draggable="false" src="${caja(act)}" alt=""></span>`); $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
+    pon('usoFan', `<span>${Fundas.uso() === 'clasica' ? '' : `<img class="fuDet" draggable="false" src="${Fundas.img(Fundas.uso())}" alt="">`}<img draggable="false" ${caja(act)} alt=""></span>`); $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
   }
-  /* Acceso rápido: cambiar el mazo en uso por otro de los que ya tienes */
-  const mz = document.createElement('dialog'); mz.className = 'forja-dlg'; mz.id = 'mazoDlg'; mz.setAttribute('aria-label', 'Elige tu mazo'); document.body.appendChild(mz);
-  $('cartasUso').onclick = () => {
-    const act = activeDeck().id, L = allDecks(); snd('click');
-    mz.innerHTML = `<h2>¿Con qué mazo juegas?</h2><div class="mzL">${L.map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"><img draggable="false" src="${caja(d)}" alt=""><span${d.user ? ' translate="no"' : ''}>${esc(d.nombre || '')}</span></button>`).join('')}</div>${L.length === 1 ? '<p>Solo tienes este mazo. Puedes crear más en «Tus mazos».</p>' : ''}<div class="fd-btns"><button type="button" data-x>Cerrar</button></div>`; mz.showModal();
-    const s = mz.querySelector('[aria-pressed=true]'); if (s) s.focus({preventScroll:false});
-  };
-  mz.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (d){ snd('swipe'); usaMazo(d.dataset.d); cartas(); mz.close(); $('usoFan').firstElementChild.animate([{transform:'rotateY(90deg) scale(.9)'}, {transform:'none'}], {duration:320, easing:'cubic-bezier(.2,.9,.3,1.2)'}); } else if (e.target === mz || e.target.closest('[data-x]')) mz.close(); });
+  /* Mazo en uso: aquí se elige con qué mazo juegas y qué funda llevan sus cartas. Cada toque se aplica al momento */
+  const mz = document.createElement('dialog'); mz.className = 'forja-dlg'; mz.id = 'mazoDlg'; mz.setAttribute('aria-label', 'Tu mazo y tu funda'); document.body.appendChild(mz); let mzT = 'm', mzV = '';
+  function eligeMazo(){
+    const a = activeDeck(), L = allDecks(), f = mzV || Fundas.uso(), ok = Fundas.mia(f), y = mz.querySelector('.mrR')?.scrollTop || 0;
+    mz.innerHTML = `<h2>Tu mazo y tu funda</h2><div class="mrC"><div class="mrV"><div class="mzP"><img class="mzF" draggable="false" src="${Fundas.img(f)}" alt=""><img class="mzM" draggable="false" ${caja(a)} alt=""></div><span${a.user ? ' translate="no"' : ''}>${esc(a.nombre || '')}</span><small>${ok ? esc('Funda: ' + Fundas.nombre(f)) : `Pase de batalla · nivel ${Pase.nivelDePremio('f', f)}`}</small></div>
+      <div class="mrD"><div class="mrT" role="group"><button type="button" data-t="m" aria-pressed="${mzT === 'm'}">Mazo</button><button type="button" data-t="f" aria-pressed="${mzT === 'f'}">Funda</button></div><div class="mrR">${mzT === 'm'
+      ? `<div class="mrG mzG">${L.map(d => `<button type="button" data-d="${esc(d.id)}" class="${d.id === a.id ? 'uso' : ''}" aria-pressed="${d.id === a.id}"><img draggable="false" ${caja(d)} alt=""><b${d.user ? ' translate="no"' : ''}>${esc(d.nombre || '')}</b></button>`).join('')}</div>${L.length === 1 ? '<p>Solo tienes este mazo. Puedes crear más en «Tus mazos».</p>' : ''}`
+      : `<div class="mrG mzG">${Fundas.L.map(x => { const m = Fundas.mia(x.id); return `<button type="button" data-u="${x.id}" class="${f === x.id ? 'uso' : ''}${m ? '' : ' cerr'}" aria-pressed="${f === x.id}"><img draggable="false" src="${Fundas.img(x.id)}" alt="">${m ? '' : Personajes.candado}<b>${esc(x.n)}</b></button>`; }).join('')}</div><p>Es el dorso de tus cartas. Tu rival la ve en los duelos con amigos.</p>`}</div></div></div>
+      <div class="fd-btns">${ok ? '<button type="button" data-p>Cambiar la portada</button>' : '<button type="button" data-pase>Ir al pase</button>'}<button type="button" data-x>Listo</button></div>`; mz.querySelector('.mrR').scrollTop = y; if (!mz.open) mz.showModal();
+  }
+  $('cartasUso').onclick = () => { snd('click'); mzT = 'm'; mzV = ''; eligeMazo(); };
+  mz.addEventListener('click', e => {
+    if (e.target === mz || e.target.closest('[data-x]')) return mz.close(); const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    if ('p' in D){ snd('click'); const a = activeDeck(); return Marcos.elige(Marcos.de(a), q => { Marcos.pon(a, q); saveGame(); cartas(); eligeMazo(); }); } if ('pase' in D){ mz.close(); return Pase.abre(); }
+    if (D.t){ snd('click'); mzT = D.t; mzV = ''; mz.querySelector('.mrR').scrollTop = 0; } else if (D.d){ snd('swipe'); usaMazo(D.d); } else if (D.u){ snd('swipe'); mzV = Fundas.mia(D.u) ? '' : D.u; if (!mzV) Fundas.usa(D.u); }
+    cartas(); eligeMazo(); const m = mz.querySelector(D.u ? '.mzF' : D.d ? '.mzM' : '.x'); if (m) m.animate([{transform:'rotateY(90deg) scale(.9)'}, {}], {duration:300, easing:'cubic-bezier(.2,.9,.3,1.2)'});
+  });
+  mz.addEventListener('close', () => { mz.innerHTML = ''; });
   const abreCartas = () => { cartas(); show('cartas'); };
   /* La sala se prepara mientras miras la forja: al abrirla ya está todo puesto */
   let tc = 0; const previo = () => { clearTimeout(tc); if ($('menu').classList.contains('show')) tc = setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { if (!$('menu').classList.contains('show')) return; try { cartas(); $('cartas').querySelectorAll('img').forEach(i => { if (i.decode) i.decode().catch(() => {}); }); } catch (e) {} }), 900); };
@@ -115,7 +125,7 @@ const Perfil = (() => {
   vs.addEventListener('click', cierraVs);
   return {
     abre, pinta, titulo, mio, favs, datos,
-    ficha:() => ({t:mio(), f:favs()}), limpia:y => ({t:titulo(y && y.t) ? y.t : '', f:(Array.isArray(y && y.f) ? y.f : []).map(Number).filter(id => byId(id)).slice(0, FAVS)}),
+    ficha:() => ({t:mio(), f:favs(), u:Fundas.uso()}), limpia:y => ({u:Fundas.valida(y && y.u), t:titulo(y && y.t) ? y.t : '', f:(Array.isArray(y && y.f) ? y.f : []).map(Number).filter(id => byId(id)).slice(0, FAVS)}),
     versus(yo, el){ clearTimeout(tv); vs.innerHTML = lado(yo, 'yo') + '<div class="vsX">VS</div>' + lado(el, 'el'); vs.hidden = false; void vs.offsetWidth; vs.classList.add('ve'); snd('legend'); tv = setTimeout(cierraVs, 4200); }
   };
 })();

@@ -12,8 +12,7 @@ const ACTIVAS = new Set(MAZOS.flatMap(m => m.cartas.map(([id]) => id)));
 /* Mazos propios: cada mazo pertenece a una facción y se puede seleccionar para jugar. */
 const DECK_SIZE = 30, MIN_DECK_SIZE = 30, MAX_COPIES = 3, MAX_USER_DECKS = 4;
 // Límites especiales por carta: Mirdania x5, Guardias de Lindon x4, Elrond x2 y El Extraño x1.
-const maxCopiesFor = id => byId(id)?.bando === TM || id === 87 ? 1 : ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
-const JUGABLES = new Set(CARDS.map(c => c.id)); // Las dos facciones están habilitadas en el motor de partida.
+const maxCopiesFor = id => (byId(id) && noSale(byId(id))) || id === 87 ? 1 : ({1:5, 4:4, 11:2}[id] || MAX_COPIES);
 const factionClass = f => f === O ? 'dark' : f === D ? 'dwarf' : f === N ? 'numenor' : f === Z ? 'nazgul' : f === H ? 'harfoot' : f === 'Mixto' ? 'mixed' : 'elf';
 /* El invitado (modo prueba) y el administrador (clase es-admin, la pone auth-ui.js) tienen además un mazo completo de cada facción,
    los mismos que usa la IA. No se guardan en la cuenta ni tocan su colección: una facción nueva aparece sola. */
@@ -105,7 +104,7 @@ $('decklist').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.t
 let bd = null;
 const bdTotal = () => Object.values(bd.q).reduce((n, x) => n + x, 0);
 /* Cartas que caben en el mazo que se está haciendo: las de su facción y los premios de la Senda que ya tengas */
-const cabeEn = (c, f) => f === 'Mixto' && c.bando !== TM || c.bando === f || c.bando === NT || c.bando === TM && copiesOf(c.id) > 0, cabe = c => cabeEn(c, bd.faccion);
+const cabeEn = (c, f) => c.pase && !copiesOf(c.id) ? false : f === 'Mixto' && c.bando !== TM || c.bando === f || c.bando === NT || c.bando === TM && copiesOf(c.id) > 0, cabe = c => cabeEn(c, bd.faccion);
 /* En el constructor salen primero las de la facción, después los premios de la Senda y al final las neutrales */
 const ordenCaja = (x, y) => (x.bando === NT) - (y.bando === NT) || (x.bando === TM) - (y.bando === TM) || x.id - y.id;
 const bdBoxTotal = () => CARDS

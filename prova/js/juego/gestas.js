@@ -62,8 +62,8 @@ function logra(id){
   Progreso.pon('gestas', [...Progreso.lista('gestas'), id].join(',')); SAVE.pts += GESTA[id].pts;
   Medalla({tipo:'Logro conseguido', n:GESTA[id].n, ico:GESTA[id].ico, pts:GESTA[id].pts}); saveGame(); updateBal();
 }
-const CARTAS_ALBUM = CARDS.filter(c => c.bando !== TM).length;   // las de premio no cuentan
-const cartasDistintas = () => CARDS.filter(c => c.bando !== TM && copiesOf(c.id) > 0).length;
+const CARTAS_ALBUM = CARDS.filter(c => !noSale(c)).length;   // las de premio no cuentan
+const cartasDistintas = () => CARDS.filter(c => !noSale(c) && copiesOf(c.id) > 0).length;
 function revisaColeccion(){
   if (SAVE.invitado) return;   // el invitado ya tiene todas las cartas: no es mérito
   const n = cartasDistintas(); if (n >= CARTAS_ALBUM / 2) logra('mitad'); if (n >= CARTAS_ALBUM) logra('todas'); }

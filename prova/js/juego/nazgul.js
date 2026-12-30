@@ -102,6 +102,7 @@ function gundabad(s){
 /* ---- Para la IA: a quién apuntar (null = mejor no jugarla ahora) y cuánto vale cada carta ---- */
 function objetivoNaz(s, c){
   if (c.bando === TM) return objetivoP(s);
+  if (c.pase) return objetivoPase(s, c);
   if (c.bando === NT) return objetivoNT(s, c);
   if (c.bando === H) return objetivoH(s, c);
   const o = s === G.p ? G.e : G.p, L = ladoObj(s, c).board.filter(t => valeObj(s, c, t)), por = f => L.slice().sort((a, b) => f(b) - f(a))[0] || null;

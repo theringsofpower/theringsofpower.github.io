@@ -49,20 +49,21 @@ function encargosHoy(){   // tres distintos, los mismos para todo el mundo ese d
   return out.map(([k, t, meta], i) => ({k, t, meta, n:Math.min(meta, n[i] || 0)}));
 }
 function avanza(k, n = 1){
+  Pase.mision(k, n);
   const e = encargosHoy(), x = e.find(y => y.k === k);
   if (!x || x.n >= x.meta || n <= 0) return;
   x.n = Math.min(x.meta, x.n + n); Progreso.pon('dia', hoy() + ':' + e.map(y => y.n).join('-'));
-  if (x.n >= x.meta){ SAVE.pts += ENC_PTS; updateBal(); Medalla({tipo:'Encargo cumplido', n:x.t, ico:'📜', pts:ENC_PTS}); }
+  if (x.n >= x.meta){ SAVE.pts += ENC_PTS; updateBal(); Medalla({tipo:'Misión cumplida', n:x.t, ico:'📜', pts:ENC_PTS}); suceso('encargo', {}); }
   saveGame();
 }
 const tieneGesta = id => Progreso.lista('gestas').includes(id);
 function logra(id){
   if (tieneGesta(id)) return;
   Progreso.pon('gestas', [...Progreso.lista('gestas'), id].join(',')); SAVE.pts += GESTA[id].pts;
-  Medalla({tipo:'Gesta conseguida', n:GESTA[id].n, ico:GESTA[id].ico, pts:GESTA[id].pts}); saveGame(); updateBal();
+  Medalla({tipo:'Logro conseguido', n:GESTA[id].n, ico:GESTA[id].ico, pts:GESTA[id].pts}); saveGame(); updateBal();
 }
-const CARTAS_ALBUM = CARDS.filter(c => c.bando !== TM).length;   // las de premio no cuentan
-const cartasDistintas = () => CARDS.filter(c => c.bando !== TM && copiesOf(c.id) > 0).length;
+const CARTAS_ALBUM = CARDS.filter(c => !noSale(c)).length;   // las de premio no cuentan
+const cartasDistintas = () => CARDS.filter(c => !noSale(c) && copiesOf(c.id) > 0).length;
 function revisaColeccion(){
   if (SAVE.invitado) return;   // el invitado ya tiene todas las cartas: no es mérito
   const n = cartasDistintas(); if (n >= CARTAS_ALBUM / 2) logra('mitad'); if (n >= CARTAS_ALBUM) logra('todas'); }
@@ -104,10 +105,7 @@ const gestasPag = crearPaginas($('gestasLista'), {get min(){ return bajo() ? 235
   x => { const ok = tieneGesta(x.id); return `<div class="gesta${ok ? ' ok' : ''}"><i>${x.ico}</i><div><b>${esc(x.n)}</b><small>${esc(x.d)}</small></div><span>${ok ? '✓' : x.pts + ' 🪙'}</span></div>`; });
 function renderGestas(){
   const g = Progreso.lista('gestas');
-  $('gestasTot').textContent = `${g.length} / ${GESTAS.length}`; $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`;
-  $('encargos').innerHTML = encargosHoy().map(e => `<div class="encargo${e.n >= e.meta ? ' ok' : ''}"><span>📜</span><div><b>${esc(e.t)}</b><i><u style="width:${e.n / e.meta * 100}%"></u></i><small>${e.n >= e.meta ? 'Cumplido' : `${e.n} / ${e.meta}`} · ${ENC_PTS} 🪙</small></div></div>`).join('');
+  $('gestasTot').textContent = `${g.length} / ${GESTAS.length}`;
   gestasPag.set(GESTAS);
-  $('gestasNota').hidden = !!(window.GameBridge && GameBridge.online);
 }
-$('forgeGestas').onclick = () => { revisaColeccion(); renderGestas(); show('gestas'); };
 $('gestasBack').onclick = returnToForge;
