@@ -6,8 +6,11 @@
   const BASE = 'sounds/';
         const CANCIONES = [   // música de fondo: una al azar al entrar a jugar; para añadir otra basta con otra línea
     { n: 'Galad e-Valinor', url: BASE + 'Galad%20e-Valinor.mp3' },
+    { n: 'The Shadow of Barad-dûr', url: BASE + 'the_shadow_of_barad_dur.mp3' },
     { n: 'Crafting of Eregion', url: BASE + 'crafting_of_eregion.mp3' },
-    { n: 'Eregion Dawn', url: BASE + 'eregion_dawn.mp3' }
+    { n: 'The Dorian Waltz', url: BASE + 'the_dorian_waltz.mp3' },
+    { n: 'Eregion Dawn', url: BASE + 'eregion_dawn.mp3' },
+    { n: 'Through the Darkness', url: BASE + 'through_the_darkness.mp3' }
   ];
     const url = k => SRC[k].startsWith(BASE) ? SRC[k] : BASE + SRC[k];
   const SRC = {
