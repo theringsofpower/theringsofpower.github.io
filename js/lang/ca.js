@@ -6538,8 +6538,8 @@ window.ROP_LANG.ca = [
 "Fa 3 de dany a una unitat enemiga. Si la destrueix, fa 2 de dany al líder rival."
 ],
 [
-"las unidades enemigas pierden 2 de ATQ.",
-"les unitats enemigues perden 2 d’ATC."
+"todas las unidades enemigas pierden 2 de ataque.",
+"totes les unitats enemigues perden 2 d’atac."
 ],
 [
 "tus otras unidades ganan +1/+1 y robas 1 carta.",

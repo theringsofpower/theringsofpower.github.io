@@ -6546,8 +6546,8 @@ window.ROP_LANG.en = [
 "Deals 3 damage to an enemy unit. If it is destroyed, deals 2 damage to the enemy leader."
 ],
 [
-"las unidades enemigas pierden 2 de ATQ.",
-"enemy units lose 2 ATK."
+"todas las unidades enemigas pierden 2 de ataque.",
+"all enemy units lose 2 attack."
 ],
 [
 "tus otras unidades ganan +1/+1 y robas 1 carta.",

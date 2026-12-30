@@ -183,3 +183,5 @@
 
 #chars.wing-screen .chopt.sel .hero-picked{width:auto;max-width:none;white-space:nowrap;padding:3px 8px;font-size:9px;letter-spacing:.03em}
 @media(max-height:520px){#chars .chopt .pjPie{padding:1px 4px;font-size:9.5px;line-height:1.1;border-radius:7px}#chars .chopt:is([data-h=brujo],[data-h=extrano]) .pjPie{display:none}#chars.wing-screen .chopt.cerr .hero-pw{display:none}#chars.wing-screen .chopt .hero-name{font-size:11.5px;line-height:1.05}#chars.wing-screen .chopt img{flex:none;width:auto;height:auto;max-width:100%;max-height:calc(100% - 46px)}}
+
+#shopTabs[hidden]{display:none!important}   /* sin tableros a la venta: solo quedan los sobres */

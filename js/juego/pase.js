@@ -134,15 +134,15 @@ const Pase = (() => {
     $('paCuerpo').classList.toggle('con-premium', !!q.pr);
     if (!$('paMax').firstChild) { $('paMax').innerHTML = escaparate(); dice(); }
   }
-  /* Escaparate de la izquierda: Annatar en su marco preside, los otros dos personajes a los lados, las fundas delante y el tesoro sobre el tablero.
-     Cada pieza dice qué es al pasar por encima y, al tocarla, lleva a su nivel. Con el ratón, las capas se mueven según su profundidad (--p). */
-  const escaparate = () => { const im = u => `<img draggable="false" src="${u}" alt="">`, o = (r, c, x, y, w, g, z, p, h) => `<button type="button" class="esp ${c}" ${r ? `data-k="${r[0]}" data-id="${r[1]}"` : 'data-k=""'} style="left:${x}%;top:${y}%;width:${w}%;--g:${g}deg;z-index:${z};--p:${p};--t:${(3.6 + z * .37).toFixed(2)}s;--d:-${(z * 1.3).toFixed(1)}s"><span>${h}</span></button>`;
+  /* Escaparate de la izquierda, con la composición de Markie: la carta preside con Annatar, el Mago y Halbrand alrededor, debajo las tres fundas y el tesoro sobre el tablero.
+     Cada pieza dice qué es al pasar por encima y, al tocarla, lleva a su nivel. */
+  const escaparate = () => { const im = u => `<img draggable="false" src="${u}" alt="">`, o = (r, c, x, y, w, g, z, h) => `<button type="button" class="esp ${c}" ${r ? `data-k="${r[0]}" data-id="${r[1]}"` : 'data-k=""'} style="left:${x}%;top:${y}%;width:${w}%;--g:${g}deg;z-index:${z};--t:${(3.6 + z * .37).toFixed(2)}s;--d:-${(z * 1.3).toFixed(1)}s"><span>${h}</span></button>`;
     return `<span class="espLuz" aria-hidden="true"></span><small>Recompensa máxima</small><div class="espC"><span class="espHumo" aria-hidden="true"></span>
-      ${o(['b', 'mordor'], 'tab', 50, 86, 118, 0, 2, 2, im(`${IMG_DIR}tableros/mordor_m.webp`))}
-      ${o(['c', 'annatar'], 'rey', 50, 24.5, 67, 0, 4, 5, `<img draggable="false" ${Marcos.pinta('hierro.annatar')} alt="">`)}
-      ${o(['c', 'mago'], 'pj', 15, 46, 32, 0, 5, 9, im(heroe('mago').img))}${o(['c', 'halbrand'], 'pj', 85, 46, 32, 0, 5, 9, im(heroe('halbrand').img))}
-      ${o(['f', 'ojo'], 'fu ojo', 22, 66, 36, -14, 6, 12, im(Fundas.img('ojo')))}${o(['f', 'sello'], 'fu', 78, 66, 36, 14, 6, 12, im(Fundas.img('sello')))}${o(['x', 131], 'ca', 50, 64, 45, 0, 8, 15, cardHTML(byId(131)))}
-      ${o(null, 'mo', 25, 89, 46, 0, 9, 19, im(AR + 'monedas_muchas.webp'))}${o(null, 'mi', 79, 87, 25, 6, 9, 19, im(AR + 'mithril_2.webp'))}
+      ${o(['b', 'mordor'], 'tab', 49.8, 86.3, 114.2, 0, 1, im(`${IMG_DIR}tableros/mordor_m.webp`))}
+      ${o(['c', 'halbrand'], 'pj', 85.3, 46.3, 29.3, 0, 2, im(heroe('halbrand').img))}${o(['x', 131], 'ca', 49.6, 24.5, 62.1, 0, 3, cardHTML(byId(131)))}
+      ${o(['c', 'annatar'], 'pj', 81.6, 26.3, 36.6, 0, 4, im(heroe('annatar').img))}${o(['c', 'mago'], 'pj', 18.0, 44.3, 36.3, 0, 4, im(heroe('mago').img))}
+      ${o(['f', 'ojo'], 'fu', 21.8, 66.8, 33.6, -11, 5, im(Fundas.img('ojo')))}${o(['f', 'sello'], 'fu', 78.1, 66.8, 33.6, 11, 5, im(Fundas.img('sello')))}${o(['f', 'brujo'], 'fu', 49.8, 63.7, 45.5, 0, 6, im(Fundas.img('brujo')))}
+      ${o(null, 'mo', 25.3, 88.7, 45.5, 0, 7, im(AR + 'monedas_muchas.webp'))}${o(null, 'mi', 78.1, 86.9, 24.7, 0, 7, im(AR + 'mithril_2.webp'))}
       ${Array.from({length:10}, (_, i) => `<i aria-hidden="true" style="left:${8 + i * 37 % 86}%;--t:${3.4 + i * .53 % 2.6}s;--d:-${i * .9}s"></i>`).join('')}</div><p id="paQue"></p>`; };
   const dice = z => { const k = z && z.dataset.k, r = k ? {k, id:k === 'x' ? +z.dataset.id : z.dataset.id} : z ? null : {k:'c', id:'annatar'}; $('paQue').innerHTML = r ? `<b>${esc(texto(r))}</b><span>${`Nivel ${nivelDePremio(r.k, r.id)}`}</span>` : '<b>Puntos y mithril</b>'; };
   const lleva = z => { const {k, id} = z.dataset; if (!k) return; const n = nivelDePremio(k, id), f = FILAS[1].some(r => r.k === k && String(r.id) === String(id)) ? 1 : 0, c = $('paTira').querySelector(`.paC[data-f="${f}"][data-i="${n - 1}"]`); if (!c) return; snd('swipe');
@@ -169,10 +169,10 @@ const Pase = (() => {
   const T = $('paTira'); let x0 = 0, s0 = 0, arr = 0, on = false;
   T.addEventListener('wheel', ev => { if (Math.abs(ev.deltaY) > Math.abs(ev.deltaX)){ ev.preventDefault(); T.scrollLeft += ev.deltaY; } }, {passive:false});
   T.addEventListener('pointerdown', ev => { arr = 0; if (ev.pointerType !== 'mouse') return; on = true; x0 = ev.clientX; s0 = T.scrollLeft; }); addEventListener('pointermove', ev => { if (on){ arr = Math.max(arr, Math.abs(ev.clientX - x0)); if (arr > 6) T.scrollLeft = s0 - (ev.clientX - x0); } }); addEventListener('pointerup', () => { on = false; });
-  /* Las casillas se inclinan hacia el ratón y el escaparate gana profundidad */
+  /* Las casillas se inclinan hacia el ratón */
   T.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse' || on) return; const z = ev.target.closest('.paC'); if (!z) return; const b = z.getBoundingClientRect(); z.style.setProperty('--ry', ((ev.clientX - b.left) / b.width * 2 - 1).toFixed(2)); z.style.setProperty('--rx', (1 - (ev.clientY - b.top) / b.height * 2).toFixed(2)); });
-  const V = $('paMax'); V.addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse') return; const b = V.getBoundingClientRect(); V.style.setProperty('--mx', (.5 - (ev.clientX - b.left) / b.width).toFixed(3)); V.style.setProperty('--my', (.5 - (ev.clientY - b.top) / b.height).toFixed(3)); });
-  V.addEventListener('pointerleave', () => { V.style.setProperty('--mx', 0); V.style.setProperty('--my', 0); dice(); }); ['pointerover', 'focusin'].forEach(n => V.addEventListener(n, ev => { const z = ev.target.closest('.esp'); if (z) dice(z); }));
+  const V = $('paMax');
+  V.addEventListener('pointerleave', () => dice()); ['pointerover', 'focusin'].forEach(n => V.addEventListener(n, ev => { const z = ev.target.closest('.esp'); if (z) dice(z); }));
   $('paAnt').onclick = () => T.scrollBy({left:-T.clientWidth * .8, behavior:'smooth'}); $('paSig').onclick = () => T.scrollBy({left:T.clientWidth * .8, behavior:'smooth'});
   $('forgeGestas').onclick = () => { revisaColeccion(); $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`; $('gestasNota').hidden = !!(window.GameBridge && GameBridge.online); show('gestas'); pesta('pase'); };
   new MutationObserver(() => { if ($('menu').classList.contains('show')) punto(); if ($('gestas').classList.contains('show')) $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`; }).observe($('menu'), {attributes:true, attributeFilter:['class']}); punto();
