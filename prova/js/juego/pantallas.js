@@ -55,7 +55,10 @@ const HEROES = [
   {id:'durin', n:'Durin', img:DURIN},
   {id:'pharazon', n:'Ar-Pharazôn', img:PHARAZON},
   {id:'brujo', n:'Nazganol', img:BRUJO},
-  {id:'extrano', n:'El Extraño', img:EXTRANO}
+  {id:'extrano', n:'El Extraño', img:EXTRANO},
+  {id:'mago', n:'El Mago Oscuro', img:PFP + 'mago.webp'},
+  {id:'halbrand', n:'Halbrand', img:PFP + 'halbrand.webp'},
+  {id:'annatar', n:'Annatar', img:PFP + 'annatar.webp'}
 ];
 let heroId = 'galadriel';
 const miLider = () => typeof reto !== 'undefined' && reto && reto.heroe && $('game').classList.contains('show') ? reto.heroe : heroId;   // la Expedición tiene su propio personaje, sin cambiar el tuyo

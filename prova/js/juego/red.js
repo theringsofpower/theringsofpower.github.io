@@ -4,7 +4,7 @@
    junto con lo que ha pasado (golpes, cartas, muertes…) para que el rival lo vea animado. Cada jugada se confirma y, si se pierde, se repite hasta que llega.
    Es amistoso: no da puntos, ni gestas, ni cuenta como victoria. */
 const Red = (() => {
-  const PROTO = '9.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
+  const PROTO = '10.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
   const yoId = Math.floor(performance.now() * 1000 % 1e6).toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36)).join('');
   const LATIDO = 4000, PERDIDO = 13000;
   let R = null;   // sala actual
@@ -105,7 +105,7 @@ const Red = (() => {
     gid++; sel = pend = null; note = ''; ow('reset'); reto = null; tuto = null; pistas = [];
     G = {p:lado(R.yo, R.el), e:lado(R.el, R.yo), turn:'p', over:null, log:[], mull:true, red:true}; show('game'); suceso('prepara', {opponent:'red'});
     if (!R.j || R.j === 1 || R.presenta !== R.elId){ R.presenta = R.elId; Perfil.versus(R.yo, R.el); }   // quién contra quién, al empezar el primer duelo con cada rival
-    G.dif = false; G.bonus = 0; G.p.pw = G.e.pw = undefined; G.rivalImg = HEROES.find(h => h.id === R.el.h).img;
+    G.dif = false; G.bonus = 0; G.p.pw = G.e.pw = undefined; G.rivalImg = HEROES.find(h => h.id === R.el.h).img; G.rivalFunda = R.el.u;
     Object.assign(R, {gid, n:0, visN:0, visM:false, str:'', ult:null, mullYo:null, mullEl:false, cola:[], ocupa:false, aplica:false, revan:false, otraYo:false, otraEl:false, mando:false, abandono:false});
   };
   const mano = primero => { R.mando = primero; $('mullReto').textContent = primero ? 'Empiezas tú.' : 'Empieza tu rival: a cambio tienes 1 carta más.'; ui(); openMull(); lat(); };

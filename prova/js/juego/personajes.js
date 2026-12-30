@@ -6,6 +6,7 @@ const Personajes = (() => {
   const RETO = {
     brujo:{d:'Completa una Expedición.', b:'Ir a la Expedición', ok:() => Expedicion.record().veces >= 1, va:() => Expedicion.abre(), v:() => [Expedicion.record().mejor, 8]},
     extrano:{d:'Completa la primera línea de La Senda de los Anillos.', b:'Ir a La Senda', ok:() => SENDA.slice(0, FILA).every(c => estrellas(c.id) & 1), va:() => abrirSenda(), v:() => [SENDA.slice(0, FILA).filter(c => estrellas(c.id) & 1).length, FILA]}};
+  const PASE = ['mago', 'halbrand', 'annatar']; PASE.forEach(id => { RETO[id] = {get d(){ return `Premio del pase premium, nivel ${Pase.nivelDePremio('c', id)}.`; }, b:'Ir al pase', ok:() => false, va:() => Pase.abre(), v:() => { const n = Pase.nivelDePremio('c', id); return [Math.min(n, Pase.nivelDe(Pase.lee().x)), n]; }}; });
   const suyos = () => Progreso.lista('per');
   const libre = id => LIBRES.includes(id) || esAdmin() || suyos().includes(id) || !!(RETO[id] && RETO[id].ok());
   const candado = '<svg class="pjCan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.500" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -37,6 +38,6 @@ const Personajes = (() => {
   /* Los que se ganan jugando avisan en cuanto se consiguen */
   let antes = null; const mira = () => Object.keys(RETO).filter(libre);
   oyentes.push(t => { if (t === 'prepara') antes = mira(); else if (t === 'fin' && antes) setTimeout(() => { mira().filter(id => !antes.includes(id)).forEach(id => { const h = HEROES.find(x => x.id === id); Medalla({tipo:'Personaje desbloqueado', n:h.n, ico:`<img src="${h.img}" alt="">`}); }); antes = mira(); }, 1200); });
-  return {libre, abre, revisa, candado, PRECIO, RETO, cls:id => libre(id) ? '' : ' class="cerr"', can:id => libre(id) ? '' : candado, pie:id => RETO[id] ? RETO[id].d : `🪙 ${PRECIO}`};
+  return {libre, oculto:id => PASE.includes(id) && !libre(id), abre, revisa, candado, PRECIO, RETO, cls:id => libre(id) ? '' : ' class="cerr"', can:id => libre(id) ? '' : candado, pie:id => PASE.includes(id) ? `Pase · nivel ${Pase.nivelDePremio('c', id)}` : RETO[id] ? RETO[id].d : `🪙 ${PRECIO}`};
 })();
 Personajes.revisa();

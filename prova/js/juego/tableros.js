@@ -2,19 +2,19 @@
    Se compran en la Tienda y se eligen aquí o en el perfil. En la cuenta: Progreso 'tabs' = comprados y 'tab' = el que se usa.
    Cada tablero son dos imágenes (img/tableros/<id>_t = el tablero, <id>_f = lo que hay detrás; _p = versión para el móvil), que solo se bajan si se usan. */
 const Tableros = (() => {
-  const PRECIO = 5000, L = [['clasico', 'La mesa de la forja', 'El tablero de siempre.'], ['mordor', 'Mordor', 'La roca se abre, el fuego respira y el Ojo lo ve todo.']].map(([id, n, d]) => ({id, n, d}));
+  const PRECIO = 5000, L = [['clasico', 'La mesa de la forja', 'El tablero de siempre.'], ['mordor', 'Mordor', 'La roca se abre, el fuego respira y el Ojo lo ve todo.', 1]].map(([id, n, d, pase]) => ({id, n, d, pase}));   // con un 1 al final: no se vende, se gana en el pase de batalla
   const suyos = () => Progreso.lista('tabs'), mio = id => id === 'clasico' || suyos().includes(id), uso = () => { const t = Progreso.lee('tab'); return L.some(x => x.id === t) && mio(t) ? t : 'clasico'; }, vista = id => `${IMG_DIR}tableros/${id}_v.webp`;
   const aplica = () => { const t = uso(); if (t === 'clasico') delete document.body.dataset.tablero; else document.body.dataset.tablero = t; };
   const prepara = () => { const t = uso(), m = innerHeight <= 520 ? '_p' : ''; if (t !== 'clasico') ['t', 'f'].forEach(k => { new Image().src = `${IMG_DIR}tableros/${t}_${k}${m}.webp`; }); };
   const lupa = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.500"/><path d="M15.500 15.500L21 21"/></svg>';
-  const lista = () => L.map(t => { const m = mio(t.id), u = uso() === t.id; return `<div class="tbC"><button type="button" class="tbT${u ? ' uso' : ''}${m ? '' : ' cerr'}" data-tb="${t.id}" aria-pressed="${u}"><img class="pjNo" draggable="false" src="${vista(t.id)}" alt=""><b>${esc(t.n)}</b><i>${u ? 'En uso' : m ? 'Usar' : `🪙 ${PRECIO}`}</i></button><button type="button" class="tbLupa" data-lupa="${t.id}" aria-label="Ver cómo queda" title="Ver cómo queda">${lupa}</button></div>`; }).join('');
+  const lista = tienda => L.filter(t => !tienda || !t.pase || mio(t.id)).map(t => { const m = mio(t.id), u = uso() === t.id; return `<div class="tbC"><button type="button" class="tbT${u ? ' uso' : ''}${m ? '' : ' cerr'}" data-tb="${t.id}" aria-pressed="${u}"><img class="pjNo" draggable="false" src="${vista(t.id)}" alt=""><b>${esc(t.n)}</b><i>${u ? 'En uso' : m ? 'Usar' : t.pase ? `Pase · nivel ${Pase.nivelDePremio('b', t.id)}` : `🪙 ${PRECIO}`}</i></button><button type="button" class="tbLupa" data-lupa="${t.id}" aria-label="Ver cómo queda" title="Ver cómo queda">${lupa}</button></div>`; }).join('');
   /* Vista previa a pantalla completa, con cartas puestas: con la lupa se queda abierta; manteniendo pulsado, solo mientras se pulsa */
   const pv = document.createElement('dialog'); pv.id = 'tbPrev'; document.body.appendChild(pv);
   const MUESTRA = {clasico:[11, 26, 41], mordor:[21, 26, 24]}, RIVAL = {clasico:'sauron', mordor:'galadriel'};
   function previa(id, corta){
     const t = L.find(x => x.id === id), p = innerHeight <= 520 ? '_p' : '', B = id === 'clasico' ? ['paneljugar/tablero_imagenes_2', 'paneljugar/fondo-tablero'] : [`tableros/${id}_t${p}`, `tableros/${id}_f${p}`], fila = (C, k) => `<div class="tpF ${k}">${C.map(c => `<span>${cardHTML(byId(c))}</span>`).join('')}</div>`, r = HEROES.find(h => h.id === RIVAL[id]);
     pv.setAttribute('aria-label', t.n); pv.classList.toggle('corta', !!corta); pv.style.backgroundImage = `url("${IMG_DIR + B[1]}.webp")`;
-    pv.innerHTML = `<div class="tpM" style="background-image:url('${IMG_DIR + B[0]}.webp')"><img class="tpR" src="${r.img}" alt=""><img class="tpY" src="${hero().img}" alt=""><b class="n1">20</b><b class="n2">4</b><b class="n3">5</b><b class="n4">20</b>${fila([19, 115, 119], 'e')}${fila(MUESTRA[id], 'p')}</div><div class="tpP"><span>${esc(t.n)}</span>${corta ? '' : `<button type="button" data-cierra>Cerrar</button><button type="button" class="pjSi" data-elige="${id}">${uso() === id ? 'En uso' : mio(id) ? 'Usar' : `Comprar · 🪙 ${PRECIO}`}</button>`}</div>`; if (!pv.open) pv.showModal();
+    pv.innerHTML = `<div class="tpM" style="background-image:url('${IMG_DIR + B[0]}.webp')"><img class="tpR" src="${r.img}" alt=""><img class="tpY" src="${hero().img}" alt=""><b class="n1">20</b><b class="n2">4</b><b class="n3">5</b><b class="n4">20</b>${fila([19, 115, 119], 'e')}${fila(MUESTRA[id], 'p')}</div><div class="tpP"><span>${esc(t.n)}</span>${corta ? '' : `<button type="button" data-cierra>Cerrar</button><button type="button" class="pjSi" data-elige="${id}">${uso() === id ? 'En uso' : mio(id) ? 'Usar' : t.pase ? 'Ir al pase' : `Comprar · 🪙 ${PRECIO}`}</button>`}</div>`; if (!pv.open) pv.showModal();
   }
   pv.addEventListener('click', e => { const b = e.target.closest('[data-elige]'); if (!b && !e.target.closest('[data-cierra]') && e.target !== pv) return; snd('click'); pv.close(); if (b && uso() !== b.dataset.elige) mio(b.dataset.elige) ? usa(b.dataset.elige) : ver(b.dataset.elige); });
   let dedo = 0, larga = false; const suelta = () => { clearTimeout(dedo); if (pv.open && pv.classList.contains('corta')) pv.close(); };
@@ -26,10 +26,11 @@ const Tableros = (() => {
   const devuelve = () => { const T = suyos(), q = T.filter(id => L.some(x => x.id === id)); if (q.length < T.length){ SAVE.pts += 1500 * (T.length - q.length); Progreso.pon('tabs', q.join(',')); saveGame(); updateBal(); } };
   const usa = id => { Progreso.pon('tab', id); saveGame(); aplica(); prepara(); pinta(); };
   const dlg = document.createElement('dialog'); dlg.className = 'forja-dlg'; dlg.id = 'tbDlg'; dlg.setAttribute('aria-label', 'Tablero'); document.body.appendChild(dlg); let ficha = '';
-  const pinta = () => { $('tableros').innerHTML = lista(); if (dlg.open && !ficha) dlg.querySelector('.tbL').innerHTML = lista(); cambia(); };
+  const pinta = () => { $('tableros').innerHTML = lista(true); if (dlg.open && !ficha) dlg.querySelector('.tbL').innerHTML = lista(); cambia(); };
   function abre(){ ficha = ''; dlg.classList.remove('una'); dlg.innerHTML = `<h2>Elige tu tablero</h2><div class="tbL">${lista()}</div><div class="fd-btns"><button type="button" data-no>Cerrar</button></div>`; if (!dlg.open) dlg.showModal(); }
   let desde = false;
   function ver(id){
+    if (L.find(x => x.id === id).pase){ dlg.close(); return Pase.abre(); }
     const t = L.find(x => x.id === id), falta = PRECIO - SAVE.pts; desde = dlg.open; ficha = id; dlg.classList.add('una');
     dlg.innerHTML = `<h2>${esc(t.n)}</h2><button type="button" class="tbGv" data-lupa="${id}" aria-label="Ver cómo queda"><img class="tbG" draggable="false" src="${vista(id)}" alt=""><span>${lupa}<b>Ver cómo queda</b></span></button><p>${esc(t.d)}</p><p class="pjReto">${falta > 0 ? `Te faltan ${falta} puntos. Ganas más jugando partidas.` : `Tienes ${SAVE.pts} puntos.`}</p><div class="fd-btns"><button type="button" data-no>Volver</button><button type="button" class="pjSi" data-si${falta > 0 ? ' disabled' : ''}><span>Comprar</span> · 🪙 ${PRECIO}</button></div>`; if (!dlg.open) dlg.showModal();
   }
@@ -42,6 +43,8 @@ const Tableros = (() => {
   dlg.addEventListener('close', () => { ficha = ''; dlg.innerHTML = ''; });
   $('tableros').addEventListener('click', toca);
   /* Pestañas de la Tienda */
+  const enVenta = () => L.some(t => t.id !== 'clasico' && !t.pase);   // sin tableros a la venta, la pestaña no sale
+  $('shopTabs').hidden = !enVenta();
   const pesta = k => { $('shop').classList.toggle('ver-tableros', k === 'tableros'); $('shopTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); if (k === 'tableros') pinta(); };
   $('shopTabs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b){ snd('click'); pesta(b.dataset.k); } });
   oyentes.push(t => { if (t === 'prepara') aplica(); });

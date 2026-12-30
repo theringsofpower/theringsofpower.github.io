@@ -6316,5 +6316,125 @@ window.ROP_LANG.en = [
 [
 "Tablero: Mordor",
 "Board: Mordor"
+],
+[
+"Halbrand",
+"Halbrand"
+],
+[
+"Annatar",
+"Annatar"
+],
+[
+"Magia prohibida",
+"Forbidden Magic"
+],
+[
+"Acero de herrero",
+"Smith's Steel"
+],
+[
+"Don de Annatar",
+"Gift of Annatar"
+],
+[
+"La luz solo es otra sombra.",
+"Light is only another shadow."
+],
+[
+"Tu destino ya es mío.",
+"Your fate is already mine."
+],
+[
+"Solo soy un herrero.",
+"I'm only a smith."
+],
+[
+"Las apariencias engañan.",
+"Looks can be deceiving."
+],
+[
+"Traigo dones para ti.",
+"I bring gifts for you."
+],
+[
+"Acepta mi regalo.",
+"Accept my gift."
+],
+[
+"Premio del pase premium, nivel {n}.",
+"Premium pass reward, level {1}."
+],
+[
+"Ir al pase",
+"Go to the pass"
+],
+[
+"Pase · nivel {n}",
+"Pass · level {1}"
+],
+[
+"Elige tu funda",
+"Choose your sleeve"
+],
+[
+"Es el dorso de tus cartas. Tu rival la ve en los duelos con amigos.",
+"It's the back of your cards. Your opponent sees it in duels with friends."
+],
+[
+"Clásica",
+"Classic"
+],
+[
+"Sello de Sauron",
+"Sigil of Sauron"
+],
+[
+"Rey Brujo",
+"Witch-king"
+],
+[
+"Ojo de Sauron",
+"Eye of Sauron"
+],
+[
+"Tablero y funda",
+"Board and sleeve"
+],
+[
+"Funda: Sello de Sauron",
+"Sleeve: Sigil of Sauron"
+],
+[
+"Funda: Rey Brujo",
+"Sleeve: Witch-king"
+],
+[
+"Funda: Ojo de Sauron",
+"Sleeve: Eye of Sauron"
+],
+[
+"Personaje: El Mago Oscuro",
+"Character: The Dark Mage"
+],
+[
+"Personaje: Halbrand",
+"Character: Halbrand"
+],
+[
+"Personaje: Annatar",
+"Character: Annatar"
+],
+[
+"Señor de los Dones",
+"Lord of Gifts"
+],
+[
+"Título: Señor de los Dones",
+"Title: Lord of Gifts"
+],
+[
+"{n} personajes, {n} fundas y el tablero de Mordor",
+"{1} characters, {2} sleeves and the Mordor board"
 ]
 ];

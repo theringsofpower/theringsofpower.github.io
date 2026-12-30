@@ -1,22 +1,24 @@
 /* ---------- Pase de batalla y misiones de la semana ----------
    Una temporada = TEMP. Todo viaja con la cuenta en Progreso:
-     'pase' = temporada:experiencia:premium(0/1):recogidos arriba:recogidos abajo   (los dos últimos, un bit por nivel en hexadecimal)
+     'pase' = temporada.versión de los premios:experiencia:premium(0/1):recogidos arriba:recogidos abajo   (los dos últimos, un bit por nivel en hexadecimal)
      'sem'  = semana:avance-avance-avance
    Para la temporada siguiente basta con cambiar TEMP y las dos filas de premios. */
 const Pase = (() => {
-  const TEMP = {id:1, n:'Temporada 1: El poder de Mordor', fin:Date.parse('2027-02-10T00:00:00+01:00')};
-  const NIVELES = 30, POR = 250, PRECIO = 10000, XP = {encargo:75, gana:50, pierde:25, mision:200}, REGALO = {pj:Personajes.PRECIO, tb:Tableros.PRECIO};
-  const TIT = {carne:'Carne de catapulta', sombra:'Siervo de la Sombra', heraldo:'Heraldo de Mordor'};
-  /* Premios: p puntos · m mithril · s sobres [facción, cuántos] · e carta Élite a elegir · l Legendaria a elegir · t título · c personaje · b tablero */
-  const p = n => ({k:'p', n}), m = n => ({k:'m', n}), s = (f, n = 1) => ({k:'s', f, n}), e = {k:'e'}, l = {k:'l'}, t = id => ({k:'t', id}), c = id => ({k:'c', id}), b = id => ({k:'b', id});
+  const TEMP = {id:1, n:'Temporada 1: El poder de Mordor', v:2, fin:Date.parse('2027-02-10T00:00:00+01:00')};
+  const NIVELES = 30, POR = 250, PRECIO = 10000, XP = {encargo:75, gana:50, pierde:25, mision:200}, REGALO = {c:Personajes.PRECIO, b:Tableros.PRECIO, f:1000}, DONDE = {c:'per', b:'tabs', f:'funs'};
+  const TIT = {carne:'Carne de catapulta', sombra:'Siervo de la Sombra', heraldo:'Heraldo de Mordor', dones:'Señor de los Dones'};
+  /* Premios: p puntos · m mithril · s sobres [facción, cuántos] · e carta Élite a elegir · l Legendaria a elegir · t título · c personaje · f funda · b tablero */
+  const p = n => ({k:'p', n}), m = n => ({k:'m', n}), s = (f, n = 1) => ({k:'s', f, n}), e = {k:'e'}, l = {k:'l'}, t = id => ({k:'t', id}), c = id => ({k:'c', id}), b = id => ({k:'b', id}), f = id => ({k:'f', id});
   const FILAS = [
-    [p(100), s(O), p(150), m(10), e,  p(200), s(Z), p(200), m(15), s(O, 2),  p(200), s(N), p(250), m(20), t('carne'),  p(250), s(D), p(250), m(25), e,  p(300), s(E), p(300), m(30), s(O, 3),  p(300), s(H), p(400), m(40), l],
-    [c('pharazon'), s(Z, 2), p(400), m(20), e,  p(400), s(O, 2), t('sombra'), p(400), c('durin'),  s(Z, 2), p(500), m(30), p(500), l,  s(O, 3), p(500), m(40), p(500), c('gilgalad'),  s(Z, 3), p(500), t('heraldo'), m(50), l,  p(600), s(O, 3), e, l, b('mordor')]];
+    [p(100), s(O), p(150), m(10), e,  p(200), s(Z), t('carne'), m(15), s(O, 2),  p(200), s(N), p(250), m(20), f('sello'),  p(250), s(D), p(250), m(25), e,  p(300), s(E), t('sombra'), m(30), s(Z, 2),  p(300), s(H), p(400), m(40), l],
+    [c('mago'), s(O, 3), p(400), m(30), f('brujo'),  s(Z, 3), p(400), m(30), t('heraldo'), l,  s(O, 3), p(500), m(40), e, c('halbrand'),  s(Z, 3), p(500), m(40), e, f('ojo'),  s(O, 3), p(500), m(50), l, b('mordor'),  s(Z, 3), p(600), t('dones'), l, c('annatar')]];
+  const nivelDePremio = (k, id) => 1 + Math.max(...FILAS.map(F => F.findIndex(r => r.k === k && r.id === id)));
   const SOB = {[E]:IMG.sobre, [O]:IMG.sobreOscuro, [D]:IMG.sobreEnanos, [N]:IMG.sobreNumenor, [Z]:IMG.sobreNazgul, [H]:IMG.sobreHarfoot}, AR = IMG_DIR + 'pase/';
 
   /* ---- Estado ---- */
-  const lee = () => { const [id, x, pr, a, z] = Progreso.lee('pase').split(':'); return +id === TEMP.id ? {x:+x || 0, pr:+pr || 0, r:[parseInt(a, 16) || 0, parseInt(z, 16) || 0]} : {x:0, pr:0, r:[0, 0]}; };
-  const pon = q => Progreso.pon('pase', [TEMP.id, q.x, q.pr, q.r[0].toString(16), q.r[1].toString(16)].join(':'));
+  const lee = () => { const [id, x, pr, a, z] = Progreso.lee('pase').split(':'); const [T, V] = id.split('.'), al = +V === TEMP.v;   // si cambia la versión de los premios se conserva el nivel y se vuelven a recoger
+    return +T === TEMP.id ? {x:+x || 0, pr:+pr || 0, r:al ? [parseInt(a, 16) || 0, parseInt(z, 16) || 0] : [0, 0]} : {x:0, pr:0, r:[0, 0]}; };
+  const pon = q => Progreso.pon('pase', [TEMP.id + '.' + TEMP.v, q.x, q.pr, q.r[0].toString(16), q.r[1].toString(16)].join(':'));
   const nivelDe = x => Math.min(NIVELES, 1 + Math.floor(x / POR)), abierto = () => Date.now() < TEMP.fin;   // se empieza en el nivel 1, con su premio ya listo
   const cobrado = (q, f, i) => (q.r[f] >>> i & 1) === 1, listo = (q, f, i) => i < nivelDe(q.x) && !cobrado(q, f, i) && (!f || q.pr === 1);
   const pendientes = q => [0, 1].flatMap(f => FILAS[f].map((_, i) => [f, i])).filter(([f, i]) => listo(q, f, i));
@@ -53,8 +55,8 @@ const Pase = (() => {
   });
 
   /* ---- Recoger premios ---- */
-  const heroe = id => HEROES.find(h => h.id === id), texto = r => ({p:() => `${r.n} puntos`, m:() => `${r.n} de mithril`, s:() => r.n > 1 ? `${r.n} sobres: ${nomBando(r.f)}` : `Sobre: ${nomBando(r.f)}`, e:() => 'Carta Élite a elegir', l:() => 'Legendaria a elegir', t:() => `Título: ${TIT[r.id]}`, c:() => `Personaje: ${heroe(r.id).n}`, b:() => `Tablero: ${Tableros.nombre(r.id)}`})[r.k]();
-  const dibujo = r => ({p:() => `<img src="${AR}monedas.webp" alt="">`, m:() => MTH, s:() => `<img src="${SOB[r.f]}" alt="">${r.n > 1 ? `<img src="${SOB[r.f]}" alt="">` : ''}`, e:() => `<img src="${IMG.dorso('Élite')}" alt="">`, l:() => `<img src="${IMG.dorso('Legendaria')}" alt="">`,
+  const heroe = id => HEROES.find(h => h.id === id), texto = r => ({p:() => `${r.n} puntos`, m:() => `${r.n} de mithril`, s:() => r.n > 1 ? `${r.n} sobres: ${nomBando(r.f)}` : `Sobre: ${nomBando(r.f)}`, e:() => 'Carta Élite a elegir', l:() => 'Legendaria a elegir', t:() => `Título: ${TIT[r.id]}`, c:() => `Personaje: ${heroe(r.id).n}`, f:() => `Funda: ${Fundas.nombre(r.id)}`, b:() => `Tablero: ${Tableros.nombre(r.id)}`})[r.k]();
+  const dibujo = r => ({p:() => `<img src="${AR}monedas_${r.n < 300 ? 'pocas' : 'muchas'}.webp" alt="">`, m:() => `<img src="${AR}mithril_${r.n < 30 ? 'poco' : 'mucho'}.webp" alt="">`, s:() => `<span class="paS n${r.n}">${`<img src="${SOB[r.f]}" alt="">`.repeat(r.n)}</span>`, f:() => `<img src="${Fundas.img(r.id)}" alt="">`, e:() => `<img src="${IMG.dorso('Élite')}" alt="">`, l:() => `<img src="${IMG.dorso('Legendaria')}" alt="">`,
     t:() => '<svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h30v16H9zM9 10H2l4 7-4 7h11v-2M39 10h7l-4 7 4 7H35v-2"/><path d="M15 14h18" stroke-linecap="round"/></svg>', c:() => `<img src="${heroe(r.id).img}" alt="">`, b:() => `<img src="${Tableros.vista(r.id)}" alt="">`})[r.k]();
   const marca = (f, i) => { const q = lee(); if (!listo(q, f, i)) return false; q.r[f] |= 1 << i; pon(q); return true; };
   const gana = (k, n) => { if (k === 'p') SAVE.pts += n; else ponMithril(mithril() + n); };
@@ -62,7 +64,7 @@ const Pase = (() => {
   function da(r){
     if (r.k === 'p' || r.k === 'm') gana(r.k, r.n);
     else if (r.k === 't') Progreso.pon('ptit', [...new Set([...Progreso.lista('ptit'), r.id])].join(','));
-    else { const K = r.k === 'c' ? 'per' : 'tabs', L = Progreso.lista(K); if (L.includes(r.id)){ const n = r.k === 'c' ? REGALO.pj : REGALO.tb; SAVE.pts += n; return Medalla({tipo:'Ya lo tenías', n:texto(r), ico:`<img src="${AR}monedas.webp" alt="">`, pts:n}); } Progreso.pon(K, [...L, r.id].join(',')); }
+    else { const K = DONDE[r.k], L = Progreso.lista(K); if (L.includes(r.id)){ const n = REGALO[r.k]; SAVE.pts += n; return Medalla({tipo:'Ya lo tenías', n:texto(r), ico:`<img src="${AR}monedas_pocas.webp" alt="">`, pts:n}); } Progreso.pon(K, [...L, r.id].join(',')); }
   }
   const alElegir = r => 'el'.includes(r.k), fin = () => { saveGame(); updateBal(); punto(); pinta(); };
   function recoge(f, i){
@@ -88,8 +90,8 @@ const Pase = (() => {
   }
   function compra(){
     const falta = PRECIO - SAVE.pts, n = nivelDe(lee().x), cuenta = k => FILAS[1].filter(r => r.k === k).length; que = 'compra'; dlg.classList.remove('ancho'); dlg.setAttribute('aria-label', 'Pase premium');
-    dlg.innerHTML = `<img class="paEsc" src="${AR}premium.webp" alt=""><h2>Pase premium</h2><p>Abre la fila de abajo hasta el final de la temporada.</p>
-      <ul><li>${cuenta('c')} personajes y el tablero de Mordor</li><li>${cuenta('l')} Legendarias y ${cuenta('e')} Élites a elegir</li><li>${FILAS[1].reduce((a, r) => a + (r.k === 's' ? r.n : 0), 0)} sobres y ${FILAS[1].reduce((a, r) => a + (r.k === 'p' ? r.n : 0), 0)} puntos</li><li>Mithril y títulos</li></ul>
+    dlg.innerHTML = `<img class="paEsc" src="${AR}escudo_premium_cerrado.webp" alt=""><h2>Pase premium</h2><p>Abre la fila de abajo hasta el final de la temporada.</p>
+      <ul><li>${cuenta('c')} personajes, ${cuenta('f')} fundas y el tablero de Mordor</li><li>${cuenta('l')} Legendarias y ${cuenta('e')} Élites a elegir</li><li>${FILAS[1].reduce((a, r) => a + (r.k === 's' ? r.n : 0), 0)} sobres y ${FILAS[1].reduce((a, r) => a + (r.k === 'p' ? r.n : 0), 0)} puntos</li><li>Mithril y títulos</li></ul>
       <p class="pjReto">${n > 1 ? `Vas por el nivel ${n}: recibes al momento los premios que ya has pasado.` : 'Se paga con los puntos del juego, nunca con dinero.'}</p><p class="pjReto">${falta > 0 ? `Te faltan ${falta} puntos. Ganas más jugando partidas.` : `Tienes ${SAVE.pts} puntos.`}</p>
       <div class="fd-btns"><button type="button" class="pjSi" data-si${falta > 0 ? ' disabled' : ''}><span>Mejorar</span> · 🪙 ${PRECIO}</button><button type="button" data-no>Cerrar</button></div>`; if (!dlg.open) dlg.showModal();
   }
@@ -114,8 +116,14 @@ const Pase = (() => {
     const tira = $('paTira'), nivs = Array.from({length:NIVELES}, (_, i) => `<div class="paN${i < n ? ' on' : ''}${i === n - 1 && !max ? ' aqui' : ''}" style="grid-column:${i + 1};--x:${x / POR * 100}%"><span>${i + 1}</span></div>`).join('');
     const a = tira.scrollLeft; tira.innerHTML = FILAS[0].map((r, i) => celda(r, 0, i)).join('') + nivs + FILAS[1].map((r, i) => celda(r, 1, i)).join(''); tira.scrollLeft = a;
     $('paCuerpo').classList.toggle('con-premium', !!q.pr);
-    $('paMax').innerHTML = `<small>Recompensa máxima</small><img src="${Tableros.vista('mordor')}" alt=""><b>Tablero: ${Tableros.nombre('mordor')}</b><p>Nivel ${NIVELES} · Premium</p><img class="paMl" src="${IMG.dorso('Legendaria')}" alt=""><b>Legendaria a elegir</b><p>Nivel ${NIVELES} · Gratis</p>`;
+    if (!$('paMax').firstChild) $('paMax').innerHTML = escaparate();
   }
+  /* Escaparate de la izquierda: lo mejor de la temporada, todo flotando */
+  const escaparate = () => { const o = (c, x, y, w, g, z, h) => `<span class="esp ${c}" style="left:${x}%;top:${y}%;width:${w}%;--g:${g}deg;z-index:${z};--t:${(3.6 + z * .37).toFixed(2)}s;--d:-${(z * 1.3).toFixed(1)}s">${h}</span>`, im = u => `<img draggable="false" src="${u}" alt="">`;
+    return `<span class="espLuz" aria-hidden="true"></span><small>Recompensa máxima</small><div class="espC" aria-hidden="true">
+      ${o('tab', 50, 57, 100, -7, 2, im(`${IMG_DIR}tableros/mordor_m.webp`))}${o('fu', 21, 38, 35, -15, 3, im(Fundas.img('brujo')))}${o('fu', 79, 38, 35, 15, 4, im(Fundas.img('sello')))}${o('fu', 50, 43, 39, 0, 6, im(Fundas.img('ojo')))}
+      ${o('pj', 50, 16, 66, 0, 7, im(heroe('annatar').img))}${o('ca', 25, 73, 41, -9, 8, cardHTML(byId(26)))}${o('so', 75, 72, 40, 9, 5, im(SOB[Z]))}${o('mo', 33, 92, 48, 0, 10, im(AR + 'monedas_muchas.webp'))}${o('mi', 74, 90, 42, 0, 9, im(AR + 'mithril_mucho.webp'))}
+      ${Array.from({length:9}, (_, i) => `<i style="left:${8 + i * 37 % 86}%;--t:${3.4 + i * .53 % 2.6}s;--d:-${i * .9}s"></i>`).join('')}</div>`; };
   const centra = () => { const c = $('paTira').querySelector('.paC.listo') || $('paTira').querySelector('.paN.aqui') || $('paTira').lastElementChild; if (c) $('paTira').scrollLeft = c.offsetLeft - $('paTira').clientWidth * .25; };
   const barra = (x, xp, pts, w) => `<div class="encargo${x.n >= x.meta ? ' ok' : ''}${w ? ' sem' : ''}"><div><b>${esc(x.t)}</b><i><u style="width:${x.n / x.meta * 100}%"></u></i><small>${x.n >= x.meta ? 'Cumplido' : `${x.n} / ${x.meta}`}</small></div><p><b>+${xp} EXP</b>${pts ? `<small>+${pts} 🪙</small>` : ''}</p></div>`;
   function pintaMisiones(){
@@ -141,5 +149,5 @@ const Pase = (() => {
   $('forgeGestas').onclick = () => { revisaColeccion(); $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`; $('gestasNota').hidden = !!(window.GameBridge && GameBridge.online); show('gestas'); pesta('pase'); };
   new MutationObserver(() => { if ($('menu').classList.contains('show')) punto(); if ($('gestas').classList.contains('show')) $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`; }).observe($('menu'), {attributes:true, attributeFilter:['class']}); punto();
   TITULOS.splice(-1, 0, ...Object.entries(TIT).map(([id, n]) => ({id:'p' + id, n, d:'Premio del pase de batalla, temporada 1.', ok:() => tieneTitulo(id)})));
-  return {mision, suma, lee, nivelDe, misiones, pesta, punto, PRECIO, FILAS};
+  return {abre:() => $('forgeGestas').click(), nivelDePremio, mision, suma, lee, nivelDe, misiones, pesta, punto, PRECIO, FILAS};
 })();

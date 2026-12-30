@@ -6308,5 +6308,125 @@ window.ROP_LANG.ca = [
 [
 "Tablero: Mordor",
 "Tauler: Mordor"
+],
+[
+"Halbrand",
+"Halbrand"
+],
+[
+"Annatar",
+"Annatar"
+],
+[
+"Magia prohibida",
+"Màgia prohibida"
+],
+[
+"Acero de herrero",
+"Acer de ferrer"
+],
+[
+"Don de Annatar",
+"Do d’Annatar"
+],
+[
+"La luz solo es otra sombra.",
+"La llum només és una altra ombra."
+],
+[
+"Tu destino ya es mío.",
+"El teu destí ja és meu."
+],
+[
+"Solo soy un herrero.",
+"Només soc un ferrer."
+],
+[
+"Las apariencias engañan.",
+"Les aparences enganyen."
+],
+[
+"Traigo dones para ti.",
+"Porto dons per a tu."
+],
+[
+"Acepta mi regalo.",
+"Accepta el meu regal."
+],
+[
+"Premio del pase premium, nivel {n}.",
+"Premi del passi prèmium, nivell {1}."
+],
+[
+"Ir al pase",
+"Anar al passi"
+],
+[
+"Pase · nivel {n}",
+"Passi · nivell {1}"
+],
+[
+"Elige tu funda",
+"Tria la teva funda"
+],
+[
+"Es el dorso de tus cartas. Tu rival la ve en los duelos con amigos.",
+"És el dors de les teves cartes. El teu rival la veu als duels amb amics."
+],
+[
+"Clásica",
+"Clàssica"
+],
+[
+"Sello de Sauron",
+"Segell de Sauron"
+],
+[
+"Rey Brujo",
+"Rei Bruixot"
+],
+[
+"Ojo de Sauron",
+"Ull de Sauron"
+],
+[
+"Tablero y funda",
+"Tauler i funda"
+],
+[
+"Funda: Sello de Sauron",
+"Funda: Segell de Sauron"
+],
+[
+"Funda: Rey Brujo",
+"Funda: Rei Bruixot"
+],
+[
+"Funda: Ojo de Sauron",
+"Funda: Ull de Sauron"
+],
+[
+"Personaje: El Mago Oscuro",
+"Personatge: El Mag Fosc"
+],
+[
+"Personaje: Halbrand",
+"Personatge: Halbrand"
+],
+[
+"Personaje: Annatar",
+"Personatge: Annatar"
+],
+[
+"Señor de los Dones",
+"Senyor dels Dons"
+],
+[
+"Título: Señor de los Dones",
+"Títol: Senyor dels Dons"
+],
+[
+"{n} personajes, {n} fundas y el tablero de Mordor",
+"{1} personatges, {2} fundes i el tauler de Mordor"
 ]
 ];

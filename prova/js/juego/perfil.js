@@ -79,7 +79,7 @@ const Perfil = (() => {
   /* Personaje se abre desde la forja o desde aquí: «Volver» lleva a donde estabas */
   let vuelta = ''; const _p = $('forgeCharacter').onclick; $('forgeCharacter').onclick = () => { vuelta = ''; _p(); };
   $('btnBack4').onclick = () => { if (vuelta){ vuelta = ''; return Velo(abre); } returnToForge(); };
-  const abre = () => { pinta(); show('perfil'); };
+  const abre = () => { pinta(); Fundas.pinta(); show('perfil'); };
   $('forgePerfil').onclick = abre; $('perfilBack').onclick = returnToForge;
 
   /* ---- Sala de Cartas: colección y mazos ---- */
@@ -88,7 +88,7 @@ const Perfil = (() => {
   const pon = (id, h) => { const e = $(id); if (e._h !== h){ e._h = h; e.innerHTML = h; } };   // si no ha cambiado nada no se vuelve a dibujar
   function cartas(){
     const f = favs().map(byId), L = [...f, ...CARDS.filter(c => copiesOf(c.id) > 0 && !f.includes(c)).sort((a, b) => RAR_ORD[b.rareza] - RAR_ORD[a.rareza])].slice(0, 5), act = activeDeck(), todos = allDecks(), D = todos.filter(d => d.id !== act.id).slice(0, 3);
-    pon('cartasFan', abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${IMG.dorso('Común')}" alt="">`))); pon('mazosTab', `<img draggable="false" src="${IMG_DIR}tableros/${Tableros.uso()}_m.webp" alt=""><img class="r" draggable="false" src="${SAURON}" alt=""><img class="y" draggable="false" src="${hero().img}" alt="">`); pon('mazosFan', abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`)));
+    pon('cartasFan', abanico(Array.from({length:5}, (_, i) => L[i] ? cardHTML(L[i]) : `<img class="dorso" draggable="false" src="${Fundas.img(Fundas.uso())}" alt="">`))); pon('mazosTab', `<img draggable="false" src="${IMG_DIR}tableros/${Tableros.uso()}_m.webp" alt=""><img class="r" draggable="false" src="${SAURON}" alt=""><img class="y" draggable="false" src="${hero().img}" alt="">`); pon('mazosFan', abanico([D[1], D[0], D[2]].map((d, i) => `<img draggable="false"${d ? '' : ' class="dorso"'} src="${d ? caja(d) : Fundas.uso() !== 'clasica' ? Fundas.img(Fundas.uso()) : IMG.dorso(['Común', 'Élite', 'Rara'][i])}" alt="">`)));
     $('cartasBar').style.width = cartasDistintas() / CARTAS_ALBUM * 100 + '%'; $('cartasEst').textContent = `${cartasDistintas()} / ${CARTAS_ALBUM} cartas`; $('mazosEst').textContent = todos.length === 1 ? '1 mazo' : `${todos.length} mazos`;
     pon('usoFan', `<span><img draggable="false" src="${caja(act)}" alt=""></span>`); $('usoNom').innerHTML = `<span translate="${act.user ? 'no' : 'yes'}">${esc(act.nombre || '')}</span>`; enteras($('cartas'));
   }
@@ -115,7 +115,7 @@ const Perfil = (() => {
   vs.addEventListener('click', cierraVs);
   return {
     abre, pinta, titulo, mio, favs, datos,
-    ficha:() => ({t:mio(), f:favs()}), limpia:y => ({t:titulo(y && y.t) ? y.t : '', f:(Array.isArray(y && y.f) ? y.f : []).map(Number).filter(id => byId(id)).slice(0, FAVS)}),
+    ficha:() => ({t:mio(), f:favs(), u:Fundas.uso()}), limpia:y => ({u:Fundas.valida(y && y.u), t:titulo(y && y.t) ? y.t : '', f:(Array.isArray(y && y.f) ? y.f : []).map(Number).filter(id => byId(id)).slice(0, FAVS)}),
     versus(yo, el){ clearTimeout(tv); vs.innerHTML = lado(yo, 'yo') + '<div class="vsX">VS</div>' + lado(el, 'el'); vs.hidden = false; void vs.offsetWidth; vs.classList.add('ve'); snd('legend'); tv = setTimeout(cierraVs, 4200); }
   };
 })();
