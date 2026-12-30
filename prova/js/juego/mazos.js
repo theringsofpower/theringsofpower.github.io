@@ -58,9 +58,9 @@ function renderDecks(){
     const coste = (cartas.reduce((n, x) => n + x.c.coste * x.q, 0) / total).toFixed(1);
     const enUso = m.id === act;
     const foot = `<div class="dfoot"><button data-act="use" data-deck="${m.id}"${enUso ? ' class="on" aria-pressed="true"' : ''}>${enUso ? '&#10004; En uso' : 'Usar para jugar'}</button>${m.user ? `<button data-act="edit" data-deck="${m.id}"${m.guardadas < DECK_SIZE ? ' class="pide"' : ''}>${m.guardadas < DECK_SIZE ? 'Actualizar' : 'Editar'}</button><button data-act="del" data-deck="${m.id}">${delArm === m.id ? '¿Seguro? Borrar' : 'Borrar'}</button>` : ''}</div>`;
-    const img = DECK_IMG[m.clase] || DECK_IMG.mixed;
+    const img = Marcos.img(m);
     return `<div class="deck dbox ${m.clase}${enUso ? ' use' : ''}">
-      <button class="dimg" data-act="view" data-deck="${m.id}" aria-label="Ver las cartas de ${esc(m.nombre)}"><img draggable="false" src="${img}" alt=""></button>
+      <button class="dimg" data-act="view" data-deck="${m.id}" aria-label="Ver las cartas de ${esc(m.nombre)}"><img draggable="false" ${img} alt=""></button><button type="button" class="mrB" data-act="marco" data-deck="${m.id}" aria-label="Cambiar la portada" title="Cambiar la portada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M8 17.500V10a4 4 0 0 1 8 0v7.500z"/></svg></button>
       <h3>${esc(m.nombre)}</h3>
       <div class="sub"><span class="lock">${m.user ? 'MAZO PROPIO' : '&#128274; INICIAL'}</span>${m.user && m.guardadas < DECK_SIZE ? `<span class="corto">${m.guardadas} / ${DECK_SIZE} cartas</span>` : `<span>${total} cartas</span>`}<span>Coste medio ${coste}</span></div>
       ${foot}
@@ -75,7 +75,7 @@ const mazosPag = crearPaginas($('decklist'), {get min(){ return bajo() ? 190 : 1
 $('decklist').onclick = e => {
   const a = e.target.closest('[data-act]');
   if (a){
-    const id = a.dataset.deck, k = a.dataset.act;
+    const id = a.dataset.deck, k = a.dataset.act; if (k === 'marco'){ snd('click'); return Marcos.abre(id); }
     if (k === 'new') return openDeckPick();
     if (k === 'view'){ const m = allDecks().find(x => x.id === id); list = m.cartas.map(([cid]) => byId(cid)); return open(0); }
     if (k === 'edit') return openBuilder(id);
@@ -127,9 +127,13 @@ function openBuilder(id, fac){
   $('bdFaction').value = bd.faccion;
   $('bdFacTag').textContent = nomBando(bd.faccion);
   $('bdTitle').textContent = d ? 'Editar mazo' : 'Crear mazo';
+  bd.por = d ? Marcos.de({id:d.id, clase:factionClass(bd.faccion)}) : Marcos.suya(factionClass(bd.faccion)); bdPortada();
   bd.fil = ''; renderBuilderPool();
   updateBd(); show('builder'); window.scrollTo(0, 0);
 }
+/* Portada del mazo que se está haciendo: se elige aquí y se guarda con el mazo */
+const bdPortada = () => { $('bdPor').innerHTML = `<img draggable="false" ${Marcos.pinta(bd.por)} alt=""><span>Cambiar la portada</span>`; };
+$('bdPor').onclick = () => { if (!bd) return; snd('click'); Marcos.elige(bd.por, p => { if (bd){ bd.por = p; bdPortada(); } }); };
 function renderBuilderPool(){
   const pool = CARDS.filter(cabe).sort(ordenCaja);
   const F = bd.faccion === 'Mixto' ? ['', E, O, D, N, Z, H, NT] : ['', bd.faccion, NT];
@@ -174,7 +178,8 @@ $('bdSave').onclick = () => {
   const nombre = $('bdName').value.trim();
   const cartas = Object.keys(bd.q).map(Number).sort((x, y) => x - y).map(id => [id, bd.q[id]]);
   const d = bd.id && SAVE.decks.find(x => x.id === bd.id);
-  if (d){ d.nombre = nombre; d.cartas = cartas; d.faccion = bd.faccion; } else SAVE.decks.push({id: (window.GameBridge && GameBridge.newDeckId()) || 'u' + Date.now(), nombre, cartas, faccion:bd.faccion}); suceso('mazo');   /* [SUPABASE-HOOK 4] uuid cuando hay cuenta */
+  const id = d ? d.id : (window.GameBridge && GameBridge.newDeckId()) || 'u' + Date.now();
+  if (d){ d.nombre = nombre; d.cartas = cartas; d.faccion = bd.faccion; } else SAVE.decks.push({id, nombre, cartas, faccion:bd.faccion}); Marcos.pon({id, clase:factionClass(bd.faccion)}, bd.por); suceso('mazo');   /* [SUPABASE-HOOK 4] uuid cuando hay cuenta */
   saveGame(); bd = null; updateBal(); show('decks'); renderDecks();
 };
 $('dpBack').onclick = () => { show('decks'); renderDecks(); };

@@ -6428,5 +6428,61 @@ window.ROP_LANG.ca = [
 [
 "{n} personajes, {n} fundas y el tablero de Mordor",
 "{1} personatges, {2} fundes i el tauler de Mordor"
+],
+[
+"Bronce antiguo",
+"Bronze antic"
+],
+[
+"Hierro de Mordor",
+"Ferro de Mordor"
+],
+[
+"Marco: Bronce antiguo",
+"Marc: Bronze antic"
+],
+[
+"Marco: Hierro de Mordor",
+"Marc: Ferro de Mordor"
+],
+[
+"{n} personajes, {n} fundas, 1 marco y el tablero de Mordor",
+"{1} personatges, {2} fundes, 1 marc i el tauler de Mordor"
+],
+[
+"Portada del mazo",
+"Portada de la baralla"
+],
+[
+"Cambiar la portada",
+"Canviar la portada"
+],
+[
+"Portadas",
+"Portades"
+],
+[
+"Personalizada",
+"Personalitzada"
+],
+[
+"Marco",
+"Marc"
+],
+[
+"Foto",
+"Foto"
+],
+[
+"Foto {n}",
+"Foto {1}"
+],
+[
+"Usar esta portada",
+"Fer servir aquesta portada"
+],
+[
+"Pase de batalla · nivel {n}",
+"Passi de batalla · nivell {1}"
 ]
 ];

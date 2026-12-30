@@ -222,7 +222,7 @@ const Red = (() => {
     dlg.classList.add('prep');
     dlg.innerHTML = `<h2>${R.j ? 'Revancha' : 'Prepara tu duelo'}</h2><div class="sr-prep${ya ? ' ya' : ''}">
       <section><h3>Tu personaje</h3><div class="sr-hs">${HEROES.map(h => `<button type="button"${Personajes.cls(h.id)} data-h="${h.id}" aria-pressed="${h.id === heroId}" title="${esc(h.n)}"${ya ? ' disabled' : ''}><img src="${h.img}" alt=""><span>${esc(h.n)}</span>${Personajes.can(h.id)}</button>`).join('')}</div>${R.pod ? `<p class="sr-pw"><b>${esc(P.n)}</b> <span>${esc(P.d)}</span></p>` : '<p class="sr-pw">Jugaréis sin poderes de líder.</p>'}</section>
-      <section><h3>Tu mazo</h3><div class="sr-ds">${allDecks().map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"${ya ? ' disabled' : ''}><img src="${DECK_IMG[d.clase] || DECK_IMG.mixed}" alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
+      <section><h3>Tu mazo</h3><div class="sr-ds">${allDecks().map(d => `<button type="button" data-d="${esc(d.id)}" aria-pressed="${d.id === act}"${ya ? ' disabled' : ''}><img ${Marcos.img(d)} alt=""><span>${esc(d.nombre)}</span></button>`).join('')}</div></section></div>
       <div class="sr-fin"><div class="sr-vs"></div><button type="button" class="sr-ok" data-s="listo"${ya ? ' disabled' : ''}>${ya ? 'Esperando a tu amigo…' : '¡Listo!'}</button><button type="button" data-s="${R.j ? 'cierra' : 'vuelve'}">${R.j ? 'Cerrar' : 'Salir'}</button></div>`;
     dlg.querySelectorAll('.sr-hs,.sr-ds').forEach((x, i) => { if (pos[i] !== undefined) x.scrollTop = pos[i]; else { const s = x.querySelector('[aria-pressed="true"]'); if (s) x.scrollTop = s.offsetTop - x.offsetTop - 20; } }); estado();
   };

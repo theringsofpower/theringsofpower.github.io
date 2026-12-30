@@ -6436,5 +6436,61 @@ window.ROP_LANG.en = [
 [
 "{n} personajes, {n} fundas y el tablero de Mordor",
 "{1} characters, {2} sleeves and the Mordor board"
+],
+[
+"Bronce antiguo",
+"Ancient Bronze"
+],
+[
+"Hierro de Mordor",
+"Iron of Mordor"
+],
+[
+"Marco: Bronce antiguo",
+"Frame: Ancient Bronze"
+],
+[
+"Marco: Hierro de Mordor",
+"Frame: Iron of Mordor"
+],
+[
+"{n} personajes, {n} fundas, 1 marco y el tablero de Mordor",
+"{1} characters, {2} sleeves, 1 frame and the Mordor board"
+],
+[
+"Portada del mazo",
+"Deck cover"
+],
+[
+"Cambiar la portada",
+"Change cover"
+],
+[
+"Portadas",
+"Covers"
+],
+[
+"Personalizada",
+"Custom"
+],
+[
+"Marco",
+"Frame"
+],
+[
+"Foto",
+"Picture"
+],
+[
+"Foto {n}",
+"Picture {1}"
+],
+[
+"Usar esta portada",
+"Use this cover"
+],
+[
+"Pase de batalla · nivel {n}",
+"Battle Pass · level {1}"
 ]
 ];

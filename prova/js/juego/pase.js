@@ -4,14 +4,14 @@
      'sem'  = semana:avance-avance-avance
    Para la temporada siguiente basta con cambiar TEMP y las dos filas de premios. */
 const Pase = (() => {
-  const TEMP = {id:1, n:'Temporada 1: El poder de Mordor', v:2, fin:Date.parse('2027-02-10T00:00:00+01:00')};
-  const NIVELES = 30, POR = 250, PRECIO = 10000, XP = {encargo:75, gana:50, pierde:25, mision:200}, REGALO = {c:Personajes.PRECIO, b:Tableros.PRECIO, f:1000}, DONDE = {c:'per', b:'tabs', f:'funs'};
+  const TEMP = {id:1, n:'Temporada 1: El poder de Mordor', v:3, fin:Date.parse('2027-02-10T00:00:00+01:00')};
+  const NIVELES = 30, POR = 250, PRECIO = 10000, XP = {encargo:75, gana:50, pierde:25, mision:200}, REGALO = {c:Personajes.PRECIO, b:Tableros.PRECIO, f:1000, r:1000}, DONDE = {c:'per', b:'tabs', f:'funs', r:'mars'};
   const TIT = {carne:'Carne de catapulta', sombra:'Siervo de la Sombra', heraldo:'Heraldo de Mordor', dones:'Señor de los Dones'};
-  /* Premios: p puntos · m mithril · s sobres [facción, cuántos] · e carta Élite a elegir · l Legendaria a elegir · t título · c personaje · f funda · b tablero */
-  const p = n => ({k:'p', n}), m = n => ({k:'m', n}), s = (f, n = 1) => ({k:'s', f, n}), e = {k:'e'}, l = {k:'l'}, t = id => ({k:'t', id}), c = id => ({k:'c', id}), b = id => ({k:'b', id}), f = id => ({k:'f', id});
+  /* Premios: p puntos · m mithril · s sobres [facción, cuántos] · e carta Élite a elegir · l Legendaria a elegir · t título · c personaje · f funda · r marco de mazo · b tablero */
+  const p = n => ({k:'p', n}), m = n => ({k:'m', n}), s = (f, n = 1) => ({k:'s', f, n}), e = {k:'e'}, l = {k:'l'}, t = id => ({k:'t', id}), c = id => ({k:'c', id}), b = id => ({k:'b', id}), f = id => ({k:'f', id}), r = id => ({k:'r', id});
   const FILAS = [
-    [p(100), s(O), p(150), m(10), e,  p(200), s(Z), t('carne'), m(15), s(O, 2),  p(200), s(N), p(250), m(20), f('sello'),  p(250), s(D), p(250), m(25), e,  p(300), s(E), t('sombra'), m(30), s(Z, 2),  p(300), s(H), p(400), m(40), l],
-    [c('mago'), s(O, 3), p(400), m(30), f('brujo'),  s(Z, 3), p(400), m(30), t('heraldo'), l,  s(O, 3), p(500), m(40), e, c('halbrand'),  s(Z, 3), p(500), m(40), e, f('ojo'),  s(O, 3), p(500), m(50), l, b('mordor'),  s(Z, 3), p(600), t('dones'), l, c('annatar')]];
+    [p(100), s(O), p(150), m(10), e,  p(200), s(Z), t('carne'), m(15), s(O, 2),  p(200), s(N), p(250), m(20), f('sello'),  p(250), s(D), p(250), m(25), e,  p(300), s(E), t('sombra'), m(30), r('bronce'),  p(300), s(H), p(400), m(40), l],
+    [c('mago'), s(O, 3), p(400), m(30), f('brujo'),  s(Z, 3), p(400), m(30), t('heraldo'), l,  s(O, 3), r('hierro'), m(40), e, c('halbrand'),  s(Z, 3), p(500), m(40), e, f('ojo'),  s(O, 3), p(500), m(50), l, b('mordor'),  s(Z, 3), p(600), t('dones'), l, c('annatar')]];
   const nivelDePremio = (k, id) => 1 + Math.max(...FILAS.map(F => F.findIndex(r => r.k === k && r.id === id)));
   const SOB = {[E]:IMG.sobre, [O]:IMG.sobreOscuro, [D]:IMG.sobreEnanos, [N]:IMG.sobreNumenor, [Z]:IMG.sobreNazgul, [H]:IMG.sobreHarfoot}, AR = IMG_DIR + 'pase/';
 
@@ -55,8 +55,8 @@ const Pase = (() => {
   });
 
   /* ---- Recoger premios ---- */
-  const heroe = id => HEROES.find(h => h.id === id), texto = r => ({p:() => `${r.n} puntos`, m:() => `${r.n} de mithril`, s:() => r.n > 1 ? `${r.n} sobres: ${nomBando(r.f)}` : `Sobre: ${nomBando(r.f)}`, e:() => 'Carta Élite a elegir', l:() => 'Legendaria a elegir', t:() => `Título: ${TIT[r.id]}`, c:() => `Personaje: ${heroe(r.id).n}`, f:() => `Funda: ${Fundas.nombre(r.id)}`, b:() => `Tablero: ${Tableros.nombre(r.id)}`})[r.k]();
-  const dibujo = r => ({p:() => `<img src="${AR}monedas_${r.n < 300 ? 'pocas' : 'muchas'}.webp" alt="">`, m:() => `<img src="${AR}mithril_${r.n < 30 ? 'poco' : 'mucho'}.webp" alt="">`, s:() => `<span class="paS n${r.n}">${`<img src="${SOB[r.f]}" alt="">`.repeat(r.n)}</span>`, f:() => `<img src="${Fundas.img(r.id)}" alt="">`, e:() => `<img src="${IMG.dorso('Élite')}" alt="">`, l:() => `<img src="${IMG.dorso('Legendaria')}" alt="">`,
+  const heroe = id => HEROES.find(h => h.id === id), texto = r => ({p:() => `${r.n} puntos`, m:() => `${r.n} de mithril`, s:() => r.n > 1 ? `${r.n} sobres: ${nomBando(r.f)}` : `Sobre: ${nomBando(r.f)}`, e:() => 'Carta Élite a elegir', l:() => 'Legendaria a elegir', t:() => `Título: ${TIT[r.id]}`, c:() => `Personaje: ${heroe(r.id).n}`, f:() => `Funda: ${Fundas.nombre(r.id)}`, r:() => `Marco: ${Marcos.nombre(r.id)}`, b:() => `Tablero: ${Tableros.nombre(r.id)}`})[r.k]();
+  const dibujo = (r, pre) => ({p:() => `<img src="${AR}monedas_${r.n < 300 ? 'pocas' : 'muchas'}.webp" alt="">`, m:() => `<img src="${AR}mithril_${pre ? 2 : 1}.webp" alt="">`, s:() => `<span class="paS n${r.n}">${`<img src="${SOB[r.f]}" alt="">`.repeat(r.n)}</span>`, f:() => `<img src="${Fundas.img(r.id)}" alt="">`, r:() => `<img ${Marcos.pinta(r.id + (pre ? '.fuerzas_oscuras' : '.mixto'))} alt="">`, e:() => `<img src="${IMG.dorso('Élite')}" alt="">`, l:() => `<img src="${IMG.dorso('Legendaria')}" alt="">`,
     t:() => '<svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h30v16H9zM9 10H2l4 7-4 7h11v-2M39 10h7l-4 7 4 7H35v-2"/><path d="M15 14h18" stroke-linecap="round"/></svg>', c:() => `<img src="${heroe(r.id).img}" alt="">`, b:() => `<img src="${Tableros.vista(r.id)}" alt="">`})[r.k]();
   const marca = (f, i) => { const q = lee(); if (!listo(q, f, i)) return false; q.r[f] |= 1 << i; pon(q); return true; };
   const gana = (k, n) => { if (k === 'p') SAVE.pts += n; else ponMithril(mithril() + n); };
@@ -91,7 +91,7 @@ const Pase = (() => {
   function compra(){
     const falta = PRECIO - SAVE.pts, n = nivelDe(lee().x), cuenta = k => FILAS[1].filter(r => r.k === k).length; que = 'compra'; dlg.classList.remove('ancho'); dlg.setAttribute('aria-label', 'Pase premium');
     dlg.innerHTML = `<img class="paEsc" src="${AR}escudo_premium_cerrado.webp" alt=""><h2>Pase premium</h2><p>Abre la fila de abajo hasta el final de la temporada.</p>
-      <ul><li>${cuenta('c')} personajes, ${cuenta('f')} fundas y el tablero de Mordor</li><li>${cuenta('l')} Legendarias y ${cuenta('e')} Élites a elegir</li><li>${FILAS[1].reduce((a, r) => a + (r.k === 's' ? r.n : 0), 0)} sobres y ${FILAS[1].reduce((a, r) => a + (r.k === 'p' ? r.n : 0), 0)} puntos</li><li>Mithril y títulos</li></ul>
+      <ul><li>${cuenta('c')} personajes, ${cuenta('f')} fundas, 1 marco y el tablero de Mordor</li><li>${cuenta('l')} Legendarias y ${cuenta('e')} Élites a elegir</li><li>${FILAS[1].reduce((a, r) => a + (r.k === 's' ? r.n : 0), 0)} sobres y ${FILAS[1].reduce((a, r) => a + (r.k === 'p' ? r.n : 0), 0)} puntos</li><li>Mithril y títulos</li></ul>
       <p class="pjReto">${n > 1 ? `Vas por el nivel ${n}: recibes al momento los premios que ya has pasado.` : 'Se paga con los puntos del juego, nunca con dinero.'}</p><p class="pjReto">${falta > 0 ? `Te faltan ${falta} puntos. Ganas más jugando partidas.` : `Tienes ${SAVE.pts} puntos.`}</p>
       <div class="fd-btns"><button type="button" class="pjSi" data-si${falta > 0 ? ' disabled' : ''}><span>Mejorar</span> · 🪙 ${PRECIO}</button><button type="button" data-no>Cerrar</button></div>`; if (!dlg.open) dlg.showModal();
   }
@@ -112,7 +112,7 @@ const Pase = (() => {
     $('paCab').innerHTML = `<img class="paOjo" src="${AR}ojo.webp" alt=""><div class="paNom"><small>${TEMP.n}</small><h3>Pase de batalla</h3></div>
       <div class="paNiv"><p><b>Nivel ${n} / ${NIVELES}</b><span>${dias > 1 ? `Quedan ${dias} días` : dias === 1 ? 'Último día' : 'Temporada terminada'}</span></p><i><u style="width:${x / POR * 100}%"></u><em>${max ? 'Completado' : `${x} / ${POR} EXP`}</em></i></div>
       ${facil > 1 ? '<button type="button" id="paTodo">Recoger todo</button>' : ''}${q.pr ? '<div class="paPrem ya">Premium activo</div>' : `<button type="button" class="paPrem" data-compra><b>Mejorar a premium</b><span>🪙 ${PRECIO}</span></button>`}`;
-    const celda = (r, f, i) => { const y = cobrado(q, f, i), li = listo(q, f, i), ce = f && !q.pr; return `<button type="button" class="paC k-${r.k}${f ? ' pre' : ''}${y ? ' ya' : li ? ' listo' : i >= n ? ' lejos' : ''}${ce ? ' cerr' : ''}" style="grid-row:${f ? 3 : 1};grid-column:${i + 1}" data-f="${f}" data-i="${i}"><span class="paD">${dibujo(r)}</span><b>${esc(texto(r))}</b>${y ? ok : ce ? can : ''}${li ? `<em>${r.k === 's' ? 'Abrir' : alElegir(r) ? 'Elegir carta' : 'Recoger'}</em>` : ''}</button>`; };
+    const celda = (r, f, i) => { const y = cobrado(q, f, i), li = listo(q, f, i), ce = f && !q.pr; return `<button type="button" class="paC k-${r.k}${f ? ' pre' : ''}${y ? ' ya' : li ? ' listo' : i >= n ? ' lejos' : ''}${ce ? ' cerr' : ''}" style="grid-row:${f ? 3 : 1};grid-column:${i + 1}" data-f="${f}" data-i="${i}"><span class="paD">${dibujo(r, f)}</span><b>${esc(texto(r))}</b>${y ? ok : ce ? can : ''}${li ? `<em>${r.k === 's' ? 'Abrir' : alElegir(r) ? 'Elegir carta' : 'Recoger'}</em>` : ''}</button>`; };
     const tira = $('paTira'), nivs = Array.from({length:NIVELES}, (_, i) => `<div class="paN${i < n ? ' on' : ''}${i === n - 1 && !max ? ' aqui' : ''}" style="grid-column:${i + 1};--x:${x / POR * 100}%"><span>${i + 1}</span></div>`).join('');
     const a = tira.scrollLeft; tira.innerHTML = FILAS[0].map((r, i) => celda(r, 0, i)).join('') + nivs + FILAS[1].map((r, i) => celda(r, 1, i)).join(''); tira.scrollLeft = a;
     $('paCuerpo').classList.toggle('con-premium', !!q.pr);
@@ -122,7 +122,7 @@ const Pase = (() => {
   const escaparate = () => { const o = (c, x, y, w, g, z, h) => `<span class="esp ${c}" style="left:${x}%;top:${y}%;width:${w}%;--g:${g}deg;z-index:${z};--t:${(3.6 + z * .37).toFixed(2)}s;--d:-${(z * 1.3).toFixed(1)}s">${h}</span>`, im = u => `<img draggable="false" src="${u}" alt="">`;
     return `<span class="espLuz" aria-hidden="true"></span><small>Recompensa máxima</small><div class="espC" aria-hidden="true">
       ${o('tab', 50, 57, 100, -7, 2, im(`${IMG_DIR}tableros/mordor_m.webp`))}${o('fu', 21, 38, 35, -15, 3, im(Fundas.img('brujo')))}${o('fu', 79, 38, 35, 15, 4, im(Fundas.img('sello')))}${o('fu', 50, 43, 39, 0, 6, im(Fundas.img('ojo')))}
-      ${o('pj', 50, 16, 66, 0, 7, im(heroe('annatar').img))}${o('ca', 25, 73, 41, -9, 8, cardHTML(byId(26)))}${o('so', 75, 72, 40, 9, 5, im(SOB[Z]))}${o('mo', 33, 92, 48, 0, 10, im(AR + 'monedas_muchas.webp'))}${o('mi', 74, 90, 42, 0, 9, im(AR + 'mithril_mucho.webp'))}
+      ${o('pj', 50, 16, 66, 0, 7, im(heroe('annatar').img))}${o('ca', 25, 73, 41, -9, 8, cardHTML(byId(26)))}${o('so', 75, 72, 40, 9, 5, im(SOB[Z]))}${o('mo', 33, 92, 48, 0, 10, im(AR + 'monedas_muchas.webp'))}${o('mi', 77, 89, 27, 0, 9, im(AR + 'mithril_2.webp'))}
       ${Array.from({length:9}, (_, i) => `<i style="left:${8 + i * 37 % 86}%;--t:${3.4 + i * .53 % 2.6}s;--d:-${i * .9}s"></i>`).join('')}</div>`; };
   const centra = () => { const c = $('paTira').querySelector('.paC.listo') || $('paTira').querySelector('.paN.aqui') || $('paTira').lastElementChild; if (c) $('paTira').scrollLeft = c.offsetLeft - $('paTira').clientWidth * .25; };
   const barra = (x, xp, pts, w) => `<div class="encargo${x.n >= x.meta ? ' ok' : ''}${w ? ' sem' : ''}"><div><b>${esc(x.t)}</b><i><u style="width:${x.n / x.meta * 100}%"></u></i><small>${x.n >= x.meta ? 'Cumplido' : `${x.n} / ${x.meta}`}</small></div><p><b>+${xp} EXP</b>${pts ? `<small>+${pts} 🪙</small>` : ''}</p></div>`;
