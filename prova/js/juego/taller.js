@@ -13,10 +13,10 @@ function pintarCurva(){
   $('bdAuto').disabled = bdTotal() >= DECK_SIZE;
 }
 /* Respeta lo que ya hay y rellena buscando una curva jugable: pocas caras, bastantes baratas y no demasiados apoyos. tope(c) = copias que se pueden poner */
-function rellena(q, fac, tope){
+function rellena(q, fac, tope, par){
   const ideal = [0, 4, 7, 7, 6, 3, 2, 1], cuenta = f => Object.entries(q).reduce((n, [id, x]) => n + (f(byId(+id)) ? x : 0), 0);
   while (cuenta(() => true) < DECK_SIZE){
-    const op = CARDS.filter(c => cabeEn(c, fac) && (q[c.id] || 0) < tope(c));
+    const op = CARDS.filter(c => cabeEn(c, fac, par) && (q[c.id] || 0) < tope(c));
     if (!op.length) break;
     const nota = c => {
       const k = Math.min(7, c.coste), falta = ideal[k] - cuenta(x => Math.min(7, x.coste) === k); let v = falta * 2 + RAR[c.rareza] * .7 - (q[c.id] || 0) * .8;
@@ -31,7 +31,7 @@ function rellena(q, fac, tope){
 }
 function completarMazo(){
   if (!bd) return;
-  rellena(bd.q, bd.faccion, c => Math.min(copiesOf(c.id), maxCopiesFor(c.id)));
+  rellena(bd.q, bd.faccion, c => Math.min(copiesOf(c.id), maxCopiesFor(c.id)), bd.par);
   updateBd();
-  if (bdTotal() < DECK_SIZE) $('bdMsg').textContent = `No tienes bastantes cartas de esta facción: faltan ${DECK_SIZE - bdTotal()}. Abre sobres o prueba un mazo Mixto.`;
+  if (bdTotal() < DECK_SIZE) $('bdMsg').textContent = bd.par ? `No tienes bastantes cartas de estas dos facciones: faltan ${DECK_SIZE - bdTotal()}. Abre sobres o elige otras.` : `No tienes bastantes cartas de esta facción: faltan ${DECK_SIZE - bdTotal()}. Abre sobres o prueba un mazo Mixto.`;
 }

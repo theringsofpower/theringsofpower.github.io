@@ -30,7 +30,7 @@
     getSave() { return SAVE; },
     defaultSave() { return { pts: PUNTOS_INICIO, inv: {}, decks: [], sel: 'elfos', codes: [], starterGrantV1: true }; },
     applySave(next) { SAVE = next; this.restoreAdminDeck(); this.refreshUI(); },
-    restoreAdminDeck() { try { recuperaMazoAdmin(); coleccionAdmin(); puntoSenda(); Aviso30.punto(); Personajes.revisa(); Tableros.devuelve(); Tableros.prepara(); } catch (e) {} },
+    restoreAdminDeck() { try { recuperaMazoAdmin(); coleccionAdmin(); puntoSenda(); Aviso30.punto(); Mixtos.avisa(); Personajes.revisa(); Tableros.devuelve(); Tableros.prepara(); } catch (e) {} },
     refreshUI() { try { updateBal(); } catch (e) { console.warn('[GameBridge] updateBal', e); } },
     isValidCard(id) { return !!byIdSafe(id); },
     /* Misma regla que usaba el cargador original del juego. */

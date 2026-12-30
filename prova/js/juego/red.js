@@ -4,7 +4,7 @@
    junto con lo que ha pasado (golpes, cartas, muertes…) para que el rival lo vea animado. Cada jugada se confirma y, si se pierde, se repite hasta que llega.
    Es amistoso: no da puntos, ni gestas, ni cuenta como victoria. */
 const Red = (() => {
-  const PROTO = '10.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
+  const PROTO = '11.' + CARDS.length, LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', TOK = [ORCO, ORCO_ADAR, DWARF_TOKEN, MARINERO, SOMBRA, HARFOOT, GANDALF, GANDALF_MANO];
   const yoId = Math.floor(performance.now() * 1000 % 1e6).toString(36) + [...crypto.getRandomValues(new Uint8Array(6))].map(x => x.toString(36)).join('');
   const LATIDO = 4000, PERDIDO = 13000;
   let R = null;   // sala actual

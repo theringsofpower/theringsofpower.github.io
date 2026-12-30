@@ -6784,5 +6784,65 @@ window.ROP_LANG.en = [
 [
 "Premium",
 "Premium"
+],
+[
+"Elige dos facciones",
+"Choose two factions"
+],
+[
+"Elige una facción más.",
+"Choose one more faction."
+],
+[
+"Solo saldrán las cartas de las dos que elijas.",
+"Only cards from the two you choose will appear."
+],
+[
+"También caben las neutrales, los premios de la Senda y las cartas del pase.",
+"Neutral cards, Path prizes and pass cards also fit."
+],
+[
+"Tienes {n} cartas",
+"You have {1} cards"
+],
+[
+"Mixto: 2 facciones",
+"Mixed: 2 factions"
+],
+[
+"Más de 2 facciones",
+"More than 2 factions"
+],
+[
+"Cambiar las facciones",
+"Change factions"
+],
+[
+"Premios",
+"Prizes"
+],
+[
+"No tienes bastantes cartas de estas dos facciones: faltan {n}. Abre sobres o elige otras.",
+"You don't have enough cards from these two factions: {1} missing. Open packs or choose others."
+],
+[
+"Cartas de otras facciones que se quitarán: {n}",
+"Cards from other factions to be removed: {1}"
+],
+[
+"Cartas quitadas de otras facciones: {n}",
+"Cards removed from other factions: {1}"
+],
+[
+"Los mazos mixtos ahora son de dos facciones. Cartas quitadas de las demás: {n}. Completa el mazo y guárdalo.",
+"Mixed decks now use two factions. Cards removed from the others: {1}. Fill the deck and save it."
+],
+[
+"Este mazo tiene más de 2 facciones",
+"This deck has more than 2 factions"
+],
+[
+"Cambiarlo",
+"Change it"
 ]
 ];

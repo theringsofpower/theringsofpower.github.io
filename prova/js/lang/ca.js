@@ -6776,5 +6776,65 @@ window.ROP_LANG.ca = [
 [
 "Premium",
 "Prèmium"
+],
+[
+"Elige dos facciones",
+"Tria dues faccions"
+],
+[
+"Elige una facción más.",
+"Tria una facció més."
+],
+[
+"Solo saldrán las cartas de las dos que elijas.",
+"Només sortiran les cartes de les dues que triïs."
+],
+[
+"También caben las neutrales, los premios de la Senda y las cartas del pase.",
+"També hi caben les neutrals, els premis de la Senda i les cartes del passi."
+],
+[
+"Tienes {n} cartas",
+"Tens {1} cartes"
+],
+[
+"Mixto: 2 facciones",
+"Mixta: 2 faccions"
+],
+[
+"Más de 2 facciones",
+"Més de 2 faccions"
+],
+[
+"Cambiar las facciones",
+"Canviar les faccions"
+],
+[
+"Premios",
+"Premis"
+],
+[
+"No tienes bastantes cartas de estas dos facciones: faltan {n}. Abre sobres o elige otras.",
+"No tens prou cartes d’aquestes dues faccions: en falten {1}. Obre sobres o tria’n unes altres."
+],
+[
+"Cartas de otras facciones que se quitarán: {n}",
+"Cartes d’altres faccions que es trauran: {1}"
+],
+[
+"Cartas quitadas de otras facciones: {n}",
+"Cartes tretes d’altres faccions: {1}"
+],
+[
+"Los mazos mixtos ahora son de dos facciones. Cartas quitadas de las demás: {n}. Completa el mazo y guárdalo.",
+"Les baralles mixtes ara són de dues faccions. Cartes tretes de les altres: {1}. Completa la baralla i desa-la."
+],
+[
+"Este mazo tiene más de 2 facciones",
+"Aquesta baralla té més de 2 faccions"
+],
+[
+"Cambiarlo",
+"Canviar-la"
 ]
 ];
