@@ -119,8 +119,8 @@ const Pase = (() => {
   });
   /* Tras la compra: el escudo se abre y la fila premium se enciende casilla a casilla */
   function enciende(){
-    centra(); const T = $('paTira'), w = T.querySelector('.paC').offsetWidth || 1, a = Math.floor(T.scrollLeft / w); $('paCuerpo').classList.add('con-premium');
-    T.querySelectorAll('.pre').forEach((x, i) => x.style.setProperty('--o', Math.max(0, Math.min(12, i - a)))); T.classList.add('abre'); snd('legend'); setTimeout(() => T.classList.remove('abre'), 2600);
+    centra(); const T = $('paTira'), P = [...T.querySelectorAll('.pre')], a = P.findIndex(x => x.offsetLeft + x.offsetWidth > T.scrollLeft); $('paCuerpo').classList.add('con-premium');
+    P.forEach((x, i) => x.style.setProperty('--o', Math.max(0, Math.min(12, i - a)))); T.classList.add('abre'); snd('legend'); setTimeout(() => T.classList.remove('abre'), 2600);
   }
   dlg.addEventListener('close', () => { dlg.innerHTML = ''; que = null; });
 
@@ -132,8 +132,8 @@ const Pase = (() => {
     $('paCab').innerHTML = `<img class="paOjo" src="${AR}ojo.webp" alt=""><div class="paNom"><small>${TEMP.n}</small><h3>Pase de batalla</h3></div>
       <div class="paNiv"><p><b>Nivel ${n} / ${NIVELES}</b><span>${dias > 1 ? `Quedan ${dias} días` : dias === 1 ? 'Último día' : 'Temporada terminada'}</span></p><i><u style="width:${x / POR * 100}%"></u><em>${max ? 'Completado' : `${x} / ${POR} EXP`}</em></i></div>
       ${facil > 1 ? '<button type="button" id="paTodo">Recoger todo</button>' : ''}${q.pr ? '<div class="paPrem ya">Premium activo</div>' : `<button type="button" class="paPrem" data-compra><b>Mejorar a premium</b><span>🪙 ${PRECIO}</span></button>`}`;
-    const celda = (r, f, i) => { const y = cobrado(q, f, i), li = listo(q, f, i), ce = f && !q.pr; return `<button type="button" class="paC k-${r.k}${f ? ' pre' : ''}${y ? ' ya' : li ? ' listo' : i >= n ? ' lejos' : ''}${ce ? ' cerr' : ''}" style="grid-row:${f ? 3 : 1};grid-column:${i + 1}" data-f="${f}" data-i="${i}"><span class="paD">${dibujo(r, f)}</span><b>${esc(texto(r))}</b>${y ? ok : ce ? can : ''}${li ? `<em>${r.k === 's' ? 'Abrir' : alElegir(r) ? 'Elegir carta' : 'Recoger'}</em>` : ''}</button>`; };
-    const tira = $('paTira'), nivs = Array.from({length:NIVELES}, (_, i) => `<div class="paN${i < n ? ' on' : ''}${i === n - 1 && !max ? ' aqui' : ''}" style="grid-column:${i + 1};--x:${x / POR * 100}%"><span>${i + 1}</span></div>`).join('');
+    const celda = (r, f, i) => { const y = cobrado(q, f, i), li = listo(q, f, i), ce = f && !q.pr; return `<button type="button" class="paC k-${r.k}${f ? ' pre' : ''}${y ? ' ya' : li ? ' listo' : i >= n ? ' lejos' : ''}${ce ? ' cerr' : ''}" style="--i:${i}" data-f="${f}" data-i="${i}"><span class="paD">${dibujo(r, f)}</span><b>${esc(texto(r))}</b>${y ? ok : ce ? can : ''}${li ? `<em>${r.k === 's' ? 'Abrir' : alElegir(r) ? 'Elegir carta' : 'Recoger'}</em>` : ''}</button>`; };
+    const tira = $('paTira'), nivs = Array.from({length:NIVELES}, (_, i) => `<div class="paN${i < n ? ' on' : ''}${i === n - 1 && !max ? ' aqui' : ''}" style="--i:${i};--x:${x / POR * 100}%"><small>Gratis</small><span>${i + 1}</span><small>Premium</small></div>`).join('');
     const a = tira.scrollLeft; tira.innerHTML = FILAS[0].map((r, i) => celda(r, 0, i)).join('') + nivs + FILAS[1].map((r, i) => celda(r, 1, i)).join(''); tira.scrollLeft = a;
     $('paCuerpo').classList.toggle('con-premium', !!q.pr);
     if (!$('paMax').firstChild) { $('paMax').innerHTML = escaparate(); dice(); }
