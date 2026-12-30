@@ -5,7 +5,7 @@
    Para la temporada siguiente basta con cambiar TEMP y las dos filas de premios. */
 const Pase = (() => {
   const TEMP = {id:1, n:'Temporada 1: El poder de Mordor', v:4, fin:Date.parse('2027-02-10T00:00:00+01:00')};
-  const NIVELES = 30, POR = 250, PRECIO = 5000, XP = {encargo:75, gana:50, pierde:25, mision:200}, REGALO = {c:Personajes.PRECIO, b:Tableros.PRECIO, f:1000, r:1000}, DONDE = {c:'per', b:'tabs', f:'funs', r:'mars'};
+  const NIVELES = 30, POR = 150, PRECIO = 5000, XP = {encargo:100, gana:75, pierde:40, mision:200, logro:100, senda:100, expe:300}, CON_AMIGOS = 6, REGALO = {c:Personajes.PRECIO, b:Tableros.PRECIO, f:1000, r:1000}, DONDE = {c:'per', b:'tabs', f:'funs', r:'mars'};
   const TIT = {carne:'Carne de catapulta', sombra:'Siervo de la Sombra', heraldo:'Heraldo de Mordor', dones:'Señor de los Dones'};
   /* Premios: p puntos · m mithril · s sobres [facción, cuántos] · e carta Élite a elegir · l Legendaria a elegir · t título · c personaje · f funda · r marco de mazo · b tablero · x carta que solo da el pase */
   const p = n => ({k:'p', n}), m = n => ({k:'m', n}), s = (f, n = 1) => ({k:'s', f, n}), e = {k:'e'}, l = {k:'l'}, t = id => ({k:'t', id}), c = id => ({k:'c', id}), b = id => ({k:'b', id}), f = id => ({k:'f', id}), r = id => ({k:'r', id}), x = id => ({k:'x', id});
@@ -26,31 +26,35 @@ const Pase = (() => {
   const tieneTitulo = id => { const q = lee(), f = [0, 1].find(f => FILAS[f].some(r => r.k === 't' && r.id === id)); return cobrado(q, f, FILAS[f].findIndex(r => r.k === 't' && r.id === id)) || Progreso.lista('ptit').includes(id); };
   function suma(n){
     if (!abierto()) return; const q = lee(), a = nivelDe(q.x); q.x = Math.min((NIVELES - 1) * POR, q.x + n); pon(q); const z = nivelDe(q.x);
-    if (z > a) Medalla({tipo:'Pase de batalla', n:`Nivel ${z}`, ico:`<img src="${AR}ojo.webp" alt="">`}); punto();
+    if (z > a) Medalla({tipo:'Pase de batalla', n:`Nivel ${z}`, ico:`<img src="${AR}ojo.webp" alt="">`}); punto(); [10, 30].forEach(m => { if (z >= m) logra('pase' + m); });
   }
 
   /* ---- Misiones de la semana (cambian el lunes) ----  La primera es siempre de la temporada */
   const DE_TEMP = [['villano', 'Vence 4 veces a Sauron o a Nazganol', 4], ['caza', 'Destruye 25 unidades de Sauron o de Nazganol', 25]];
-  const RESTO = [['ganar', 'Gana 8 duelos', 8], ['jugar', 'Termina 12 duelos', 12], ['danio', 'Haz 150 de daño a líderes rivales', 150], ['bajas', 'Destruye 50 unidades enemigas', 50], ['unidades', 'Juega 60 unidades', 60], ['hechizos', 'Juega 20 hechizos o mejoras', 20], ['guardias', 'Juega 15 unidades con Guardia', 15], ['legend', 'Juega 12 cartas legendarias', 12], ['dificil', 'Vence 3 veces a la IA difícil', 3], ['expe', 'Gana 4 combates en la Expedición', 4]];
+  const RESTO = [['ganar', 'Gana 8 duelos', 8], ['jugar', 'Termina 12 duelos', 12], ['danio', 'Haz 150 de daño a líderes rivales', 150], ['bajas', 'Destruye 50 unidades enemigas', 50], ['unidades', 'Juega 60 unidades', 60], ['hechizos', 'Juega 20 hechizos o mejoras', 20], ['guardias', 'Juega 15 unidades con Guardia', 15], ['legend', 'Juega 12 cartas legendarias', 12], ['dificil', 'Vence 3 veces a la IA difícil', 3], ['poder', 'Usa 15 veces el poder de tu líder', 15], ['caras', 'Juega 20 cartas de coste 5 o más', 20], ['sobres', 'Abre 8 sobres', 8], ['amigo', 'Termina 2 duelos con amigos', 2]];
+  const FIJAS = [['senda', 'Gana 3 duelos en la Senda', 3], ['expe', 'Gana 4 combates en la Expedición', 4]], SEMANALES = 6;   // una de la temporada, estas dos y tres al azar
   const semana = () => { const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 + 3) / 7); };
   function misiones(){
-    let q = semana() * 6271 % 2147483647; const r = () => (q = q * 48271 % 2147483647) / 2147483647, R = RESTO.slice(), S = [DE_TEMP[semana() % DE_TEMP.length]]; r();
-    while (S.length < 3) S.push(R.splice(Math.floor(r() * R.length), 1)[0]);
-    const [w, v] = Progreso.lee('sem').split(':'), n = +w === semana() ? v.split('-').map(Number) : [0, 0, 0];
+    let q = semana() * 6271 % 2147483647; const r = () => (q = q * 48271 % 2147483647) / 2147483647, R = RESTO.slice(), S = [DE_TEMP[semana() % DE_TEMP.length], ...FIJAS]; r();
+    while (S.length < SEMANALES) S.push(R.splice(Math.floor(r() * R.length), 1)[0]);
+    const [w, v] = Progreso.lee('sem').split(':'), n = w === semana() + MISV ? v.split('-').map(Number) : [];
     return S.map(([k, t, meta], i) => ({k, t, meta, n:Math.min(meta, n[i] || 0)}));
   }
   function mision(k, n = 1){
     const L = misiones(), x = L.find(y => y.k === k); if (!x || x.n >= x.meta || n <= 0 || !abierto()) return;
-    x.n = Math.min(x.meta, x.n + n); Progreso.pon('sem', semana() + ':' + L.map(y => y.n).join('-'));
+    x.n = Math.min(x.meta, x.n + n); Progreso.pon('sem', semana() + MISV + ':' + L.map(y => y.n).join('-'));
     if (x.n >= x.meta){ Medalla({tipo:'Misión cumplida', n:x.t, ico:`<img src="${AR}ojo.webp" alt="">`}); suma(XP.mision); } saveGame();
   }
   oyentes.push((t, x) => {
-    if (tuto || (G && G.red)) return; const villano = ['sauron', 'brujo'].includes(selectedOpponent);
-    if (t === 'encargo') suma(XP.encargo);
+    if (tuto) return; const red = !!(G && G.red), villano = !red && ['sauron', 'brujo'].includes(selectedOpponent);
+    if (t === 'encargo') suma(XP.encargo); else if (t === 'senda' && x.nuevo) suma(XP.senda); else if (t === 'expedicion') suma(XP.expe);
     else if (t === 'muere' && x.k === 'e' && villano) mision('caza');
     else if (t === 'fin'){
+      if (red){   // con amigos da lo mismo, hasta CON_AMIGOS duelos al día. Progreso 'ama' = día:cuántos
+        const [d, n] = Progreso.lee('ama').split(':'), van = +d === hoy() ? +n || 0 : 0; if (G.misT < 3 || van >= CON_AMIGOS) return; Progreso.pon('ama', `${hoy()}:${van + 1}`); G.exp = x.r === 'p' ? XP.gana : XP.pierde; suma(G.exp); return saveGame();
+      }
       if (G.misT >= 3) suma(x.r === 'p' ? XP.gana : XP.pierde);   // rendirse nada más empezar no da experiencia
-      if (x.r === 'p'){ if (villano) mision('villano'); if (G.dif) mision('dificil'); if (reto && reto.exp) mision('expe'); } saveGame();
+      if (x.r === 'p'){ if (villano) mision('villano'); if (G.dif) mision('dificil'); } saveGame();
     }
   });
 
@@ -152,7 +156,7 @@ const Pase = (() => {
   function pintaMisiones(){
     $('encargos').innerHTML = encargosHoy().map(x => barra(x, XP.encargo, ENC_PTS)).join(''); $('semanales').innerHTML = misiones().map(x => barra(x, XP.mision, 0, 1)).join('');
     const d = 7 - (new Date().getDay() + 6) % 7; $('semQueda').textContent = d > 1 ? `Cambian en ${d} días` : 'Cambian mañana';
-    $('paComo').textContent = `Cada duelo también suma: ${XP.gana} EXP si ganas y ${XP.pierde} si pierdes. Los duelos con amigos no cuentan.`;
+    $('paComo').textContent = `Cada duelo también suma: ${XP.gana} EXP si ganas y ${XP.pierde} si pierdes. Con amigos también cuenta, hasta ${CON_AMIGOS} duelos al día. Cada capítulo nuevo de la Senda da ${XP.senda}, completar la Expedición ${XP.expe} y cada logro ${XP.logro}.`;
   }
   function pesta(k){
     ['pase', 'logros', 'misiones'].forEach(x => $('gestas').classList.toggle('v-' + x, x === k)); $('dsTabs').querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', z.dataset.k === k));
@@ -177,5 +181,5 @@ const Pase = (() => {
   $('forgeGestas').onclick = () => { revisaColeccion(); $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`; $('gestasNota').hidden = !!(window.GameBridge && GameBridge.online); show('gestas'); pesta('pase'); };
   new MutationObserver(() => { if ($('menu').classList.contains('show')) punto(); if ($('gestas').classList.contains('show')) $('gestasBal').textContent = `🪙 ${SAVE.pts} puntos`; }).observe($('menu'), {attributes:true, attributeFilter:['class']}); punto();
   TITULOS.splice(-1, 0, ...Object.entries(TIT).map(([id, n]) => ({id:'p' + id, n, d:'Premio del pase de batalla, temporada 1.', ok:() => tieneTitulo(id)})));
-  return {abre:() => $('forgeGestas').click(), nivelDePremio, mision, suma, lee, nivelDe, misiones, pesta, punto, PRECIO, FILAS};
+  return {abre:() => $('forgeGestas').click(), nivelDePremio, mision, suma, lee, nivelDe, misiones, pesta, punto, PRECIO, FILAS, XP};
 })();

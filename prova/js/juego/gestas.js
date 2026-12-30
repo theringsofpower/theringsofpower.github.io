@@ -32,34 +32,46 @@ const GESTAS = [
   ['sendaC', '⛵', 'El último barco', 'Completa la tercera Senda.', 1000],
   ['sendaC3', '✨', 'Más allá de los círculos del mundo', 'Consigue las 24 estrellas de la tercera Senda.', 2000],
   ['expe', '🧭', 'Ida y vuelta', 'Completa una Expedición.', 750],
-  ['martillo', '🔨', 'El herrero secreto', 'Enciende las 14 gemas del martillo.', 50]
+  ['martillo', '🔨', 'El herrero secreto', 'Enciende las 14 gemas del martillo.', 50],
+  ['v25', '🏆', 'Señor de la guerra', 'Gana 25 duelos.', 400],
+  ['v50', '🦅', 'Leyenda viva', 'Gana 50 duelos.', 700],
+  ['dif5', '♟️', 'Maestro estratega', 'Vence 5 veces a la IA difícil.', 500],
+  ['expe3', '🏔️', 'Conocedor de los caminos', 'Completa 3 Expediciones.', 1000],
+  ['ami1', '🤝', 'Buena compañía', 'Termina un duelo con un amigo.', 100],
+  ['ami5', '🍻', 'La Compañía del Anillo', 'Termina 5 duelos con amigos.', 300],
+  ['lleno', '🏰', 'Casa llena', 'Ten 6 unidades en el campo a la vez.', 150],
+  ['poder3', '🔮', 'La fuerza del líder', 'Usa 3 veces tu poder en un mismo duelo.', 150],
+  ['pase10', '🔥', 'La marcha hacia Mordor', 'Llega al nivel 10 de la temporada.', 200],
+  ['pase30', '🌋', 'En la cima del Orodruin', 'Llega al nivel 30 de la temporada.', 500]
 ].map(([id, ico, n, d, pts]) => ({id, ico, n, d, pts}));
 const GESTA = Object.fromEntries(GESTAS.map(g => [g.id, g]));
 /* Encargos: [clave, texto, meta] */
 const ENCARGOS = [
   ['ganar', 'Gana 2 duelos', 2], ['jugar', 'Termina 3 duelos', 3], ['danio', 'Haz 30 de daño a líderes rivales', 30], ['bajas', 'Destruye 12 unidades enemigas', 12],
-  ['unidades', 'Juega 15 unidades', 15], ['guardias', 'Juega 5 unidades con Guardia', 5], ['hechizos', 'Juega 5 hechizos o mejoras', 5], ['legend', 'Juega 4 cartas legendarias', 4], ['sobres', 'Abre 3 sobres', 3], ['caras', 'Juega 4 cartas de coste 5 o más', 4]
+  ['unidades', 'Juega 15 unidades', 15], ['guardias', 'Juega 5 unidades con Guardia', 5], ['hechizos', 'Juega 5 hechizos o mejoras', 5], ['legend', 'Juega 4 cartas legendarias', 4], ['sobres', 'Abre 3 sobres', 3], ['caras', 'Juega 4 cartas de coste 5 o más', 4],
+  ['senda', 'Gana un duelo en la Senda', 1], ['expe', 'Gana un combate en la Expedición', 1], ['poder', 'Usa 4 veces el poder de tu líder', 4]
 ];
 const ENC_PTS = 100;
+const MISV = 'b';   // cambia si cambia la lista de misiones, de hoy o de la semana: así nadie hereda el avance de otra misión
 const hoy = () => { const d = new Date(); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); };
 function encargosHoy(){   // tres distintos, los mismos para todo el mundo ese día
   let s = hoy() * 7919 % 2147483647; const r = () => (s = s * 48271 % 2147483647) / 2147483647, a = ENCARGOS.slice(), out = [];
   while (out.length < 3) out.push(a.splice(Math.floor(r() * a.length), 1)[0]);
-  const [dia, v] = Progreso.lee('dia').split(':'), n = +dia === hoy() ? v.split('-').map(Number) : [0, 0, 0];
+  const [dia, v] = Progreso.lee('dia').split(':'), n = dia === hoy() + MISV ? v.split('-').map(Number) : [0, 0, 0];
   return out.map(([k, t, meta], i) => ({k, t, meta, n:Math.min(meta, n[i] || 0)}));
 }
 function avanza(k, n = 1){
   Pase.mision(k, n);
   const e = encargosHoy(), x = e.find(y => y.k === k);
   if (!x || x.n >= x.meta || n <= 0) return;
-  x.n = Math.min(x.meta, x.n + n); Progreso.pon('dia', hoy() + ':' + e.map(y => y.n).join('-'));
+  x.n = Math.min(x.meta, x.n + n); Progreso.pon('dia', hoy() + MISV + ':' + e.map(y => y.n).join('-'));
   if (x.n >= x.meta){ SAVE.pts += ENC_PTS; updateBal(); Medalla({tipo:'Misión cumplida', n:x.t, ico:'📜', pts:ENC_PTS}); suceso('encargo', {}); }
   saveGame();
 }
 const tieneGesta = id => Progreso.lista('gestas').includes(id);
 function logra(id){
   if (tieneGesta(id)) return;
-  Progreso.pon('gestas', [...Progreso.lista('gestas'), id].join(',')); SAVE.pts += GESTA[id].pts;
+  Progreso.pon('gestas', [...Progreso.lista('gestas'), id].join(',')); SAVE.pts += GESTA[id].pts; Pase.suma(Pase.XP.logro);
   Medalla({tipo:'Logro conseguido', n:GESTA[id].n, ico:GESTA[id].ico, pts:GESTA[id].pts}); saveGame(); updateBal();
 }
 const CARTAS_ALBUM = CARDS.filter(c => !noSale(c)).length;   // las de premio no cuentan
@@ -69,9 +81,11 @@ function revisaColeccion(){
   const n = cartasDistintas(); if (n >= CARTAS_ALBUM / 2) logra('mitad'); if (n >= CARTAS_ALBUM) logra('todas'); }
 
 let olaP = null;   // bajas de tu Gran Ola en el turno en que golpea
+const DEL_DUELO = ['prepara', 'turno', 'juega', 'ataca', 'ola', 'muere', 'despierta', 'despiertaMano', 'poder', 'fin'], lograYa = logra;
 oyentes.push((t, x) => {
-  if (tuto || (G && G.red)) return;   // el tutorial y los duelos con amigos no cuentan para gestas ni encargos
-  if (t === 'prepara'){ G.misT = 0; olaP = null; }
+  if (tuto) return; const red = !!(G && G.red) && DEL_DUELO.includes(t), logra = red ? () => {} : lograYa;   // con amigos avanzan las misiones, pero no los logros
+  if (t === 'prepara'){ G.misT = G.misP = 0; olaP = null; }
+  else if (t === 'poder' && x.k === 'p'){ avanza('poder'); if (++G.misP >= 3) logra('poder3'); }
   else if (t === 'turno'){ if (x.k === 'p') G.misT++; olaP = null; }
   else if (t === 'despierta' || t === 'despiertaMano'){ if (x.k === 'p') logra('gandalf'); }
   else if (t === 'juega' && x.k === 'p'){
@@ -79,6 +93,7 @@ oyentes.push((t, x) => {
     if (c.tipo === 'Unidad'){ avanza('unidades'); if (c.tags.includes('GUARDIA')) avanza('guardias'); } else avanza('hechizos');
     if (c.rareza === 'Legendaria') avanza('legend'); if (c.coste >= 5) avanza('caras');
     if (c.id === 50 && x.tgt && x.tgt.c.id === 42) logra('narsil');
+    if (G.p.board.length >= MAXB) logra('lleno');
     if (guards(G.p).length >= 3) logra('muralla');
     if (G.p.board.filter(u => SHIPS.has(u.c.id)).length >= 3) logra('armada');
   }
@@ -86,12 +101,14 @@ oyentes.push((t, x) => {
   else if (t === 'ola' && x.k === 'p') olaP = 0;
   else if (t === 'muere' && x.k === 'e'){ avanza('bajas'); if (olaP !== null && ++olaP >= 3) logra('ola'); }
   else if (t === 'fin'){
+    if (red && G.misT >= 3){ const n = (+Progreso.lee('nami') || 0) + 1; Progreso.pon('nami', n); Pase.mision('amigo'); lograYa('ami1'); if (n >= 5) lograYa('ami5'); }
     avanza('jugar'); if (x.r !== 'p') return;
-    avanza('ganar'); logra('primera');
+    avanza('ganar'); if (red) return; logra('primera');
     const v = Math.max(+Progreso.lee('victorias') || 0, (window.GameBridge && GameBridge.online ? GameBridge.stats.wins : 0) - 1) + 1; Progreso.pon('victorias', v);
-    if (v >= 10) logra('diez');
+    if (v >= 10) logra('diez'); if (v >= 25) logra('v25'); if (v >= 50) logra('v50'); if (reto) avanza(reto.exp ? 'expe' : 'senda');
     if (!reto) logra({galadriel:'gal', sauron:'sau', durin:'dur', pharazon:'pha', brujo:'bru', extrano:'ext'}[selectedOpponent]);
-    if (G.dif) logra('dificil');
+    if (G.dif){ logra('dificil'); const n = (+Progreso.lee('ndif') || 0) + 1; Progreso.pon('ndif', n); if (n >= 5) logra('dif5'); }
+    if (Expedicion.record().veces >= 3) logra('expe3');
     if (G.p.hp >= 20) logra('intacto'); if (G.p.hp <= 3) logra('filo'); if (G.misT <= 7) logra('rapida');
     revisaColeccion(); saveGame();
   }

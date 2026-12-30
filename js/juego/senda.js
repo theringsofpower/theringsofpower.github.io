@@ -144,7 +144,7 @@ oyentes.push((t, x) => {
     if (c.legendaria && !(antes & 1)){   // el premio de la senda
       const id = PREMIOS[c.id / FILA - 1]; if (entregaPremio(id)){ const y = byId(id); G.premio = y; setTimeout(() => { showPlayed(y); snd('legendReveal'); }, 900); }
     }
-    saveGame(); updateBal(); suceso('senda', {c, m});
+    saveGame(); updateBal(); suceso('senda', {c, m, nuevo:!(antes & 1)});
   }
 });
 /* Botón de vuelta en la ventana de resultado */

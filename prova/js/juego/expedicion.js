@@ -89,7 +89,7 @@ const Expedicion = (() => {
       const R = record();
       if (x.r === 'p'){
         const llega = Math.max(R.mejor, e.n + 1);
-        if (e.n + 1 >= ETAPAS){ e.s = 'gana'; e.hp = G.p.hp; { const L = FACS.slice(); e.p = Array.from({length:SOBRES}, () => FACS.indexOf(saca(L))); } SAVE.pts += PREMIO; G.gain += PREMIO; Progreso.pon('expR', llega + '-' + (R.veces + 1)); guarda(e); updateBal(); return logra('expe'); }
+        if (e.n + 1 >= ETAPAS){ e.s = 'gana'; e.hp = G.p.hp; { const L = FACS.slice(); e.p = Array.from({length:SOBRES}, () => FACS.indexOf(saca(L))); } SAVE.pts += PREMIO; G.gain += PREMIO; Progreso.pon('expR', llega + '-' + (R.veces + 1)); suceso('expedicion'); guarda(e); updateBal(); return logra('expe'); }
         e.hp = Math.min(VIDA, Math.max(1, G.p.hp) + CURA + (e.r.includes(0) ? 4 : 0)); e.n++; e.s = 'carta'; e.o = ofreceCartas(e); Progreso.pon('expR', llega + '-' + R.veces);
       } else { e.s = 'cae'; e.hp = 0; }
       guarda(e);

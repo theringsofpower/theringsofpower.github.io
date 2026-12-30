@@ -6166,8 +6166,8 @@ window.ROP_LANG.ca = [
 "Canvien demà"
 ],
 [
-"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Los duelos con amigos no cuentan.",
-"Cada duel també suma: {1} EXP si guanyes i {2} si perds. Els duels amb amics no compten."
+"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Con amigos también cuenta, hasta {n} duelos al día. Cada capítulo nuevo de la Senda da {n}, completar la Expedición {n} y cada logro {n}.",
+"Cada duel també suma: {1} EXP si guanyes i {2} si perds. Amb amics també compta, fins a {3} duels al dia. Cada capítol nou de la Senda dona {4}, completar l’Expedició {5} i cada assoliment {6}."
 ],
 [
 "Vence 4 veces a Sauron o a Nazganol",
@@ -6648,5 +6648,125 @@ window.ROP_LANG.ca = [
 [
 "Los premios se quedan en tu cuenta para siempre.",
 "Els premis es queden al teu compte per sempre."
+],
+[
+"Señor de la guerra",
+"Senyor de la guerra"
+],
+[
+"Gana 25 duelos.",
+"Guanya 25 duels."
+],
+[
+"Leyenda viva",
+"Llegenda viva"
+],
+[
+"Gana 50 duelos.",
+"Guanya 50 duels."
+],
+[
+"Maestro estratega",
+"Mestre estratega"
+],
+[
+"Vence 5 veces a la IA difícil.",
+"Venç 5 vegades la IA difícil."
+],
+[
+"Conocedor de los caminos",
+"Coneixedor dels camins"
+],
+[
+"Completa 3 Expediciones.",
+"Completa 3 Expedicions."
+],
+[
+"Buena compañía",
+"Bona companyia"
+],
+[
+"Termina un duelo con un amigo.",
+"Acaba un duel amb un amic."
+],
+[
+"La Compañía del Anillo",
+"La Companyia de l’Anell"
+],
+[
+"Termina 5 duelos con amigos.",
+"Acaba 5 duels amb amics."
+],
+[
+"Casa llena",
+"Casa plena"
+],
+[
+"Ten 6 unidades en el campo a la vez.",
+"Tingues 6 unitats al camp alhora."
+],
+[
+"La fuerza del líder",
+"La força del líder"
+],
+[
+"Usa 3 veces tu poder en un mismo duelo.",
+"Fes servir 3 vegades el teu poder en un mateix duel."
+],
+[
+"La marcha hacia Mordor",
+"La marxa cap a Mordor"
+],
+[
+"Llega al nivel 10 de la temporada.",
+"Arriba al nivell 10 de la temporada."
+],
+[
+"En la cima del Orodruin",
+"Al cim de l’Orodruin"
+],
+[
+"Llega al nivel 30 de la temporada.",
+"Arriba al nivell 30 de la temporada."
+],
+[
+"Gana un duelo en la Senda",
+"Guanya un duel a la Senda"
+],
+[
+"Gana un combate en la Expedición",
+"Guanya un combat a l’Expedició"
+],
+[
+"Usa 4 veces el poder de tu líder",
+"Fes servir 4 vegades el poder del teu líder"
+],
+[
+"Usa 15 veces el poder de tu líder",
+"Fes servir 15 vegades el poder del teu líder"
+],
+[
+"Juega 20 cartas de coste 5 o más",
+"Juga 20 cartes de cost 5 o més"
+],
+[
+"Abre 8 sobres",
+"Obre 8 sobres"
+],
+[
+"Termina 2 duelos con amigos",
+"Acaba 2 duels amb amics"
+],
+[
+"Gana 3 duelos en la Senda",
+"Guanya 3 duels a la Senda"
+],
+[
+"Duelo amistoso · +{n} EXP",
+"Duel amistós · +{1} EXP"
+],
+[
+"Cumplido",
+"Complert"
 ]
 ];

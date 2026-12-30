@@ -244,7 +244,7 @@ function ui(){
   if (G.over && !G.paid){ G.paid = true; G.gain = G.over === 'p' ? PUNTOS_GANAR + (G.bonus || 0) : PUNTOS_PERDER; SAVE.pts += G.gain; saveGame(); updateBal(); window.GameBridge && GameBridge.onGameEnd(G.over); suceso('fin', {r:G.over}); }   // una sola vez por partida  [SUPABASE-HOOK 5] victorias/derrotas
   const R = {p:['¡VICTORIA!','¡Felicidades, has ganado la partida!','win'], e:['DERROTA','Esta vez no ha podido ser. ¡Suerte en la próxima!','lose'], draw:['EMPATE','Los dos líderes caen a la vez.','draw']}[G.over];
   const rs = $('result'); rs.className = (R && !G.resHide) ? 'show ' + R[2] : '';
-  if (R){ $('rTitle').textContent = R[0]; $('rSub').textContent = R[1]; $('rGain').textContent = G.red ? 'Duelo amistoso: no da puntos' : `+${G.gain} puntos · Total: 🪙 ${SAVE.pts}`; }
+  if (R){ $('rTitle').textContent = R[0]; $('rSub').textContent = R[1]; $('rGain').textContent = G.red ? (G.exp ? `Duelo amistoso · +${G.exp} EXP` : 'Duelo amistoso: no da puntos') : `+${G.gain} puntos · Total: 🪙 ${SAVE.pts}`; }
   // Bucle de La Gran Ola: suena mientras haya una cuenta atrás en marcha, en cualquiera de los dos bandos
   try { window.GameSound && GameSound.waveLoop && GameSound.waveLoop(!G.over && !!$('game').classList.contains('show') && (G.p.olas.length + G.e.olas.length > 0)); } catch (e) {}
   try { const ns = [...G.p.olas, ...G.e.olas].map(o => o.n); ow('set', (!G.over && $('game').classList.contains('show') && ns.length) ? (OLA_NIVEL[Math.max(1, Math.min(5, Math.min(...ns)))] || 0) : 0); } catch (e) {}

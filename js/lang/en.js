@@ -6174,8 +6174,8 @@ window.ROP_LANG.en = [
 "New ones tomorrow"
 ],
 [
-"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Los duelos con amigos no cuentan.",
-"Every duel counts too: {1} XP if you win and {2} if you lose. Duels with friends don't count."
+"Cada duelo también suma: {n} EXP si ganas y {n} si pierdes. Con amigos también cuenta, hasta {n} duelos al día. Cada capítulo nuevo de la Senda da {n}, completar la Expedición {n} y cada logro {n}.",
+"Every duel also counts: {1} XP if you win and {2} if you lose. Duels with friends count too, up to {3} a day. Each new Path chapter gives {4}, completing the Expedition {5} and every achievement {6}."
 ],
 [
 "Vence 4 veces a Sauron o a Nazganol",
@@ -6656,5 +6656,125 @@ window.ROP_LANG.en = [
 [
 "Los premios se quedan en tu cuenta para siempre.",
 "The rewards stay in your account forever."
+],
+[
+"Señor de la guerra",
+"Warlord"
+],
+[
+"Gana 25 duelos.",
+"Win 25 duels."
+],
+[
+"Leyenda viva",
+"Living legend"
+],
+[
+"Gana 50 duelos.",
+"Win 50 duels."
+],
+[
+"Maestro estratega",
+"Master strategist"
+],
+[
+"Vence 5 veces a la IA difícil.",
+"Beat the hard AI 5 times."
+],
+[
+"Conocedor de los caminos",
+"Knower of the roads"
+],
+[
+"Completa 3 Expediciones.",
+"Complete 3 Expeditions."
+],
+[
+"Buena compañía",
+"Good company"
+],
+[
+"Termina un duelo con un amigo.",
+"Finish a duel with a friend."
+],
+[
+"La Compañía del Anillo",
+"The Fellowship of the Ring"
+],
+[
+"Termina 5 duelos con amigos.",
+"Finish 5 duels with friends."
+],
+[
+"Casa llena",
+"Full house"
+],
+[
+"Ten 6 unidades en el campo a la vez.",
+"Have 6 units on the field at once."
+],
+[
+"La fuerza del líder",
+"Strength of the leader"
+],
+[
+"Usa 3 veces tu poder en un mismo duelo.",
+"Use your power 3 times in a single duel."
+],
+[
+"La marcha hacia Mordor",
+"The march to Mordor"
+],
+[
+"Llega al nivel 10 de la temporada.",
+"Reach season level 10."
+],
+[
+"En la cima del Orodruin",
+"On top of Orodruin"
+],
+[
+"Llega al nivel 30 de la temporada.",
+"Reach season level 30."
+],
+[
+"Gana un duelo en la Senda",
+"Win a duel on the Path"
+],
+[
+"Gana un combate en la Expedición",
+"Win a fight in the Expedition"
+],
+[
+"Usa 4 veces el poder de tu líder",
+"Use your leader's power 4 times"
+],
+[
+"Usa 15 veces el poder de tu líder",
+"Use your leader's power 15 times"
+],
+[
+"Juega 20 cartas de coste 5 o más",
+"Play 20 cards costing 5 or more"
+],
+[
+"Abre 8 sobres",
+"Open 8 packs"
+],
+[
+"Termina 2 duelos con amigos",
+"Finish 2 duels with friends"
+],
+[
+"Gana 3 duelos en la Senda",
+"Win 3 duels on the Path"
+],
+[
+"Duelo amistoso · +{n} EXP",
+"Friendly duel · +{1} XP"
+],
+[
+"Cumplido",
+"Done"
 ]
 ];
