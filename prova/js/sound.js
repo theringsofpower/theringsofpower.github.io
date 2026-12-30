@@ -10,7 +10,8 @@
     { n: 'Crafting of Eregion', url: BASE + 'crafting_of_eregion.mp3' },
     { n: 'The Dorian Waltz', url: BASE + 'the_dorian_waltz.mp3' },
     { n: 'Eregion Dawn', url: BASE + 'eregion_dawn.mp3' },
-    { n: 'Through the Darkness', url: BASE + 'through_the_darkness.mp3' }
+    { n: 'Through the Darkness', url: BASE + 'through_the_darkness.mp3' },
+    { n: 'Suilad na Galad', url: BASE + 'suilad_na_galad.mp3' }
   ];
     const url = k => SRC[k].startsWith(BASE) ? SRC[k] : BASE + SRC[k];
   const SRC = {
