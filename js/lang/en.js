@@ -6776,5 +6776,13 @@ window.ROP_LANG.en = [
 [
 "Cumplido",
 "Done"
+],
+[
+"Gratis",
+"Free"
+],
+[
+"Premium",
+"Premium"
 ]
 ];

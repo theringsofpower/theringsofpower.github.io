@@ -6768,5 +6768,13 @@ window.ROP_LANG.ca = [
 [
 "Cumplido",
 "Complert"
+],
+[
+"Gratis",
+"Gratis"
+],
+[
+"Premium",
+"Prèmium"
 ]
 ];
