@@ -291,7 +291,7 @@ const CARDS = [
 [128,"Marca de Sauron",NT,"Hechizo","Común",1,"","",[],"Una unidad enemiga pierde Guardia y sufre 1 de daño."],
 [129,"Torre de Ostirith",NT,"Lugar","Común",2,"","",[],"Durante 3 turnos, al empezar tu turno hace 1 de daño a la unidad enemiga con más ATQ."],
 [130,"Orodruin",NT,"Hechizo","Común",4,"","",[],"Hace 2 de daño a todas las unidades, también a las tuyas."],
-[131,"El Señor de los Anillos",O,"Unidad","Legendaria",8,7,8,["TERROR","ENTRADA"],"[Terror] [Entrada: las unidades enemigas pierden 2 de ATQ.]"],
+[131,"El Señor de los Anillos",O,"Unidad","Legendaria",8,7,8,["ENTRADA","TERROR"],"[Entrada: todas las unidades enemigas pierden 2 de ataque.] [Terror]"],
 [132,"Fuego del Orodruin",O,"Hechizo","Legendaria",2,"","",[],"Hace 3 de daño a una unidad enemiga. Si la destruye, hace 2 de daño al líder rival."],
 [133,"El Señor Oscuro",O,"Unidad","Legendaria",7,5,6,["ENTRADA"],"[Entrada: invoca tres Sombras 1/1 con Espectro.]"],
 [134,"El Hacedor de Anillos",O,"Unidad","Legendaria",6,4,6,["ENTRADA"],"[Entrada: tus otras unidades ganan +1/+1 y robas 1 carta.]"]
